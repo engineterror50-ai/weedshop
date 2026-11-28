@@ -1,7 +1,7 @@
 // Aggiornamenti in diretta: chi sta già giocando riceve subito la versione nuova.
 // Ogni 3 minuti (e quando si torna sulla scheda) il gioco legge l'etichetta VERSIONE in sw.js.
 // Se è cambiata, salva, aspetta un momento tranquillo (nessun racconto, scelta, minigioco, finestra o pannello),
-// e si ricarica rientrando direttamente nel locale. Poi Nonna Rosa racconta le novità.
+// e si ricarica rientrando direttamente nel locale. Poi Nico racconta le novità.
 // Per questo, a ogni aggiornamento pubblicato va aumentata VERSIONE in sw.js.
 
 const AGG_OGNI = 3 * 60 * 1000;
@@ -41,7 +41,7 @@ function momentoTranquillo() {
 }
 function aggiornaOra() {
   aggPronto = false;
-  toast('Nonna Rosa ha portato delle novità: un attimo…');
+  toast('Nico ha portato delle novità: un attimo…');
   save();
   try {
     sessionStorage.setItem('weed_agg', '1');

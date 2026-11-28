@@ -179,12 +179,12 @@ function begin() {
     setTimeout(() => toast('Ho portato qui la tua partita precedente'), 1500);
   }
   const via = offline();
-  ritorno(via.el, via.v); // il diario della notte e le novità di Nonna Rosa
+  ritorno(via.el, via.v); // il diario della notte e le novità di Nico
   save();
   hud();
   guideForOldSaves();
   applyBig();
-  // partita nuova (o tutorial interrotto a metà, il primo giorno): apre Nonna Rosa e ti insegna il mestiere
+  // partita nuova (o tutorial interrotto a metà, il primo giorno): apre Nico e ti insegna il mestiere
   if (!st.introDone && !st.tutOff && st.day === 1 && st.served < 10) setTimeout(startIntro, 1200);
   else st.introDone = 1;
 }

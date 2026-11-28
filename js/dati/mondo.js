@@ -8,85 +8,85 @@ const MENU = [
   { id: 'iced', n: 'limonata alla canapa', a: 'Una', p: 9, c: 900, s: 'm', t: 1.1, i: 'glass', pr: { sun: 3, rain: 0.3, snow: 0.1 } },
   { id: 'cake', n: 'space cake', a: 'Una', p: 14, c: 2000, s: 'v', t: 0.7, i: 'cake', pr: { a: 1.8 } },
   { id: 'choc', n: 'cioccolata alla canapa', a: 'Una', p: 15, c: 4000, s: 'b', t: 1.3, i: 'mug', pr: { rain: 2, snow: 3.5, sun: 0.3 } },
-  { id: 'toast', n: 'toast della fame chimica', a: 'Un', p: 17, c: 7000, s: 'k', t: 1.6, i: 'toast', pr: { a: 2 } },
+  { id: 'toast', n: 'OG Kush della serra', a: 'Una', p: 17, c: 7000, s: 'k', t: 1.6, i: 'jkush', pr: { a: 2 } },
   { id: 'smooth', n: 'frullato verde', a: 'Un', p: 19, c: 12000, s: 'b', t: 1.2, i: 'smoothie', pr: { sun: 3, snow: 0.2 } },
-  { id: 'pancake', n: 'pancake della fame chimica', a: 'Dei', p: 22, c: 20000, s: 'k', t: 1.7, i: 'pancake', pr: { m: 2.5 } },
+  { id: 'pancake', n: 'Northern Lights della serra', a: 'Una', p: 22, c: 20000, s: 'k', t: 1.7, i: 'jnorth', pr: { m: 2.5 } },
   { id: 'bubble', n: 'bong', a: 'Un', p: 25, c: 32000, s: 'b', t: 1.3, i: 'bong' },
   { id: 'tira', n: 'brownie', a: 'Un', p: 29, c: 50000, s: 'v', t: 0.7, i: 'brownie', pr: { n: 1.6 } },
-  { id: 'ramen', n: 'ramen di mezzanotte', a: 'Un', p: 46, c: 90000, s: 'k', t: 2, i: 'bowl', pr: { n: 3.5, early: 0.1 } },
+  { id: 'ramen', n: 'Amnesia di mezzanotte', a: 'Una', p: 46, c: 90000, s: 'k', t: 2, i: 'jamn', pr: { n: 3.5, early: 0.1 } },
   { id: 'affo', n: 'Purple Haze al vapo', a: 'Una', p: 38, c: 150000, s: 'm', t: 1.2, i: 'vape', pr: { sun: 1.8 } }
 ];
 const THEMES = {
   neon: {
-    n: 'Lofi neon',
+    n: 'Serra al neon',
     c: 0,
-    wall: '#2a1a3c',
-    str: '#2f1e44',
-    wai: '#3a2233',
-    trim: '#5a3446',
-    f1: '#3b2428',
-    f2: '#321e22',
+    wall: '#1c2a26',
+    str: '#203230',
+    wai: '#1d2e28',
+    trim: '#3f6a52',
+    f1: '#2a2420',
+    f2: '#221c1a',
     ft: 'p',
-    wd: '#a8714a',
-    wt: '#c98f5e',
-    cn: '#4b2a3a',
-    ct: '#c9a27a',
-    lamp: '#d98b3a',
-    acc: '#ff4fa3'
+    wd: '#6a4a32',
+    wt: '#94684a',
+    cn: '#1d3a2e',
+    ct: '#7bd389',
+    lamp: '#c77dff',
+    acc: '#7bd389'
   },
   bosco: {
-    n: 'Baita nel bosco',
+    n: 'Capanna nel bosco',
     c: 2500,
     wall: '#3d2b1f',
     str: '#45311f',
-    wai: '#5a3d24',
+    wai: '#2f4a2a',
     trim: '#7a5530',
     f1: '#6b4a2e',
     f2: '#5a3d25',
     ft: 'p',
     wd: '#8a5a32',
     wt: '#b07a45',
-    cn: '#5a3a22',
-    ct: '#d9b07a',
+    cn: '#3a2a1a',
+    ct: '#9ad08a',
     lamp: '#e0a84a',
     acc: '#7bd389'
   },
   sakura: {
-    n: 'Giardino zen sakura',
+    n: 'Giardino zen',
     c: 9000,
     wall: '#e3d0bc',
     str: '#dbc6b0',
-    wai: '#7a4a3a',
+    wai: '#4a6a4a',
     trim: '#a8604a',
     f1: '#c9b07a',
     f2: '#9e8550',
     ft: 't',
     wd: '#5a3a2a',
     wt: '#7a503a',
-    cn: '#6a3a2a',
+    cn: '#3a5a3a',
     ct: '#d9b48a',
     lamp: '#fff2dc',
     acc: '#ff9fc8'
   },
   retro: {
-    n: "Diner anni '80",
+    n: "Psichedelico anni '70",
     c: 25000,
-    wall: '#1d5f6a',
-    str: '#21697a',
-    wai: '#e86a92',
-    trim: '#ffd1e0',
-    f1: '#ece4d4',
-    f2: '#2b2d42',
+    wall: '#5a2a6a',
+    str: '#6a3070',
+    wai: '#e8833a',
+    trim: '#ffd166',
+    f1: '#3a2a1a',
+    f2: '#e8833a',
     ft: 'c',
-    wd: '#c8c8d6',
-    wt: '#ffffff',
-    cn: '#e86a92',
-    ct: '#d9d9e6',
-    lamp: '#4ff0ff',
-    acc: '#4ff0ff'
+    wd: '#c8783a',
+    wt: '#ffd166',
+    cn: '#2a6a5a',
+    ct: '#ff6fb5',
+    lamp: '#ff9f43',
+    acc: '#ff6fb5'
   },
   natale: {
-    n: 'Natale in baita',
+    n: 'Natale in serra',
     c: 60000,
     wall: '#5a1e24',
     str: '#621f27',
@@ -118,24 +118,24 @@ const WXW = {
 const WXN = { sereno: 'Sereno', nuvoloso: 'Nuvoloso', pioggia: 'Pioggia', temporale: 'Temporale', nebbia: 'Nebbia', neve: 'Neve' };
 const EVENTS = {
   festival: { n: 'Festival in città', d: 'Molti più clienti oggi' },
-  studenti: { n: 'Settimana degli esami', d: 'Arrivano tantissimi studenti' },
-  critico: { n: 'Visita del critico', d: 'Oggi passa un critico gastronomico: trattalo bene!' },
+  studenti: { n: 'Fine della sessione d’esami', d: 'Arrivano tantissimi universitari a festeggiare' },
+  critico: { n: 'Visita del critico', d: 'Oggi passa il critico di una rivista sulla canapa: trattalo bene!' },
   blackout: { n: 'Blackout serale', d: 'Dalle 19:30 solo candele (+10 Atmosfera)' },
   turisti: { n: 'Pullman di turisti', d: 'Turisti curiosi e mance generose' },
-  concerto: { n: 'Notte dei musicisti', d: 'Musicisti di strada passano a suonare' },
+  concerto: { n: 'Notte reggae', d: 'Musicisti di strada passano a suonare' },
   innamorati: { n: 'Festa degli innamorati', d: 'Coppie ovunque' },
   openmic: { n: 'Serata comica', d: 'Tommy si esibisce dalle 20:30' }
 };
 const CHAIRN = [
-  'Sedie di legno',
-  'Sedie imbottite',
-  'Cuscini di velluto',
-  'Poltroncine',
-  'Poltrone vintage',
-  'Divanetti di lusso',
-  'Troni di velluto'
+  'Pouf di stoffa',
+  'Cuscinoni a terra',
+  'Poltroncine morbide',
+  'Divanetti',
+  'Divani di velluto',
+  'Poltrone a sacco giganti',
+  'Troni del relax'
 ];
-const DECN = ['Piante', 'Lucine colorate', 'Tappeto', 'Libreria', 'Quadri', 'Lanterne di carta', 'Jukebox', 'Acquario'];
+const DECN = ['Piante di canapa', 'Lucine colorate', 'Tappeto persiano', 'Pacchetti di cartine', 'Poster e arazzi', 'Lanterne di carta', 'Jukebox reggae', 'Lampada lava'];
 const SUGG = [
   'Fumo sotto la pioggia',
   'Neon Leaf',
@@ -201,11 +201,11 @@ const REQS = [
   },
   {
     k: 'cotto',
-    t: 'Ben cotto',
+    t: 'Cima perfetta',
     w: 2,
     mg: 'padella',
     ok: c => c.order.s === 'k',
-    lines: ['Ben cotto e croccante, ho una fame da lupi.', 'Dorato, come lo faceva mia nonna.']
+    lines: ['Me la scegli tu, la cima? Bella resinosa.', 'Voglio quella più profumata della serra.']
   },
   {
     k: 'sorpresa',
@@ -234,7 +234,7 @@ const MGI = {
   mano: { t: 'Disegna col fumo', x: 'Disegna col dito la forma che vedi con una nuvola di fumo, poi tocca «Fatto!».', b: 'Fatto!' },
   latte: { t: 'Gira la canna', x: 'Tocca quando la lancetta è nel verde: dosa, gira e chiudi.', b: 'Gira!' },
   monta: { t: 'Scalda il vaporizzatore', x: 'Tieni premuto per scaldare, lascia quando è nel verde. Tre tirate.', b: 'Tieni premuto' },
-  padella: { t: 'Ai fornelli', x: 'Tocca quando è dorato, prima che bruci. Tre pezzi.', b: 'Gira!' },
+  padella: { t: 'Essicca le cime', x: 'Tocca quando la cima è pronta: né umida né troppo secca. Tre cime.', b: 'Raccogli!' },
   shaker: { t: 'Shakera!', x: 'Tocca velocissimo per riempire, ma quando scade il tempo devi essere nel verde.', b: 'Shake!' },
   vetrina: { t: 'Dalla vetrina', x: "Guarda bene l'ordine dei dolci: poi toccali nella stessa sequenza.", b: '' }
 };
@@ -242,7 +242,7 @@ const MGEND = {
   mano: ['Diciamo che è... arte moderna.', 'Si riconosce! Mancia extra.', 'Un capolavoro di fumo! Mancia tripla.'],
   latte: ['Un po’ storta, con un grumo... pazienza.', 'Bella dritta. Mancia extra.', 'Chiusa da dio, un cannone perfetto! Mancia tripla.'],
   monta: ['Un po’ troppo calda... pazienza.', 'Quasi perfetta. Mancia extra.', 'Temperatura perfetta! Mancia tripla.'],
-  padella: ["Un po' bruciacchiato... si mangia lo stesso.", 'Ben cotto. Mancia extra.', 'Dorato alla perfezione! Mancia tripla.'],
+  padella: ['Un po’ troppo secca... si fuma lo stesso.', 'Ben essiccata. Mancia extra.', 'Cima perfetta, profumatissima! Mancia tripla.'],
   shaker: ['Troppo poco... o troppo!', 'Bello cremoso. Mancia extra.', 'Consistenza perfetta! Mancia tripla.'],
   vetrina: ['Hai sbagliato dolce...', 'Quasi tutto giusto. Mancia extra.', 'Memoria perfetta! Mancia tripla.']
 };
@@ -310,7 +310,7 @@ const NEONS = [
     col2: '#ffd166',
     r: ['..###..+', '.##....', '##......', '##..+...', '##......', '.##....', '..###...']
   },
-  { id: 'nota', n: 'Nota musicale', c: 2500, col: '#7bd389', r: ['..####', '..#..#', '..#..#', '..#..#', '###.##', '###.##'] },
+  { id: 'nota', n: 'Nota musicale', c: 2500, col: '#ff9f43', r: ['..####', '..#..#', '..#..#', '..#..#', '###.##', '###.##'] },
   {
     id: 'gatto',
     n: 'Gatto',
@@ -322,23 +322,28 @@ const NEONS = [
   { id: 'fulmine', n: 'Fulmine', c: 4000, col: '#ffd166', r: ['..###', '.##..', '####.', '..##.', '.##..', '##...', '#....'] },
   {
     id: 'cactus',
-    n: 'Cactus',
+    n: 'Simbolo della pace',
     c: 5000,
-    col: '#7bd389',
-    col2: '#ff4fa3',
-    r: ['...#...', '#..#...', '#..#..#', '####..#', '...####', '...#...', '.+++++.', '..+++..']
+    col: '#ffd166',
+    r: ['..###..', '.#.#.#.', '#..#..#', '#.###.#', '##.#.##', '.#.#.#.', '..###..']
   },
   { id: 'w_caffe', n: 'Scritta «ERBA»', c: 6000, col: '#7bd389', word: 'ERBA' },
-  { id: 'w_amore', n: 'Scritta «AMORE»', c: 8000, col: '#ff4fa3', word: 'AMORE' },
-  { id: 'w_notte', n: 'Scritta «NOTTE»', c: 10000, col: '#4ff0ff', word: 'NOTTE' },
+  { id: 'w_amore', n: 'Scritta «CHILL»', c: 8000, col: '#4ff0ff', word: 'CHILL' },
+  { id: 'w_notte', n: 'Scritta «420»', c: 10000, col: '#7bd389', word: '420' },
   { id: 'w_piove', n: 'Scritta «PIOVE»', c: 12000, col: '#8ab8ff', word: 'PIOVE' },
-  { id: 'w_ciao', n: 'Scritta «CIAO»', c: 15000, col: '#ff6fa0', word: 'CIAO' }
+  { id: 'w_ciao', n: 'Scritta «RELAX»', c: 15000, col: '#ff6fa0', word: 'RELAX' }
 ];
 const NEONFONT = {
   A: ['###', '#.#', '###', '#.#', '#.#'],
   B: ['##.', '#.#', '##.', '#.#', '##.'],
   C: ['###', '#..', '#..', '#..', '###'],
   E: ['###', '#..', '##.', '#..', '###'],
+  H: ['#.#', '#.#', '###', '#.#', '#.#'],
+  L: ['#..', '#..', '#..', '#..', '###'],
+  X: ['#.#', '#.#', '.#.', '#.#', '#.#'],
+  4: ['#.#', '#.#', '###', '..#', '..#'],
+  2: ['###', '..#', '###', '#..', '###'],
+  0: ['###', '#.#', '#.#', '#.#', '###'],
   È: ['.#.', '###', '#..', '##.', '###'],
   F: ['###', '#..', '##.', '#..', '#..'],
   I: ['#', '#', '#', '#', '#'],

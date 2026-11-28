@@ -65,11 +65,11 @@ function randLook(type) {
   return {
     s: pick(SKIN),
     h: old ? pick(['#e8e4dc', '#b8b8c8', '#d0ccc4']) : pick(HAIR),
-    hs: old ? pick([0, 3, 5, 6, 12]) : ri(0, 14),
-    o: type === 'critico' ? 4 : type === 'fretta' && Math.random() < 0.5 ? 4 : ri(0, 3),
+    hs: old ? pick([0, 3, 5, 6, 12]) : Math.random() < 0.3 ? pick([8, 9, 9, 12]) : ri(0, 14), // tanti berretti e cappellini
+    o: type === 'critico' ? 4 : type === 'fretta' && Math.random() < 0.5 ? 4 : Math.random() < 0.35 ? 1 : ri(0, 3), // e tante felpe
     c1: type === 'critico' ? '#2b2d42' : pick(TOPS),
     c2: type === 'critico' ? '#9a1b2a' : pick(BOTS),
-    hc: pick(['#e63946', '#3a86ff', '#2ec4b6', '#ffd166', '#8e7dff', '#1b1420']),
+    hc: pick(['#e63946', '#3a86ff', '#2ec4b6', '#ffd166', '#8e7dff', '#1b1420', '#2f7a4a', '#2f7a4a', '#ff9f43']),
     uc: pick(['#e63946', '#ffd166', '#3a86ff', '#ff4fa3', '#2ec4b6', '#1b1420', '#f4f1de']),
     ac: pick(['#e63946', '#ffd166', '#2ec4b6', '#c77dff']),
     a: [
@@ -709,7 +709,7 @@ function present(r) {
   return people.some(p => p.reg === r && !p.dead);
 }
 function trySpawn() {
-  if (intro || tut) return; // il locale resta vuoto mentre parla Nonna Rosa (nel tutorial i clienti li manda lei)
+  if (intro || tut) return; // il locale resta vuoto mentre parla Nico (nel tutorial i clienti li manda lei)
   if (regia.live) return; // mentre qualcuno racconta non entra nessuno
   if (queue.length >= 5) return;
   if (!freeSeats().length && queue.length >= 2) return;
@@ -775,7 +775,7 @@ function storyNote(arc) {
 }
 const arcVia = {};
 function tryStory() {
-  if (intro || tut) return; // il locale resta vuoto mentre parla Nonna Rosa
+  if (intro || tut) return; // il locale resta vuoto mentre parla Nico
   if (!regiaFree() || !capTurno()) return; // un momento alla volta, e a turno con le vite
   // una storia «in corso» senza più nessuno dei suoi personaggi nel locale (sono andati via prima della fine) si libera
   for (const id of [...activeArcs])
@@ -952,7 +952,13 @@ function updCust(c, dt) {
         c.sipT = rnd(3, 7);
         c.sip = 0.9;
       }
-      if (c.sip > 0) c.sip -= dt;
+      if (c.sip > 0) {
+        c.sip -= dt;
+        if (c.sip <= 0) {
+          c.puffNow = 1; // dopo il tiro, la boccata di fumo
+          if (fuma(c)) c.tiri = (c.tiri || 0) + 1;
+        }
+      }
       if (c.act === 'guitar' && Math.random() < dt * 1.5)
         parts.push({ x: c.x + c.face * 3, y: c.y - 16, vx: rnd(-3, 3), vy: -8, t: 1.6, max: 1.6, k: 'note' });
       if (c.act === 'camera' && Math.random() < dt * 0.15) c.flash = 0.15;
@@ -985,9 +991,8 @@ function updCust(c, dt) {
         }
         if (fuma(c)) {
           // fuma tranquillo: ogni tanto una boccata che sale e si allarga
-          c.puffT = (c.puffT == null ? rnd(1, 4) : c.puffT) - dt;
-          if (c.puffT <= 0 && !c.sleep) {
-            c.puffT = rnd(3.5, 7);
+          if (c.puffNow && !c.sleep) {
+            c.puffNow = 0;
             const fx = c.x - c.seat.side * 2;
             for (let i = 0; i < 6; i++)
               parts.push({ x: fx + rnd(-1, 1), y: c.y - 17, vx: rnd(-3, 3) - c.seat.side * 2, vy: rnd(-7, -4), t: 2.6, max: 2.6, k: 'smoke' });
@@ -1068,7 +1073,7 @@ function syncStaff() {
       bianca: isB,
       look: isB
         ? Object.assign({}, CH.bianca.l, { c1: '#f4f1de', o: 0, a: 'grembiule orecchino' })
-        : { s: pick(SKIN), h: pick(HAIR), hs: ri(0, 7), o: 0, c1: '#f4f1de', c2: '#2b2d42', a: 'grembiule' },
+        : { s: pick(SKIN), h: pick(HAIR), hs: 9, hc: '#2f7a4a', o: 1, c1: '#3f9a5c', c2: '#2b2d42', a: 'grembiule' },
       x: counterX + 20 + baristas.length * 12,
       y: 105,
       face: -1,
@@ -1083,7 +1088,7 @@ function syncStaff() {
   while (waiters.length < nw)
     waiters.push({
       id: ++uid,
-      look: { s: pick(SKIN), h: pick(HAIR), hs: ri(0, 7), o: 0, c1: '#f4f1de', c2: '#1b1420', a: 'gilet' },
+      look: { s: pick(SKIN), h: pick(HAIR), hs: ri(0, 7), o: 0, c1: '#2b2d42', c2: '#1b1420', a: 'cuffie', ac: '#7bd389' },
       x: counterX - 10,
       y: 152,
       face: -1,
@@ -1407,7 +1412,7 @@ function ambient(dt) {
 function update(dt) {
   ambient(dt);
   if (paused) return;
-  if (!regia.live && !tut) st.tod += dt / DAYLEN; // mentre qualcuno racconta (o Nonna Rosa ti insegna), l'orologio aspetta
+  if (!regia.live && !tut) st.tod += dt / DAYLEN; // mentre qualcuno racconta (o Nico ti insegna), l'orologio aspetta
   if (st.wx2 && st.tod >= 0.5 && !st.wxShown) {
     st.wxShown = 1;
     toast(

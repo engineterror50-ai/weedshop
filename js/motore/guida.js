@@ -1,4 +1,4 @@
-// Primo giorno guidato: Nonna Rosa, la vicina di sopra, ti accompagna e ti mostra le cose una alla volta.
+// Primo giorno guidato: Nico, il ragazzo che abita di sopra, ti accompagna e ti mostra le cose una alla volta.
 // Ogni consiglio scatta quando serve (when), indica un pulsante o un punto del locale (target) e sparisce
 // quando l'hai fatto (done) o quando tocchi «Ok». I salvataggi già avanzati vedono solo i consigli sulle novità.
 
@@ -7,7 +7,7 @@ const GUIDA = [
     id: 'servi',
     base: 1,
     when: () => st.served === 0 && queue[0] && queue[0].state === 'order' && !queue[0].special,
-    text: 'Ciao, cara! Sono Rosa, abito qui sopra. Vedi il cliente al bancone? Tocca «Servi» tante volte, finché la canna è pronta.',
+    text: 'Ehi! Sono Nico, abito qui sopra. Vedi il cliente al bancone? Tocca «Servi» tante volte, finché la canna è pronta.',
     target: '#serve',
     done: () => st.served > 0
   },
@@ -15,7 +15,7 @@ const GUIDA = [
     id: 'barista',
     base: 1,
     when: () => st.barista === 0 && st.coins >= 60 && st.served >= 3,
-    text: 'Con queste monete puoi assumere un budtender: servirà anche quando non tocchi. Apri «Migliora».',
+    text: 'Fra’, con queste monete ci scappa un budtender: serve anche quando non tocchi. Apri «Migliora».',
     target: '#bUp',
     done: () => panel === 'up' || st.barista > 0
   },
@@ -31,7 +31,7 @@ const GUIDA = [
     id: 'pulisci',
     base: 1,
     when: () => st.waiter === 0 && st.cleaned === 0 && dirtySeat(),
-    text: 'Quel tavolo è sporco. Toccalo per pulirlo, se no i clienti si lamentano.',
+    text: 'Quel tavolo è pieno di cenere. Toccalo per pulirlo, se no la gente si lamenta.',
     world: () => dirtySeat(),
     done: () => st.cleaned > 0
   },
@@ -54,7 +54,7 @@ const GUIDA = [
     id: 'atm',
     base: 1,
     when: () => atm() >= 8,
-    text: "Vedi la lampadina qui sotto? È l'Atmosfera: sedie comode, musica, piante, un gatto... Più è alta, più storie entrano dalla porta.",
+    text: "Vedi la lampadina qui sotto? È l'Atmosfera: divanetti, musica, piante, un gatto... Più è alta, più gente con una storia entra dalla porta.",
     target: '#atm',
     time: 9
   },
@@ -109,7 +109,7 @@ const GUIDA = [
   {
     id: 'stili',
     when: () => st.coins >= 1500 && st.served >= 60,
-    text: 'Hai messo da parte qualcosa? In «Migliora», scheda Stili, puoi personalizzare il vaporizzatore e appendere insegne al neon.',
+    text: 'Hai messo da parte qualcosa? In «Migliora», scheda Stili, puoi pimpare il vaporizzatore e appendere insegne al neon.',
     target: '#bUp',
     done: () => panel === 'up',
     time: 12
@@ -130,7 +130,7 @@ function dirtySeat() {
 let gCur = null,
   gT = 0;
 function guideTick(dt) {
-  if (intro || tut || novita) return; // durante la scena, il tutorial e le novità di Nonna Rosa la scheda è sua
+  if (intro || tut || novita) return; // durante la scena, il tutorial e le novità di Nico la scheda è sua
   if (!started || cine) return hideGuide();
   st.tut = st.tut || {};
   if (st.tutOff) return hideGuide();
@@ -148,7 +148,7 @@ function showGuide(s) {
   gCur = s;
   gT = 0;
   const el = $('#guide');
-  el.innerHTML = `<img alt="" src="${portrait(CH.rosa.l)}"><div><b>Nonna Rosa</b><p>${esc(typeof s.text === 'function' ? s.text() : s.text)}</p><div class="gb"><button id="gok">Ok</button><button id="goff">Niente consigli</button></div></div>`;
+  el.innerHTML = `<img alt="" src="${portrait(CH.rosa.l)}"><div><b>Nico</b><p>${esc(typeof s.text === 'function' ? s.text() : s.text)}</p><div class="gb"><button id="gok">Ok</button><button id="goff">Niente consigli</button></div></div>`;
   el.hidden = false;
   sfx('pop');
   placeRing();
@@ -217,17 +217,17 @@ function guideForOldSaves() {
 }
 setInterval(() => guideTick(0.3), 300);
 
-/* ----- il primo giorno: Nonna Rosa apre il locale e ti insegna il mestiere ----- */
-// Dopo il filmato e il nome entra Nonna Rosa col suo gatto e spiega che qui contano le persone e le loro storie.
+/* ----- il primo giorno: Nico apre il locale e ti insegna il mestiere ----- */
+// Dopo il filmato e il nome entra Nico col suo gatto e spiega che qui contano le persone e le loro storie.
 // Poi resta in piedi accanto a te e ti fa provare tutto, una cosa alla volta: il primo cliente, un bisogno,
 // un ordine speciale, i cocci, il tavolo sporco, il barista, la macchina in tilt... e il primo racconto (Gino, il garzone del vecchio forno).
 // Intanto non entra nessun altro e l'orologio è fermo. Alla fine se ne va, e da lì in poi dà solo consigli sulle novità.
 const INTRO = [
-  "Oh! Le luci sono accese! Finalmente. Io sono Rosa, abito qui sopra da sessant'anni. Lui è Ciuffo.",
-  "Quando ero giovane qui c'era un forno. Adesso qui si viene a rilassarsi, solo i grandi però: niente ragazzini, e niente esagerare. Poi è rimasto chiuso tanto tempo, e la via si era fatta triste.",
-  'Ti dico un segreto: questo non sarà un posto dove si viene solo a fumare. Chi entra da quella porta porta con sé una storia.',
+  "Oh! Le luci sono accese! Finalmente! Io sono Nico, abito proprio qui sopra. Lui è Ciuffo, il mio gatto.",
+  "Una volta qui c'era un forno, me l'ha raccontato mia nonna. Poi è rimasto chiuso per anni, e la via si era fatta triste. E adesso... un weed shop! Sotto casa mia! Non ci credo ancora.",
+  'Due regole, eh: solo maggiorenni, e niente esagerare. Ma ti dico un segreto: qui non si viene solo a fumare. Chi entra da quella porta si porta dietro una storia.',
   'Le monete servono, certo. Ma il tesoro di {nome} saranno le persone: ascoltale, ricordati di loro. Quello che dirai cambierà le loro vite.',
-  "Oggi resto un po' qui con te e ti faccio vedere come si fa. Apri le porte: arriva il primo cliente!"
+  "Oggi scendo a darti una mano e ti faccio vedere come si fa. Apri le porte: arriva il primo cliente!"
 ];
 let intro = null;
 function startIntro() {
@@ -235,8 +235,8 @@ function startIntro() {
   const c = {
     id: ++uid,
     look: CH.rosa.l,
-    name: 'Nonna Rosa',
-    type: 'nonno',
+    name: 'Nico',
+    type: 'normale',
     x: DOORX,
     y: DOORY,
     face: 1,
@@ -277,7 +277,7 @@ function introShow(i) {
   intro.i = i;
   const el = $('#guide'),
     last = i >= INTRO.length - 1;
-  el.innerHTML = `<img alt="" src="${portrait(CH.rosa.l)}"><div><b>Nonna Rosa</b><p>${esc(INTRO[i].replace('{nome}', st.name || 'questo posto'))}</p><div class="gb"><button id="iok">${
+  el.innerHTML = `<img alt="" src="${portrait(CH.rosa.l)}"><div><b>Nico</b><p>${esc(INTRO[i].replace('{nome}', st.name || 'questo posto'))}</p><div class="gb"><button id="iok">${
     last ? 'Apri le porte' : 'Avanti ' + ICO.dx
   }</button><button id="iskip">Salta il tutorial</button></div></div>`;
   el.hidden = false;
@@ -302,9 +302,9 @@ document.addEventListener('click', e => {
 });
 
 /* ----- il tutorial a passi ----- */
-let tut = null; // { c: Nonna Rosa, i: passo, t: tempo nel passo, ...i clienti di prova }
-const TUT_STAY = { x: 172, y: LANE + 14 }; // dove resta Nonna Rosa: davanti, fuori dal passaggio e non sotto la sua scheda
-// un cliente mandato da Nonna Rosa: non perde la pazienza e si siede sempre
+let tut = null; // { c: Nico, i: passo, t: tempo nel passo, ...i clienti di prova }
+const TUT_STAY = { x: 172, y: LANE + 14 }; // dove resta Nico: davanti, fuori dal passaggio e non sotto la sua scheda
+// un cliente mandato da Nico: non perde la pazienza e si siede sempre
 function tutCust(o) {
   const c = newCust(o);
   c.tut = 1;
@@ -329,7 +329,7 @@ const GINO = [
           f: 'tut_gino=forno',
           r: [
             [0, 'Il pane usciva alle sei. La fila arrivava fino all’angolo.'],
-            [0, 'Rosa comprava sempre la pagnotta più bruciata. Diceva che era la più buona.'],
+            [0, 'La nonna di quel ragazzo di sopra, Nico, comprava sempre la pagnotta più bruciata. Diceva che era la più buona.'],
             [0, '...Grazie. Era tanto che nessuno me lo chiedeva.']
           ]
         },
@@ -357,7 +357,7 @@ const TUT = [
   },
   {
     id: 'ascolta',
-    text: 'Bravissima! Ora si siede. Mentre bevono, i clienti pensano e chiacchierano: tocca il suo tavolo per sentire cosa dice.',
+    text: 'Grande! Ora si siede. Mentre fumano, i clienti pensano e chiacchierano: tocca il suo tavolo per sentire cosa dice.',
     world: () => (tut.c1.state === 'sit' ? tut.c1 : null),
     done: () => tut.c1.tapped || tutGone(tut.c1)
   },
@@ -377,7 +377,7 @@ const TUT = [
   {
     id: 'speciale',
     start: () => (tut.c2 = tutCust({ forceSpecial: 1 })),
-    text: 'Questa signora vuole qualcosa di speciale: vedi la stellina sul suo ordine? Quando è al bancone tocca «Servi» e preparalo tu, con le tue mani.',
+    text: 'Questa signora vuole qualcosa di speciale: vedi la stellina sul suo ordine? Quando è al bancone tocca «Servi» e preparalo tu, a mano.',
     target: '#serve',
     done: () => tutServed(tut.c2)
   },
@@ -398,7 +398,7 @@ const TUT = [
   },
   {
     id: 'pulisci',
-    text: 'E il tavolo è rimasto sporco. Toccalo per pulirlo: nessuno si siede volentieri tra le briciole.',
+    text: 'E il tavolo è rimasto sporco. Toccalo per pulirlo: nessuno si siede volentieri tra la cenere.',
     world: () => dirtySeat(),
     done: () => tutGone(tut.c1) && !dirtySeat()
   },
@@ -419,7 +419,7 @@ const TUT = [
   },
   {
     id: 'barista',
-    text: 'Apri «Migliora» e assumi un budtender: preparerà le canne anche quando sei occupata ad ascoltare qualcuno.',
+    text: 'Apri «Migliora» e assumi un budtender: girerà le canne anche mentre ascolti qualcuno.',
     target: () => (panel !== 'up' ? '#bUp' : tab !== 'Staff' ? '#tabs button[data-tab="Staff"]' : 'button[data-u="barista"]'),
     done: () => st.barista > 0
   },
@@ -437,13 +437,13 @@ const TUT = [
   {
     id: 'ospite',
     start: () => (tut.ospite = tutCust({ type: 'nonno', name: 'Gino', look: randLook('nonno') })),
-    text: 'Guarda chi entra... È Gino! Da ragazzo faceva il garzone del forno. Servilo pure (o lascia fare al budtender), poi vediamo.',
+    text: 'Guarda chi entra... È Gino! Da ragazzo faceva il garzone del vecchio forno, me ne parlava sempre mia nonna. Servilo pure (o lascia fare al budtender), poi vediamo.',
     world: () => (tut.ospite.state === 'sit' ? null : tut.ospite),
     done: () => !!tut.ospite.scene
   },
   {
     id: 'stella',
-    text: 'Vedi la stellina sopra di lui? Vuol dire che ha qualcosa da raccontarti. Toccalo quando sei pronta: il locale ti aspetta.',
+    text: 'Vedi la stellina sopra di lui? Vuol dire che ha qualcosa da raccontarti. Toccalo quando te la senti: il locale ti aspetta.',
     world: () => (tut.ospite.invite ? tut.ospite : null),
     done: () => tut.ospiteDone
   },
@@ -476,7 +476,7 @@ const TUT = [
   },
   {
     id: 'fine',
-    text: 'Ricorda, cara: qui non conta quanto guadagni. Conta chi entra, cosa si porta dentro, e cosa trova qui. Io vado, Ciuffo ha fame. Quando capita qualcosa di nuovo, passo a darti un consiglio.',
+    text: 'Ricordati: qui non conta quanto guadagni. Conta chi entra, cosa si porta dentro, e cosa trova qui. Io salgo, Ciuffo ha fame. Quando capita qualcosa di nuovo, scendo a darti una dritta.',
     btn: 'Apri le porte'
   }
 ];
@@ -497,7 +497,7 @@ function tutGo(i) {
 function tutShow(s) {
   const el = $('#guide');
   const txt = typeof s.text === 'function' ? s.text() : s.text;
-  el.innerHTML = `<img alt="" src="${portrait(CH.rosa.l)}"><div><b>Nonna Rosa <small class="tstep">${tut.i + 1}/${TUT.length}</small></b><p>${esc(
+  el.innerHTML = `<img alt="" src="${portrait(CH.rosa.l)}"><div><b>Nico <small class="tstep">${tut.i + 1}/${TUT.length}</small></b><p>${esc(
     txt
   )}</p><div class="gb">${s.done ? '' : `<button id="tnext">${s.btn || 'Avanti ' + ICO.dx}</button>`}<button id="tskip">Salta il tutorial</button></div></div>`;
   el.hidden = false;
@@ -595,9 +595,9 @@ function tutEnd(skipped) {
   rosaOut = c;
   say(
     c,
-    skipped ? 'Va bene, cara. In bocca al lupo!' : pick(['A domani, cara!', 'Torno a trovarti, eh!', 'Ciuffo, andiamo.']),
+    skipped ? 'Ok, ci pensi tu. In bocca al lupo!' : pick(['A domani!', 'Scendo a trovarti, eh!', 'Ciuffo, andiamo.']),
     2.4,
-    'Nonna Rosa'
+    'Nico'
   );
   c.path = [
     { x: c.x, y: LANE },
@@ -607,7 +607,7 @@ function tutEnd(skipped) {
   spawnT = 1.5;
   save();
 }
-// Nonna Rosa che esce dalla porta, finito il tutorial
+// Nico che esce dalla porta, finito il tutorial
 let rosaOut = null;
 function rosaTick(dt) {
   if (!rosaOut) return;

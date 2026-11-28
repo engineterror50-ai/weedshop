@@ -1,4 +1,4 @@
-// Novità del gioco raccontate da Nonna Rosa, quando il giocatore riapre il gioco.
+// Novità del gioco raccontate da Nico (il ragazzo di sopra), quando il giocatore riapre il gioco.
 // Una riga per ogni aggiornamento che interessa al giocatore (non le cose tecniche nostre).
 // In fondo le più nuove. L'id non va mai cambiato: serve a ricordare cosa il giocatore ha già sentito.
 const NOVITA = [
@@ -72,7 +72,7 @@ const NOVITA = [
   },
   {
     id: 'weedshop',
-    t: 'Hai visto? Il vecchio forno adesso è un weed shop! Si gira, si fuma tranquilli, si chiacchiera. Ma niente esagerare, e niente ragazzini: qui si viene da grandi.'
+    t: 'Fra’, hai visto? Sotto casa mia c’è un weed shop! Divanetti, la serra col coltivatore, i barattoli con le cime... Ci passo tutte le sere. Due regole: niente esagerare, e solo maggiorenni.'
   }
 ];
 
@@ -105,7 +105,7 @@ const NOTTE = {
   ],
   // una cosa tutta loro, per i personaggi che sono di casa
   chiave: {
-    rosa: 'Nonna Rosa ha annaffiato le piante del locale dalla finestra di sopra. Dice che avevano sete.',
+    rosa: 'Nico ha annaffiato le piante del locale dalla finestra di sopra. Dice che avevano sete, e che le ha salutate una per una.',
     mia: 'Mia ha disegnato qualcosa sul vetro appannato: un cuore e una foglia.',
     luca: 'Qualcuno ha suonato la chitarra sotto la tettoia, piano piano. Sembrava Luca.',
     aldo: 'Aldo ha lasciato sul tavolo del giovedì un biglietto: «Due cucchiaini, come sempre».',

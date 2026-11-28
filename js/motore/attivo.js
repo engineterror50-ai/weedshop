@@ -194,7 +194,7 @@ function tapNeed(x, y) {
 function activeTick(dt) {
   introTick(dt);
   tutTick(dt);
-  if (intro || tut) return; // finché parla Nonna Rosa non succede altro: nel tutorial gli imprevisti li prepara lei
+  if (intro || tut) return; // finché parla Nico non succede altro: nel tutorial gli imprevisti li prepara lei
   incidentTick(dt);
   rushTick(dt);
   needsTick(dt);

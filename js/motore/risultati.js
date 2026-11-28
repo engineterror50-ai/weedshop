@@ -1,5 +1,5 @@
 // Animazione del risultato dei minigiochi: alla fine compare quello che hai preparato, diverso a seconda di com'è venuto.
-// La canna rollata (dritta o storta), il pallone del vaporizzatore, il disegno di fumo, toast/pancake/ramen dorati o bruciati,
+// La canna rollata (dritta o storta), il pallone del vaporizzatore, il disegno di fumo, la cima essiccata (verde e resinosa o secca),
 // bicchiere con bolle, i dolci della vetrina che saltellano sul piatto. q: 2 perfetto, 1 buono, 0 andato male.
 
 const RES_N = 32; // il disegno è 32x32 pixel, ingrandito dal CSS
@@ -135,45 +135,36 @@ function drawResult(x, kind, item, q, t, seq, seed, drawPx) {
     else steam(16, 18 - h + bob, 2, '#e6ece6');
     sparkles();
   } else if (kind === 'padella') {
-    ellipse(16, 24, 14, 4, '#e8dcf0');
-    ellipse(16, 24, 12, 3, '#fffaf2');
-    const col = q === 2 ? '#e0a848' : q === 1 ? '#f0c878' : '#3a2418',
-      edge = q === 0 ? '#1a1010' : '#a86a28';
-    if (item.i === 'bowl') {
-      // ramen
-      R(7, 16, 18, 6, '#e63946');
-      R(8, 22, 16, 2, '#c02a36');
-      R(7, 15, 18, 2, q === 0 ? '#5a3a20' : '#f4e0a0');
-      for (let i = 0; i < 6; i++) R(9 + i * 2 + ((Math.floor(t * 3) + i) % 2), 14, 1, 2, q === 0 ? '#4a2a18' : '#f8e8b0');
-      R(18, 14, 3, 2, '#f4f1de');
-      R(19, 14, 1, 1, q === 0 ? '#8a5020' : '#ffd166');
-      R(10, 14, 2, 1, '#7bd389');
-      R(22, 4, 1, 11, '#d9b98a');
-      R(24, 4, 1, 11, '#d9b98a');
-      steam(16, 11, q === 0 ? 1 : 4);
-    } else if (item.i === 'pancake') {
-      for (let i = 0; i < 3; i++) {
-        R(9, 19 - i * 3 + bob, 14, 3, col);
-        R(9, 21 - i * 3 + bob, 14, 1, edge);
+    // la cima appena essiccata, sul vassoio: verde e resinosa (q2), un po' chiara (q1), secca e bruna (q0)
+    ellipse(16, 25, 14, 3, '#5a5a6a');
+    ellipse(16, 25, 12, 2, '#7a7a8a');
+    const col = q === 2 ? '#5cc07a' : q === 1 ? '#a8c870' : '#8a7a3a',
+      dk = q === 2 ? '#2f7a4a' : q === 1 ? '#6a8a3a' : '#5a4a20';
+    const B = ['....##....', '...####...', '..######..', '.########.', '.########.', '..######..', '..######..', '...####...', '....##....'];
+    B.forEach((row, j) =>
+      [...row].forEach((ch, i) => {
+        if (ch !== '#') return;
+        R(11 + i, 12 + j + bob, 1, 1, (i + j) % 3 === 0 ? dk : col);
+      })
+    );
+    // i pistilli arancioni
+    if (q > 0)
+      [
+        [13, 14],
+        [17, 13],
+        [15, 17],
+        [18, 18]
+      ].forEach(([px, py]) => R(px, py + bob, 1, 1, '#ff9f43'));
+    else for (let i = 0; i < 4; i++) R(9 + i * 4, 23 + ((Math.floor(t * 3) + i) % 2), 1, 1, '#8a7a3a');
+    // tricomi che luccicano
+    if (q === 2)
+      for (let i = 0; i < 5; i++) {
+        const a = (Math.sin(t * 4 + i * 1.3) + 1) / 2;
+        x.globalAlpha = a;
+        R(12 + ((i * 3) % 8), 13 + ((i * 5) % 8) + bob, 1, 1, '#ffffff');
+        x.globalAlpha = 1;
       }
-      if (q > 0) {
-        R(14, 11 + bob, 4, 2, '#fff3d0');
-        R(15, 13 + bob, 1, 2 + Math.floor((t * 2) % 3), '#ffd166');
-      }
-      steam(16, 9, q === 0 ? 0 : 2);
-    } else {
-      // toast
-      for (let i = 0; i < 2; i++) {
-        const ox = 8 + i * 9;
-        R(ox, 13 + bob - i, 8, 8, col);
-        R(ox, 13 + bob - i, 8, 1, edge);
-        R(ox, 13 + bob - i, 1, 8, edge);
-        R(ox + 7, 13 + bob - i, 1, 8, edge);
-        if (q > 0) R(ox + 2, 16 + bob - i, 3, 2, '#7bd389');
-      }
-      steam(16, 9, q === 0 ? 0 : 2);
-    }
-    smoke(16, 10);
+    R(10, 12 + bob, 1, 3, '#3f9a5c');
     sparkles();
   } else if (kind === 'shaker') {
     // bicchiere alto con la bevanda del colore giusto

@@ -601,9 +601,20 @@ function drawPerson(c) {
   const blink = (c.id * 7 + Math.floor(T * 2)) % 17 === 0,
     love = (c.emo && c.emo.k === 'heart') || (c.scene && c.scene.mood === 'love'),
     happy = c.mood > 72 || love || c.state === 'perf';
+  // dopo qualche tiro: occhi socchiusi e un po' arrossati, lo sguardo rilassato
+  const chill = sit && (c.tiri || 0) >= 2 && !love;
   g.fillStyle = DK;
   if (sleep || blink) {
     hp(3, 4, 2, 1);
+    hp(6, 4, 1, 1);
+  } else if (chill) {
+    g.fillStyle = shade(sk, 0.72);
+    hp(3, 3, 1, 1);
+    hp(6, 3, 1, 1);
+    g.fillStyle = '#e88a8a';
+    hp(2, 4, 1, 1);
+    g.fillStyle = DK;
+    hp(3, 4, 1, 1);
     hp(6, 4, 1, 1);
   } else {
     hp(3, 3, 1, 2);
@@ -696,6 +707,15 @@ function drawPerson(c) {
     g.fillRect(x + f * 4, ty - 2, 1, 14);
     g.fillStyle = '#222';
     g.fillRect(x + f * 4 - 1, ty - 3, 3, 2);
+  } else if (sit && c.sip > 0 && c.act !== 'laptop' && c.act !== 'guitar' && c.act !== 'knit' && fuma(c)) {
+    // un tiro: la canna alla bocca, la brace che si accende
+    g.fillStyle = shade(L.c1, 0.75);
+    g.fillRect(ax, ty + 1, 2, 2);
+    g.fillRect(f > 0 ? x + 3 : x - 4, ey + 5, 2, 2);
+    g.fillStyle = '#f4f1de';
+    g.fillRect(f > 0 ? x + 3 : x - 5, ey + 4, 3, 1);
+    g.fillStyle = c.sip > 0.45 ? '#ffd166' : '#ff7a30';
+    g.fillRect(f > 0 ? x + 6 : x - 6, ey + 4, 1, 1);
   } else if (sit && c.sip > 0 && c.act !== 'laptop' && c.act !== 'guitar' && c.act !== 'knit') {
     g.fillStyle = shade(L.c1, 0.75);
     g.fillRect(ax, ty + 1, 2, 2);
@@ -710,6 +730,15 @@ function drawPerson(c) {
     g.fillRect(ax + sw, ty + 1, 2, sit ? 3 : 4);
     g.fillStyle = L.s;
     g.fillRect(ax + sw + (f > 0 ? 1 : 0), ty + (sit ? 4 : 5), 1, 1);
+    if (sit && !sleep && (!c.act || c.act === 'sip') && fuma(c)) {
+      // la canna tra le dita, con la brace che pulsa piano
+      const jx = ax + sw + (f > 0 ? 2 : -3);
+      g.fillStyle = '#f4f1de';
+      g.fillRect(jx, ty + 4, 3, 1);
+      g.fillStyle = Math.sin(T * 2.5 + x) > 0.3 ? '#ffb040' : '#ff7a30';
+      g.fillRect(f > 0 ? jx + 3 : jx - 1, ty + 4, 1, 1);
+      if (Math.random() < 0.04) parts.push({ x: f > 0 ? jx + 3 : jx - 1, y: ty + 3, vx: rnd(-1, 1), vy: -5, t: 1.6, max: 1.6, k: 'smoke' });
+    }
   }
   if (sit && !sleep) {
     const px = x + f * 3;

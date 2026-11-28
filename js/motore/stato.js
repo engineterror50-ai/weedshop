@@ -280,7 +280,7 @@ function ips() {
   return started && T > 15 ? s / Math.min(40, T) : st.ips || 0;
 }
 // chi ha in mano qualcosa da fumare (canne, bong, vaporizzate)
-const FUMABILI = ['joint', 'jlemon', 'bong', 'vape'];
+const FUMABILI = ['joint', 'jlemon', 'jkush', 'jnorth', 'jamn', 'bong', 'vape'];
 // chi ha preso da mangiare o da bere spesso si accende lo stesso una canna (tranne i personaggi delle storie)
 const fuma = c => {
   const it = c && c.order && itemOf(c.order.id);

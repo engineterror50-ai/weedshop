@@ -195,7 +195,7 @@ function miniLoop() {
       if (m.pos >= 1) {
         m.pos = 1;
         m.hold = false;
-        miniScore(0, 'Troppo! È bruciato.');
+        miniScore(0, 'Troppo caldo! Brucia.');
       }
     }
   } else if (m.k === 'padella') {
@@ -203,7 +203,7 @@ function miniLoop() {
       m.pos += m.spd * dt;
       if (m.pos >= 1) {
         m.pos = 1;
-        miniScore(0, 'Bruciato!');
+        miniScore(0, 'Troppo secca!');
       }
     }
   } else if (m.k === 'shaker') {
@@ -281,7 +281,7 @@ function miniDown(e) {
     m.spd = 0;
   } else if (m.k === 'padella') {
     const sc = p >= a && p <= b ? 2 : p >= a - 0.08 && p <= b + 0.05 ? 1 : 0;
-    miniScore(sc, sc === 2 ? 'Perfetto!' : sc ? 'Quasi!' : p < a ? 'Ancora crudo...' : 'Troppo cotto...');
+    miniScore(sc, sc === 2 ? 'Perfetto!' : sc ? 'Quasi!' : p < a ? 'Ancora umida...' : 'Troppo secca...');
   } else if (m.k === 'shaker') {
     m.pos = Math.min(1.05, m.pos + 0.075);
     if (Math.random() < 0.4) sfx('tap');
@@ -603,7 +603,7 @@ const UP = [
   {
     tab: 'Arredo',
     id: 'music',
-    n: () => ['Giradischi lofi', 'Vinili jazz', 'Vinili city pop', 'Impianto vintage'][st.music] || 'Musica completa',
+    n: () => ['Giradischi lofi', 'Vinili reggae', 'Vinili dub', 'Sound system'][st.music] || 'Musica completa',
     lv: () => st.music,
     d: () => (st.music ? 'Più melodia, clienti più felici' : 'Accende la musica lofi'),
     c: () => Math.round(180 * Math.pow(3.2, st.music)),
@@ -659,9 +659,9 @@ const UP = [
   {
     tab: 'Staff',
     id: 'waiter',
-    n: () => (st.waiter ? 'Camerieri più veloci' : 'Assumi un cameriere'),
+    n: () => (st.waiter ? 'Aiutanti di sala più svelti' : 'Assumi un aiutante di sala'),
     lv: () => st.waiter,
-    d: () => 'Puliscono i tavoli, +mance',
+    d: () => 'Svuotano i posaceneri e puliscono i tavoli, +mance',
     c: () => Math.round(90 * Math.pow(2.15, st.waiter)),
     max: () => st.waiter >= 10,
     b: () => st.waiter++
@@ -669,20 +669,20 @@ const UP = [
   {
     tab: 'Staff',
     id: 'cook',
-    n: () => (st.cook ? 'Cuoco più bravo' : 'Assumi un cuoco'),
+    n: () => (st.cook ? 'Coltivatore più esperto' : 'Assumi un coltivatore'),
     lv: () => st.cook,
-    d: () => (st.cook ? 'Prepara i piatti della cucina più in fretta' : 'Apre la cucina: toast, pancake, ramen'),
+    d: () => (st.cook ? 'Le cime della serra sono pronte prima' : 'Apre la serra: OG Kush, Northern Lights, Amnesia'),
     c: () => Math.round(1500 * Math.pow(2.3, st.cook)),
     max: () => st.cook >= 8,
     b: () => {
       st.cook++;
-      if (st.cook === 1) toast('La cucina è aperta!');
+      if (st.cook === 1) toast('La serra è aperta! Il coltivatore ha già le prime cime.');
     }
   },
   {
     tab: 'Staff',
     id: 'manager',
-    n: () => ['Assumi una manager', 'Manager: acquisti automatici', 'Manager esperta'][st.manager] || 'Manager al massimo',
+    n: () => ['Assumi una responsabile', 'Responsabile: acquisti automatici', 'Responsabile esperta'][st.manager] || 'Responsabile al massimo',
     lv: () => st.manager,
     d: () =>
       [
@@ -721,11 +721,11 @@ const UP = [
     n: () => (MENU[st.menu] ? 'Nel menu: ' + MENU[st.menu].n : 'Menu completo'),
     d: () =>
       MENU[st.menu]
-        ? `Si vende a ${fmt(priceOf(MENU[st.menu]))} monete${MENU[st.menu].s === 'k' ? ' · piatto di cucina' : ''}`
+        ? `Si vende a ${fmt(priceOf(MENU[st.menu]))} monete${MENU[st.menu].s === 'k' ? ' · dalla serra' : ''}`
         : 'Hai tutto, dalla canna al ramen',
     c: () => (MENU[st.menu] ? MENU[st.menu].c : 0),
     max: () => st.menu >= MENU.length,
-    lock: () => (MENU[st.menu] && MENU[st.menu].s === 'k' && !st.cook ? 'Serve un cuoco' : ''),
+    lock: () => (MENU[st.menu] && MENU[st.menu].s === 'k' && !st.cook ? 'Serve un coltivatore' : ''),
     b: () => st.menu++
   },
   {
@@ -733,7 +733,7 @@ const UP = [
     id: 'vetrina',
     n: () => ['Vetrina dei dolci', 'Vetrina refrigerata', 'Vetrina dei dolci speciali'][st.vetrina] || 'Vetrina al completo',
     lv: () => st.vetrina,
-    d: () => 'Biscotti, torte e tiramisù costano il 15% in più',
+    d: () => 'Biscotti, space cake e brownie costano il 15% in più',
     c: () => Math.round(800 * Math.pow(4, st.vetrina)),
     max: () => st.vetrina >= 3,
     lock: () => (st.menu < 3 ? 'Serve il biscotto' : ''),
@@ -742,7 +742,7 @@ const UP = [
   {
     tab: 'Menu',
     id: 'lav',
-    n: () => 'Lavagna del piatto del giorno',
+    n: () => 'Lavagna della varietà del giorno',
     d: () => {
       const d = dailyItem();
       return st.lav ? `Oggi: ${d ? d.n : '—'} (+60% sul prezzo)` : 'Ogni giorno un prodotto del menu costa il 60% in più';
@@ -753,7 +753,7 @@ const UP = [
     b: () => {
       st.lav = 1;
       const d = dailyItem();
-      if (d) toast(`Piatto del giorno: ${d.n}`);
+      if (d) toast(`Varietà del giorno: ${d.n}`);
     }
   }
 ];
@@ -1245,7 +1245,7 @@ function setHTML() {
    .join('')}</div>
  <button id="ttap">I racconti vanno avanti: ${st.txtTap ? 'quando tocco io' : 'da soli'}</button><button id="bigt">Testo grande: ${st.bigTxt ? 'sì' : 'no'}</button></div>
  ${isApp() ? '' : `<button id="inst" class="big">Installa il gioco sul telefono</button>`}
- <div class="line"><button id="gtog" style="flex:1">Consigli di Nonna Rosa: ${st.tutOff ? 'no' : 'sì'}</button><button id="grst" style="flex:1">Rivedi i consigli</button></div>
+ <div class="line"><button id="gtog" style="flex:1">Consigli di Nico: ${st.tutOff ? 'no' : 'sì'}</button><button id="grst" style="flex:1">Rivedi i consigli</button></div>
  <button id="fsb">Schermo intero</button><div class="line"><button id="pho" style="flex:1">Scatta una foto</button><button id="cin" style="flex:1">Rivedi l'introduzione</button></div><div class="line"><button id="exp" style="flex:1">Esporta salvataggio</button><button id="imp" style="flex:1">Importa salvataggio</button></div><button id="rst">Ricomincia da capo</button>
  <p class="note">Clienti serviti: ${st.served} · Monete totali: ${fmt(st.earned)} · Giornate perfette: ${st.perfect}<br>Trascina la sala a destra e a sinistra quando diventa grande.<br>Il gioco si salva da solo su questo dispositivo (con una copia di riserva). Esporta il salvataggio in un file per non perderlo se cambi telefono o cancelli i dati del browser.<br>Creato da GlitchCraft</p></div>`;
 }
@@ -1573,7 +1573,7 @@ $('#pbody').addEventListener('click', e => {
   if (bt.id === 'grst') {
     st.tut = {};
     st.tutOff = 0;
-    toast('Nonna Rosa ti rispiegherà tutto, un passo alla volta');
+    toast('Nico ti rispiegherà tutto, un passo alla volta');
     renderPanel();
     save();
     return;

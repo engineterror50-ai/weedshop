@@ -55,12 +55,12 @@ const PXU = {
     r: ['...hhhh...', '..hhhhhh..', '..hssssh..', '..sgssgs..', '...ssss...', '..wwwwww..', '.wwbbbbww.', '.ss.bb.ss.', '....bb....']
   },
   waiter: {
-    p: { s: '#b9a3cf', w: '#f4f1de', k: '#c0c0d0', K: '#8a8aa0' },
-    r: ['....s.s...', '.....s....', '...wwww...', '...wwwwk..', '...wwwwk..', '...wwww...', 'kkkkkkkkkk', '.KKKKKKKK.']
+    p: { s: '#d6ded6', w: '#f4f1de', k: '#8a8a9a', K: '#5a5a6a', o: '#ff7a30' },
+    r: ['......s...', '.....s....', '......s...', '..........', '.kwwwwo...', 'kKKKKKKKk.', '.kkkkkkk..', '..........']
   },
   cook: {
-    p: { w: '#ffffff', W: '#d8d8e8' },
-    r: ['..wwwwww..', '.wwwwwwww.', 'wwwwwwwwww', 'wwwwwwwwww', '.wwwwwwww.', '..wWWWWw..', '..wWWWWw..', '..wwwwww..']
+    p: { g: '#3f9a5c', G: '#7bd389', t: '#c0704a', T: '#e08a4a', o: '#ff9f43' },
+    r: ['....Go....', '.g..G..g..', '..g.G.g...', '...gGg....', '.gg.G.gg..', '....G.....', '..tttttt..', '..tTTTTt..', '...tttt...']
   },
   manager: {
     p: { d: '#8a5a3a', k: '#2b2d42', w: '#f4f1de' },

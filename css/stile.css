@@ -1,15 +1,15 @@
-/* VOICE: tenero, lofi, vivo; IDEA: un café pixel-art che respira con la città (giorno, notte, meteo)
-   PICTURE: la scena è il gioco a tutto schermo, trascinabile; COLOUR: prugna notte, rosa neon, ciano, ambra
+/* VOICE: tenero, lofi, rilassato; IDEA: un weed shop pixel-art che respira con la città (giorno, notte, meteo)
+   PICTURE: la scena è il gioco a tutto schermo, trascinabile; COLOUR: verde notte, verde neon, ciano, ambra
    TYPE: Pixelify Sans; LAYOUT: canvas pieno, barra in basso, pannelli a schede da destra, finestre modali */
 :root {
-  --ink: #fbe9ff;
-  --dim: #b9a3cf;
-  --pink: #ff4fa3;
+  --ink: #ecfff1;
+  --dim: #a8c8b4;
+  --pink: #5ee38a;
   --cyan: #4ff0ff;
   --gold: #ffd166;
-  --bg: #0b0716;
-  --card: #24163a;
-  --line: #3d2760;
+  --bg: #07110d;
+  --card: #142a20;
+  --line: #2a5a40;
 }
 * {
   box-sizing: border-box;
@@ -40,19 +40,19 @@ canvas {
 button {
   font: inherit;
   color: var(--ink);
-  background: #2a1844;
+  background: #1a3a2a;
   border: 2px solid var(--line);
   border-radius: 8px;
   min-height: 40px;
   padding: 0 14px;
-  box-shadow: 0 3px 0 #06030c;
+  box-shadow: 0 3px 0 #030805;
   cursor: pointer;
   touch-action: manipulation;
   position: relative;
 }
 button:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #06030c;
+  box-shadow: 0 1px 0 #030805;
 }
 button:disabled {
   opacity: 0.45;
@@ -82,7 +82,7 @@ input:focus-visible {
   gap: 10px;
   align-items: center;
   padding: 16px max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-  background: linear-gradient(transparent, rgba(9, 5, 18, 0.9) 45%);
+  background: linear-gradient(transparent, rgba(4, 12, 8, 0.9) 45%);
   pointer-events: none;
 }
 #hud > * {
@@ -131,7 +131,7 @@ button .pxi {
 }
 .heart {
   color: var(--pink);
-  text-shadow: 0 0 6px #ff4fa3;
+  text-shadow: 0 0 6px #5ee38a;
 }
 .star {
   color: var(--gold);
@@ -150,8 +150,8 @@ button .pxi {
 @keyframes pulse {
   50% {
     box-shadow:
-      0 3px 0 #06030c,
-      0 0 14px #ff4fa3aa;
+      0 3px 0 #030805,
+      0 0 14px #5ee38aaa;
   }
 }
 #panel {
@@ -160,7 +160,7 @@ button .pxi {
   right: 0;
   bottom: 0;
   width: min(54vw, 440px);
-  background: rgba(20, 11, 36, 0.97);
+  background: rgba(10, 28, 18, 0.97);
   border-left: 2px solid var(--line);
   transform: translateX(105%);
   transition: transform 0.25s ease;
@@ -183,7 +183,7 @@ button .pxi {
   font-size: 20px;
   flex: 1;
   color: var(--pink);
-  text-shadow: 0 0 8px #ff4fa366;
+  text-shadow: 0 0 8px #5ee38a66;
   font-weight: 700;
 }
 /* schede su più righe: si vedono tutte, senza scorrere di lato */
@@ -199,7 +199,7 @@ button .pxi {
   min-height: 32px;
   font-size: 14px;
   padding: 0 6px;
-  background: #1b1030;
+  background: #10241a;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -312,7 +312,7 @@ details p b {
 .lock {
   border-top: 1px solid var(--line);
   padding: 6px 0;
-  color: #7d6a92;
+  color: #6a9a7d;
   font-size: 14px;
   display: flex;
   justify-content: space-between;
@@ -325,7 +325,7 @@ details p b {
 }
 .bar {
   height: 6px;
-  background: #120a20;
+  background: #0a1812;
   border-radius: 3px;
   overflow: hidden;
   margin-top: 5px;
@@ -353,7 +353,7 @@ details p b {
   font-size: 12px;
   padding: 1px 6px;
   border-radius: 6px;
-  background: #3a2458;
+  background: #24503a;
   color: var(--cyan);
   margin: 2px 4px 0 0;
 }
@@ -371,7 +371,7 @@ input {
   font: inherit;
   font-size: 16px;
   color: var(--ink);
-  background: #120a20;
+  background: #0a1812;
   border: 2px solid var(--line);
   border-radius: 8px;
   min-height: 44px;
@@ -384,7 +384,7 @@ input {
   left: 50%;
   top: max(10px, env(safe-area-inset-top));
   transform: translate(-50%, -150%);
-  background: rgba(23, 13, 41, 0.96);
+  background: rgba(12, 30, 20, 0.96);
   border: 2px solid var(--pink);
   border-radius: 10px;
   padding: 8px 16px;
@@ -393,7 +393,7 @@ input {
   z-index: 8;
   max-width: 80vw;
   text-align: center;
-  box-shadow: 0 0 18px #ff4fa355;
+  box-shadow: 0 0 18px #5ee38a55;
   pointer-events: none;
 }
 #toast:not(.on) {
@@ -411,12 +411,12 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse at center, rgba(20, 10, 40, 0.6), rgba(8, 4, 16, 0.9));
+  background: radial-gradient(ellipse at center, rgba(10, 26, 18, 0.6), rgba(3, 10, 6, 0.9));
   z-index: 10;
   padding: 12px;
 }
 .box {
-  background: rgba(23, 13, 41, 0.97);
+  background: rgba(12, 30, 20, 0.97);
   border: 2px solid var(--line);
   border-radius: 14px;
   padding: 16px 20px;
@@ -430,8 +430,8 @@ input {
 .box h2 {
   margin: 0 0 8px;
   font-size: clamp(20px, 5vh, 28px);
-  color: #ffd1ea;
-  text-shadow: 0 0 10px #ff3d9a;
+  color: #d6ffe4;
+  text-shadow: 0 0 10px #2fd472;
   font-weight: 700;
 }
 .box p {
@@ -476,14 +476,14 @@ input {
   font-size: clamp(30px, 8vh, 56px);
   line-height: 1.05;
   margin: 0 0 8px;
-  color: #ffd1ea;
+  color: #d6ffe4;
   text-shadow:
-    0 0 12px #ff3d9a,
-    0 0 28px #ff3d9a99;
+    0 0 12px #2fd472,
+    0 0 28px #2fd47299;
 }
 #start small {
   display: block;
-  color: #7d6a92;
+  color: #6a9a7d;
   margin-top: 14px;
   font-size: 13px;
 }
@@ -493,8 +493,8 @@ input {
   padding: 0 26px;
   border-color: var(--pink);
   box-shadow:
-    0 4px 0 #06030c,
-    0 0 18px #ff4fa366;
+    0 4px 0 #030805,
+    0 0 18px #5ee38a66;
 }
 #go {
   animation: pulse 1.6s infinite;
@@ -519,7 +519,7 @@ input {
   min-height: 34px;
   font-size: 14px;
   padding: 0 10px;
-  background: #1d1132;
+  background: #12281c;
 }
 .choice {
   display: flex;
@@ -534,7 +534,7 @@ input {
 #mini .meter {
   position: relative;
   height: 34px;
-  background: #120a20;
+  background: #0a1812;
   border: 2px solid var(--line);
   border-radius: 10px;
   margin: 14px 0;
@@ -546,11 +546,11 @@ input {
   top: 0;
   bottom: 0;
   width: 0;
-  background: linear-gradient(90deg, #6ad1ff, #c77dff, #ff4fa3);
+  background: linear-gradient(90deg, #6ad1ff, #c77dff, #5ee38a);
   opacity: 0.5;
 }
 #mmeter.cook {
-  background: linear-gradient(90deg, #f4f1de, #ffd166 50%, #c9902a 72%, #5a2a10 88%, #1a0d08);
+  background: linear-gradient(90deg, #5cc07a, #7bd389 40%, #c9b04a 70%, #8a6a2a 86%, #4a3a1a);
 }
 #mmeter.heat #mfill {
   background: linear-gradient(90deg, #6ad1ff, #ffd166, #ff3b3b);
@@ -596,7 +596,7 @@ input {
     12px ui-monospace,
     monospace;
   color: var(--ink);
-  background: #120a20;
+  background: #0a1812;
   border: 2px solid var(--line);
   border-radius: 8px;
   padding: 6px;
@@ -629,7 +629,7 @@ input {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #2a1844;
+  background: #1a3a2a;
   border: 2px solid var(--line);
 }
 #mdots i.ok {
@@ -651,10 +651,10 @@ input {
   border-radius: 10px;
   box-shadow:
     0 0 0 3px #5a3446,
-    0 0 0 6px #2a1844,
+    0 0 0 6px #1a3a2a,
     0 18px 40px #000a;
   overflow: hidden;
-  color: #3a2438;
+  color: #24382e;
   padding-bottom: 54px;
 }
 .book::after {
@@ -684,7 +684,7 @@ input {
 .bleft h3 {
   margin: 4px 0 0;
   font-size: 19px;
-  color: #b0306e;
+  color: #2a9a5a;
   font-weight: 700;
 }
 .bleft p {
@@ -735,7 +735,7 @@ input {
   background: #d9c3a0;
 }
 #rdots i.on {
-  background: #b0306e;
+  background: #2a9a5a;
 }
 #rtext p {
   margin: 0 0 9px;
@@ -748,7 +748,7 @@ input {
 #rtext p b {
   flex: none;
   min-width: 64px;
-  color: #b0306e;
+  color: #2a9a5a;
   font-weight: 700;
   font-size: 13px;
   padding-top: 2px;
@@ -805,7 +805,7 @@ input {
   margin: 5px 0 0;
   min-height: 36px;
   padding: 0 10px;
-  background: #1b1030;
+  background: #10241a;
   font-size: 14px;
   text-align: left;
 }
@@ -888,7 +888,7 @@ input {
 #mbtn.wait {
   opacity: 0.45;
   filter: saturate(0.3);
-  box-shadow: 0 4px 0 #06030c;
+  box-shadow: 0 4px 0 #030805;
 }
 #mcan {
   position: static; /* la regola generale delle tele le mette a schermo intero */
@@ -917,7 +917,7 @@ input {
   height: 78px;
   border: 3px solid var(--pink);
   border-radius: 9px;
-  box-shadow: 0 0 14px #ff4fa3;
+  box-shadow: 0 0 14px #5ee38a;
   animation: rot 2s ease-in-out infinite;
 }
 @keyframes rot {
@@ -944,7 +944,7 @@ input {
   border-radius: 50%;
   padding: 0;
   border: 3px solid var(--line);
-  background: radial-gradient(circle at 50% 40%, #3a2160, #1b1030);
+  background: radial-gradient(circle at 50% 40%, #24543a, #10241a);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -953,7 +953,7 @@ input {
   font-size: 12px;
   z-index: 4;
   touch-action: none;
-  box-shadow: 0 4px 0 #06030c;
+  box-shadow: 0 4px 0 #030805;
   transition:
     border-color 0.2s,
     opacity 0.2s;
@@ -970,8 +970,8 @@ input {
 #serve.on {
   border-color: var(--pink);
   box-shadow:
-    0 4px 0 #06030c,
-    0 0 18px #ff4fa3aa;
+    0 4px 0 #030805,
+    0 0 18px #5ee38aaa;
 }
 #serve.on span {
   color: var(--ink);
@@ -982,7 +982,7 @@ input {
 #serve.rush {
   border-color: #ff3b3b;
   box-shadow:
-    0 4px 0 #06030c,
+    0 4px 0 #030805,
     0 0 18px #ff3b3baa;
 }
 #serve span {
@@ -1053,11 +1053,11 @@ input {
   gap: 5px;
   font-size: 16px;
   white-space: nowrap;
-  background: rgba(18, 9, 34, 0.74);
+  background: rgba(8, 24, 16, 0.74);
   border: 1px solid #3d2760aa;
   border-radius: 10px;
   padding: 4px 9px;
-  box-shadow: 0 2px 0 #06030c;
+  box-shadow: 0 2px 0 #030805;
   text-shadow: 0 2px 0 #000;
   transition: transform 0.12s;
 }
@@ -1086,7 +1086,7 @@ input {
   right: 9px;
   bottom: 3px;
   height: 2px;
-  background: #2a1844;
+  background: #1a3a2a;
   border-radius: 1px;
   overflow: hidden;
 }
@@ -1112,7 +1112,7 @@ input {
   top: max(14px, env(safe-area-inset-top));
   right: max(16px, env(safe-area-inset-right));
   z-index: 15;
-  background: rgba(18, 9, 34, 0.6);
+  background: rgba(8, 24, 16, 0.6);
   font-size: 14px;
   min-height: 34px;
 }
@@ -1153,7 +1153,7 @@ input {
   display: flex;
   gap: 10px;
   align-items: center;
-  background: rgba(23, 13, 41, 0.92);
+  background: rgba(12, 30, 20, 0.92);
   border: 2px solid var(--gold);
   border-radius: 10px;
   padding: 6px 12px;
@@ -1173,7 +1173,7 @@ input {
 }
 #rush .combo.hot {
   color: var(--pink);
-  text-shadow: 0 0 8px #ff4fa3;
+  text-shadow: 0 0 8px #5ee38a;
 }
 @media (max-height: 360px) {
   #rush {
@@ -1189,7 +1189,7 @@ input {
   height: 128px;
   margin: 4px auto;
   image-rendering: pixelated;
-  background: radial-gradient(circle at 50% 70%, #3a2458, transparent 70%);
+  background: radial-gradient(circle at 50% 70%, #24503a, transparent 70%);
   border-radius: 10px;
 }
 
@@ -1210,7 +1210,7 @@ input {
   font: inherit;
   font-size: 13px;
   color: var(--ink);
-  background: #120a20;
+  background: #0a1812;
   border: 2px solid var(--line);
   border-radius: 8px;
   min-height: 40px;
@@ -1229,7 +1229,7 @@ input {
   align-items: flex-end;
   max-width: min(360px, 44vw);
   background: rgba(255, 250, 242, 0.97);
-  color: #3a2448;
+  color: #244a36;
   border: 2px solid var(--pink);
   border-radius: 12px;
   padding: 8px 12px 8px 8px;
@@ -1249,7 +1249,7 @@ input {
   flex: none;
 }
 #guide b {
-  color: #d6247a;
+  color: #24a860;
   font-size: 14px;
 }
 #guide p {
@@ -1270,7 +1270,7 @@ input {
   background: none;
   border-color: transparent;
   box-shadow: none;
-  color: #8a6a9a;
+  color: #6a9a7a;
 }
 #gring {
   position: fixed;
@@ -1339,7 +1339,7 @@ input {
   gap: 2px;
   min-height: 52px;
   padding: 4px 2px;
-  background: #1b1030;
+  background: #10241a;
 }
 .ingr button .pxi {
   width: 22px;
@@ -1369,7 +1369,7 @@ input {
   align-items: center;
   width: min(560px, calc(100vw - 200px));
   min-width: 260px;
-  background: rgba(27, 20, 32, 0.92);
+  background: rgba(16, 28, 20, 0.92);
   color: #fffaf2;
   border: 2px solid #ffd166;
   border-radius: 12px;
@@ -1421,7 +1421,7 @@ input {
 #guide .tstep {
   font-weight: 400;
   font-size: 11px;
-  color: #8a6a9a;
+  color: #6a9a7a;
   margin-left: 6px;
 }
 
@@ -1458,7 +1458,7 @@ input {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #ff4fa3;
+  background: #5ee38a;
 }
 .calnext {
   margin: 4px 0 0;
@@ -1608,7 +1608,7 @@ body.racconto #toast {
 /* barre di scorrimento */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #6a3a7a transparent;
+  scrollbar-color: #3a7a4a transparent;
 }
 ::-webkit-scrollbar {
   width: 9px;
@@ -1618,17 +1618,17 @@ body.racconto #toast {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #5a3a6a;
+  background: #3a6a4a;
   border: 2px solid transparent;
   background-clip: padding-box;
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #ff4fa3;
+  background-color: #5ee38a;
 }
 /* selezione del testo e tastiera */
 ::selection {
-  background: #ff4fa3;
+  background: #5ee38a;
   color: #fffaf2;
 }
 :focus-visible {
