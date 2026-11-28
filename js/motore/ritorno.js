@@ -1,5 +1,5 @@
 // Il ritorno al caffè: il diario della notte (cosa è successo mentre il gioco era chiuso)
-// e le novità del gioco raccontate da Nonna Rosa. I contenuti sono in js/dati/novita.js.
+// e le novità del gioco raccontate da Nico. I contenuti sono in js/dati/novita.js.
 // Il diario non ha effetti sul gioco: le storie e le vite succedono solo davanti al giocatore.
 
 // le piccole cose successe mentre eri via (el = secondi di assenza)
@@ -39,7 +39,7 @@ const durataN = el => {
     m = Math.round((el % 3600) / 60);
   return h >= 8 ? 'tutta la notte' : h ? `${h} or${h === 1 ? 'a' : 'e'}${m >= 10 ? ' e ' + m + ' minuti' : ''}` : `${m} minuti`;
 };
-// all'apertura del gioco: prima il diario della notte, poi le novità di Nonna Rosa
+// all'apertura del gioco: prima il diario della notte, poi le novità di Nico
 function ritorno(el, monete) {
   const voci = diarioNotte(el);
   if (!voci.length) {
@@ -50,12 +50,12 @@ function ritorno(el, monete) {
   voci.forEach(t => logB('Di notte: ' + t));
   setTimeout(() => {
     showModal(
-      `<h2>Mentre eri via</h2><p class="note">Il caffè è rimasto chiuso per ${durataN(el)}. Ecco cosa è successo, intanto.</p><ul class="notte">${voci
+      `<h2>Mentre eri via</h2><p class="note">Il locale è rimasto chiuso per ${durataN(el)}. Ecco cosa è successo, intanto.</p><ul class="notte">${voci
         .map(t => `<li>${esc(t)}</li>`)
         .join('')}</ul>${monete > 0 ? `<p>In cassa ti aspettano <b>${fmt(monete)}</b> monete.</p>` : ''}`,
       [
         {
-          t: hour() < 12 ? 'Buongiorno!' : 'Apri il caffè',
+          t: hour() < 12 ? 'Buongiorno!' : 'Apri il locale',
           big: 1,
           fn: () => {
             hideModal();
@@ -67,7 +67,7 @@ function ritorno(el, monete) {
   }, 900);
 }
 
-/* ----- le novità, raccontate da Nonna Rosa ----- */
+/* ----- le novità, raccontate da Nico ----- */
 // st.nov = quante novità il giocatore ha già sentito (l'elenco cresce solo in fondo)
 let novita = null;
 function novitaDaDire() {
@@ -91,9 +91,9 @@ function novitaShow() {
   const el = $('#guide'),
     N = novita.L[novita.i],
     last = novita.i >= novita.L.length - 1;
-  el.innerHTML = `<img alt="" src="${portrait(CH.rosa.l)}"><div><b>Nonna Rosa <small class="tstep">novità ${novita.i + 1}/${novita.L.length}</small></b><p>${esc(
-    novita.i === 0 ? 'Bentornata, cara! Mentre non c’eri ho sistemato qualche cosa. ' + N.t : N.t
-  )}</p><div class="gb"><button id="nok">${last ? 'Grazie, Rosa' : 'Avanti ' + ICO.dx}</button></div></div>`;
+  el.innerHTML = `<img alt="" src="${portrait(CH.rosa.l)}"><div><b>Nico <small class="tstep">novità ${novita.i + 1}/${novita.L.length}</small></b><p>${esc(
+    novita.i === 0 ? 'Ehi, che bello rivederti! Mentre non c’eri è cambiata qualche cosa. ' + N.t : N.t
+  )}</p><div class="gb"><button id="nok">${last ? 'Grazie, Nico' : 'Avanti ' + ICO.dx}</button></div></div>`;
   el.hidden = false;
   sfx('pop');
 }

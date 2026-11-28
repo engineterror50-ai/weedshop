@@ -1,10 +1,10 @@
 // Segreti da scoprire (EGGS) e visitatori rari (RARE).
 
 const EGGS = [
-  { id: 'ricettario', n: 'Alchimista del caffè', h: 'Scopri tutte le ricette del laboratorio.' },
-  { id: 'tuttofare', n: 'Tuttofare', h: 'Cocci, pozzanghere, macchine capricciose, ombrelli dimenticati: sistemane venti.' },
+  { id: 'ricettario', n: 'Alchimista del locale', h: 'Scopri tutte le ricette del laboratorio.' },
+  { id: 'tuttofare', n: 'Tuttofare', h: 'Cocci, pozzanghere, vaporizzatori capricciosi, ombrelli dimenticati: sistemane venti.' },
   { id: 'neon', n: 'Città al neon', h: 'Colleziona tutte le insegne al neon del negozio.' },
-  { id: 'macchina', n: 'Una macchina da sogno', h: "Personalizza la macchina del caffè con tutto quello che c'è nel negozio." },
+  { id: 'macchina', n: 'Un vaporizzatore da sogno', h: "Personalizza il vaporizzatore con tutto quello che c'è nel negozio." },
   { id: 'punta', n: "Mani d'oro", h: "Nell'ora di punta, servi tu venti clienti di fila senza farne scappare nessuno." },
   { id: 'premura', n: 'Sempre presente', h: 'Accorgiti di quello che serve ai tuoi clienti. Cinquanta volte.' },
   { id: 'luna', n: "La luna fa l'occhiolino", h: 'Di notte guarda bene la luna. E insisti.' },
@@ -20,8 +20,8 @@ const EGGS = [
   { id: 'lavagna', n: 'Il pensiero del giorno', h: 'La lavagna aspetta una frase scritta da te.' },
   { id: 'radio', n: 'Tutte le stazioni', h: 'Tocca il giradischi finché non hai sentito ogni stazione.' },
   { id: 'fiore', n: 'Pollice verde', h: 'Anche le piante hanno sete.' },
-  { id: 'pausa', n: 'Pausa caffè', h: "Quando non c'è nessuno al bancone, tocca la macchina del caffè." },
-  { id: 'sbuffo', n: 'Macchina offesa', h: 'Non maltrattare la macchina del caffè...' },
+  { id: 'pausa', n: 'Pausa relax', h: "Quando non c'è nessuno al bancone, tocca la vaporizzatore." },
+  { id: 'sbuffo', n: 'Vaporizzatore offeso', h: 'Non maltrattare il vaporizzatore...' },
   { id: 'gatto', n: "Pancia all'aria", h: 'Il gatto adora le coccole. Tante coccole.' },
   { id: 'randagio', n: 'Il gatto alla finestra', h: 'Certe notti qualcuno ti guarda dal davanzale.' },
   { id: 'lampada', n: 'Lampadari danzanti', h: 'Le lampade oscillano, se le tocchi. Tutte.' },
@@ -44,8 +44,8 @@ const RARE = {
     l: [
       [0, '*si scrolla la pioggia dal cappotto*'],
       [0, 'Tre giorni che piove. Tre giorni che cerco la stessa persona.'],
-      [0, 'Ma stanotte no. Stanotte solo un caffè. Nero, come il mio umore.'],
-      [0, "...Anzi, mettici un po' di latte. Sono stanco di fare il duro."]
+      [0, 'Ma stanotte no. Stanotte solo una canna. Bella carica, come il mio umore.'],
+      [0, "...Anzi, girala leggera. Sono stanco di fare il duro."]
     ]
   },
   viaggiatore: {
@@ -66,8 +66,8 @@ const RARE = {
     l: [
       [0, 'Sei mesi in orbita. Sapete cosa mi mancava di più?'],
       [0, 'La famiglia, certo. Ma subito dopo: questo.'],
-      [0, '*annusa il caffè con gli occhi chiusi*'],
-      [0, 'Lassù il caffè galleggia in bolle. Qui sta fermo nella tazza. Che lusso.']
+      [0, '*annusa le cime nel barattolo con gli occhi chiusi*'],
+      [0, 'Lassù il fumo galleggia in bolle. Qui sale piano verso il soffitto. Che lusso.']
     ]
   },
   strega: {
@@ -77,7 +77,7 @@ const RARE = {
     l: [
       [0, '*appoggia un cappello a punta sulla sedia accanto*'],
       [0, 'Tranquilli, niente incantesimi. Non il martedì.'],
-      [0, 'Ho letto i fondi del caffè. Dicono che questo posto porterà fortuna a molti.'],
+      [0, 'Ho letto i fondi del locale. Dicono che questo posto porterà fortuna a molti.'],
       [0, 'E che il vero proprietario è il gatto. Ma questo lo sapevate già.']
     ]
   },

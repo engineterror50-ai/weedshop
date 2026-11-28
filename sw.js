@@ -2,7 +2,7 @@
 // Prima prova la rete (così gli aggiornamenti arrivano subito), se non c'è usa la copia salvata.
 // A OGNI AGGIORNAMENTO PUBBLICATO va aumentata VERSIONE: la vecchia copia viene buttata, e chi sta giocando
 // in quel momento riceve la versione nuova da solo (js/motore/aggiorna.js legge questa riga).
-const VERSIONE = 'caffe-v15';
+const VERSIONE = 'weed-v1';
 const FILE = [
   './',
   'index.html',
@@ -73,7 +73,7 @@ self.addEventListener('activate', e => {
   e.waitUntil(
     caches
       .keys()
-      .then(ks => Promise.all(ks.filter(k => k !== VERSIONE).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => k !== VERSIONE && k.startsWith('weed-')).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

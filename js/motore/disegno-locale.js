@@ -230,7 +230,7 @@ function drawWindow() {
   }
   g.restore();
   for (const p of ps) {
-    g.fillStyle = '#160c22';
+    g.fillStyle = '#0c1a12';
     g.fillRect(p.x - 2, WY0 - 2, p.w + 4, 2);
     g.fillRect(p.x - 2, WY0, 2, hh);
     g.fillRect(p.x + p.w, WY0, 2, hh);
@@ -353,6 +353,7 @@ function wallTex(th) {
   return wallC;
 }
 function hangPlant(x, y0, sw) {
+  // vaso appeso con una canapa ricadente: foglie a ventaglio che ondeggiano piano
   g.fillStyle = '#120a1c';
   g.fillRect(x, y0, 1, 5);
   g.fillStyle = '#b8603a';
@@ -363,17 +364,24 @@ function hangPlant(x, y0, sw) {
   g.fillRect(x - 2, y0 + 9, 5, 1);
   const L = ['#2f7a4a', '#3f9a5c', '#5cc07a'];
   [
-    [-3, 7, 0],
-    [-1, 13, 1],
-    [1, 9, 2],
-    [3, 15, 0],
-    [0, 5, 1],
-    [2, 4, 2]
+    [-3, 9, 0],
+    [0, 13, 1],
+    [3, 10, 2]
   ].forEach(([dx, len, ci], i) => {
     for (let j = 0; j < len; j++) {
-      const xx = x + dx + Math.round(Math.sin(j * 0.45 + T * 0.5 + i + sw) * 1.3);
-      g.fillStyle = L[(ci + j) % 3];
-      g.fillRect(xx, y0 + 7 + j, j % 3 === 1 ? 2 : 1, 1);
+      const xx = x + dx + Math.round(Math.sin(j * 0.45 + T * 0.5 + i + sw) * 1.3),
+        yy = y0 + 8 + j;
+      g.fillStyle = L[ci];
+      g.fillRect(xx, yy, 1, 1);
+      if (j % 4 === 3) {
+        // una foglia a ventaglio
+        g.fillStyle = L[(ci + 1) % 3];
+        g.fillRect(xx - 2, yy, 2, 1);
+        g.fillRect(xx + 1, yy, 2, 1);
+        g.fillRect(xx - 1, yy + 1, 1, 1);
+        g.fillRect(xx + 1, yy + 1, 1, 1);
+        g.fillRect(xx, yy + 2, 1, 1);
+      }
     }
   });
 }
@@ -419,9 +427,9 @@ function drawRoom() {
     sw = Math.min(170, right - (colX[cols - 1] - 22)),
     sx = Math.round(right - sw);
   signBox = { x: sx, y: 4, w: sw, h: 15 };
-  g.fillStyle = '#160c22';
+  g.fillStyle = '#0c1a12';
   g.fillRect(sx, 4, sw, 15);
-  g.fillStyle = '#3d2760';
+  g.fillStyle = '#2a5a40';
   g.fillRect(sx, 4, sw, 1);
   g.fillRect(sx, 18, sw, 1);
   g.fillRect(sx + 6, 0, 1, 4);
@@ -432,14 +440,21 @@ function drawRoom() {
     panes().forEach((p, k) => {
       if (!p.locked && k % 2 === (st.decor >= 4 ? k % 2 : 1)) hangPlant(k % 2 ? p.x + 6 : p.x + p.w - 7, WY0, k);
     });
-  // quadri tra le finestre
+  // poster tra le finestre: una foglia, il simbolo della pace, un alieno sorridente
   if (st.decor >= 5)
     for (let k = 0; k < cols - 1; k++) {
-      const x = colX[k] - 26 - 3;
-      g.fillStyle = '#d9b441';
-      g.fillRect(x - 2, 34, 6, 8);
-      g.fillStyle = ['#4ff0ff', '#ff4fa3', '#7bd389', '#ffd166'][k % 4];
-      g.fillRect(x - 1, 35, 4, 6);
+      const x = colX[k] - 26 - 3,
+        P = [
+          ['#1f3a2e', '#7bd389', ['..#..', '#.#.#', '.###.', '##.##', '..#..']],
+          ['#3a1f4a', '#ffd166', ['.###.', '#.#.#', '#.#.#', '##.##', '.###.']],
+          ['#1b2a3a', '#4ff0ff', ['.###.', '#####', '#.#.#', '.###.', '..#..']]
+        ][k % 3];
+      g.fillStyle = '#f4f1de';
+      g.fillRect(x - 3, 32, 9, 11);
+      g.fillStyle = P[0];
+      g.fillRect(x - 2, 33, 7, 9);
+      g.fillStyle = P[1];
+      P[2].forEach((row, j) => [...row].forEach((ch, i) => ch === '#' && g.fillRect(x - 1 + i, 35 + j, 1, 1)));
     }
   if (st.perks.valigie) {
     const x = colX[Math.min(cols - 1, 1)] - 26 - 3;
@@ -448,68 +463,109 @@ function drawRoom() {
     g.fillStyle = '#e63946';
     g.fillRect(x + 1, 51, 2, 2);
   }
-  // scaffali e cucina dietro al bancone
+  // dietro al bancone: la serra (col coltivatore), il muro dei barattoli con le cime e i vetri colorati
   g.fillStyle = shade(th.wall, 0.8);
   g.fillRect(counterX + 2, 24, W - counterX - 8, 72);
   if (st.cook) {
     const hx = counterX + 6;
-    g.fillStyle = '#1a1018';
-    g.fillRect(hx, 30, 28, 22);
-    g.fillStyle = '#ffb36b';
-    g.globalAlpha = 0.25;
-    g.fillRect(hx, 30, 28, 22);
-    g.globalAlpha = 1;
-    const cx = hx + 8 + Math.round(Math.sin(T * 0.8) * 6);
-    g.fillStyle = '#f4f1de';
-    g.fillRect(cx - 2, 38, 6, 8);
-    g.fillRect(cx - 1, 33, 4, 3);
-    g.fillRect(cx - 2, 35, 6, 1);
-    g.fillStyle = '#eab88f';
-    g.fillRect(cx - 2, 36, 5, 4);
-    g.fillStyle = DK;
-    g.fillRect(cx + 1, 37, 1, 1);
-    g.fillStyle = '#555';
-    g.fillRect(hx + 2, 48, 24, 4);
+    g.fillStyle = '#120a1c';
+    g.fillRect(hx, 28, 30, 26);
+    g.fillStyle = `rgba(199,125,255,${0.26 + 0.05 * Math.sin(T * 1.3)})`;
+    g.fillRect(hx, 28, 30, 26);
+    g.fillStyle = '#f0dcff';
+    g.fillRect(hx + 2, 29, 26, 1);
     for (let i = 0; i < 3; i++) {
-      g.fillStyle = Math.random() < 0.5 ? '#ff6b2b' : '#ffd166';
-      g.fillRect(hx + 5 + i * 8, 47 - ri(0, 1), 3, 1);
+      const px = hx + 5 + i * 10,
+        sw = Math.round(Math.sin(T * 0.9 + i) * 0.6);
+      g.fillStyle = '#5a3a2a';
+      g.fillRect(px - 2, 49, 5, 4);
+      g.fillStyle = '#2f7a4a';
+      g.fillRect(px + sw, 37, 1, 12);
+      g.fillStyle = '#3f9a5c';
+      [
+        [-3, 41, 3],
+        [1, 41, 3],
+        [-2, 45, 2],
+        [1, 45, 2],
+        [-2, 38, 2],
+        [1, 38, 2]
+      ].forEach(([dx, yy, ww]) => g.fillRect(px + dx + sw, yy, ww, 1));
+      g.fillStyle = '#a8e08a';
+      g.fillRect(px - 1 + sw, 35, 3, 2);
+      g.fillStyle = '#ff9f43';
+      g.fillRect(px + sw, 35, 1, 1);
     }
+    // il coltivatore passa tra le piante
+    const cx = hx + 6 + Math.round((Math.sin(T * 0.5) + 1) * 8);
+    g.fillStyle = '#3a6a4a';
+    g.fillRect(cx - 2, 41, 5, 8);
+    g.fillStyle = '#c98d63';
+    g.fillRect(cx - 2, 36, 5, 5);
+    g.fillStyle = '#2f7a4a';
+    g.fillRect(cx - 2, 35, 5, 1);
+    g.fillRect(cx - 3, 36, 7, 1);
+    g.fillStyle = DK;
+    g.fillRect(cx + 1, 38, 1, 1);
     g.fillStyle = th.trim;
-    g.fillRect(hx - 1, 52, 30, 2);
+    g.fillRect(hx - 1, 27, 32, 1);
+    g.fillRect(hx - 1, 27, 1, 28);
+    g.fillRect(hx + 30, 27, 1, 28);
+    g.fillRect(hx - 1, 54, 32, 2);
   }
-  const shX = st.cook ? counterX + 38 : counterX + 6;
+  const shX = st.cook ? counterX + 40 : counterX + 6,
+    shW = W - shX - 8;
   g.fillStyle = shade(th.trim, 0.8);
-  g.fillRect(shX, 38, W - shX - 8, 2);
-  g.fillRect(shX, 60, W - shX - 8, 2);
-  for (let x = shX + 3, i = 0; x < W - 10; x += 5, i++) {
-    g.fillStyle = i % 3 === 2 ? '#c98f5e' : '#f4f1de';
-    g.fillRect(x, 35, 3, 3);
-    g.fillStyle = ['#7bd389', '#ffd166', '#c77dff', '#ef476f'][i % 4];
-    g.fillRect(x, 55, 3, 5);
+  g.fillRect(shX, 40, shW, 2);
+  g.fillRect(shX, 60, shW, 2);
+  // barattoli di vetro con le cime delle varietà
+  const BUD = ['#5cc07a', '#a8e08a', '#c77dff', '#ff9f43', '#7bd389', '#ffd166'];
+  for (let x = shX + 2, i = 0; x < shX + shW - 4; x += 6, i++) {
+    const bud = BUD[(i * 5) % 6];
+    g.fillStyle = 'rgba(200,230,255,.3)';
+    g.fillRect(x, 32, 4, 8);
+    g.fillStyle = bud;
+    g.fillRect(x, 35, 4, 5);
+    g.fillStyle = shade(bud, 0.7);
+    g.fillRect(x + 1, 37, 1, 1);
+    g.fillRect(x + 3, 36, 1, 1);
+    g.fillStyle = '#c9a27a';
+    g.fillRect(x, 31, 4, 1);
+    g.fillStyle = '#f4f1de';
+    g.fillRect(x + 1, 38, 2, 1);
+  }
+  // vetri colorati: bong e pipe
+  const VET = ['rgba(79,240,255,.7)', 'rgba(255,79,163,.6)', 'rgba(123,211,137,.75)', 'rgba(255,209,102,.7)'];
+  for (let x = shX + 3, i = 0; x < shX + shW - 4; x += 7, i++) {
+    const h = 8 + ((i * 3) % 6);
+    g.fillStyle = VET[i % 4];
+    g.fillRect(x, 60 - h, 2, h);
+    g.fillRect(x - 1, 56, 4, 4);
+    g.fillStyle = 'rgba(255,255,255,.5)';
+    g.fillRect(x, 60 - h, 1, 2);
+    if (i % 2 === 0) {
+      g.fillStyle = '#9a9aaa';
+      g.fillRect(x + 2, 54, 2, 1);
+    }
   }
   if (st.decor >= 4) {
-    const bc = ['#ef476f', '#118ab2', '#ffd166', '#06d6a0', '#8e7dff', '#e76f51'];
-    for (let x = shX + 2, i = 0; x < W - 10; x += 2, i++) {
+    // pacchetti di cartine e filtri
+    const bc = ['#e63946', '#f4f1de', '#118ab2', '#ffd166', '#2b2d42', '#7bd389'];
+    for (let x = shX + 2, i = 0; x < shX + shW - 3; x += 4, i++) {
       g.fillStyle = bc[(i * 7) % 6];
-      g.fillRect(x, 63 + (i % 3 === 0 ? 1 : 0), 1, 7 - (i % 3 === 0 ? 1 : 0));
+      g.fillRect(x, 65, 3, 5);
+      g.fillStyle = 'rgba(255,255,255,.4)';
+      g.fillRect(x, 65, 3, 1);
     }
     g.fillStyle = shade(th.trim, 0.8);
-    g.fillRect(shX, 70, W - shX - 8, 2);
+    g.fillRect(shX, 70, shW, 2);
   }
   if (st.decor >= 5 || st.theme === 'neon') {
     g.fillStyle = blackout() ? '#553040' : th.acc;
+    // insegna al neon a forma di foglia
     const cx = W - 30;
-    [
-      [0, 0, 9, 1],
-      [0, 0, 1, 7],
-      [8, 0, 1, 7],
-      [1, 7, 7, 1],
-      [9, 2, 2, 1],
-      [11, 2, 1, 3],
-      [9, 5, 2, 1],
-      [2, -4, 1, 2],
-      [5, -5, 1, 3]
-    ].forEach(r => g.fillRect(cx + r[0], 12 + r[1], r[2], r[3]));
+    ['.....#.....', '....#.#....', '#...#.#...#', '.#..#.#..#.', '..#.#.#.#..', '...#...#...', '.##.....##.', '...##.##...', '.....#.....', '.....#.....'].forEach(
+      (row, j) => [...row].forEach((ch, i) => ch === '#' && g.fillRect(cx + i, 8 + j, 1, 1))
+    );
   }
   // pavimento
   const f1 = th.f1,
@@ -541,9 +597,10 @@ function drawRoom() {
   if (st.decor >= 3) {
     const rx = colX[st.space - 1] - 26,
       rw = colX[0] + 20 - rx;
-    g.fillStyle = '#5a2448';
+    // tappeto a motivi, verde bosco con le greche arancioni
+    g.fillStyle = '#1f4a3a';
     g.fillRect(rx, 110, rw, 52);
-    g.fillStyle = '#8a3a62';
+    g.fillStyle = '#c9783a';
     g.fillRect(rx, 110, rw, 1);
     g.fillRect(rx, 161, rw, 1);
     g.fillRect(rx + 2, 112, rw - 4, 1);
@@ -557,7 +614,7 @@ function drawRoom() {
     g.fillRect(28, 138, 10, 2);
   }
   // porta
-  g.fillStyle = '#160c22';
+  g.fillStyle = '#0c1a12';
   g.fillRect(3, 44, 30, 61);
   g.fillStyle = mixc('#8ab0e0', '#141238', nightF());
   g.fillRect(5, 46, 26, 58);
@@ -579,6 +636,20 @@ function drawRoom() {
   }
   g.fillStyle = '#e8c49a';
   g.fillRect(5 + pw - 4, 80, 1, 2);
+  if (pw > 14) {
+    // il bollino «18+» sulla porta: qui si entra solo da grandi
+    g.fillStyle = '#e63946';
+    g.fillRect(8, 86, 11, 7);
+    g.fillStyle = '#ffffff';
+    g.fillRect(9, 87, 1, 5);
+    g.fillRect(11, 87, 3, 1);
+    g.fillRect(11, 89, 3, 1);
+    g.fillRect(11, 91, 3, 1);
+    g.fillRect(11, 87, 1, 5);
+    g.fillRect(13, 87, 1, 5);
+    g.fillRect(16, 88, 1, 3);
+    g.fillRect(15, 89, 3, 1);
+  }
   if (rainy() || st.decor >= 1) {
     g.fillStyle = '#2a2a33';
     g.fillRect(34, 124, 4, 10);
@@ -708,8 +779,12 @@ function drawCorner() {
         g.fillRect(bx + 18, 40 + i * 3, 3, 1);
       }
     }
-    g.fillStyle = '#ff9fc8';
-    g.fillRect(bx + 19, 36, 2, 2);
+    // una fogliolina disegnata col gesso nell'angolo della lavagna delle varietà
+    g.fillStyle = '#7bd389';
+    g.fillRect(bx + 20, 36, 1, 3);
+    g.fillRect(bx + 18, 37, 1, 1);
+    g.fillRect(bx + 22, 37, 1, 1);
+    g.fillRect(bx + 19, 38, 3, 1);
     const rx = x0 + w - 8;
     g.fillStyle = '#4a2c22';
     g.fillRect(rx, 104, 1, 30);
@@ -746,46 +821,50 @@ function drawCorner() {
     g.fillRect(cx + 3, 117, 7, 1);
     cx += 16;
   }
-  if (st.decor >= 8 && cx + 16 < x0 + w) {
-    CB.fish = { x: cx, y: 103, w: 16, h: 21 };
-    g.fillStyle = '#4a2c22';
-    g.fillRect(cx, 116, 16, 8);
-    g.fillStyle = '#2a6ab0';
-    g.fillRect(cx, 104, 16, 12);
-    g.fillStyle = '#4aa0e0';
-    g.fillRect(cx, 105, 16, 1);
-    g.fillStyle = '#3f9a5c';
-    g.fillRect(cx + 2, 110, 1, 6);
-    g.fillRect(cx + 12, 111, 1, 5);
-    const fx = cx + 3 + Math.round((Math.sin(T * (fishFeed > 0 ? 2.5 : 0.7)) + 1) * 4.5),
-      fy = fishFeed > 0 ? 106 : 109;
-    g.fillStyle = '#ff9f43';
-    g.fillRect(fx, fy, 3, 2);
-    g.fillRect(fx + (Math.cos(T * 0.7) > 0 ? -1 : 3), fy, 1, 1);
-    if (Math.random() < 0.05) parts.push({ x: cx + rnd(2, 14), y: 114, vx: 0, vy: -6, t: 1.2, max: 1.2, k: 'bubble' });
-    cx += 19;
+  if (st.decor >= 8 && cx + 12 < x0 + w) {
+    // lampada lava: toccala e le bolle impazziscono
+    CB.fish = { x: cx, y: 101, w: 11, h: 23 };
+    g.fillStyle = '#3a3a4a';
+    g.fillRect(cx + 1, 118, 8, 6);
+    g.fillRect(cx + 3, 101, 4, 2);
+    g.fillStyle = '#5a1e4a';
+    g.fillRect(cx + 2, 103, 6, 15);
+    const sp = fishFeed > 0 ? 2.6 : 0.5;
+    g.fillStyle = blackout() ? '#a85a20' : '#ff9f43';
+    for (let i = 0; i < 3; i++) {
+      const by = 104 + Math.round(((Math.sin(T * sp + i * 2.1) + 1) / 2) * 11);
+      g.fillRect(cx + 3 + (i % 2) * 2, by, 3, 2);
+    }
+    g.fillStyle = 'rgba(255,255,255,.3)';
+    g.fillRect(cx + 2, 104, 1, 6);
+    if (!blackout()) glowAt(cx + 5, 110, 9, '255,140,80', 0.12);
+    cx += 14;
   }
   if (st.decor >= 1 && cx + 6 < x0 + w) {
     const px = cx + 3,
       y = 122;
     CB.plant = { x: px - 4, y: 104, w: 9, h: 19 };
+    // una pianta di canapa in vaso: foglie a ventaglio
     g.fillStyle = '#c0704a';
     g.fillRect(px - 2, y - 5, 6, 5);
-    g.fillStyle = '#3f9a5c';
-    [
-      [0, -14, 1, 9],
-      [-2, -11, 1, 6],
-      [2, -12, 1, 7],
-      [-3, -8, 2, 1],
-      [3, -9, 2, 1],
-      [1, -16, 1, 3]
-    ].forEach(r => g.fillRect(px + r[0], y + r[1], r[2], r[3]));
+    g.fillStyle = '#2f7a4a';
+    g.fillRect(px + 1, y - 17, 1, 12);
+    const fan = (fx, fy) => {
+      g.fillStyle = '#3f9a5c';
+      [[0, -1], [0, -2], [0, -3], [-1, -1], [-2, -2], [1, -1], [2, -2], [-2, 0], [2, 0]].forEach(([a, b]) => g.fillRect(fx + a, fy + b, 1, 1));
+      g.fillStyle = '#5cc07a';
+      g.fillRect(fx, fy, 1, 1);
+    };
+    fan(px - 2, y - 7);
+    fan(px + 4, y - 9);
+    fan(px - 1, y - 12);
+    fan(px + 3, y - 14);
     if (st.flower) {
-      g.fillStyle = '#ff6fa0';
-      g.fillRect(px, y - 18, 3, 2);
-      g.fillRect(px + 1, y - 19, 1, 1);
-      g.fillStyle = '#ffd166';
-      g.fillRect(px + 1, y - 18, 1, 1);
+      g.fillStyle = '#a8e08a';
+      g.fillRect(px, y - 20, 3, 3);
+      g.fillStyle = '#ff9f43';
+      g.fillRect(px + 1, y - 21, 1, 1);
+      g.fillRect(px, y - 19, 1, 1);
     }
     cx += 10;
   }
@@ -805,32 +884,53 @@ function drawCorner() {
   }
 }
 function drawChair(se) {
+  // pouf, cuscinoni, poltroncine e divanetti: si sta comodi, mezzo sprofondati
   const x = se.x,
     y = se.y,
     lv = Math.min(6, st.chairs);
-  const col = ['#6b4630', '#7a4a3a', '#b8405a', '#3f8f6b', '#6a4fb0', '#d08a3a', '#9a1b4a'][lv];
+  const col = ['#8a6a4a', '#6a4fb0', '#3f8f6b', '#2f7a6a', '#7a3a8a', '#d08a3a', '#9a1b4a'][lv];
   g.fillStyle = 'rgba(0,0,0,.3)';
-  g.fillRect(x - 4, y, 9, 1);
-  g.fillStyle = '#4a2c22';
-  g.fillRect(x - 3, y - 5, 1, 5);
-  g.fillRect(x + 3, y - 5, 1, 5);
+  g.fillRect(x - 5, y, 11, 1);
+  if (lv === 0) {
+    g.fillStyle = col;
+    g.fillRect(x - 4, y - 6, 9, 6);
+    g.fillStyle = shade(col, 1.25);
+    g.fillRect(x - 4, y - 6, 9, 1);
+    g.fillStyle = shade(col, 0.7);
+    g.fillRect(x - 4, y - 1, 9, 1);
+    g.fillRect(x, y - 4, 1, 1);
+    return;
+  }
+  const back = se.side < 0 ? x - 5 : x + 3,
+    bh = 8 + Math.min(4, lv);
+  g.fillStyle = shade(col, 0.72);
+  g.fillRect(x - 5, y - 5, 11, 5);
   g.fillStyle = col;
   g.fillRect(x - 4, y - 7, 9, 2);
-  const bh = lv >= 3 ? 11 : 9;
-  g.fillRect(se.side < 0 ? x - 4 : x + 3, y - 7 - bh, 2, bh);
-  if (lv >= 3) {
-    g.fillRect(x - 5, y - 9, 1, 3);
-    g.fillRect(x + 5, y - 9, 1, 3);
+  g.fillRect(back, y - 7 - bh, 3, bh + 2);
+  g.fillStyle = shade(col, 1.3);
+  g.fillRect(x - 4, y - 7, 9, 1);
+  g.fillRect(back, y - 7 - bh, 3, 1);
+  if (lv >= 2) {
+    g.fillStyle = shade(col, 0.9);
+    g.fillRect(x - 5, y - 9, 2, 4);
+    g.fillRect(x + 4, y - 9, 2, 4);
   }
-  if (lv >= 1) {
-    g.fillStyle = shade(col, 1.3);
-    g.fillRect(x - 4, y - 7, 9, 1);
-    g.fillRect(se.side < 0 ? x - 4 : x + 3, y - 7 - bh, 2, 1);
+  if (lv >= 5) {
+    g.fillStyle = '#ffd166';
+    g.fillRect(back + 1, y - 4 - bh, 1, 1);
+    g.fillRect(back + 1, y - 1 - bh, 1, 1);
   }
 }
 function drawItem(id, x, y) {
   const it = itemOf(id);
-  const i = it ? it.i : 'cup';
+  const i = it ? it.i : 'joint';
+  const ash = () =>
+      R('#5a5a6a', [
+        [-3, 0, 7],
+        [-2, 1, 5]
+      ]),
+    brace = Math.sin(T * 5 + x) > 0 ? '#ff7a30' : '#ffb040';
   const R = (c, a) => {
       g.fillStyle = c;
       a.forEach(r => g.fillRect(x + r[0], y + r[1], r[2] || 1, r[3] || 1));
@@ -842,6 +942,59 @@ function drawItem(id, x, y) {
       ]),
     plS = () => R('#d8c8e0', [[-2, 1, 5]]);
   switch (i) {
+    case 'joint':
+    case 'jlemon':
+    case 'jkush':
+    case 'jnorth':
+    case 'jamn':
+      ash();
+      R('#8a8a9a', [[-2, -1, 5]]);
+      R('#f4f1de', [[-2, -2, 5]]);
+      R('#e0b070', [[-2, -2, 1]]);
+      if (i !== 'joint') R({ jlemon: '#ffd166', jkush: '#c77dff', jnorth: '#4ff0ff', jamn: '#ff4fa3' }[i], [[0, -2]]);
+      R(brace, [[3, -2]]);
+      break;
+    case 'cookie':
+      plate();
+      R('#c98a4a', [
+        [-2, -2, 5, 2],
+        [-1, -3, 3]
+      ]);
+      R('#3f9a5c', [
+        [-1, -2],
+        [1, -3]
+      ]);
+      R('#5a3020', [[1, -1]]);
+      break;
+    case 'bong':
+      R('rgba(170,235,200,.75)', [
+        [-1, -9, 2, 6],
+        [-2, -3, 4, 3]
+      ]);
+      R('rgba(80,190,130,.7)', [[-2, -2, 4, 2]]);
+      R('rgba(255,255,255,.6)', [[-1, -8, 1, 3]]);
+      R('#9a9aaa', [
+        [2, -4, 2, 1],
+        [3, -5, 1, 1]
+      ]);
+      R(brace, [[3, -6]]);
+      break;
+    case 'brownie':
+      plate();
+      R('#4a2a18', [[-2, -3, 5, 3]]);
+      R('#6a4028', [[-2, -3, 5]]);
+      R('#7bd389', [
+        [0, -4],
+        [-1, -3],
+        [1, -3]
+      ]);
+      break;
+    case 'vape':
+      R('#3d405b', [[-1, -6, 3, 6]]);
+      R('#8a8fa8', [[-1, -7, 3, 1]]);
+      R(Math.sin(T * 3) > 0 ? '#c77dff' : '#8e5ea2', [[0, -4]]);
+      R('#2b2d42', [[-1, 0, 3]]);
+      break;
     case 'cup':
       plate();
       plS();
@@ -850,8 +1003,8 @@ function drawItem(id, x, y) {
         [3, -2, 1, 1]
       ]);
       R('#ff9fc8', [[-2, -3, 5]]);
-      R('#7a4a2a', [[-1, -3, 3]]);
-      R('#fff3e0', [[0, -3]]);
+      R('#c9b48a', [[-1, -3, 3]]);
+      R('#7bd389', [[0, -3]]);
       break;
     case 'teacup':
       plate();
@@ -991,6 +1144,9 @@ function drawTable(sl) {
   g.fillRect(x - 10, y - 11, 20, 2);
   g.fillStyle = th.wt;
   g.fillRect(x - 10, y - 11, 20, 1);
+  // il posacenere al centro del tavolo
+  g.fillStyle = '#5a5a6a';
+  g.fillRect(x - 1, y - 12, 3, 1);
   drawTarga(sl); // «Il tavolo di...»
   if (st.perks.scacchi && sl === slots[0]) {
     for (let i = 0; i < 4; i++) {
@@ -1080,7 +1236,29 @@ function drawCounter() {
   g.fillStyle = th.cn;
   g.fillRect(x, 100, w, 40);
   g.fillStyle = shade(th.cn, 0.85);
-  for (let i = x + 4; i < x + w - 4; i += 12) g.fillRect(i, 104, 9, 32);
+  for (let i = x + 4; i < x + w - 4; i += 12) g.fillRect(i, 122, 9, 14);
+  // la vetrina nel bancone: barattoli con le cime, illuminati dal basso
+  const BUD = ['#5cc07a', '#c77dff', '#ffd166', '#a8e08a', '#ff9f43'];
+  for (let i = x + 4, k = 0; i < x + w - 14; i += 17, k++) {
+    g.fillStyle = 'rgba(10,20,16,.55)';
+    g.fillRect(i, 103, 14, 16);
+    for (let j = 0; j < 2; j++) {
+      const b = BUD[(k * 2 + j) % 5];
+      g.fillStyle = 'rgba(200,230,255,.3)';
+      g.fillRect(i + 2 + j * 6, 109, 4, 7);
+      g.fillStyle = b;
+      g.fillRect(i + 2 + j * 6, 112, 4, 4);
+      g.fillStyle = shade(b, 0.7);
+      g.fillRect(i + 3 + j * 6, 113, 1, 1);
+      g.fillStyle = '#c9a27a';
+      g.fillRect(i + 2 + j * 6, 108, 4, 1);
+    }
+    g.fillStyle = blackout() ? 'rgba(123,211,137,.2)' : 'rgba(123,211,137,.7)';
+    g.fillRect(i, 118, 14, 1);
+    g.fillStyle = 'rgba(255,255,255,.22)';
+    g.fillRect(i, 103, 14, 1);
+    g.fillRect(i + 1, 104, 1, 6);
+  }
   g.fillStyle = shade(th.cn, 0.5);
   g.fillRect(x, 139, w, 1);
   g.fillStyle = th.ct;
@@ -1170,13 +1348,19 @@ function drawCounter() {
   const mx = W - 27;
   drawMachine(mx, 84, machCfg());
   if (queue[0] && queue[0].state === 'order') {
-    g.fillStyle = '#f4f1de';
-    g.fillRect(mx + 6, 95, 3, 2);
-    if (Math.random() < 0.3) parts.push({ x: mx + 7, y: 92, vx: rnd(-2, 2), vy: -8, t: 0.9, max: 0.9, k: 'steam' });
+    // il pallone del vaporizzatore si gonfia mentre prepari
+    const h = 3 + Math.round((Math.sin(T * 2) + 1) * 2);
+    g.fillStyle = 'rgba(225,235,230,.4)';
+    g.fillRect(mx + 5, 83 - h, 5, h);
+    g.fillStyle = 'rgba(255,255,255,.5)';
+    g.fillRect(mx + 6, 83 - h, 1, h - 1);
+    g.fillStyle = '#8a8fa8';
+    g.fillRect(mx + 6, 83, 3, 1);
+    if (Math.random() < 0.3) parts.push({ x: mx + 7, y: 80 - h, vx: rnd(-2, 2), vy: -6, t: 1.6, max: 1.6, k: 'smoke' });
   }
   calDecoBancone(); // qualcosa di stagione sul bancone
 }
-// macchina del caffè personalizzabile: corpo 15x13 con angolo in alto a sinistra in (mx, my)
+// vaporizzatore del bancone personalizzabile: corpo 15x13 con angolo in alto a sinistra in (mx, my)
 function machCfg() {
   return {
     fin: st.mfin || 'acciaio',
@@ -1207,21 +1391,31 @@ function drawMachine(mx, my, cfg) {
       R(mx - 2 + i * 2, my - 3 + (i % 2), 1, 1, on ? ['#ff4fa3', '#4ff0ff', '#ffd166', '#7bd389'][i % 4] : '#3a2a4a');
     }
   if (A('tazze'))
+    // barattoli di vetro con le cime delle varietà
     for (let i = 0; i < 3; i++) {
-      R(mx + 2 + i * 4, my - 3, 3, 3, '#fffaf2');
-      R(mx + 2 + i * 4, my - 3, 3, 1, '#e8dcf0');
+      const bx = mx + 1 + i * 5;
+      R(bx, my - 4, 3, 4, 'rgba(200,230,255,.45)');
+      R(bx, my - 3, 3, 3, ['#5cc07a', '#c77dff', '#ffd166'][i]);
+      R(bx, my - 5, 3, 1, '#c9a27a');
     }
-  // corpo
-  R(mx, my, 15, 13, F.b);
-  R(mx, my, 15, 2, F.d);
-  R(mx, my + 2, 1, 11, F.t);
-  R(mx + 14, my + 2, 1, 11, F.d);
-  R(mx + 3, my + 6, 9, 4, '#2a2d3a');
-  R(mx + 7, my + 10, 1, 1, '#cfd3e6');
-  R(mx + 3, my + 3, 1, 1, F.t);
-  R(mx + 5, my + 3, 1, 1, F.t);
+  // corpo del vaporizzatore: base larga, torretta, display
+  R(mx, my + 4, 15, 9, F.b);
+  R(mx + 2, my, 11, 4, F.b);
+  R(mx + 4, my - 1, 7, 1, F.d);
+  R(mx + 2, my, 11, 1, F.d);
+  R(mx, my + 4, 15, 1, F.d);
+  R(mx, my + 5, 1, 8, F.t);
+  R(mx + 2, my + 1, 1, 3, F.t);
+  R(mx + 14, my + 5, 1, 8, F.d);
+  R(mx + 3, my + 7, 9, 3, '#1b2a22');
+  const tmp = queue[0] && queue[0].state === 'order';
+  R(mx + 4, my + 8, 2, 1, '#7bd389');
+  R(mx + 7, my + 8, 1, 1, '#7bd389');
+  R(mx + 9, my + 8, 2, 1, tmp ? '#ff9f43' : '#7bd389');
+  R(mx + 3, my + 11, 1, 1, F.t);
+  R(mx + 5, my + 11, 1, 1, F.t);
   R(mx, my + 12, 15, 1, F.d);
-  R(mx + 13, my + 3, 1, 1, Math.floor(T * 2) % 2 ? '#ff4fa3' : '#7a2a55');
+  R(mx + 13, my + 6, 1, 1, Math.floor(T * 2) % 2 ? '#7bd389' : '#2a6a3a');
   if (cfg.gold) {
     R(mx, my, 15, 1, '#d9b441');
     R(mx, my + 12, 15, 1, '#d9b441');
@@ -1280,10 +1474,11 @@ function drawMachine(mx, my, cfg) {
   }[cfg.dec];
   if (S) S[1].forEach(([x, y]) => R(mx + 1 + x, my + 7 + y, 1, 1, S[0]));
   if (A('lattiera')) {
-    R(mx - 5, my + 7, 4, 6, '#cfd3e6');
-    R(mx - 5, my + 7, 4, 1, '#ffffff');
-    R(mx - 6, my + 8, 1, 3, '#8a8fa8');
-    R(mx - 2, my + 6, 1, 1, '#cfd3e6');
+    // grinder
+    R(mx - 6, my + 8, 5, 5, '#cfd3e6');
+    R(mx - 6, my + 8, 5, 1, '#8a8fa8');
+    R(mx - 6, my + 10, 5, 1, '#8a8fa8');
+    R(mx - 5, my + 7, 3, 1, '#ffffff');
   }
   if (A('piantina')) {
     R(mx + 16, my + 9, 4, 4, '#c0704a');
@@ -1346,8 +1541,8 @@ function wallSlots() {
   // sui pilastri tra due finestre aperte (insegne piccole)
   for (let k = 0; k + 1 < Math.min(st.space, cols); k++)
     out.push({ id: 'col' + k, n: `Tra la finestra ${k + 1} e la ${k + 2}`, x: colX[k] - 30, y: 46, w: 8, h: 12 });
-  // sotto la finestrella della cucina, quando c'è il cuoco
-  if (st.cook) out.push({ id: 'cucina', n: 'Sotto la finestra della cucina', x: counterX + 6, y: 57, w: 28, h: 24 });
+  // sotto la vetrata della serra, quando c'è il coltivatore
+  if (st.cook) out.push({ id: 'cucina', n: 'Sotto la vetrata della serra', x: counterX + 6, y: 57, w: 28, h: 24 });
   return out;
 }
 let neonZap = {};
@@ -1458,6 +1653,11 @@ function drawParts() {
     if (p.k === 'steam') {
       g.fillStyle = `rgba(230,230,245,${a * 0.45})`;
       g.fillRect(x, y, 1, 1);
+    } else if (p.k === 'smoke') {
+      // fumo: si allarga e sbiadisce salendo
+      const r = Math.round(1 + (1 - a) * 3.5);
+      g.fillStyle = `rgba(220,228,220,${Math.min(1, a * 1.4) * 0.4})`;
+      g.fillRect(x - (r >> 1), y - (r >> 1), r, r);
     } else if (p.k === 'spark') {
       g.fillStyle = `rgba(255,230,140,${a})`;
       g.fillRect(x, y, 1, 1);
@@ -1622,7 +1822,7 @@ function wrap(t, maxW) {
 function hiRes() {
   if (signBox) {
     const b = signBox,
-      name = st.name || 'Caffè sotto la pioggia',
+      name = st.name || 'Fumo sotto la pioggia',
       cx = SX(b.x + b.w / 2),
       cy = SY(b.y + b.h / 2 + 0.6);
     let fs = Math.round(b.h * S * 0.62);

@@ -78,8 +78,8 @@ function clubGiorno() {
         const N = st.news[st.news.length - 1];
         if (N) N.t = CLUB_TIPI[cl.id].sera;
         traccia('serata', { C: CLUB_TIPI[cl.id].sera });
-        toast(`Stasera al caffè c'è ${CLUB_TIPI[cl.id].sera}! (+5 Atmosfera)`);
-        logB(`Al caffè: ${CLUB_TIPI[cl.id].sera}`);
+        toast(`Stasera al locale c'è ${CLUB_TIPI[cl.id].sera}! (+5 Atmosfera)`);
+        logB(`Al locale: ${CLUB_TIPI[cl.id].sera}`);
         cl.m.forEach(id => memo(regDi(id), 'serata', { v: 1.5 }));
         st.hearts++;
       }
@@ -138,7 +138,7 @@ function clubChiede(c) {
         c: {
           q: clubF('{X} ti chiede di ospitare {S}.', cl, { X: F.n }),
           o: [
-            { t: '«Ma certo! Il caffè è vostro.»', f: key + '=si', r: [[0, gO(scegli(CLUB_FRASI.si, 'clsi', F), F)]] },
+            { t: '«Ma certo! Il locale è vostro.»', f: key + '=si', r: [[0, gO(scegli(CLUB_FRASI.si, 'clsi', F), F)]] },
             { t: '«Questa settimana non posso, mi dispiace.»', f: key + '=no', r: [[0, gO(scegli(CLUB_FRASI.no, 'clno', F), F)]] }
           ]
         }

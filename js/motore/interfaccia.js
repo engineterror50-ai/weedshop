@@ -80,12 +80,12 @@ function mgInfo(k, c) {
   const id = c.order.id;
   if (k === 'monta' && (id === 'caffe' || id === 'affo'))
     return {
-      t: "Estrai l'espresso",
-      x: 'Tieni premuto per estrarre, lascia quando la crema è nel verde. Tre tazzine.',
+      t: 'Scalda la cartina',
+      x: 'Tieni premuto per accendere, lascia quando la brace è nel verde. Tre tirate.',
       b: 'Tieni premuto'
     };
   if (k === 'shaker') {
-    const t = { matcha: 'Frusta il matcha', choc: 'Mescola la cioccolata', smooth: 'Frulla!', iced: 'Shakera il latte' }[id];
+    const t = { matcha: 'Lascia in infusione', choc: 'Mescola la cioccolata', smooth: 'Frulla!', iced: 'Shakera la limonata' }[id];
     if (t) return Object.assign({}, MGI.shaker, { t });
   }
   return MGI[k];
@@ -195,7 +195,7 @@ function miniLoop() {
       if (m.pos >= 1) {
         m.pos = 1;
         m.hold = false;
-        miniScore(0, 'Troppo! È bruciato.');
+        miniScore(0, 'Troppo caldo! Brucia.');
       }
     }
   } else if (m.k === 'padella') {
@@ -203,7 +203,7 @@ function miniLoop() {
       m.pos += m.spd * dt;
       if (m.pos >= 1) {
         m.pos = 1;
-        miniScore(0, 'Bruciato!');
+        miniScore(0, 'Troppo secca!');
       }
     }
   } else if (m.k === 'shaker') {
@@ -281,7 +281,7 @@ function miniDown(e) {
     m.spd = 0;
   } else if (m.k === 'padella') {
     const sc = p >= a && p <= b ? 2 : p >= a - 0.08 && p <= b + 0.05 ? 1 : 0;
-    miniScore(sc, sc === 2 ? 'Perfetto!' : sc ? 'Quasi!' : p < a ? 'Ancora crudo...' : 'Troppo cotto...');
+    miniScore(sc, sc === 2 ? 'Perfetto!' : sc ? 'Quasi!' : p < a ? 'Ancora umida...' : 'Troppo secca...');
   } else if (m.k === 'shaker') {
     m.pos = Math.min(1.05, m.pos + 0.075);
     if (Math.random() < 0.4) sfx('tap');
@@ -511,7 +511,7 @@ function advice() {
     nc = nextChapter();
   const dirty = allSeats().filter(x => x.dirty).length,
     free = freeSeats().length;
-  if (queue.length >= 3 && ok(U('barista'))) return { u: U('barista'), why: 'La fila al bancone è lunga: serve un barista in più.' };
+  if (queue.length >= 3 && ok(U('barista'))) return { u: U('barista'), why: 'La fila al bancone è lunga: serve un budtender in più.' };
   if (dirty >= 3 && ok(U('waiter'))) return { u: U('waiter'), why: 'Ci sono tavoli sporchi: un cameriere li pulisce da solo.' };
   if (free === 0 && queue.length >= 2) {
     if (ok(U('tables'))) return { u: U('tables'), why: 'Tutti i posti sono occupati: aggiungi un tavolo.' };
@@ -524,7 +524,7 @@ function advice() {
       .sort((x, y) => x.c() - y.c());
     if (cands[0]) return { u: cands[0], why: `Mancano ${nc.r - a} di Atmosfera per il prossimo capitolo di «${nc.arc.t}».` };
   }
-  if (baristaLv() === 0 && ok(U('barista'))) return { u: U('barista'), why: 'Un barista serve i clienti anche quando non tocchi.' };
+  if (baristaLv() === 0 && ok(U('barista'))) return { u: U('barista'), why: 'Un budtender serve i clienti anche quando non tocchi.' };
   const cheap = UP.filter(ok).sort((x, y) => x.c() - y.c())[0];
   return cheap ? { u: cheap, why: 'Il miglioramento più conveniente adesso.' } : null;
 }
@@ -603,7 +603,7 @@ const UP = [
   {
     tab: 'Arredo',
     id: 'music',
-    n: () => ['Giradischi lofi', 'Vinili jazz', 'Vinili city pop', 'Impianto vintage'][st.music] || 'Musica completa',
+    n: () => ['Giradischi lofi', 'Vinili reggae', 'Vinili dub', 'Sound system'][st.music] || 'Musica completa',
     lv: () => st.music,
     d: () => (st.music ? 'Più melodia, clienti più felici' : 'Accende la musica lofi'),
     c: () => Math.round(180 * Math.pow(3.2, st.music)),
@@ -649,7 +649,7 @@ const UP = [
   {
     tab: 'Staff',
     id: 'barista',
-    n: () => (baristaLv() ? 'Barista più esperti' : 'Assumi un barista'),
+    n: () => (baristaLv() ? 'Budtender più esperti' : 'Assumi un budtender'),
     lv: () => st.barista,
     d: () => `Servono da soli · ${baristaRate().toFixed(1).replace('.', ',')} ordini/s`,
     c: () => Math.round(60 * Math.pow(2.05, st.barista)),
@@ -659,9 +659,9 @@ const UP = [
   {
     tab: 'Staff',
     id: 'waiter',
-    n: () => (st.waiter ? 'Camerieri più veloci' : 'Assumi un cameriere'),
+    n: () => (st.waiter ? 'Aiutanti di sala più svelti' : 'Assumi un aiutante di sala'),
     lv: () => st.waiter,
-    d: () => 'Puliscono i tavoli, +mance',
+    d: () => 'Svuotano i posaceneri e puliscono i tavoli, +mance',
     c: () => Math.round(90 * Math.pow(2.15, st.waiter)),
     max: () => st.waiter >= 10,
     b: () => st.waiter++
@@ -669,20 +669,20 @@ const UP = [
   {
     tab: 'Staff',
     id: 'cook',
-    n: () => (st.cook ? 'Cuoco più bravo' : 'Assumi un cuoco'),
+    n: () => (st.cook ? 'Coltivatore più esperto' : 'Assumi un coltivatore'),
     lv: () => st.cook,
-    d: () => (st.cook ? 'Prepara i piatti della cucina più in fretta' : 'Apre la cucina: toast, pancake, ramen'),
+    d: () => (st.cook ? 'Le cime della serra sono pronte prima' : 'Apre la serra: OG Kush, Northern Lights, Amnesia'),
     c: () => Math.round(1500 * Math.pow(2.3, st.cook)),
     max: () => st.cook >= 8,
     b: () => {
       st.cook++;
-      if (st.cook === 1) toast('La cucina è aperta!');
+      if (st.cook === 1) toast('La serra è aperta! Il coltivatore ha già le prime cime.');
     }
   },
   {
     tab: 'Staff',
     id: 'manager',
-    n: () => ['Assumi una manager', 'Manager: acquisti automatici', 'Manager esperta'][st.manager] || 'Manager al massimo',
+    n: () => ['Assumi una responsabile', 'Responsabile: acquisti automatici', 'Responsabile esperta'][st.manager] || 'Responsabile al massimo',
     lv: () => st.manager,
     d: () =>
       [
@@ -698,7 +698,7 @@ const UP = [
     tab: 'Staff',
     id: 'grinder',
     n: () =>
-      ['Macinino a mano', 'Macinino elettrico', 'Macinino professionale', 'Macinino da campionato'][st.grinder] || 'Macinino perfetto',
+      ['Grinder a mano', 'Grinder elettrico', 'Grinder professionale', 'Grinder da campionato'][st.grinder] || 'Grinder perfetto',
     lv: () => st.grinder,
     d: () => 'Ogni tuo tocco al bancone vale il 25% in più',
     c: () => Math.round(120 * Math.pow(3, st.grinder)),
@@ -708,9 +708,9 @@ const UP = [
   {
     tab: 'Staff',
     id: 'machine',
-    n: () => 'Macchina espresso',
+    n: () => 'Vaporizzatore',
     lv: () => st.machine,
-    d: () => 'Tocchi e baristi servono più in fretta',
+    d: () => 'Tocchi e budtender servono più in fretta',
     c: () => Math.round(30 * Math.pow(2, st.machine)),
     max: () => st.machine >= 12,
     b: () => st.machine++
@@ -721,28 +721,28 @@ const UP = [
     n: () => (MENU[st.menu] ? 'Nel menu: ' + MENU[st.menu].n : 'Menu completo'),
     d: () =>
       MENU[st.menu]
-        ? `Si vende a ${fmt(priceOf(MENU[st.menu]))} monete${MENU[st.menu].s === 'k' ? ' · piatto di cucina' : ''}`
-        : 'Hai tutto, dal caffè al ramen',
+        ? `Si vende a ${fmt(priceOf(MENU[st.menu]))} monete${MENU[st.menu].s === 'k' ? ' · dalla serra' : ''}`
+        : 'Hai tutto, dalla canna al ramen',
     c: () => (MENU[st.menu] ? MENU[st.menu].c : 0),
     max: () => st.menu >= MENU.length,
-    lock: () => (MENU[st.menu] && MENU[st.menu].s === 'k' && !st.cook ? 'Serve un cuoco' : ''),
+    lock: () => (MENU[st.menu] && MENU[st.menu].s === 'k' && !st.cook ? 'Serve un coltivatore' : ''),
     b: () => st.menu++
   },
   {
     tab: 'Menu',
     id: 'vetrina',
-    n: () => ['Vetrina dei dolci', 'Vetrina refrigerata', 'Pasticceria di lusso'][st.vetrina] || 'Vetrina al completo',
+    n: () => ['Vetrina dei dolci', 'Vetrina refrigerata', 'Vetrina dei dolci speciali'][st.vetrina] || 'Vetrina al completo',
     lv: () => st.vetrina,
-    d: () => 'Cornetti, torte e tiramisù costano il 15% in più',
+    d: () => 'Biscotti, space cake e brownie costano il 15% in più',
     c: () => Math.round(800 * Math.pow(4, st.vetrina)),
     max: () => st.vetrina >= 3,
-    lock: () => (st.menu < 3 ? 'Serve il cornetto' : ''),
+    lock: () => (st.menu < 3 ? 'Serve il biscotto' : ''),
     b: () => st.vetrina++
   },
   {
     tab: 'Menu',
     id: 'lav',
-    n: () => 'Lavagna del piatto del giorno',
+    n: () => 'Lavagna della varietà del giorno',
     d: () => {
       const d = dailyItem();
       return st.lav ? `Oggi: ${d ? d.n : '—'} (+60% sul prezzo)` : 'Ogni giorno un prodotto del menu costa il 60% in più';
@@ -753,7 +753,7 @@ const UP = [
     b: () => {
       st.lav = 1;
       const d = dailyItem();
-      if (d) toast(`Piatto del giorno: ${d.n}`);
+      if (d) toast(`Varietà del giorno: ${d.n}`);
     }
   }
 ];
@@ -797,7 +797,7 @@ function machHTML() {
     }</button></div>`;
   const cfg = machCfg();
   return (
-    `<div class="card2 mach"><h3>La tua macchina del caffè<small>+${machAtm()} Atmosfera</small></h3><img alt="Anteprima della macchina" src="${machPreview(cfg)}"><p class="ad">Finiture, adesivi e accessori. Ogni oggetto comprato dà +1 Atmosfera.</p></div>` +
+    `<div class="card2 mach"><h3>Il tuo vaporizzatore<small>+${machAtm()} Atmosfera</small></h3><img alt="Anteprima del vaporizzatore" src="${machPreview(cfg)}"><p class="ad">Finiture, adesivi e accessori. Ogni oggetto comprato dà +1 Atmosfera.</p></div>` +
     `<p class="note">Finitura</p>` +
     MACH.fin
       .map(f =>
@@ -805,9 +805,9 @@ function machHTML() {
       )
       .join('') +
     `<p class="note">Adesivo</p>` +
-    row('', 'Nessun adesivo', 'Macchina pulita', true, !st.mdec, 0, 'md') +
+    row('', 'Nessun adesivo', 'Vaporizzatore pulito', true, !st.mdec, 0, 'md') +
     MACH.dec
-      .map(f => row(f.id, f.n, 'Sul fianco della macchina', (st.mdecOwn || []).includes(f.id), st.mdec === f.id, f.c, 'md'))
+      .map(f => row(f.id, f.n, 'Sul fianco del vaporizzatore', (st.mdecOwn || []).includes(f.id), st.mdec === f.id, f.c, 'md'))
       .join('') +
     `<p class="note">Accessori</p>` +
     MACH.acc.map(f => row(f.id, f.n, f.d, (st.macc || []).includes(f.id), !(st.maccOff || []).includes(f.id), f.c, 'ma')).join('')
@@ -857,7 +857,7 @@ function tabHTML() {
     const ok = st.space >= 7 && st.runEarned >= 500000,
       stars = Math.max(1, Math.floor(Math.sqrt(st.runEarned / 250000)));
     return (
-      `<p class="note">Apri una nuova caffetteria in un altro quartiere. Ricominci da un locale piccolo, ma tieni cuori, storie, habitué, stili, e guadagni stelle che aumentano per sempre incassi e clienti (+50% a stella).</p><div class="card2"><h3>Stelle franchising<small>${st.frStars} ★</small></h3><p class="ad">Quartiere attuale: ${DIST[st.district].n}. Guadagnato in questo locale: ${fmt(st.runEarned)} / 500k. Sala: ${st.space}/7.</p></div>` +
+      `<p class="note">Apri un nuovo weed shop in un altro quartiere. Ricominci da un locale piccolo, ma tieni cuori, storie, habitué, stili, e guadagni stelle che aumentano per sempre incassi e clienti (+50% a stella).</p><div class="card2"><h3>Stelle franchising<small>${st.frStars} ★</small></h3><p class="ad">Quartiere attuale: ${DIST[st.district].n}. Guadagnato in questo locale: ${fmt(st.runEarned)} / 500k. Sala: ${st.space}/7.</p></div>` +
       Object.entries(DIST)
         .filter(([k]) => k !== st.district)
         .map(
@@ -886,7 +886,7 @@ const labCost = () => Math.round(Math.max(25, incomeRef() * 25));
 const labOpen = () => st.menu >= 3;
 function labHTML() {
   if (!labOpen())
-    return `<div class="card2"><h3>Laboratorio<small>chiuso</small></h3><p class="ad">Si apre quando nel menu c'è il cappuccino.</p></div>`;
+    return `<div class="card2"><h3>Laboratorio<small>chiuso</small></h3><p class="ad">Si apre quando nel menu c'è la tisana.</p></div>`;
   const got = st.recipes || [],
     c = labCost();
   return (
@@ -1098,7 +1098,7 @@ function cliHTML() {
           ]
             .filter(Boolean)
             .join(' · ');
-          return `<div class="card2"><h3><span class="who"><img alt="" src="${portrait(r.look)}">${esc(r.n)}${r.key ? ' <span class="tag">storia</span>' : ''}</span><small>${r.v} visite</small></h3>${rout ? `<p class="ad">${rout}</p>` : ''}<p class="ad">${TYPES[r.type] ? TYPES[r.type].n : 'Cliente'} · ordina ${fav ? fav.n : 'caffè'}${r.pet ? ' · con ' + PETA[r.pet.k] + ' ' + esc(r.pet.n) : ''} · ${rels} legami</p>${r.tr.map(t => `<span class="tag">${t}</span>`).join('')}<p class="ad">${esc(carattereN(r))} · umore ${esc(umoreN(r))}${(m => (m ? ' · ricorda ' + esc(m) : ''))(ricordoN(r))}${(P => (P ? `<br>insegue ${esc(P.t)} (${r.pj.s}/${P.passi})` : ''))(pjDi(r))}${(r.pjF || []).length ? ` · ${r.pjF.length} sogni inseguiti` : ''}</p><div class="bar"><i style="width:${r.f * 10}%"></i></div></div>`;
+          return `<div class="card2"><h3><span class="who"><img alt="" src="${portrait(r.look)}">${esc(r.n)}${r.key ? ' <span class="tag">storia</span>' : ''}</span><small>${r.v} visite</small></h3>${rout ? `<p class="ad">${rout}</p>` : ''}<p class="ad">${TYPES[r.type] ? TYPES[r.type].n : 'Cliente'} · ordina ${fav ? fav.n : 'canna'}${r.pet ? ' · con ' + PETA[r.pet.k] + ' ' + esc(r.pet.n) : ''} · ${rels} legami</p>${r.tr.map(t => `<span class="tag">${t}</span>`).join('')}<p class="ad">${esc(carattereN(r))} · umore ${esc(umoreN(r))}${(m => (m ? ' · ricorda ' + esc(m) : ''))(ricordoN(r))}${(P => (P ? `<br>insegue ${esc(P.t)} (${r.pj.s}/${P.passi})` : ''))(pjDi(r))}${(r.pjF || []).length ? ` · ${r.pjF.length} sogni inseguiti` : ''}</p><div class="bar"><i style="width:${r.f * 10}%"></i></div></div>`;
         })
         .join('')
     );
@@ -1211,7 +1211,7 @@ function downloadSave() {
   const blob = new Blob([JSON.stringify(st)], { type: 'application/json' }),
     a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `caffe-sotto-la-pioggia-giorno-${st.day}.json`;
+  a.download = `fumo-sotto-la-pioggia-giorno-${st.day}.json`;
   document.body.appendChild(a);
   a.click();
   setTimeout(() => {
@@ -1228,7 +1228,7 @@ document.addEventListener('change', e => {
   });
 });
 function setHTML() {
-  return `<div class="set"><label class="note" for="rn">Nome della caffetteria</label><div class="line"><input id="rn" maxlength="22"><button id="rnb">Salva</button></div>
+  return `<div class="set"><label class="note" for="rn">Nome del weed shop</label><div class="line"><input id="rn" maxlength="22"><button id="rnb">Salva</button></div>
  <div class="card2"><h3>Suoni</h3><div class="line"><button id="snd" style="flex:1">Suoni: ${st.sound ? 'sì' : 'no'}</button><button id="mus" style="flex:1">Musica: ${st.musicOn ? 'sì' : 'no'}${st.music ? '' : ' (serve il giradischi)'}</button></div>
  ${[
    ['m', 'Musica'],
@@ -1245,7 +1245,7 @@ function setHTML() {
    .join('')}</div>
  <button id="ttap">I racconti vanno avanti: ${st.txtTap ? 'quando tocco io' : 'da soli'}</button><button id="bigt">Testo grande: ${st.bigTxt ? 'sì' : 'no'}</button></div>
  ${isApp() ? '' : `<button id="inst" class="big">Installa il gioco sul telefono</button>`}
- <div class="line"><button id="gtog" style="flex:1">Consigli di Nonna Rosa: ${st.tutOff ? 'no' : 'sì'}</button><button id="grst" style="flex:1">Rivedi i consigli</button></div>
+ <div class="line"><button id="gtog" style="flex:1">Consigli di Nico: ${st.tutOff ? 'no' : 'sì'}</button><button id="grst" style="flex:1">Rivedi i consigli</button></div>
  <button id="fsb">Schermo intero</button><div class="line"><button id="pho" style="flex:1">Scatta una foto</button><button id="cin" style="flex:1">Rivedi l'introduzione</button></div><div class="line"><button id="exp" style="flex:1">Esporta salvataggio</button><button id="imp" style="flex:1">Importa salvataggio</button></div><button id="rst">Ricomincia da capo</button>
  <p class="note">Clienti serviti: ${st.served} · Monete totali: ${fmt(st.earned)} · Giornate perfette: ${st.perfect}<br>Trascina la sala a destra e a sinistra quando diventa grande.<br>Il gioco si salva da solo su questo dispositivo (con una copia di riserva). Esporta il salvataggio in un file per non perderlo se cambi telefono o cancelli i dati del browser.<br>Creato da GlitchCraft</p></div>`;
 }
@@ -1573,7 +1573,7 @@ $('#pbody').addEventListener('click', e => {
   if (bt.id === 'grst') {
     st.tut = {};
     st.tutOff = 0;
-    toast('Nonna Rosa ti rispiegherà tutto, un passo alla volta');
+    toast('Nico ti rispiegherà tutto, un passo alla volta');
     renderPanel();
     save();
     return;

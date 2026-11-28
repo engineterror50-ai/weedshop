@@ -1,7 +1,7 @@
 // Club e compagnie che nascono da soli (il motore è in js/motore/club.js).
 // Quando nel quartiere ci sono abbastanza persone con la stessa passione (argomenti di TEMI) e qualcuna già si conosce,
 // la più socievole fonda un club. Ogni club ha il suo giorno della settimana, i suoi membri (che cambiano), le sue
-// piccole liti, e ogni tanto ti chiede di ospitare una serata al caffè.
+// piccole liti, e ogni tanto ti chiede di ospitare una serata al locale.
 // Segnaposti: {X} {Y} persone, {C} il nome del club, {o} «o/a» di chi parla, {G} il giorno della settimana.
 
 // un club per ogni passione: nome, cosa fanno quando si vedono (fa), la serata che organizzano (sera)
@@ -27,7 +27,7 @@ const CLUB_TIPI = {
   },
   sport: {
     n: 'il club della corsa',
-    fa: ['Domenica dieci chilometri. Chi c’è?', 'Ho le gambe di legno da martedì.', 'Dopo la corsa, cornetto. È la regola.'],
+    fa: ['Domenica dieci chilometri. Chi c’è?', 'Ho le gambe di legno da martedì.', 'Dopo la corsa, biscotto. È la regola.'],
     sera: 'la festa dopo la corsa'
   },
   arte: {
@@ -54,7 +54,7 @@ const CLUB_TIPI = {
     fa: [
       'Stanotte si vede Giove, se le nuvole ci lasciano.',
       'Ho portato il cannocchiale di mio padre.',
-      'Nuvole. Di nuovo. Allora caffè.'
+      'Nuvole. Di nuovo. Allora tisana.'
     ],
     sera: 'la notte delle stelle'
   },
@@ -89,7 +89,7 @@ const CLUB_TIPI = {
     sera: 'la partita sul grande schermo'
   },
   lavoro: {
-    n: 'il caffè dei nuovi inizi',
+    n: 'il locale dei nuovi inizi',
     fa: ['Ho mandato tre curriculum. Uno mi ha risposto!', 'Ci si aiuta, qui. Funziona così.', 'Il colloquio è andato. Vi racconto.'],
     sera: 'la serata dei nuovi inizi'
   },
@@ -104,18 +104,18 @@ const CLUB_TIPI = {
   }
 };
 const CLUB_FRASI = {
-  fonda: ['Ho un’idea: fondiamo {C}! Ci vediamo qui, il {G}.', 'Da oggi c’è {C}. Il {G}, qui al caffè. Chi viene?'],
+  fonda: ['Ho un’idea: fondiamo {C}! Ci vediamo qui, il {G}.', 'Da oggi c’è {C}. Il {G}, qui al locale. Chi viene?'],
   entra: ['Posso entrare anch’io in {C}? Mi piacerebbe tanto.', 'Ho saputo di {C}. Mi prendete?'],
   esce: ['Per un po’ non vengo più a {C}. Ci sono troppe tensioni.', 'Lascio {C}. Non ce l’ho con nessuno. Quasi.'],
-  saluto: ['Eccoci, puntuali come sempre.', 'Il {G} è il giorno più bello della settimana.', 'Mancava solo il caffè. Ora c’è.'],
+  saluto: ['Eccoci, puntuali come sempre.', 'Il {G} è il giorno più bello della settimana.', 'Mancava solo il locale. Ora c’è.'],
   pensa: ['Il {G} c’è {C}. Non vedo l’ora.', 'Chissà cosa faremo stavolta a {C}.', 'Da quando c’è {C} ho più amici di prima.'],
   chiede: [
     'Ti posso chiedere una cosa? {C} vorrebbe organizzare {S}. Qui, da te.',
-    'Saremmo onorati di fare {S} nel tuo caffè. Ci ospiti?'
+    'Saremmo onorati di fare {S} nel tuo locale. Ci ospiti?'
   ],
   si: ['Grazie! Lo dico a tutti. Sarà bellissimo.', 'Davvero? Allora domani sera. Portiamo tutto noi.'],
   no: ['Capisco. Magari un’altra volta.', 'Va bene, la faremo al parco. Grazie lo stesso.'],
-  serata: ['Che serata! Grazie per averci ospitato.', 'Non dimenticheremo questa sera. Il caffè era perfetto.']
+  serata: ['Che serata! Grazie per averci ospitato.', 'Non dimenticheremo questa sera. Il locale era perfetto.']
 };
 // notizie e giornale
 Object.assign(NOTIZIE, {
@@ -124,29 +124,29 @@ Object.assign(NOTIZIE, {
     io: ['Ho fondato un club! Vieni anche tu?']
   },
   serata: {
-    a: ['Che serata ieri, al caffè! L’aveva organizzata il club di {X}.', 'Eri alla serata del club di {X}? Bellissima.'],
-    io: ['La nostra serata al caffè è stata un successo!']
+    a: ['Che serata ieri, al locale! L’aveva organizzata il club di {X}.', 'Eri alla serata del club di {X}? Bellissima.'],
+    io: ['La nostra serata al locale è stata un successo!']
   }
 });
 Object.assign(GZ_PEZZI, {
   club: {
-    t: ['Nasce {T}: l’idea è di {X}', 'Un club nuovo al caffè: {T}'],
+    t: ['Nasce {T}: l’idea è di {X}', 'Un club nuovo al locale: {T}'],
     x: ['Ritrovo una volta a settimana. Si accettano nuovi membri e biscotti.'],
     solo: 1
   },
   serata: {
-    t: ['Serata speciale al caffè: {T}', 'Il quartiere in festa con {T}'],
-    x: ['Tavoli pieni, risate, e un barista che ha sorriso tutta la sera.'],
+    t: ['Serata speciale al locale: {T}', 'Il quartiere in festa con {T}'],
+    x: ['Tavoli pieni, risate, e un budtender che ha sorriso tutta la sera.'],
     solo: 1
   }
 });
 Object.assign(GZ_PESO, { club: 5, serata: 6 });
 Object.assign(TEMPO_TRACCE, {
-  club: '{X} ha fondato {C}: il {G}, al caffè.',
-  serata: 'Una serata speciale al caffè: {C}.'
+  club: '{X} ha fondato {C}: il {G}, al locale.',
+  serata: 'Una serata speciale al locale: {C}.'
 });
 Object.assign(PENSA.ric, {
   club: ['Grazie al club ho conosciuto un sacco di gente. Chi l’avrebbe detto.'],
-  serata: ['Quella serata al caffè... la ricorderò a lungo.']
+  serata: ['Quella serata al locale... la ricorderò a lungo.']
 });
-Object.assign(RIC_N, { club: 'quando è entrat{o} nel club', serata: 'la serata del club al caffè' });
+Object.assign(RIC_N, { club: 'quando è entrat{o} nel club', serata: 'la serata del club al locale' });

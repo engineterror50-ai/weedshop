@@ -1,5 +1,5 @@
 // Icone in pixel art per l'interfaccia: ogni miglioramento, ogni scheda, frecce e stelline,
-// il cursore a tazzina, il chicco di caffè dei cursori del volume. Tutto disegnato qui, niente immagini esterne.
+// il cursore con la fogliolina, la foglia dei cursori del volume. Tutto disegnato qui, niente immagini esterne.
 
 const PXU = {
   tables: {
@@ -55,24 +55,24 @@ const PXU = {
     r: ['...hhhh...', '..hhhhhh..', '..hssssh..', '..sgssgs..', '...ssss...', '..wwwwww..', '.wwbbbbww.', '.ss.bb.ss.', '....bb....']
   },
   waiter: {
-    p: { s: '#b9a3cf', w: '#f4f1de', k: '#c0c0d0', K: '#8a8aa0' },
-    r: ['....s.s...', '.....s....', '...wwww...', '...wwwwk..', '...wwwwk..', '...wwww...', 'kkkkkkkkkk', '.KKKKKKKK.']
+    p: { s: '#d6ded6', w: '#f4f1de', k: '#8a8a9a', K: '#5a5a6a', o: '#ff7a30' },
+    r: ['......s...', '.....s....', '......s...', '..........', '.kwwwwo...', 'kKKKKKKKk.', '.kkkkkkk..', '..........']
   },
   cook: {
-    p: { w: '#ffffff', W: '#d8d8e8' },
-    r: ['..wwwwww..', '.wwwwwwww.', 'wwwwwwwwww', 'wwwwwwwwww', '.wwwwwwww.', '..wWWWWw..', '..wWWWWw..', '..wwwwww..']
+    p: { g: '#3f9a5c', G: '#7bd389', t: '#c0704a', T: '#e08a4a', o: '#ff9f43' },
+    r: ['....Go....', '.g..G..g..', '..g.G.g...', '...gGg....', '.gg.G.gg..', '....G.....', '..tttttt..', '..tTTTTt..', '...tttt...']
   },
   manager: {
     p: { d: '#8a5a3a', k: '#2b2d42', w: '#f4f1de' },
     r: ['...kkkk...', '..dkkkkd..', '.dddddddd.', '.dwwwwwwd.', '.dwkkwwwd.', '.dwwwwwwd.', '.dwkkkkwd.', '.dwwwwwwd.', '.dddddddd.']
   },
   grinder: {
-    p: { k: '#6a6a7a', b: '#8a5a3a', B: '#c98a4a', c: '#3a2418', w: '#4a4a5a' },
-    r: ['....kk....', '..kkkkkk..', '....kk....', '..bbbbbb..', '..bBBBBb..', '..bBccBb..', '..bbbbbb..', '..wwwwww..', '.wwwwwwww.']
+    p: { k: '#cfd3e6', K: '#8a8fa8', g: '#5cc07a' },
+    r: ['..kkkkkk..', '.kKkKkKkk.', '.kkkkkkkk.', '.KKKKKKKK.', '.kggkgggk.', '.kkkkkkkk.', '.KKKKKKKK.', '.kkkkkkkk.', '..KKKKKK..']
   },
   machine: {
-    p: { k: '#c0c0d0', K: '#8a8aa0', s: '#ff4fa3', c: '#3a2418', w: '#f4f1de' },
-    r: ['.kkkkkkkk.', '.kssssssk.', '.kkkkkkkk.', '.kKKkkKKk.', '.k..KK..k.', '.k..cc..k.', '.k..ww..k.', '.kkkkkkkk.', 'KKKKKKKKKK']
+    p: { k: '#c0c0d0', K: '#8a8aa0', w: 'rgba(235,242,238,.85)', d: '#1b2a22', g: '#7bd389' },
+    r: ['...wwww...', '..wwwwww..', '...wwww...', '....KK....', '...kkkk...', '..kkkkkk..', '.kddddddk.', '.kgdgdggk.', 'KKKKKKKKKK']
   },
   menu: {
     p: { p: '#c94f7c', w: '#f4f1de', k: '#5a3a28' },
@@ -113,8 +113,8 @@ const PXT = {
     r: ['.rr...rr..', 'rRrr.rrrr.', 'rRrrrrrrr.', 'rrrrrrrrr.', '.rrrrrrr..', '..rrrrr...', '...rrr....', '....r.....']
   },
   Habitué: {
-    p: { w: '#f4f1de', c: '#5a3020', s: '#b9a3cf', p: '#ff4fa3' },
-    r: ['..s.s.....', '...s......', '.wwwwww...', '.wccccwww.', '.wwwwwww.w', '.wppppwww.', '.wwwwww...', 'ssssssss..']
+    p: { w: '#f4f1de', f: '#e0b070', s: '#d6ded6', o: '#ff7a30', y: '#ffd166' },
+    r: ['........s.', '.......s..', '........s.', '..........', 'ffwwwwwwoy', 'ffwwwwwwo.', '..........', '..........']
   },
   Legami: { p: { r: '#ff4fa3', y: '#ffd166' }, r: ['rr.rr.....', 'rrrrr.....', '.rrr.yy.yy', '..r..yyyyy', '......yyy.', '.......y..'] },
   Recensioni: {
@@ -150,10 +150,10 @@ ICO.dx = pxSvg(PXA.dx, 'currentColor', 'freccia');
 ICO.sx = pxSvg(PXA.sx, 'currentColor', 'freccia');
 ICO.stella = pxSvg(PXA.stella, '#ffd166', 'freccia');
 
-// cursori: una tazzina (puntatore) e un chicco di caffè (sui pulsanti). Solo con il mouse.
+// cursori: una freccia con la fogliolina (puntatore) e una foglia (sui pulsanti). Solo con il mouse.
 const CURS = {
   tazza: {
-    p: { k: '#1b1420', w: '#fffaf2', c: '#5a3020', p: '#ff4fa3' },
+    p: { k: '#1b1420', w: '#fffaf2', c: '#5cc07a', p: '#3f9a5c' },
     r: [
       'k.........',
       'kk........',
@@ -163,16 +163,16 @@ const CURS = {
       'kwwwwk....',
       'kwwkkkk...',
       'kwk.......',
-      'kk..kkkkk.',
-      'k..kcccck.',
-      '...kwwwwkk',
-      '...kppppkk',
-      '...kwwwwk.',
-      '....kkkk..'
+      'kk...k....',
+      'k...kck...',
+      '..k.kck.k.',
+      '..kckpkck.',
+      '...kcpck..',
+      '....kpk...'
     ]
   },
   chicco: {
-    p: { k: '#1b1420', b: '#8a5a3a', B: '#c98a4a', d: '#3a2418' },
+    p: { k: '#1b1420', b: '#3f9a5c', B: '#7bd389', d: '#2a6a3a' },
     r: [
       'k.........',
       'kk........',
@@ -211,22 +211,22 @@ function temaCursori() {
     const s = document.documentElement.style;
     s.setProperty('--cur', `url(${pxPng(CURS.tazza.r, CURS.tazza.p, 2)}) 0 0, auto`);
     s.setProperty('--cur2', `url(${pxPng(CURS.chicco.r, CURS.chicco.p, 2)}) 0 0, pointer`);
-    // il chicco di caffè dei cursori del volume
-    const bean = pxSvg(['..kkkk..', '.kbbBBk.', 'kbbdBBBk', 'kbbdbBBk', 'kbbdbbBk', 'kbbdbbbk', '.kbdbbk.', '..kkkk..'], {
+    // la fogliolina dei cursori del volume
+    const bean = pxSvg(['...kk...', '..kBBk..', 'k.kbBk.k', 'kbkbBkBk', '.kbbBBk.', 'kkbdBkkk', '..kddk..', '...kk...'], {
       k: '#1b1420',
-      b: '#8a5a3a',
-      B: '#c98a4a',
-      d: '#3a2418'
+      b: '#3f9a5c',
+      B: '#7bd389',
+      d: '#2a6a3a'
     }).replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"');
     s.setProperty('--bean', `url("data:image/svg+xml,${encodeURIComponent(bean)}")`);
   } catch (e) {}
 }
 temaCursori();
-// la moneta: oro, con un chicco di caffè inciso
+// la moneta: oro, con una fogliolina incisa
 (function () {
   try {
     const coin = pxSvg(
-      ['..yyyyy..', '.yYYYYYy.', 'yYYoooYYy', 'yYoYdYoYy', 'yYoYdYoYy', 'yYoYdYoYy', 'yYYoooYYy', '.yYYYYYy.', '..yyyyy..'],
+      ['..yyyyy..', '.yYYdYYy.', 'yYYYdYYYy', 'ydYYdYYdy', 'yYdYdYdYy', 'yYYddYdYy', 'yYYYdYYYy', '.yYYdYYy.', '..yyyyy..'],
       {
         y: '#c9902a',
         Y: '#ffd166',

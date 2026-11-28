@@ -386,7 +386,7 @@ FILI.push(
         [0, 'Gliel’ho scritto. Mi ha risposto: «Finalmente». Ci siamo fatti una risata.', '@a'],
         [0, 'Ho buttato lo spazzolino. Ci ho messo un mese. Ma l’ho fatto io, quando ero pront{o}.', '@b'],
         [0, 'Certi giorni sono ancora grigi. Ma sono miei, i giorni. Me li riprendo.', '@b'],
-        [0, 'Un caffè, per favore. Nella tazza più bella che avete.']
+        [0, 'Una tisana, per favore. Nella tazza più bella che avete.']
       ]
     ],
     e: { a: 'ha ricominciato da un corso di tango', b: 'si è dato il tempo di essere triste, e poi di ripartire' }
@@ -514,7 +514,7 @@ FILI.push(
         [0, 'Sono tornat{o} al lavoro e ho detto: alle sei io stacco. Nessuno è morto.', '@a'],
         [0, 'Il medico mi ha detto che ero al limite. Mi sta aiutando a rallentare. Piano piano.', '@b'],
         [0, 'Ho anche cominciato a parlare con una psicologa. Avrei dovuto farlo prima.', '@b'],
-        [0, 'Oggi prendo il treno delle 8:40. E il caffè lo bevo seduto.']
+        [0, 'Oggi prendo il treno delle 8:40. E la tisana la bevo seduto.']
       ]
     ],
     e: { a: 'ha perso apposta il treno e si è ripreso il suo tempo', b: 'ha capito che era al limite e si è fatto aiutare' }
@@ -585,7 +585,7 @@ FILI.push(
                 r: [[0, '...dentro... tieni... fuori... Oh. Va un po’ meglio. Davvero.']]
               },
               {
-                t: '«Parlane con lo psicologo della scuola. Il panico si cura, sai.»',
+                t: '«Parlane con lo sportello psicologico dell’università. Il panico si cura, sai.»',
                 f: '@b',
                 r: [[0, 'Si cura? Pensavo di essere fatt{o} male e basta. Vado a chiedere.']]
               }
@@ -640,7 +640,7 @@ FILI.push(
         [0, 'Ieri ha sorriso. Mia moglie dice che era aria nella pancia. Io dico che era per me.', '@a'],
         [0, 'Gli canto una canzone di Lucio Dalla, sempre la stessa. Si calma alla seconda strofa.', '@b'],
         [0, 'Stanotte si è addormentato sul mio petto. Non mi sono mosso per due ore.', '@b'],
-        [0, 'Sabato lo porto qui. Il suo primo caffè... cioè, il mio. Lui guarda.']
+        [0, 'Sabato lo porto a conoscervi, fuori sotto la tettoia: qui dentro è roba da grandi.']
       ]
     ],
     e: { a: 'è diventato papà e ha imparato a chiedere aiuto', b: 'è diventato papà e ha trovato la sua ninna nanna stonata' }
@@ -741,7 +741,7 @@ FILI.push(
     ok: r => r.type === 'lettore' || r.type === 'nonno' || r.tr.includes('nerd'),
     b: [
       [
-        [0, 'Sette lettere: «La casa dell’espresso». Ci sono sopra da tre giorni.'],
+        [0, 'Sette lettere: «Avvolge la canna». Ci sono sopra da tre giorni.'],
         [0, 'Faccio il cruciverba del sabato da quarant’anni. Non ne ho mai lasciato uno a metà.'],
         [0, '*mordicchia la matita*']
       ],
@@ -749,24 +749,24 @@ FILI.push(
         [0, 'Ho provato «BANCONE». Sette lettere, ma l’incrocio non torna.'],
         {
           c: {
-            q: '«Lei che ci lavora: sette lettere, la casa dell’espresso...»',
+            q: '«Lei che ci lavora: sette lettere, avvolge la canna...»',
             o: [
-              { t: '«Guarda cos’hai in mano.»', f: '@a', r: [[0, 'In mano? Ho la... TAZZINA! Sette lettere! Ma come ho fatto?!']] },
+              { t: '«Guarda cos’hai in mano.»', f: '@a', r: [[0, 'In mano? Ho la... CARTINA! Sette lettere! Ma come ho fatto?!']] },
               { t: '«Non te lo dico. Te lo godi di più se lo trovi tu.»', f: '@b', r: [[0, 'Crudele! Ma ha ragione. Ancora un giorno.']] }
             ]
           }
         }
       ],
       [
-        [0, 'TAZZINA. Ce l’avevo in mano da tre giorni. Ho riso fino alle lacrime.', '@a'],
+        [0, 'CARTINA. Ce l’avevo in mano da tre giorni. Ho riso fino alle lacrime.', '@a'],
         [0, 'Il signore del tavolo accanto mi ha chiesto aiuto per il suo. Adesso siamo una squadra.', '@a'],
-        [0, 'L’ho trovato alle tre di notte. Mi sono svegliat{o} gridando «TAZZINA!». In casa non hanno gradito.', '@b'],
+        [0, 'L’ho trovato alle tre di notte. Mi sono svegliat{o} gridando «CARTINA!». In casa non hanno gradito.', '@b'],
         [0, 'Ci ho messo quattro giorni. È stato il cruciverba più bello della mia vita.', '@b'],
         [0, 'Il prossimo lo facciamo insieme. Lei ha l’aria di chi sa le capitali.']
       ]
     ],
     e: {
-      a: 'ha risolto il cruciverba guardando la tazzina che aveva in mano',
+      a: 'ha risolto il cruciverba guardando la cartina che aveva in mano',
       b: 'ha risolto da solo il cruciverba più difficile del sabato'
     }
   },
@@ -787,7 +787,7 @@ FILI.push(
             q: '«Dove la porto?»',
             o: [
               {
-                t: '«Qui. Un caffè, un tavolo vicino alla finestra. Se piove, meglio.»',
+                t: '«Qui. Una tisana, un tavolo vicino alla finestra. Se piove, meglio.»',
                 f: '@a',
                 r: [[0, 'Qui? Così se va male ho almeno un amico al bancone.']]
               },
@@ -863,9 +863,9 @@ FILI.push(
     ok: r => r.type === 'influencer' || r.type === 'turista' || r.tr.includes('chiacchierone'),
     b: [
       [
-        [0, '*scatta la foto alla tazza per la dodicesima volta*'],
+        [0, '*scatta la foto alla canna appena girata per la dodicesima volta*'],
         [0, 'Scusa, la luce non è giusta. Ho centomila persone che mi guardano. Devo essere perfett{o}.'],
-        [0, 'Oggi ho mangiato solo questo caffè. Ma nella foto sembra una colazione.']
+        [0, 'Oggi ho mangiato solo questo biscotto. Ma nella foto sembra una colazione.']
       ],
       [
         [0, 'Sono stanc{o} di essere perfett{o}. Ieri ho pianto e poi ho postato una foto sorridente.'],
@@ -882,7 +882,7 @@ FILI.push(
               {
                 t: '«Spegni il telefono per una settimana. Il mondo esiste anche senza foto.»',
                 f: '@b',
-                r: [[0, 'Una settimana?! ...Va bene. Ma il caffè me lo ricordo, anche senza foto.']]
+                r: [[0, 'Una settimana?! ...Va bene. Ma il biscotto me lo ricordo, anche senza foto.']]
               }
             ]
           }
@@ -904,8 +904,8 @@ FILI.push(
     ok: r => r.tr.includes('nerd') || r.type === 'studente',
     b: [
       [
-        [0, 'Sto facendo un videogioco. Da solo, di notte. È ambientato... in un caffè.'],
-        [0, 'Un caffè sotto la pioggia, con i clienti che raccontano le loro storie.'],
+        [0, 'Sto facendo un videogioco. Da solo, di notte. È ambientato... in un weed shop.'],
+        [0, 'Un fumo sotto la pioggia, con i clienti che raccontano le loro storie.'],
         [0, 'Non guardarmi così. Mi sono ispirato. Un pochino.']
       ],
       [
@@ -934,10 +934,10 @@ FILI.push(
         [0, 'Ho cambiato tutto il primo livello per colpa loro. Adesso è molto meglio.', '@a'],
         [0, 'L’ho pubblicato. Duecento persone l’hanno scaricato. Una mi ha scritto «mi ha fatto bene».', '@b'],
         [0, 'Duecento persone. Più di quante ne conosco in tutta la vita.', '@b'],
-        [0, 'Nel gioco c’è un barista che ascolta tutti. Indovina a chi assomiglia.']
+        [0, 'Nel gioco c’è un budtender che ascolta tutti. Indovina a chi assomiglia.']
       ]
     ],
-    e: { a: 'ha fatto provare il suo videogioco a persone vere', b: 'ha pubblicato il suo videogioco ambientato in un caffè' }
+    e: { a: 'ha fatto provare il suo videogioco a persone vere', b: 'ha pubblicato il suo videogioco ambientato in un weed shop' }
   },
   {
     id: 'ginocchio',
@@ -1031,7 +1031,7 @@ FILI.push(
       [
         [0, '*scrive su un foglietto: «HO PERSO LA VOCE. LARINGITE. UNA SETTIMANA.»*'],
         [0, '*scrive: «IO! CHE PARLO DALLA MATTINA ALLA SERA!»*'],
-        [0, '*indica il menù, poi la tazza, poi fa un pollice in su disperato*']
+        [0, '*indica il menù, poi la canna, poi fa un pollice in su disperato*']
       ],
       [
         [0, '*scrive: «È DURA. MA STO SCOPRENDO UNA COSA.»*'],
@@ -1315,7 +1315,7 @@ FILI2.push(
         }
       ],
       [
-        [0, 'Il quaderno al bancone è quasi pieno. Lo legge anche la gente che aspetta il caffè.', '@a'],
+        [0, 'Il quaderno al bancone è quasi pieno. Lo legge anche la gente che aspetta la canna.', '@a'],
         [1, 'Qualcuno ci ha scritto sotto. Adesso è un club. Senza volerlo.', '@a'],
         [1, 'Abbiamo letto lo stesso libro. Abbiamo pianto alla stessa pagina.', '@b'],
         [0, 'La prossima settimana ne cominciamo un altro. Hai già sottolineato la prima riga, vero?', '@b'],
@@ -1352,11 +1352,11 @@ FILI2.push(
                 ]
               },
               {
-                t: '«Il giovedì sera, videochiamata. Ognuno col suo caffè.»',
+                t: '«Il giovedì sera, videochiamata. Ognuno con la sua tisana.»',
                 f: '@b',
                 r: [
-                  [0, 'Col caffè di qui. Me lo spedisci?'],
-                  [1, 'Ti spedisco anche il barista, se serve.']
+                  [0, 'Con la tisana di qui. Me lo spedisci?'],
+                  [1, 'Ti spedisco anche il budtender, se serve.']
                 ]
               }
             ]
@@ -1365,7 +1365,7 @@ FILI2.push(
       ],
       [
         [1, 'Primo giovedì del mese: quattro ore di treno e una scatola di gianduiotti enorme.', '@a'],
-        [0, 'Tanta strada per un caffè. Ne vale la pena ogni volta.', '@a'],
+        [0, 'Tanta strada per una tisana. Ne vale la pena ogni volta.', '@a'],
         [0, 'Ogni giovedì sera ci chiamiamo. {B} qui al tavolo, io in cucina a Torino.', '@b'],
         [1, 'Una sera è caduta la linea e abbiamo continuato a bere in silenzio. Era bello lo stesso.', '@b'],
         [0, 'Le distanze sono solo chilometri.'],
@@ -1538,7 +1538,7 @@ FILI2.push(
       [
         [0, 'La prima canzone della sua playlist si chiama «Anche io». L’ho ascoltata cinquanta volte.', '@a'],
         [1, 'Adesso abbiamo una playlist in comune. Ci aggiungiamo una canzone a testa, ogni sera.', '@a'],
-        [1, 'Gliel’ho detto. A voce. Male. Ho anche fatto cadere lo zucchero.', '@b'],
+        [1, 'Gliel’ho detto. A voce. Male. Ho anche fatto cadere le cartine.', '@b'],
         [0, 'È stata la dichiarazione più goffa della storia. E la più bella.', '@b'],
         [0, 'La quarta canzone non era a caso.'],
         [1, 'Lo so. Lo sapevo dalla seconda.']
@@ -1649,7 +1649,7 @@ FILI2.push(
         [1, 'Anch’io. Ho pensato a quello che non ti ho detto.'],
         {
           c: {
-            q: 'Nessuno dei due riesce a cominciare. Il caffè si fredda.',
+            q: 'Nessuno dei due riesce a cominciare. La tisana si fredda.',
             o: [
               {
                 t: '«Chi chiede scusa per primo non perde. Vince.»',

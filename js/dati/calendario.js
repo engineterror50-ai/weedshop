@@ -1,4 +1,4 @@
-// Il calendario del caffè: un anno di 40 giorni, 4 stagioni da 10 giorni.
+// Il calendario del locale: un anno di 40 giorni, 4 stagioni da 10 giorni.
 // L'anno comincia con la primavera; la prima partita si apre il primo giorno d'autunno.
 // FESTE: giorni speciali che tornano ogni anno (s = stagione 0..3, g = giorno 1..10).
 //   ev: usa gli effetti di un evento esistente (EVENTS), wx: tempo fisso, atm: Atmosfera in più quel giorno,
@@ -28,7 +28,7 @@ const FESTE = [
     atm: 6,
     l: [
       'Buon anno! Qui si festeggia in primavera, che è più giusto.',
-      'Anno nuovo, caffè nuovo.',
+      'Anno nuovo, erba nuova.',
       'Quest’anno mi prometto di venire più spesso.'
     ]
   },
@@ -39,7 +39,7 @@ const FESTE = [
     n: 'La festa degli innamorati',
     d: 'Coppie a ogni tavolo',
     ev: 'innamorati',
-    l: ['Oggi tutti si tengono per mano. Anche i pensionati.', 'Due cuori sulla schiuma, per favore.']
+    l: ['Oggi tutti si tengono per mano. Anche i pensionati.', 'Due cuori di fumo, per favore.']
   },
   {
     id: 'fiori',
@@ -99,7 +99,7 @@ const FESTE = [
     n: 'La notte dei libri',
     d: 'La biblioteca resta aperta fino a tardi: arrivano tanti lettori',
     tipi: { lettore: 6 },
-    l: ['Ho preso in prestito sei libri. Il massimo.', 'Stasera si legge fino a tardi.', 'Mi consigli un libro da leggere col caffè?']
+    l: ['Ho preso in prestito sei libri. Il massimo.', 'Stasera si legge fino a tardi.', 'Mi consigli un libro da leggere fumando?']
   },
   {
     id: 'lanterne',
@@ -118,7 +118,7 @@ const FESTE = [
     n: 'La prima neve',
     d: 'Stanotte è arrivata la neve',
     wx: 'neve',
-    l: ['La prima neve! Sembra di essere bambini.', 'Ho fatto un pupazzo davanti al portone.', 'Con la neve il caffè è più buono.']
+    l: ['La prima neve! Sembra di essere bambini.', 'Ho fatto un pupazzo davanti al portone.', 'Con la neve il locale è più buono.']
   },
   {
     id: 'cioccolata',
@@ -195,7 +195,7 @@ const COMPL_L = {
   irene: 'Mi sono regalata un libro che avevo già. Così so che mi piace.',
   dario: 'Alla mia età i compleanni si contano con calma. Uno alla volta.',
   davide: 'L’anno scorso non avevo voglia di festeggiare. Quest’anno sì. È già tanto.',
-  pietro: 'Sono uscito presto dal turno. Per una volta, il caffè lo bevo seduto.',
+  pietro: 'Sono uscito presto dal turno. Per una volta, il locale lo bevo seduto.',
   aldo: 'Lei mi faceva sempre la torta di mele. Quest’anno l’ho fatta io. È venuta così così.',
   elio: 'I miei nipoti mi hanno fatto un disegno. Sono io, con un cappello enorme.',
   nora: 'Di solito il compleanno lo passo da sola, al lavoro. Quest’anno sono venuta qui.',
@@ -217,7 +217,7 @@ const COMPL_R = [
   'Un anno in più, oggi. Si sente?'
 ];
 
-// anniversari: un anno fa (40 giorni nel calendario del caffè) si sono conosciuti qui
+// anniversari: un anno fa (40 giorni nel calendario del locale) si sono conosciuti qui
 const ANNIV = [
   [
     [0, 'Sai che giorno è oggi?'],
@@ -231,11 +231,11 @@ const ANNIV = [
     [1, 'Un anno. Un anno fa mi hai rubato il tavolo.'],
     [0, 'Te l’ho rubato e poi ti ho invitato a sederti. È diverso.'],
     [1, 'Ho ancora lo scontrino di quel giorno. Nel portafoglio.'],
-    [0, 'Io ho ancora la tazza. Il barista non lo sa.'],
+    [0, 'Io ho ancora il filtro di quella canna. Il budtender non lo sa.'],
     [1, '*ride*  Buon anniversario.']
   ],
   [
-    [0, 'Ho fatto i conti. Da quando ci conosciamo abbiamo bevuto qui più di cento caffè.'],
+    [0, 'Ho fatto i conti. Da quando ci conosciamo abbiamo girato qui più di cento canne.'],
     [1, 'E litigato almeno dieci volte.'],
     [0, 'E fatto pace undici.'],
     [1, 'Undici?'],

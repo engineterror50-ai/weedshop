@@ -269,10 +269,10 @@ function calFineAnno() {
     : '';
   paused = true;
   showModal(
-    `<h2>L’anno del caffè${c.anno > 1 ? ' · ' + c.anno : ''}</h2><p class="note">Domani è primavera. Prima di voltare pagina, guarda cosa è successo qui dentro.</p>` +
+    `<h2>L’anno del locale${c.anno > 1 ? ' · ' + c.anno : ''}</h2><p class="note">Domani è primavera. Prima di voltare pagina, guarda cosa è successo qui dentro.</p>` +
       `<div class="sum"><div><b>${fmt(st.served - y.served)}</b><span>clienti serviti</span></div><div><b>${cap}</b><span>capitoli di storie</span></div><div><b>${vite}</b><span>vite raccontate</span></div><div><b>${nuovi.length}</b><span>nuovi habitué</span></div><div><b>${coppie}</b><span>coppie nate</span></div><div><b>${st.hearts - y.hearts}</b><span>cuori</span></div></div>` +
       chi +
-      `<p><i>«Le monete le hai contate tutti i giorni. Ma guarda quante persone. È questo il conto che conta.»</i> <small>— Nonna Rosa</small></p>`,
+      `<p><i>«Le monete le hai contate tutti i giorni. Ma guarda quante persone. È questo il conto che conta.»</i> <small>— Nico</small></p>`,
     [
       {
         t: 'Buon anno!',

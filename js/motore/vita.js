@@ -387,7 +387,7 @@ function duoLines(lines, k, A, B) {
       t
         .replace(/\{A\}/g, A.name)
         .replace(/\{B\}/g, B.name)
-        .replace(/\{item\}/g, it.n);
+        .replace(/[\s\S]*/, s => conItem(s, it));
   return lines.map(l => {
     if (Array.isArray(l)) return [l[0], f(l[1]), l[2] && l[2][0] === '@' ? k + '=' + l[2].slice(1) : l[2]];
     return { c: { q: f(l.c.q), o: l.c.o.map(o => ({ t: f(o.t), f: k + '=' + o.f.slice(1), r: o.r.map(x => [x[0], f(x[1])]) })) } };

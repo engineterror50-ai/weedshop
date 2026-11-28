@@ -13,7 +13,7 @@ function egg(id) {
   return true;
 }
 function tryRare() {
-  if (intro || tut) return; // il locale resta vuoto mentre parla Nonna Rosa
+  if (intro || tut) return; // il locale resta vuoto mentre parla Nico
   const ids = Object.keys(RARE).filter(k => RARE[k].w());
   if (!ids.length || queue.length >= 4) return;
   const f = st.found || {};
@@ -207,14 +207,14 @@ function machineTap() {
   if (burst(machTaps, 4) >= 12) {
     machTaps.length = 0;
     for (let i = 0; i < 34; i++) parts.push({ x: mx + 7, y: 86, vx: rnd(-26, 26), vy: rnd(-30, -4), t: 1.6, max: 1.6, k: 'steam' });
-    toast("La macchina sbuffa offesa: «Un po' di rispetto!»");
+    toast("Il vaporizzatore sbuffa offeso: «Un po' di rispetto!»");
     egg('sbuffo');
     return;
   }
   if (machCd <= 0) {
     machCd = 90;
     boostT = 20;
-    toast('Pausa caffè! Per 20 secondi i tuoi tocchi valgono il doppio.');
+    toast('Pausa relax! Per 20 secondi i tuoi tocchi valgono il doppio.');
     egg('pausa');
   }
 }
@@ -461,7 +461,7 @@ function photo() {
   x.fillText(`${st.name} · Giorno ${st.day}`, c.width - 16 * DPR, c.height - 14 * DPR);
   try {
     const a = document.createElement('a');
-    a.download = `${(st.name || 'caffe').replace(/[^\w]+/g, '-').toLowerCase()}-giorno-${st.day}.png`;
+    a.download = `${(st.name || 'fumo').replace(/[^\w]+/g, '-').toLowerCase()}-giorno-${st.day}.png`;
     a.href = c.toDataURL('image/png');
     document.body.appendChild(a);
     a.click();
@@ -852,10 +852,10 @@ function drawCine() {
       ctx.shadowColor = '#ff4fa3';
       ctx.shadowBlur = 16 * DPR;
       ctx.fillStyle = '#ff4fa3';
-      ctx.fillText('CAFFÈ', x, y);
+      ctx.fillText('RELAX', x, y);
       ctx.shadowBlur = 4 * DPR;
       ctx.fillStyle = '#fff3f9';
-      ctx.fillText('CAFFÈ', x, y);
+      ctx.fillText('RELAX', x, y);
       ctx.shadowBlur = 0;
     }
     ctx.globalAlpha = 1;

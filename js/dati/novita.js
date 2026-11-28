@@ -1,4 +1,4 @@
-// Novità del gioco raccontate da Nonna Rosa, quando il giocatore riapre il gioco.
+// Novità del gioco raccontate da Nico (il ragazzo di sopra), quando il giocatore riapre il gioco.
 // Una riga per ogni aggiornamento che interessa al giocatore (non le cose tecniche nostre).
 // In fondo le più nuove. L'id non va mai cambiato: serve a ricordare cosa il giocatore ha già sentito.
 const NOVITA = [
@@ -12,7 +12,7 @@ const NOVITA = [
   },
   {
     id: 'calendario',
-    t: 'Adesso il caffè ha il suo calendario: le stagioni, le feste, i compleanni dei tuoi habitué. Dai un’occhiata al pannello «Giorno», ci trovi anche chi festeggia domani.'
+    t: 'Adesso il locale ha il suo calendario: le stagioni, le feste, i compleanni dei tuoi habitué. Dai un’occhiata al pannello «Giorno», ci trovi anche chi festeggia domani.'
   },
   {
     id: 'comodita',
@@ -28,11 +28,11 @@ const NOVITA = [
   },
   {
     id: 'tema',
-    t: 'Ho rimesso a nuovo un po’ di cose: le icone nei pannelli, le monete col chicco di caffè, e una ghirlanda lungo i muri che cambia con le stagioni. D’inverno si accendono le lucine!'
+    t: 'Ho rimesso a nuovo un po’ di cose: le icone nei pannelli, le monete con la fogliolina, e una ghirlanda lungo i muri che cambia con le stagioni. D’inverno si accendono le lucine!'
   },
   {
     id: 'diario',
-    t: 'Quando torni dopo un po’, ti racconto io cosa è successo al caffè mentre non c’eri. Ma le storie aspettano te: quelle succedono solo quando ci sei.'
+    t: 'Quando torni dopo un po’, ti racconto io cosa è successo al locale mentre non c’eri. Ma le storie aspettano te: quelle succedono solo quando ci sei.'
   },
   {
     id: 'mente',
@@ -40,7 +40,7 @@ const NOVITA = [
   },
   {
     id: 'aggiornamenti',
-    t: 'Da oggi, quando sistemo qualcosa, lo trovi subito: il caffè si rinfresca da solo, in un momento tranquillo, senza perdere niente. Io poi ti racconto cosa è cambiato.'
+    t: 'Da oggi, quando sistemo qualcosa, lo trovi subito: il locale si rinfresca da solo, in un momento tranquillo, senza perdere niente. Io poi ti racconto cosa è cambiato.'
   },
   {
     id: 'mondo',
@@ -48,7 +48,7 @@ const NOVITA = [
   },
   {
     id: 'cortesie',
-    t: 'E hanno imparato la gentilezza: si offrono il caffè, si cedono il posto, si prestano l’ombrello. Chi riceve, di solito ricambia. Chi non ricambia mai... beh, se lo ricordano.'
+    t: 'E hanno imparato la gentilezza: si offrono il locale, si cedono il posto, si prestano l’ombrello. Chi riceve, di solito ricambia. Chi non ricambia mai... beh, se lo ricordano.'
   },
   {
     id: 'corrado',
@@ -60,7 +60,7 @@ const NOVITA = [
   },
   {
     id: 'gocce',
-    t: 'I ragazzi mi hanno insegnato una cosa: si chiama Gocce. Fanno le foto al caffè, alla pioggia, a loro stessi, e se le mettono a vicenda il cuoricino. Le trovi nel Diario. Mettine uno anche tu, ogni tanto: ci tengono più di quanto dicono.'
+    t: 'I ragazzi mi hanno insegnato una cosa: si chiama Gocce. Fanno le foto al locale, alla pioggia, a loro stessi, e se le mettono a vicenda il cuoricino. Le trovi nel Diario. Mettine uno anche tu, ogni tanto: ci tengono più di quanto dicono.'
   },
   {
     id: 'tempo',
@@ -69,6 +69,10 @@ const NOVITA = [
   {
     id: 'club',
     t: 'Sai che i tuoi clienti hanno cominciato a fondare dei club? Il gruppo di lettura, gli scacchi, il coro... Si ritrovano qui una volta a settimana. E se un giorno ti chiedono di ospitare una serata, digli di sì: ne vale la pena.'
+  },
+  {
+    id: 'weedshop',
+    t: 'Fra’, hai visto? Sotto casa mia c’è un weed shop! Divanetti, la serra col coltivatore, i barattoli con le cime... Ci passo tutte le sere. Due regole: niente esagerare, e solo maggiorenni.'
   }
 ];
 
@@ -81,8 +85,8 @@ const NOTTE = {
     'Un gatto randagio ha dormito sotto la tettoia. Stamattina se n’è andato, ma ha lasciato le impronte sul vetro.',
     'Qualcuno ha lasciato un mazzo di margherite sulla soglia. Senza biglietto.',
     'Il lampione davanti al locale ha tremolato tutta la notte, come se volesse dire qualcosa.',
-    'Il fornaio dell’angolo ha lasciato due cornetti avvolti nella carta, appesi alla maniglia.',
-    'Un bambino ha disegnato col dito una tazza sul vetro appannato.',
+    'Il fornaio dell’angolo ha lasciato due biscotti avvolti nella carta, appesi alla maniglia.',
+    'Un bambino ha disegnato col dito una foglia sul vetro appannato.',
     'Il vento ha portato una cartolina da chissà dove. C’è scritto solo «Ci vediamo presto».'
   ],
   gatto: [
@@ -101,8 +105,8 @@ const NOTTE = {
   ],
   // una cosa tutta loro, per i personaggi che sono di casa
   chiave: {
-    rosa: 'Nonna Rosa ha annaffiato le piante del locale dalla finestra di sopra. Dice che avevano sete.',
-    mia: 'Mia ha disegnato qualcosa sul vetro appannato: un cuore e una tazza.',
+    rosa: 'Nico ha annaffiato le piante del locale dalla finestra di sopra. Dice che avevano sete, e che le ha salutate una per una.',
+    mia: 'Mia ha disegnato qualcosa sul vetro appannato: un cuore e una foglia.',
     luca: 'Qualcuno ha suonato la chitarra sotto la tettoia, piano piano. Sembrava Luca.',
     aldo: 'Aldo ha lasciato sul tavolo del giovedì un biglietto: «Due cucchiaini, come sempre».',
     leo: 'Leo è passato con la scacchiera sotto il braccio. Ha aspettato un po’, poi è andato a casa.',
@@ -111,7 +115,7 @@ const NOTTE = {
     giada: 'Giada ha fatto uno schizzo della vetrina al buio. Dice che te lo porta domani.',
     kenji: 'Kenji ha lasciato davanti alla porta un piccolo pacchetto: biscotti al tè verde.',
     tommy: 'Tommy ha provato una battuta nuova alla vetrina. La vetrina non ha riso.',
-    yusuf: 'Yusuf è passato all’alba, dopo il turno al forno. Ha lasciato un cornetto ancora caldo.',
+    yusuf: 'Yusuf è passato all’alba, dopo il turno al forno. Ha lasciato un biscotto ancora caldo.',
     sara: 'Sara è passata dopo il turno di notte, ha guardato dentro, e ha sorriso.'
   }
 };

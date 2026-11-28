@@ -1,18 +1,18 @@
-// Il giornale del caffè (il motore è in js/motore/giornale.js): finita la storia di Corrado, ogni tre giorni esce
+// Il giornale del locale (il motore è in js/motore/giornale.js): finita la storia di Corrado, ogni tre giorni esce
 // un numero scritto guardando il mondo: prima pagina, cronaca, dicerie (non sempre vere), sogni, quartiere,
 // curiosità, annunci (a cui qualcuno risponde), meteo e il corsivo di Corrado. I clienti lo leggono e ne parlano.
 // Segnaposti: {X} {Y} persone, {P} un progetto, {T} titolo di una storia, {Q} il quartiere, {n} {g} {v} numeri.
 
-const GZ_NOMI = { pioggia: 'La Gazzetta della Pioggia', bancone: 'Il Bancone', tazzina: 'La Tazzina' };
+const GZ_NOMI = { pioggia: 'La Gazzetta della Pioggia', bancone: 'Il Bancone', tazzina: 'La Cartina' };
 
 // titoli per tipo di notizia (t) e due righe di pezzo (x)
 const GZ_PEZZI = {
   fidanzati: {
-    t: ['«Sì!» tra un cappuccino e l’altro: {X} e {Y} si sposano', 'Fiori d’arancio al tavolo vicino alla finestra'],
-    x: ['Testimoni oculari parlano di un ginocchio a terra e di una tazzina rovesciata per l’emozione. Auguri da tutta la redazione.']
+    t: ['«Sì!» tra una tisana e l’altra: {X} e {Y} si sposano', 'Fiori d’arancio al tavolo vicino alla finestra'],
+    x: ['Testimoni oculari parlano di un ginocchio a terra e di un posacenere rovesciato per l’emozione. Auguri da tutta la redazione.']
   },
   coppia: {
-    t: ['Amore al caffè: {X} e {Y} fanno coppia', 'Due tazze, un tavolo, un cuore: {X} e {Y}'],
+    t: ['Amore al locale: {X} e {Y} fanno coppia', 'Due canne, un tavolo, un cuore: {X} e {Y}'],
     x: ['Da qualche giorno arrivano insieme e ordinano senza guardare il menu. La redazione approva.']
   },
   pace: {
@@ -25,23 +25,23 @@ const GZ_PEZZI = {
   },
   successo: {
     t: ['{X} ce l’ha fatta: {P}, missione compiuta', 'Traguardo per {X}: {P}'],
-    x: ['Chi frequenta il caffè lo sapeva da settimane. Adesso è ufficiale. Brindiamo, con moderazione.']
+    x: ['Chi frequenta il locale lo sapeva da settimane. Adesso è ufficiale. Brindiamo, con moderazione.']
   },
   delusione: {
     t: ['{X} non molla: «{P}, ci riprovo»', 'Una battuta d’arresto per {X}, non una sconfitta'],
     x: ['Questa volta non è andata. Ma chi conosce {X} sa che il prossimo capitolo è già cominciato.']
   },
   trama: {
-    t: ['{T}: una storia nata al caffè', 'Dal nostro tavolo: «{T}»'],
+    t: ['{T}: una storia nata al locale', 'Dal nostro tavolo: «{T}»'],
     x: []
   },
   habitue: {
     t: ['Benvenuti tra i fedelissimi: {X}', 'Nuovi volti di casa: {X}'],
-    x: ['Lo si riconosce dal fatto che il barista prepara l’ordine prima che apra bocca.']
+    x: ['Lo si riconosce dal fatto che il budtender prepara l’ordine prima che apra bocca.']
   },
   storia: {
     t: ['Si chiude un capitolo: «{T}»', 'Il finale che aspettavamo: «{T}»'],
-    x: ['Chi c’era ne parlerà a lungo. Chi non c’era, chieda al barista: sa tutto, ma non dice niente.']
+    x: ['Chi c’era ne parlerà a lungo. Chi non c’era, chieda al budtender: sa tutto, ma non dice niente.']
   },
   quartiere: {
     t: ['Dal quartiere: {Q}'],
@@ -58,11 +58,11 @@ const GZ_DICERIE = {
     'Fonti vicine allo zuccheriero riferiscono di sguardi tra {X} e {Y}.'
   ],
   litigio: [
-    'Aria tesa tra {X} e {Y}, l’altra sera. Speriamo nel prossimo cornetto.',
-    'Si dice che {X} e {Y} abbiano bisticciato. Il motivo? Un cornetto, pare. O forse no.'
+    'Aria tesa tra {X} e {Y}, l’altra sera. Speriamo nel prossimo biscotto.',
+    'Si dice che {X} e {Y} abbiano bisticciato. Il motivo? Un biscotto, pare. O forse no.'
   ],
   falsa: [
-    'Qualcuno giura di aver visto {X} e {Y} dividere un cornetto. Sarà vero?',
+    'Qualcuno giura di aver visto {X} e {Y} dividere un biscotto. Sarà vero?',
     'Voci di corridoio (il corridoio è quello del bagno): {X} e {Y} partono insieme per Parigi.',
     'Pare che {X} abbia regalato a {Y} un mazzo di fiori. Gialli. Indagheremo.'
   ]
@@ -74,14 +74,14 @@ const GZ_SMENTITA = [
 // cosa dice chi legge
 const GZ_LETTORI = {
   legge: [
-    '*legge il giornale del caffè, ridacchiando*',
+    '*legge il giornale del locale, ridacchiando*',
     'Questo Corrado scrive bene. Peccato le virgole.',
     '*ritaglia un pezzo del giornale e se lo mette in tasca*',
     'Hai visto il giornale? «{T}». Lo sapevo!'
   ],
   citato: [
     'Sono finit{o} sul giornale! Mia madre lo incornicia.',
-    'Hanno scritto di me! Corrado, ti devo un caffè.',
+    'Hanno scritto di me! Corrado, ti devo una canna.',
     '*rilegge tre volte il pezzo su di sé, tutt{o} ross{o}*'
   ],
   smentisce: [
@@ -94,11 +94,11 @@ const GZ_LETTORI = {
     'Grazie al giornale ho conosciuto {Y}. Chi l’avrebbe detto.'
   ]
 };
-// curiosità coi numeri del caffè
+// curiosità coi numeri del locale
 const GZ_CURIOSITA = {
-  serviti: ['Dall’ultimo numero il bancone ha servito {n} tra caffè, dolci e altre meraviglie.'],
+  serviti: ['Dall’ultimo numero il bancone ha servito {n} tra canne, dolci e altre meraviglie.'],
   fedele: ['Il cliente più fedele: {X}, con {v} visite. Ha già un posto col suo nome? Non ancora, ma ci stiamo pensando.'],
-  coppie: ['Legami nati qui dentro: {n}. Coppie: {g}. Il caffè, si sa, avvicina.'],
+  coppie: ['Legami nati qui dentro: {n}. Coppie: {g}. Il locale, si sa, avvicina.'],
   gatto: ['Il gatto del bancone ha dormito, a nostra stima, diciannove ore al giorno. Nessun commento.'],
   anziana: ['L’amicizia più antica del locale: {X} e {Y}, che si conoscono da {g} giorni.']
 };
@@ -112,7 +112,7 @@ const GZ_ANNUNCI = {
   arte: 'Cercasi modelli pazienti per ritratti al tavolo. Paga in biscotti. {X}.',
   cibo: 'Cercasi assaggiatori coraggiosi per ricette sperimentali. Contattare {X}.',
   animali: 'Cercasi qualcuno che ami i cani quanto {X}, per passeggiate al parco.',
-  lavoro: 'Cercasi consigli e incoraggiamenti per un nuovo inizio. Offre il caffè {X}.',
+  lavoro: 'Cercasi consigli e incoraggiamenti per un nuovo inizio. Offre la tisana {X}.',
   ricordi: 'Cercasi chi si ricordi il quartiere di una volta, per due chiacchiere con {X}.',
   stelle: 'Cercasi compagni per guardare le stelle dal tetto, nuvole permettendo. {X}.',
   giochi: 'Cercasi avversari per partite a carte e scacchi. Si perde con dignità. {X}.',
@@ -126,16 +126,16 @@ const GZ_RISPOSTA = [
 ];
 // il meteo di domani, secondo Corrado
 const GZ_METEO = {
-  sereno: 'Domani sole. Portate gli occhiali scuri e una scusa per restare al caffè lo stesso.',
-  nuvoloso: 'Domani nuvole. Niente di grave: il caffè le scioglie.',
+  sereno: 'Domani sole. Portate gli occhiali scuri e una scusa per restare al locale lo stesso.',
+  nuvoloso: 'Domani nuvole. Niente di grave: il locale le scioglie.',
   pioggia: 'Domani pioggia. Che notizia, direte voi. Ombrello e buonumore.',
   temporale: 'Domani temporale. I tuoni li sentiamo noi, voi restate al caldo.',
-  nebbia: 'Domani nebbia. Se non trovate la porta, seguite il profumo del caffè.',
+  nebbia: 'Domani nebbia. Se non trovate la porta, seguite il profumo dell’erba.',
   neve: 'Domani neve! Cioccolata calda per tutti, e un pupazzo davanti alla vetrina.'
 };
 // il corsivo di Corrado: una riga in fondo, ogni numero diversa
 const GZ_CORSIVO = [
-  'Ho fatto il giornalista per trentacinque anni. Non ho mai scritto così tante notizie belle come in questo caffè.',
+  'Ho fatto il giornalista per trentacinque anni. Non ho mai scritto così tante notizie belle come in questo locale.',
   'Una città si misura da quante persone si salutano per nome. Qui dentro siamo a buon punto.',
   'Le dicerie sono il dolce del giornale: si leggono per ultime, e non fanno bene. Ma una ogni tanto...',
   'Mia moglie dice che passo più tempo qui che a casa. Le ho risposto che qui c’è più da raccontare. Stasera dormo sul divano.',
@@ -146,6 +146,6 @@ const GZ_CORSIVO = [
 // i ricordi legati al giornale
 Object.assign(PENSA.ric, {
   annuncio: ['Ho conosciuto {X} grazie a un annuncio sul giornale. Il mondo è piccolo, il quartiere ancora di più.'],
-  diceria: ['Quel giornale ha scritto una sciocchezza su di me. Corrado mi deve un caffè.']
+  diceria: ['Quel giornale ha scritto una sciocchezza su di me. Corrado mi deve una canna.']
 });
 Object.assign(RIC_N, { annuncio: 'quando ha conosciuto {X} grazie al giornale', diceria: 'la diceria di {X} sul giornale' });

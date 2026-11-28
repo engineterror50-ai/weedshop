@@ -3,7 +3,7 @@
 // js/dati/giornale.js. I clienti lo leggono all'arrivo: imparano le notizie (e le fanno girare), reagiscono se ci sono
 // dentro, smentiscono le dicerie false, e chi risponde a un annuncio conosce qualcuno di nuovo.
 
-const gzNome = () => GZ_NOMI[st.flags.corrado4] || 'Il giornale del caffè';
+const gzNome = () => GZ_NOMI[st.flags.corrado4] || 'Il giornale del locale';
 const gzAttivo = () => !mondoOff && typeof arcDone === 'function' && arcDone('corrado');
 const gzF = (t, o) =>
   gX(t, o.X || '')
@@ -68,7 +68,7 @@ function gzEsci() {
   // la notizia più importante in prima pagina, poi la cronaca (al massimo quattro)
   cand.sort((a, b) => (GZ_PESO[b.k] || 1) - (GZ_PESO[a.k] || 1));
   cand.slice(0, 5).forEach((c, i) => {
-    pezzi.push({ s: i ? 'Cronaca del caffè' : 'Prima pagina', t: c.t, x: c.x });
+    pezzi.push({ s: i ? 'Cronaca del locale' : 'Prima pagina', t: c.t, x: c.x });
     c.who.forEach(id => cit.add(id));
   });
   // smentite delle dicerie false del numero scorso
