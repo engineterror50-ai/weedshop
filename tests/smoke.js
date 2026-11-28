@@ -2224,6 +2224,9 @@ async function playMini(page, kind, itemId) {
       ].forEach(([id, n]) => st.regs.push({ id, n, look: C.CH.vale.l, type: 'normale', fav: 'caffe', v: 12, f: 6, tr: ['nerd'] }));
       st.rel['cla|clb'] = { k: 'amici', lv: 1, d: 1 };
       st.rel['clb|clc'] = { k: 'amici', lv: 1, d: 1 };
+      // solo i quattro clienti di prova: gli habitué delle storie fonderebbero altri club prima (al massimo sono 4)
+      window.__regs0 = st.regs.filter(r => !['cla', 'clb', 'clc', 'cld'].includes(r.id));
+      st.regs = st.regs.filter(r => ['cla', 'clb', 'clc', 'cld'].includes(r.id));
       st.club = [];
       for (let i = 0; i < 60 && !st.club.some(c => c.id === 'giochi'); i++) clubGiorno();
       const cl = st.club.find(c => c.id === 'giochi');
@@ -2278,7 +2281,7 @@ async function playMini(page, kind, itemId) {
       const C = window.__cafe,
         st = C.st;
       mondoOff = true;
-      st.regs = st.regs.filter(r => !['cla', 'clb', 'clc', 'cld'].includes(r.id));
+      st.regs = window.__regs0 || st.regs.filter(r => !['cla', 'clb', 'clc', 'cld'].includes(r.id));
       ['cla|clb', 'clb|clc'].forEach(k => delete st.rel[k]);
       st.club = [];
       C.people.forEach(p => (p.dead = true));
