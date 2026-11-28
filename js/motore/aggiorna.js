@@ -44,7 +44,7 @@ function aggiornaOra() {
   toast('Nonna Rosa ha portato delle novità: un attimo…');
   save();
   try {
-    sessionStorage.setItem('cafe_agg', '1');
+    sessionStorage.setItem('weed_agg', '1');
   } catch (e) {}
   setTimeout(() => location.reload(), 1800);
 }
@@ -62,8 +62,8 @@ setInterval(() => {
 (function rientro() {
   let flag = null;
   try {
-    flag = sessionStorage.getItem('cafe_agg');
-    sessionStorage.removeItem('cafe_agg');
+    flag = sessionStorage.getItem('weed_agg');
+    sessionStorage.removeItem('weed_agg');
   } catch (e) {}
   if (flag && st.name)
     setTimeout(() => {

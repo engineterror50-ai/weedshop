@@ -1182,7 +1182,7 @@ input {
   }
 }
 
-/* anteprima della macchina del caffè nella scheda Stili */
+/* anteprima del vaporizzatore nella scheda Stili */
 .mach img {
   display: block;
   width: 120px;
@@ -1635,7 +1635,7 @@ body.racconto #toast {
   outline: 2px dashed #ffd166;
   outline-offset: 2px;
 }
-/* cursori del volume: una striscia di caffè e un chicco da trascinare */
+/* cursori del volume: una striscia verde e una fogliolina da trascinare */
 .vol input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
@@ -1645,12 +1645,12 @@ body.racconto #toast {
 .vol input[type='range']::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #5a3020, #c98a4a);
+  background: linear-gradient(90deg, #2a6a3a, #7bd389);
 }
 .vol input[type='range']::-moz-range-track {
   height: 6px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #5a3020, #c98a4a);
+  background: linear-gradient(90deg, #2a6a3a, #7bd389);
 }
 .vol input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -1723,4 +1723,11 @@ body.racconto #toast {
   padding: 4px 10px;
   font-size: 0.85em;
   min-height: 0;
+}
+
+#intro .adulti {
+  display: block;
+  margin-top: 6px;
+  opacity: 0.75;
+  font-size: 12px;
 }

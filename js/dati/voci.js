@@ -134,7 +134,7 @@ const RISP = {
     timido: [
       '*annuisce, e si avvicina un po’*',
       'Anche a me... piace tanto.',
-      '*sorride alla tazza* Sì.',
+      '*soffia fuori il fumo e sorride* Sì.',
       '*si illumina* Davvero?',
       'Non lo dico mai a nessuno, ma... anche io.'
     ],
@@ -217,7 +217,7 @@ const APRI_R = {
   cono: {
     caldo: ['Ciao! Che piacere.', 'Ciao, {B}! Siediti pure.', 'Oh, che bello vederti.', 'Ciao! Com’è andata oggi?'],
     ironico: [
-      'Ci rivediamo. Il destino o il caffè?',
+      'Ci rivediamo. Il destino o il locale?',
       'Sempre più spesso, noi due. Sospetto.',
       'Ciao. Ti avverto, oggi sono brillante.',
       'Eccoci. I soliti sospetti.'
@@ -283,14 +283,14 @@ const PRIMA = {
     caldo: ['Ma certo. Io sono {A}, piacere.', 'Con piacere. Mi chiamo {A}.'],
     ironico: ['Ammiro la sincerità. {A}, piacere.', 'Era ora. Io sono {A}, e il tavolo è mio. Scherzo.'],
     timido: ['*arrossisce* Io sono {A}...', 'Oh... sì, certo. {A}. Piacere.'],
-    brontolone: ['Meglio. Nemmeno io. {A}.', 'Mh. {A}. Basta che non mi rubi lo zucchero.'],
+    brontolone: ['Meglio. Nemmeno io. {A}.', 'Mh. {A}. Basta che non mi rubi le cartine.'],
     entusiasta: ['{A}! Piacerissimo!', 'Finalmente! Io sono {A}, e sapevo che saremmo andati d’accordo!']
   }
 };
 const CHIUDI = {
   caldo: ['È sempre bello parlare con te.', 'Grazie, {B}. Mi serviva.', 'Mi fai stare bene, lo sai?', 'Dobbiamo farlo più spesso.'],
   ironico: [
-    'Bene. Abbiamo risolto il mondo. Ora il caffè.',
+    'Bene. Abbiamo risolto il mondo. Ora un’altra canna.',
     'Questa conversazione verrà ricordata nei libri.',
     'Ok, basta essere profondi. Mi viene il mal di testa.',
     'Segno tutto sul diario segreto.'
@@ -298,7 +298,7 @@ const CHIUDI = {
   timido: [
     '*sorride, e beve un sorso per nascondersi*',
     'Grazie... per avermi ascoltat{o}.',
-    '*annuisce, con le mani strette attorno alla tazza*',
+    '*annuisce, rigirandosi la canna tra le dita*',
     'Mi piace parlare con te. Non lo dico a tutti.'
   ],
   brontolone: [
@@ -346,11 +346,11 @@ const TEMI = {
       'Il mio cambia ogni settimana. Questa settimana è una commedia.',
       'Anche io! Quello col cane, vero? Distrutt{o}.'
     ],
-    solo: ['Questa pioggia sembra la scena finale di un film.', 'Se la mia vita fosse un film, questa sarebbe la scena del caffè.']
+    solo: ['Questa pioggia sembra la scena finale di un film.', 'Se la mia vita fosse un film, questa sarebbe la scena del locale.']
   },
   pettegolezzi: {
     a: [
-      'Hai notato che il barista sorride di più ultimamente?',
+      'Hai notato che il budtender sorride di più ultimamente?',
       'Secondo me quei due al tavolo in fondo si piacciono.',
       'Ho sentito delle cose al mercato... ma non posso dire niente. Va bene, dico.'
     ],
@@ -361,7 +361,7 @@ const TEMI = {
     a: [
       'Ho provato a fare il pane in casa. È venuto un mattone. Buono, però.',
       'Qual è il dolce perfetto per una sera di pioggia?',
-      'Secondo me il cornetto va inzuppato. Sempre.'
+      'Secondo me il biscotto va inzuppato. Sempre.'
     ],
     si: [
       'Torta di mele. Calda. Non si discute.',
@@ -451,7 +451,7 @@ const TEMI = {
       'Dovrei fare più movimento. Il cucchiaino conta?'
     ],
     si: [
-      'Correre sotto la pioggia è la cosa più bella del mondo. Dopo il caffè.',
+      'Correre sotto la pioggia è la cosa più bella del mondo. Dopo il locale.',
       'Vengo a fare il tifo! Porto i cartelli.',
       'Il cucchiaino conta. Ho deciso io.'
     ],
@@ -460,7 +460,7 @@ const TEMI = {
   viaggi: {
     a: [
       'Se potessi partire domani, dove andresti?',
-      'Sono stat{o} a Lisbona. C’era un caffè uguale a questo, ma col mare.',
+      'Sono stat{o} a Lisbona. C’era un locale uguale a questo, ma col mare.',
       'Un giorno prendo un treno a caso e vedo dove arrivo.'
     ],
     si: ['In Islanda. A guardare le luci nel cielo.', 'Portami con te. Porto io i panini.', 'Al mare d’inverno. Quando non c’è nessuno.'],
@@ -514,7 +514,7 @@ const TEMI = {
     si: [
       'Me la ricordo! Il latte col pane, la sera.',
       'Adesso un’estate dura un pomeriggio.',
-      'Il profumo del caffè, per me, è la cucina di mia nonna.'
+      'Il profumo della tisana, per me, è la cucina di mia nonna.'
     ],
     solo: ['*sorride a un ricordo che nessun altro vede*', 'Una volta questa strada era tutta diversa. Ma la pioggia era la stessa.']
   }
@@ -537,7 +537,7 @@ const CONFIDA = {
     ],
     ironico: [
       'Allora ci vuole un dolce. È scienza.',
-      'Le giornate storte si raddrizzano col caffè. Ti offro il secondo.',
+      'Le giornate storte si raddrizzano con un tiro. Ti offro il secondo.',
       'Ti presto il mio buonumore. Me lo ridai domani.'
     ],
     timido: [
@@ -630,7 +630,7 @@ const RICORDO_A = {
   chiarito: ['Da quando abbiamo chiarito, mi sento più legger{o}.', 'Sai che dopo quella discussione ti voglio più bene di prima?'],
   coppia: [
     'Ricordi la sera che ci siamo messi insieme? Qui, a questo tavolo.',
-    'Tutto è cominciato qui. Con un caffè e un po’ di coraggio.'
+    'Tutto è cominciato qui. Con una canna e un po’ di coraggio.'
   ],
   fidanzati: ['Ogni volta che entro qui, ripenso a quel sì.', 'Chi l’avrebbe detto che ci saremmo fidanzati in un bar.'],
   amici: ['Quando siamo diventati amici, esattamente? Non me lo ricordo. Mi sembra da sempre.'],
@@ -638,7 +638,7 @@ const RICORDO_A = {
 };
 const RICORDO_R = {
   caldo: ['Come potrei dimenticarlo.', 'Me lo ricordo benissimo. Anche io ci penso.'],
-  ironico: ['Io ricordo solo che mi hai rubato lo zucchero.', 'Ricordo tutto. Soprattutto le cose imbarazzanti.'],
+  ironico: ['Io ricordo solo che mi hai rubato l’accendino.', 'Ricordo tutto. Soprattutto le cose imbarazzanti.'],
   timido: ['*arrossisce* Sì... me lo ricordo.', 'Sì. Ci penso spesso.'],
   brontolone: ['Sì, sì. Che nostalgia, eh?', 'Me lo ricordo. Non te lo dico, ma me lo ricordo.'],
   entusiasta: ['Certo! È stato il giorno più bello!', 'Ma certo! Rifacciamolo, tutto uguale!']
@@ -675,7 +675,7 @@ const LITE = [
     [0, 'Ieri ti ho aspettato mezz’ora, {B}.'],
     [1, 'Mi ero dimenticat{o}. Scusa, avevo mille cose.'],
     [0, 'Sempre mille cose. E io sono la millesima e una.'],
-    [1, '*abbassa lo sguardo sulla tazza*']
+    [1, '*abbassa lo sguardo sul posacenere*']
   ],
   [
     [1, 'Hai raccontato a tutti quella cosa che ti avevo detto in segreto.'],
@@ -701,10 +701,10 @@ const LITE = [
     [1, 'Era la mia situazione, {B}.']
   ],
   [
-    [0, 'Hai finito l’ultimo cornetto. Il mio.'],
+    [0, 'Hai finito l’ultimo biscotto. Il mio.'],
     [1, 'Non c’era scritto il tuo nome.'],
     [0, 'C’era scritto nel mio cuore.'],
-    [1, '*sbuffa* Non è solo per il cornetto, vero?'],
+    [1, '*sbuffa* Non è solo per il biscotto, vero?'],
     [0, 'No. È che ultimamente mi sembri lontan{o}.']
   ]
 ];
@@ -741,35 +741,35 @@ const CHIARO = [
 const PENSA = {
   attesa: {
     caldo: ['C’è tanta gente stasera. Aspetto, non c’è fretta.', 'Poverini, al bancone corrono tutti.'],
-    ironico: ['Sto invecchiando in questa fila. Con eleganza.', 'Quando arriva il mio {item} avrò la barba bianca.'],
+    ironico: ['Sto invecchiando in questa fila. Con eleganza.', 'Quando arriva il mio {item} avrò la barba bianca.', 'Mi è passata la botta solo ad aspettare.'],
     timido: ['*guarda il bancone, poi guarda le mani*', 'Forse si sono dimenticati di me...'],
-    brontolone: ['Ai miei tempi il caffè arrivava prima di sedersi.', 'Ancora niente. Bah.'],
+    brontolone: ['Ai miei tempi la canna arrivava prima di sedersi.', 'Ancora niente. Bah.', 'Faccio prima a girarmela da solo.'],
     entusiasta: ['Va bene! Aspettare fa parte del divertimento!', 'Il mio {item} arriverà e sarà bellissimo!']
   },
   sporco: {
-    caldo: ['Qualcuno ha lasciato le tazze. Le metto in fila, almeno.'],
-    ironico: ['Il tavolo accanto ha una collezione di tazze sporche. Arte moderna.'],
-    timido: ['*sposta piano una tazza sporca più in là*'],
+    caldo: ['Qualcuno ha lasciato il posacenere pieno. Lo sposto, almeno.'],
+    ironico: ['Il tavolo accanto ha una collezione di mozziconi. Arte moderna.'],
+    timido: ['*sposta piano un posacenere pieno più in là*'],
     brontolone: ['Ma questo tavolo lo pulisce qualcuno?', 'Briciole ovunque. Bah.'],
     entusiasta: ['Ehi, qui c’è un piccolo disordine! Niente di grave!']
   },
   perfetto: {
-    caldo: ['Questo {item} è fatto con amore. Si sente.', 'Grazie. Davvero, è perfetto.'],
+    caldo: ['Questo {item} è fatto con amore. Si sente.', 'Grazie. Davvero, è perfetto.', 'Girata da dio. Tira che è una meraviglia.'],
     ironico: ['Ok. Questo {item} mi ha cambiato la vita. Nessuno lo dica in giro.', 'Lo voglio sposare, questo {item}.'],
-    timido: ['*guarda il disegno nella schiuma e non ha il coraggio di berlo*', 'È... bellissimo.'],
-    brontolone: ['Hmpf. Fatto bene. Non lo dirò ad alta voce. Ops.', 'Finalmente un {item} come si deve.'],
-    entusiasta: ['Ma hai visto che meraviglia?! Faccio una foto!', 'Il {item} più bello della mia vita!']
+    timido: ['*guarda la canna rollata perfetta e non ha il coraggio di accenderla*', 'È... bellissimo.'],
+    brontolone: ['Hmpf. Fatto bene. Non lo dirò ad alta voce. Ops.', 'Finalmente un {item} come si deve.', 'Chiusa bene, senza un grumo. Mh. Approvo.'],
+    entusiasta: ['Ma hai visto che meraviglia?! Faccio una foto!', 'Il {item} più bello della mia vita!', 'Raga, questa è una bomba!']
   },
   ritorno: [
     'Quanto mi era mancato questo posto. {giorni} giorni sono tanti.',
-    'Ci voleva. Mi sei mancato, caffè.',
+    'Ci voleva. Mi era mancato il primo tiro qui dentro.',
     'Sono stat{o} via un po’. Tutto uguale qui. Per fortuna.',
     '*si guarda intorno contento, come chi torna a casa*'
   ],
   traguardo: [
     'È la mia {v}ª volta qui. Le ho contate, sì.',
     '{v} volte in questo locale. Dovrebbero darmi una tessera.',
-    '{v} caffè qui. E nessuno uguale all’altro.'
+    '{v} canne qui. E nessuno uguale all’altro.'
   ],
   felice: [
     'Oggi sto bene. Bene davvero.',
@@ -778,7 +778,7 @@ const PENSA = {
     'Mi sento legger{o}. Sarà la pioggia.'
   ],
   giu: [
-    '*fissa la tazza senza bere*',
+    '*fissa la canna spenta tra le dita*',
     'È un periodo così. Passerà.',
     'Mi fa bene stare qui, anche senza parlare.',
     '*appoggia la testa alla mano e guarda fuori*'
@@ -837,8 +837,8 @@ const PENSA_TR = {
     'La musica è troppo alta. No, troppo bassa.',
     'Bah. Però si sta bene.'
   ],
-  artista: ['Il vapore della tazza fa delle forme bellissime.', '*guarda le luci come se volesse ricordarsele per sempre*'],
-  sportivo: ['Dopo il caffè faccio il giro dell’isolato. Di corsa. Forse.', '*fa ruotare le spalle, una alla volta*'],
+  artista: ['Il fumo fa delle forme bellissime.', '*guarda le luci come se volesse ricordarsele per sempre*'],
+  sportivo: ['Dopo la canna faccio il giro dell’isolato. Di corsa. Forse.', '*fa ruotare le spalle, una alla volta*'],
   sognatore: [
     'E se dietro quella porta ci fosse un altro mondo?',
     '*guarda la pioggia come se ci leggesse dentro qualcosa*',
@@ -847,7 +847,7 @@ const PENSA_TR = {
   nerd: [
     'Statisticamente, questa è la dodicesima goccia che scende sul vetro di sinistra.',
     '*risolve un rompicapo sul telefono, soddisfatt{o}*',
-    'Se il caffè fosse un livello, questo sarebbe il boss finale.'
+    'Se questo locale fosse un livello, questo sarebbe il boss finale.'
   ]
 };
 
@@ -855,7 +855,7 @@ const PENSA_TR = {
 const SALUTA = {
   amici: ['Ehi, {X}! Ciao!', '*saluta {X} con la mano, da lontano*', '{X}! Dopo vengo da te!'],
   amore: ['*manda un bacio a {X}, da lontano*', 'Ciao, {X}... *sorriso enorme*'],
-  cotta: ['*vede {X}, saluta, poi si nasconde dietro la tazza*', 'Ciao {X}! Cioè... ciao.'],
+  cotta: ['*vede {X}, saluta, poi si nasconde dietro una nuvola di fumo*', 'Ciao {X}! Cioè... ciao.'],
   cono: ['Ciao {X}!', '*fa un cenno con la testa a {X}*'],
   rivali: ['*fa un cenno freddo a {X}*', 'Oh. {X}. Ciao.'],
   famiglia: ['{X}! Hai preso la sciarpa? Fa freddo!', '*fa ciao a {X} come si fa ai bambini*'],
@@ -863,7 +863,7 @@ const SALUTA = {
 };
 const SALUTA_R = {
   caldo: ['Ciao, {X}!', '*ricambia il saluto con un sorriso*'],
-  ironico: ['*alza la tazza come per un brindisi*', 'Ciao {X}, non far casino!'],
+  ironico: ['*alza la canna come per un brindisi*', 'Ciao {X}, non far casino!'],
   timido: ['*fa ciao con due dita*', '*arrossisce e ricambia*'],
   brontolone: ['*alza appena la mano*', 'Sì, sì. Ciao.'],
   entusiasta: ['{X}!!! Ciaooo!', '*saluta con tutte e due le braccia*']
@@ -874,7 +874,7 @@ const SALUTA_R = {
 const REAZ = {
   fidanzati: {
     caldo: ['Che bello... mi sono commoss{o}.', 'Auguri, ragazzi!'],
-    ironico: ['Bene, adesso tutti si aspettano che faccia una proposta anch’io.', 'E io che volevo solo un caffè tranquillo. Auguri!'],
+    ironico: ['Bene, adesso tutti si aspettano che faccia una proposta anch’io.', 'E io che volevo solo fumare tranquillo. Auguri!'],
     timido: ['*applaude piano, con gli occhi lucidi*', '*si asciuga una lacrima di nascosto*'],
     brontolone: ['Bah. Auguri. *si soffia il naso*', 'Mh. Mi è entrato qualcosa nell’occhio.'],
     entusiasta: ['EVVIVA! Viva gli sposi!', '*si alza e applaude fortissimo*']
@@ -902,9 +902,9 @@ const REAZ = {
   },
   cocci: {
     caldo: ['Tutto bene? Ti sei fatto male?', 'Capita a tutti!'],
-    ironico: ['Applausi per il barista!', 'Tre punti per lo stile.'],
+    ironico: ['Applausi per il budtender!', 'Tre punti per lo stile.'],
     timido: ['*sobbalza sulla sedia*'],
-    brontolone: ['Ecco. La mia tazzina preferita, scommetto.', 'Che fracasso.'],
+    brontolone: ['Ecco. Il mio posacenere preferito, scommetto.', 'Che fracasso.'],
     entusiasta: ['Porta fortuna! Si dice così, no?']
   }
 };
@@ -920,11 +920,11 @@ const TOCCO = {
     entusiasta: ['Ciao! Che bel posto!', 'Tornerò, sicuro!']
   },
   medio: {
-    caldo: ['Sempre gentile, tu. Grazie.', 'Mi sento a casa, qui.'],
-    ironico: ['Ormai sai il mio ordine meglio di me.', 'Se smetti di farmi il {item} io smetto di vivere.'],
+    caldo: ['Sempre gentile, tu. Grazie.', 'Mi sento a casa, qui.', 'Qui si sta sciolti. Grazie.'],
+    ironico: ['Ormai sai il mio ordine meglio di me.', 'Se smetti di farmi il {item} io smetto di vivere.', 'Tu le giri meglio di mio cugino. E mio cugino è un artista.'],
     timido: ['Ciao... grazie di chiedere.', '*fa un piccolo cenno felice*'],
     brontolone: ['Il tuo {item} è l’unica cosa che funziona in questa città.', 'Mh. Sei bravo. Non dirlo in giro che te l’ho detto.'],
-    entusiasta: ['Il mio barista preferito!', 'Ogni volta è più buono, come fai?']
+    entusiasta: ['Il mio budtender preferito!', 'Ogni volta è più buona, come fai?']
   },
   tanto: {
     caldo: [
@@ -933,15 +933,15 @@ const TOCCO = {
     ],
     ironico: [
       'Ti voglio bene. Ecco, l’ho detto. Ora fammi un altro {item}.',
-      'Sei il motivo per cui non ho ancora comprato una macchinetta.'
+      'Sei il motivo per cui non ho ancora comprato un vaporizzatore.'
     ],
     timido: ['Grazie... per tutto. Davvero.', '*ti stringe la mano per un secondo*'],
     brontolone: ['Sei una brava persona. Ecco. Basta smancerie.', 'Qui è l’unico posto dove non mi lamento. Quasi mai.'],
     entusiasta: ['Sei la persona più bella del quartiere!', 'Ti porto i biscotti di mia zia, domani! Giuro!']
   },
   attesa: ['Finalmente! Pensavo di essere invisibile.', 'Ah, eccoti. C’è tanto da fare stasera, eh?'],
-  perfetto: ['Hai visto il disegno? Non ho il coraggio di berlo.', 'È il {item} più buono che abbia mai bevuto. Te lo giuro.'],
-  giu: ['Grazie di chiedere. Oggi non è una gran giornata.', '*fa un sorriso stanco* Sto qui un po’, se posso.']
+  perfetto: ['Hai visto com’è fatto? Non ho il coraggio di toccarlo.', 'È il {item} più buono che abbia mai provato. Te lo giuro.'],
+  giu: ['Grazie di chiedere. Oggi non è una gran giornata.', '*fa un sorriso stanco* Sto qui un po’, se posso.', 'Stasera sono un po’ in para. Mi siedo e respiro.']
 };
 
 /* ---------------- Nel Diario ---------------- */
@@ -960,7 +960,7 @@ const RIC_N = {
   visto: 'il fidanzamento di {X} e {Y}',
   saputo: 'la notizia su {X} e {Y}',
   consolato: 'quando {X} l’ha consolat{o}',
-  perfetto: 'un caffè perfetto, fatto da te',
+  perfetto: 'una canna perfetta, rollata da te',
   attesa: 'una lunga attesa al bancone'
 };
 // come stanno due persone, nella pagina dei Legami
@@ -973,7 +973,7 @@ const REL_N = [
 
 /* ---------------- Più pensieri per l'ora e il tempo ---------------- */
 SOLOH.m.push(
-  'Il caffè del mattino è una promessa.',
+  'La prima tisana del mattino è una promessa.',
   '*si stropiccia gli occhi*',
   'Ancora mezz’ora e poi affronto il mondo.',
   'La città si sveglia piano, come me.'
@@ -992,7 +992,7 @@ SOLOH.r.push(
 );
 SOLOH.s.push(
   'Oggi il sole entra fino al bancone.',
-  'Con questo sole verrebbe voglia di fare tutto. Dopo il caffè.',
+  'Con questo sole verrebbe voglia di fare tutto. Dopo una canna.',
   '*chiude gli occhi al sole come un gatto*'
 );
 SOLOH.w.push(

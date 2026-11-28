@@ -1,7 +1,10 @@
-# Caffè sotto la pioggia
+# Fumo sotto la pioggia
 
-Un cozy game incrementale in pixel art: un piccolo caffè in una città dove piove sempre,
+Un cozy game incrementale in pixel art: un piccolo weed shop in una città dove piove sempre:
+entrano, girano una canna, fumano tranquilli e vanno. Intanto
 clienti che tornano, si conoscono, si innamorano e vivono le loro storie.
+
+Gioco di fantasia per adulti (18+).
 
 **Si gioca aprendo `index.html` nel browser** (in orizzontale sul telefono). Non serve compilare niente:
 è un sito statico che funziona anche su GitHub Pages. Da GitHub Pages si può **installare sul telefono**

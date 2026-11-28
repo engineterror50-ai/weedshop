@@ -25,7 +25,7 @@ function rushTick(dt) {
 function startRush() {
   rush = { t: RUSH_LEN, combo: 0, best: 0, served: 0, extra: 0 };
   spawnT = 0.3;
-  toast('Ora di punta! Entra una folla: la macchina non regge, servi tu!');
+  toast('Ora di punta! Entra una folla: il vaporizzatore non regge, servi tu!');
   sfx('bells');
   doorOpen = 1;
   rushUI();
@@ -99,8 +99,8 @@ function rushUI() {
 const NEEDS = {
   zucchero: {
     ok: c => ['m', 'b'].includes(c.order && c.order.s),
-    ask: ['Scusi, avrebbe dello zucchero?', 'Mi manca lo zucchero...'],
-    ty: ['Perfetto, grazie!', 'Ora sì che è buono.']
+    ask: ['Scusi, avrebbe delle cartine?', 'Mi mancano le cartine...'],
+    ty: ['Perfetto, grazie!', 'Ora sì che si rolla.']
   },
   coperta: {
     ok: c => rainy() || curWx() === 'neve' || nightF() > 0.6,
@@ -222,7 +222,7 @@ function incidentTick(dt) {
               c,
               pick(
                 I.k === 'cocci'
-                  ? ['Ahi! Cocci per terra!', 'Attenzione, vetri!', 'Qualcuno ha rotto una tazza...']
+                  ? ['Ahi! Cocci per terra!', 'Attenzione, vetri!', 'Qualcuno ha rotto un posacenere...']
                   : ['Whoa! Si scivola!', 'Quasi cado...', 'Che pozzanghera!']
               ),
               2
@@ -242,7 +242,7 @@ function incidentTick(dt) {
     machTilt = 5; // servono cinque colpetti
     st.ds.tilt = 1;
     sfx('hiss');
-    toast('La macchina fa i capricci! I baristi sono fermi: dalle qualche colpetto');
+    toast('Il vaporizzatore fa i capricci! I budtender sono fermi: dagli qualche colpetto');
   }
 }
 function newIncident(k, x, y, o) {
@@ -307,7 +307,7 @@ function tapIncident(x, y) {
     for (let i = 0; i < 3; i++)
       parts.push({ x: W - 20 + rnd(-4, 4), y: 88, vx: rnd(-6, 6), vy: rnd(-10, -4), t: 0.6, max: 0.6, k: 'spark' });
     if (!machTilt)
-      incidentDone(W - 20, 84, pick(['Riparata! Si riparte.', 'Un colpetto al punto giusto. Come faceva il vecchio barista.']));
+      incidentDone(W - 20, 84, pick(['Riparata! Si riparte.', 'Un colpetto al punto giusto. Come faceva il vecchio budtender.']));
     return true;
   }
   const I = incid.find(I => Math.abs(x - I.x) < 9 && y > I.y - 18 && y < I.y + 5);

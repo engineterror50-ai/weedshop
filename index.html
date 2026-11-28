@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0716">
-<title>Caffè sotto la pioggia</title>
+<title>Fumo sotto la pioggia</title>
 <script>window.__t0 = performance.now();</script>
 <style>
 /* schermata di caricamento: qui dentro la pagina, così compare subito, prima di tutto il resto */
@@ -35,19 +35,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Caffè">
+<meta name="apple-mobile-web-app-title" content="Fumo">
 </head>
 <body>
 <div id="splash" aria-label="Caricamento">
   <div class="sp-box">
-    <div class="sp-neon">Caffè sotto la pioggia</div>
+    <div class="sp-neon">Fumo sotto la pioggia</div>
     <div class="sp-cup">
       <svg viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true">
-        <rect x="1" y="10" width="14" height="1" fill="#e8dcf0"/><rect x="2" y="11" width="12" height="1" fill="#b8a8c8"/>
-        <rect x="3" y="3" width="9" height="7" fill="#fffaf2"/><rect x="3" y="3" width="9" height="1" fill="#7a4a2a"/>
-        <rect x="4" y="3" width="7" height="1" fill="#c98a4a"/><rect x="3" y="6" width="9" height="1" fill="#ff4fa3"/>
-        <rect x="12" y="4" width="2" height="1" fill="#fffaf2"/><rect x="13" y="4" width="1" height="4" fill="#fffaf2"/><rect x="12" y="7" width="2" height="1" fill="#fffaf2"/>
-        <rect x="4" y="9" width="7" height="1" fill="#e8dcf0"/>
+        <rect x="1" y="10" width="14" height="1" fill="#5a5a6a"/><rect x="2" y="11" width="12" height="1" fill="#3a3a4a"/>
+        <rect x="2" y="8" width="11" height="2" fill="#f4f1de"/><rect x="2" y="8" width="2" height="2" fill="#e0b070"/>
+        <rect x="9" y="8" width="1" height="2" fill="#e8e2cc"/><rect x="13" y="8" width="1" height="2" fill="#ff7a30"/>
+        <rect x="14" y="8" width="1" height="1" fill="#ffd166"/><rect x="6" y="7" width="1" height="1" fill="#7bd389"/>
       </svg>
       <i></i><i></i><i></i>
     </div>
@@ -71,7 +70,7 @@
   <button data-p="set" aria-label="Impostazioni" id="bSet"></button>
 </div>
 
-<button id="serve" hidden aria-label="Servi al bancone"><i class="ring"></i><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="2" fill="#ff4fa3"/><rect x="6" y="1" width="1" height="2" fill="#ff4fa3"/><rect x="1" y="4" width="8" height="5" fill="#f4f1de"/><rect x="2" y="4" width="6" height="1" fill="#5a3020"/><rect x="9" y="5" width="2" height="1" fill="#f4f1de"/><rect x="10" y="5" width="1" height="3" fill="#f4f1de"/><rect x="9" y="7" width="1" height="1" fill="#f4f1de"/><rect x="2" y="9" width="6" height="1" fill="#f4f1de"/><rect x="0" y="10" width="10" height="1" fill="#b9a3cf"/></svg><span>Servi</span></button>
+<button id="serve" hidden aria-label="Servi al bancone"><i class="ring"></i><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="9" y="1" width="1" height="2" fill="#d6ded6"/><rect x="10" y="3" width="1" height="1" fill="#d6ded6"/><rect x="0" y="6" width="10" height="2" fill="#f4f1de"/><rect x="0" y="6" width="2" height="2" fill="#e0b070"/><rect x="10" y="6" width="1" height="2" fill="#ff7a30"/><rect x="11" y="6" width="1" height="1" fill="#ffd166"/><rect x="0" y="10" width="11" height="1" fill="#b9a3cf"/></svg><span>Servi</span></button>
 
 <aside id="panel">
   <header><h2 id="ptitle">Migliora</h2><button id="pclose" aria-label="Chiudi"></button></header>
@@ -97,27 +96,28 @@
 
 <div id="mini" class="ov" hidden><div class="box">
   <h2 id="mtitle">Latte art</h2>
-  <p id="mtxt">Tocca quando la lancetta è nel verde. Tre versate.</p>
+  <p id="mtxt">Tocca quando la lancetta è nel verde. Dosa, gira e chiudi.</p>
   <div class="meter" id="mmeter"><i id="mfill"></i><div id="mzone"></div><div id="mneedle"></div></div>
   <div id="mdots"><i></i><i></i><i></i></div>
   <div id="mopts" class="mopts" hidden></div>
   <canvas id="mcan" width="32" height="32" hidden></canvas>
   <canvas id="mdraw" width="96" height="96" hidden></canvas>
-  <div class="btns"><button id="mbtn" class="big">Versa!</button></div>
+  <div class="btns"><button id="mbtn" class="big">Gira!</button></div>
 </div></div>
 
 <div id="start" class="ov"><div class="box">
   <div id="intro">
-    <h1>Caffè sotto la pioggia</h1>
-    <p>Un piccolo locale, una città viva, clienti con le loro storie.</p>
+    <h1>Fumo sotto la pioggia</h1>
+    <p>Un piccolo weed shop, una città viva, clienti con le loro storie.</p>
     <button id="go" class="big">Tocca per entrare</button>
     <small>Si gioca in orizzontale · schermo intero al primo tocco · Creato da GlitchCraft</small>
+    <small class="adulti">Gioco di fantasia per adulti (18+). Nella vita vera informati sulle leggi del tuo paese.</small>
   </div>
   <div id="naming" hidden>
-    <h2>Come si chiama la tua caffetteria?</h2>
+    <h2>Come si chiama il tuo weed shop?</h2>
     <div class="nm"><input id="nameIn" maxlength="22" autocomplete="off" placeholder="Il nome sull'insegna"><button id="dice" aria-label="Nome a caso"></button></div>
     <div id="chips"></div>
-    <button id="openBtn" class="big">Apri la caffetteria</button>
+    <button id="openBtn" class="big">Apri il weed shop</button>
   </div>
 </div></div>
 

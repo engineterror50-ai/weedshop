@@ -38,7 +38,7 @@ const ARCS = [
                   t: '«Chiedile di uscire. Adesso.»',
                   f: 'pioggia=adesso',
                   r: [
-                    [1, 'Mia! Aspetta. Sabato... ti va un caffè? Non qui. Cioè, anche qui.'],
+                    [1, 'Mia! Aspetta. Sabato... ti va di uscire? Non qui. Cioè, anche qui.'],
                     [0, '*ride* Sabato. Qui. Alle cinque.']
                   ]
                 },
@@ -76,7 +76,7 @@ const ARCS = [
         r: 46,
         l: [
           [0, 'Un anno fa ti ho detto «attento al quaderno».'],
-          [1, 'E io ci ho rovesciato sopra il caffè.'],
+          [1, 'E io ci ho rovesciato sopra la tisana.'],
           [0, 'Il disastro più bello della mia vita.'],
           [1, "Stesso tavolo l'anno prossimo?"],
           [0, 'Stesso tavolo per sempre.']
@@ -115,7 +115,7 @@ const ARCS = [
         r: 5,
         l: [
           [0, 'Mi hanno offerto il lavoro. A Tokyo.'],
-          [1, "E me lo dici così? Tra un cappuccino e l'altro?"],
+          [1, "E me lo dici così? Tra una tisana e l'altra?"],
           [0, 'Te lo sto dicendo adesso!'],
           [1, 'Io qui ho tutto, Marta.'],
           [0, "Anch'io. Per questo è difficile."],
@@ -153,7 +153,7 @@ const ARCS = [
               ]
             }
           },
-          [1, "Stanotte ho cercato «caffè a Tokyo». Ce n'è uno con un gatto."],
+          [1, "Stanotte ho cercato «weed shop a Tokyo». Ce n'è uno con un gatto."],
           [0, '*sorride per la prima volta*']
         ]
       },
@@ -168,21 +168,21 @@ const ARCS = [
           [1, 'Un biglietto. E un calendario.', 'valigie=resta'],
           [1, 'Ci ho segnato tutti i giorni fino al tuo ritorno.', 'valigie=resta'],
           [0, 'Sono tantissimi.', 'valigie=resta'],
-          [1, 'Ognuno con un caffè qui. Te li conto io.', 'valigie=resta'],
+          [1, 'Ognuno con un tiro qui. Te li conto io.', 'valigie=resta'],
           [0, 'Promettimi che torniamo qui ogni Natale.', 'valigie=vai'],
           [1, 'Promesso. Magari ci fanno lo sconto.', 'valigie=vai'],
           [0, 'Promettimi che non smetti di venire qui.', 'valigie=resta'],
-          [1, 'Ogni mattina. Così quando torni il barista sa già tutto.', 'valigie=resta']
+          [1, 'Ogni mattina. Così quando torni il budtender sa già tutto.', 'valigie=resta']
         ]
       }
     ],
     rt: [
       [
-        [0, 'Ultimo caffè prima del volo.'],
+        [0, 'Ultima canna prima del volo.'],
         [1, 'Ultimo per ora.']
       ],
       [
-        [1, 'Lì il cappuccino costa il triplo.'],
+        [1, 'Lì l’erba costa il triplo.'],
         [0, 'Allora ne prendiamo due qui.']
       ]
     ]
@@ -219,7 +219,7 @@ const ARCS = [
                 {
                   t: '«Solo se mi fa simpatico.»',
                   f: 'romanzo=eroe',
-                  r: [[0, 'Simpatico, insonne e con un ottimo espresso. Affare fatto.']]
+                  r: [[0, 'Simpatico, insonne e con un’ottima erba. Affare fatto.']]
                 },
                 {
                   t: '«Preferisco restare dietro al bancone.»',
@@ -249,11 +249,11 @@ const ARCS = [
         r: 52,
         who: ['bruni', 'sara'],
         l: [
-          [0, 'È uscito. «Il caffè sotto la pioggia».'],
+          [0, 'È uscito. «Il fumo sotto la pioggia».'],
           [1, "C'è il mio lieto fine?"],
           [0, 'Legga la dedica.'],
-          [1, '«A chi resta sveglio, e a chi gli fa il caffè.»'],
-          [0, "Il barista del romanzo, tra l'altro, è il personaggio preferito dei lettori.", 'romanzo=eroe'],
+          [1, '«A chi resta sveglio, e a chi gli rolla la canna.»'],
+          [0, "Il budtender del romanzo, tra l'altro, è il personaggio preferito dei lettori.", 'romanzo=eroe'],
           [1, 'Lo sapevo. Ha le battute migliori.', 'romanzo=eroe'],
           [0, "Nel libro c'è qualcuno che non compare mai. Ma senza di lui non succederebbe niente.", 'romanzo=quinte'],
           [1, '*guarda verso il bancone e sorride*', 'romanzo=quinte'],
@@ -289,7 +289,7 @@ const ARCS = [
         r: 7,
         l: [
           [0, 'Ultima consegna... e sono zuppo.'],
-          [0, 'Due minuti di caffè caldo. Me li merito.'],
+          [0, 'Due minuti di pausa e una canna. Me li merito.'],
           [0, 'Questo posto profuma di casa.']
         ]
       },
@@ -336,7 +336,7 @@ const ARCS = [
                   r: [
                     [0, 'Il mio locale... Ho paura. Ma lo sogno da quando sono bambino.'],
                     [1, 'La paura si cura col brodo. Vengo ad aiutarti il primo giorno.'],
-                    [0, "E ai miei clienti dirò: per il caffè, in città c'è un posto solo."]
+                    [0, "E ai miei clienti dirò: per una canna, in città c'è un posto solo."]
                   ]
                 }
               ]
@@ -430,7 +430,7 @@ const ARCS = [
         r: 76,
         l: [
           [0, 'Primo torneo del bar. Diciotto iscritti!', 'scacchi=torneo'],
-          [1, 'E una bambina di nove anni che mi ha già battuto.', 'scacchi=torneo'],
+          [1, 'E una signora di novant’anni che mi ha già battuto.', 'scacchi=torneo'],
           [0, "L'ho vista. Quando vince fa la tua stessa faccia: nessuna.", 'scacchi=torneo'],
           [1, 'Hai visto? Hanno messo una targhetta sul tavolo.', 'scacchi=tavolo'],
           [0, '«Riservato a Dario ed Elio. Il martedì, e quando vogliono.»', 'scacchi=tavolo'],
@@ -463,14 +463,14 @@ const ARCS = [
     d: 'Una notte di pioggia entra una ragazza in abito da sposa.',
     who: ['bianca'],
     perk: 'bianca',
-    pt: 'Bianca lavora al bancone (+1 livello barista)',
+    pt: 'Bianca lavora al bancone (+1 livello budtender)',
     ch: [
       {
         t: 'Abito bagnato',
         r: 6,
         l: [
           [0, '*entra fradicia, in abito da sposa*'],
-          [0, 'Un caffè. Doppio. Non fate domande.'],
+          [0, 'Una canna. Carica. Non fate domande.'],
           [0, '...'],
           {
             c: {
@@ -491,7 +491,7 @@ const ARCS = [
           [0, '*il telefono vibra: 47 chiamate perse*'],
           [0, 'Non lo amavo. Lo sapevo da mesi.'],
           [0, 'Sono scappata prima del «sì».'],
-          [0, 'Grazie per il caffè offerto, quella sera.', 'sposa=gentile'],
+          [0, 'Grazie per la tisana offerta, quella sera.', 'sposa=gentile'],
           [0, 'Grazie per avermi fatta ridere, quella sera.', 'sposa=ironia'],
           [0, 'Ora mi serve un lavoro. E una casa. E un senso.']
         ]
@@ -501,7 +501,7 @@ const ARCS = [
         r: 40,
         l: [
           [0, 'Ehi... cercate per caso qualcuno?'],
-          [0, 'So fare il caffè. Più o meno.'],
+          [0, 'So rollare. Più o meno.'],
           [0, 'E so scappare molto velocemente, se serve.'],
           [0, '*indossa il grembiule*'],
           [0, 'Mi sta meglio del vestito, eh?']
@@ -513,16 +513,16 @@ const ARCS = [
   {
     id: 'tazze',
     t: 'Due tazze',
-    d: 'Un signore anziano ordina sempre due caffè. Uno resta lì, intatto.',
+    d: 'Un signore anziano ordina sempre due canne. Uno resta lì, intatto.',
     who: ['aldo'],
     perk: 'giovedi',
     pt: 'Il giovedì dei nonni (+4 Atmosfera, recensioni migliori)',
     ch: [
       {
-        t: 'Due caffè',
+        t: 'Due canne',
         r: 3,
         l: [
-          [0, 'Due caffè, per favore. Uno lo lasci lì, di fronte a me.'],
+          [0, 'Due canne, per favore. Uno lo lasci lì, di fronte a me.'],
           [0, '*mescola lo zucchero nella tazza vuota di fronte*'],
           [0, 'Lei lo prendeva sempre con due cucchiaini.']
         ]
@@ -531,8 +531,8 @@ const ARCS = [
         t: 'Nel 1974',
         r: 16,
         l: [
-          [0, 'Ci siamo conosciuti in un caffè come questo. Nel 1974.'],
-          [0, 'Lei rovesciò il latte sui miei pantaloni nuovi.'],
+          [0, 'Ci siamo conosciuti in un locale come questo. Nel 1974.'],
+          [0, 'Lei rovesciò la tisana sui miei pantaloni nuovi.'],
           {
             c: {
               q: 'Aldo resta in silenzio, guardando la tazza di fronte.',
@@ -565,7 +565,7 @@ const ARCS = [
         r: 54,
         who: ['aldo', 'giada'],
         l: [
-          [0, 'Un caffè solo, oggi.'],
+          [0, 'Una tisana sola, oggi.'],
           [1, 'Solo uno, nonno?'],
           [0, 'Lidia mi ha detto di smettere di aspettarla. In sogno.'],
           [0, 'E di venire qui con te, il giovedì.'],
@@ -578,7 +578,7 @@ const ARCS = [
     rt: [
       [
         [1, "Allora, nonno, com'era il 1974?"],
-        [0, 'Pieno di latte rovesciato.']
+        [0, 'Pieno di tisana rovesciata.']
       ],
       [
         [0, 'Due cucchiaini, come lei.'],
@@ -600,9 +600,9 @@ const ARCS = [
         l: [
           [0, 'Scusa, posso provare una battuta su di te?'],
           [1, 'No.'],
-          [0, 'Perché il caffè è andato dalla polizia?'],
+          [0, 'Perché la canna è andata dalla polizia?'],
           [1, '...'],
-          [0, 'Perché era stato... macinato.'],
+          [0, 'Perché era stata... tritata.'],
           [1, '*beve in silenzio*']
         ]
       },
@@ -612,9 +612,9 @@ const ARCS = [
         l: [
           [0, 'Ok, nuova battuta.'],
           [1, 'Ti prego, no.'],
-          [0, 'Cosa dice un chicco di caffè innamorato?'],
+          [0, 'Cosa dice una cartina innamorata?'],
           [1, '...Cosa?'],
-          [0, '«Sei la mia tazza preferita.»'],
+          [0, '«Senza di te non mi rollo.»'],
           [1, '*sbuffa una risata*'],
           [0, 'HA RISO! HA RISO!'],
           [1, 'Era un colpo di tosse.']
@@ -663,7 +663,7 @@ const ARCS = [
           [1, '*silenzio in sala*', 'comico=irene'],
           [1, 'Sì. Ma se fai una battuta sul menù, me ne vado.', 'comico=irene'],
           [0, 'Ragazzi, HA DETTO SÌ!', 'comico=irene'],
-          [0, '...e alle tre di notte il barista mi guarda e dice: «Il caffè è finito.» In un BAR!', 'comico=bar'],
+          [0, '...e alle tre di notte il budtender mi guarda e dice: «L’erba è finita.» In un WEED SHOP!', 'comico=bar'],
           [1, '*ride. Forte, davanti a tutti*', 'comico=bar'],
           [0, 'Irene... hai riso. In pubblico.', 'comico=bar'],
           [1, 'È stata la pioggia. Mi ha fatto il solletico.', 'comico=bar'],
@@ -716,7 +716,7 @@ const ARCS = [
             c: {
               q: 'Kenji e Nora si girano verso il bancone. «Scegli tu.»',
               o: [
-                { t: '«Espresso.»', f: 'randagio=espresso', r: [[0, 'Piccolo e nervoso. Perfetto.']] },
+                { t: '«Haze.»', f: 'randagio=haze', r: [[0, 'Piccolo e nervoso. Perfetto.']] },
                 { t: '«Pioggia.»', f: 'randagio=pioggia', r: [[1, "L'hai trovato sotto la pioggia. Ha senso."]] }
               ]
             }
@@ -731,7 +731,7 @@ const ARCS = [
         r: 60,
         who: ['kenji', 'nora'],
         l: [
-          [1, 'Espresso è cresciuto un sacco.', 'randagio=espresso'],
+          [1, 'Haze è cresciuto un sacco.', 'randagio=haze'],
           [1, 'Pioggia è cresciuto un sacco.', 'randagio=pioggia'],
           [0, 'Dorme sulle mie ricette. Le rovina tutte.'],
           [1, 'Allora cucina per me, così non servono ricette.'],
@@ -802,7 +802,7 @@ const ARCS = [
               ]
             }
           },
-          [1, 'Mia ha già disegnato il logo. È una tazza con gli occhiali da sole.']
+          [1, 'Mia ha già disegnato il logo. È una foglia con gli occhiali da sole.']
         ]
       },
       {
@@ -868,7 +868,7 @@ const ARCS = [
           [0, 'Come...?'],
           [1, "L'ha consegnata a mano. È qui fuori, sotto la pioggia."],
           [0, '*corre fuori senza giacca*'],
-          [1, '*rivolto al bancone* Due cappuccini caldi. Tra poco saranno in tre.']
+          [1, '*rivolto al bancone* Due tisane caldi. Tra poco saranno in tre.']
         ]
       }
     ],
@@ -878,7 +878,7 @@ const ARCS = [
         [0, 'Non servono più. È tornata!']
       ],
       [
-        [0, 'Un caffè anche per te, Ugo.'],
+        [0, 'Una canna anche per te, Ugo.'],
         [1, 'Lo accetto. Ho camminato tanto.']
       ]
     ]
@@ -899,16 +899,16 @@ const ARCS = [
           [0, 'Posta per il bancone! Una cartolina dal Giappone.'],
           [0, '«Qui piove sempre, come da voi. Ci sentiamo a casa.»'],
           [0, '«Gio ha già sbagliato treno tre volte. Marta.»'],
-          [0, '*ride* La appendo qui, vicino alla macchina del caffè?']
+          [0, '*ride* La appendo qui, vicino alla vaporizzatore?']
         ]
       },
       {
-        t: 'Il caffè col gatto',
+        t: 'Il locale col gatto',
         r: 42,
         l: [
           [0, "Un'altra! Questa l'ha scritta Gio."],
-          [0, '«Abbiamo trovato il caffè col gatto. Il gatto mi odia.»'],
-          [0, '«Marta dice che il vostro cappuccino è più buono. Io dico che è uguale. Mento: è più buono.»'],
+          [0, '«Abbiamo trovato il locale col gatto. Il gatto mi odia.»'],
+          [0, '«Marta dice che la vostra tisana è più buona. Io dico che è uguale. Mento: è più buona.»'],
           [0, "Trent'anni che consegno posta. Le cartoline felici si riconoscono dal peso."]
         ]
       },
@@ -921,7 +921,7 @@ const ARCS = [
           [1, 'Ugo ci ha detto che hai appeso tutte le cartoline.'],
           [0, 'Sono ancora lì. Anche quella del gatto che ti odia.'],
           [1, 'Mi odia ancora. Ci sono tornato tutte le settimane.'],
-          [0, 'Due cappuccini. Come la prima volta, ma senza litigare.'],
+          [0, 'Due tisane. Come la prima volta, ma senza litigare.'],
           [1, '...Quasi senza litigare.']
         ]
       }
@@ -929,7 +929,7 @@ const ARCS = [
     rt: [
       [
         [0, 'Siamo tornati per le feste.'],
-        [1, 'E per il cappuccino. Soprattutto.']
+        [1, 'E per la tisana. Soprattutto.']
       ],
       [
         [1, 'Il gatto di Tokyo ti saluta.'],
@@ -939,7 +939,7 @@ const ARCS = [
   },
   {
     id: 'rivale',
-    t: 'Il caffè di fronte',
+    t: 'Il locale di fronte',
     d: "Vittoria ha aperto un locale elegante dall'altra parte della strada. Viene a spiare.",
     who: ['vittoria'],
     perk: 'alleanza',
@@ -950,7 +950,7 @@ const ARCS = [
         r: 16,
         l: [
           [0, '*occhiali da sole, anche se piove*'],
-          [0, 'Un espresso. E il nome del vostro fornitore.'],
+          [0, 'Una canna. E il nome del vostro coltivatore.'],
           [0, '...Non si dice? Peccato.'],
           [0, '*scrive qualcosa su un taccuino*']
         ]
@@ -959,13 +959,13 @@ const ARCS = [
         t: 'Confessione',
         r: 38,
         l: [
-          [0, 'Ok. Lo ammetto. Il vostro caffè è più buono del mio.'],
+          [0, 'Ok. Lo ammetto. La vostra erba è più buona della mia.'],
           [0, 'Il mio locale è bellissimo. Ed è vuoto.'],
           {
             c: {
               q: 'Vittoria fissa la tazza, nervosa.',
               o: [
-                { t: '«Il segreto è la gente, non le tazze.»', f: 'rivale=gente', r: [[0, '...La gente. Non ci avevo mai pensato.']] },
+                { t: '«Il segreto è la gente, non le varietà.»', f: 'rivale=gente', r: [[0, '...La gente. Non ci avevo mai pensato.']] },
                 { t: '«Il segreto è la pioggia.»', f: 'rivale=pioggia', r: [[0, '*ride* Allora prego per un temporale.']] }
               ]
             }
@@ -981,7 +981,7 @@ const ARCS = [
           [0, 'Ho pregato per un temporale. È arrivato, e il mio locale si è riempito di ombrelli.', 'rivale=pioggia'],
           [0, "Ho un'idea. Facciamo una festa di quartiere. I due locali insieme."],
           [1, 'Tu porti le tovaglie eleganti, noi la musica.'],
-          [0, 'E il caffè lo fate voi. È meglio.'],
+          [0, 'E le canne le rollate voi. È meglio.'],
           [1, 'Sei diventata simpatica, sai?'],
           [0, 'Non dirlo a nessuno.']
         ]
@@ -1059,8 +1059,8 @@ const ARCS = [
         l: [
           [1, 'Sara... come fai? Io tremo ancora.'],
           [0, 'Il primo turno è il peggiore. Bevi.'],
-          [1, 'È caffè?'],
-          [0, "È caffè. E un po' di coraggio."]
+          [1, 'È tisana?'],
+          [0, "È camomilla e canapa. E un po' di coraggio."]
         ]
       },
       {
@@ -1089,7 +1089,7 @@ const ARCS = [
                   f: 'notturno=coraggio',
                   r: [
                     [1, 'Domani. Sì.'],
-                    [0, 'Hai sentito? Lo dice anche il barista. E il barista non sbaglia mai.']
+                    [0, 'Hai sentito? Lo dice anche il budtender. E il budtender non sbaglia mai.']
                   ]
                 }
               ]
@@ -1117,7 +1117,7 @@ const ARCS = [
         [0, 'Non dirlo ad alta voce!']
       ],
       [
-        [0, 'Caffè?'],
+        [0, 'Il solito?'],
         [1, 'Doppio. E coraggio.']
       ]
     ]
@@ -1198,7 +1198,7 @@ const ARCS = [
           [0, 'Allora... amiche?'],
           [1, 'Amiche. Ma il prossimo ramen lo paga lui.'],
           [0, 'Il prossimo e quello dopo.'],
-          [1, '*brindano con due cappuccini*']
+          [1, '*brindano con due tisane*']
         ]
       }
     ],
@@ -1352,7 +1352,7 @@ const ARCS = [
           [1, 'Mia. Vuoi sposarmi?'],
           [0, 'Stesso tavolo per sempre, avevamo detto.'],
           [1, 'Quindi è un sì?'],
-          [0, 'È un sì. Ma il caffè dopo lo paghi tu.']
+          [0, 'È un sì. Ma il giro dopo lo paghi tu.']
         ]
       },
       {
@@ -1364,7 +1364,7 @@ const ARCS = [
           [0, 'Nonna Rosa, ho le mani che tremano.'],
           [1, "Tremavano anche a me. Sessant'anni fa. Ed è andata benissimo."],
           [0, 'Bianca ha promesso di non far scappare nessuno.'],
-          [1, 'E il barista ha promesso il caffè per tutti.'],
+          [1, 'E il budtender ha promesso un giro per tutti.'],
           [0, 'Allora andiamo. Fuori piove.'],
           [1, 'Sposa bagnata, sposa fortunata. Quella era vera.']
         ]
@@ -1384,7 +1384,7 @@ const ARCS = [
   {
     id: 'lezioni',
     t: 'Il quaderno di Giada',
-    d: "Giada disegna di nascosto, il giovedì, mentre il nonno sorseggia il caffè. Mia l'ha notato.",
+    d: "Giada disegna di nascosto, il giovedì, mentre il nonno sorseggia la tisana. Mia l'ha notato.",
     who: ['giada', 'mia'],
     req: ['tazze', 'pioggia'],
     perk: 'lezioni',
@@ -1447,7 +1447,7 @@ const ARCS = [
           [0, 'La nonna diceva che la pioggia lava via i pensieri brutti.', 'lezioni=pioggia'],
           [1, 'Lo appendiamo qui. Sopra il nostro tavolo.'],
           [0, 'Nonno, piangi?'],
-          [1, 'È il caffè. È troppo caldo.']
+          [1, 'È la tisana. È troppo calda.']
         ]
       }
     ],
@@ -1465,7 +1465,7 @@ const ARCS = [
   {
     id: 'club',
     t: 'Il terzo alfiere',
-    d: "Elio è dal dottore. Dario non sa con chi giocare. Al tavolo accanto c'è Aldo, con il suo caffè del giovedì.",
+    d: "Elio è dal dottore. Dario non sa con chi giocare. Al tavolo accanto c'è Aldo, con la sua tisana del giovedì.",
     who: ['dario', 'aldo'],
     req: ['tazze', 'scacchi'],
     perk: 'club',
@@ -1688,7 +1688,7 @@ const ARCS = [
           [0, 'E?'],
           [1, 'E ho pianto in reparto. Davanti a un paziente. Che mi ha consolata.'],
           [0, 'Allora il libro funziona.'],
-          [1, 'Ci firma una copia? «A chi fa il caffè», come il primo.'],
+          [1, 'Ci firma una copia? «A chi rolla le canne», come il primo.'],
           [0, 'Come il primo. Alcune cose non si cambiano.']
         ]
       }
@@ -1700,14 +1700,14 @@ const ARCS = [
       ],
       [
         [1, 'Mia ha disegnato anche me?'],
-        [0, 'Con il camice e il caffè. Come sempre.']
+        [0, 'Con il camice e la tisana. Come sempre.']
       ]
     ]
   },
   {
     id: 'davide',
-    t: 'Il caffè più semplice',
-    d: 'Un uomo entra senza ombrello e ordina il caffè più semplice. Non lo beve.',
+    t: 'La tisana più semplice',
+    d: 'Un uomo entra senza ombrello e ordina la tisana più semplice. Non la beve.',
     nota: "Questa storia parla di depressione e di pensieri suicidi. Se ti riconosci in quello che prova Davide, o sei preoccupato per qualcuno, parlane: non serve avere le parole giuste. In Italia puoi chiamare Telefono Amico (02 2327 2327) o Samaritans (06 77208977); se c'è un pericolo immediato, il 112.",
     who: ['davide'],
     rand: { from: 3, p: 0.4 },
@@ -1721,17 +1721,17 @@ const ARCS = [
     },
     ch: [
       {
-        t: 'Il caffè più semplice',
+        t: 'La tisana più semplice',
         r: 0,
         l: [
           [0, '*entra senza ombrello, fradicio, e non sembra accorgersene*'],
-          [0, 'Un caffè. Il più semplice che avete.'],
+          [0, 'Una tisana. La più semplice che avete.'],
           [0, '*si siede vicino alla finestra e fissa la tazza senza berla*'],
           [0, "*guarda l'orologio, come se avesse un posto dove andare*"],
           [0, 'Scusi. È che... ventisette anni. E una lettera di due righe.'],
           {
             c: {
-              q: 'Davide guarda la pioggia. Il caffè si sta raffreddando.',
+              q: 'Davide guarda la pioggia. La tisana si sta raffreddando.',
               o: [
                 {
                   t: '«Questo lo offre la casa. Torni quando vuole.»',
@@ -1750,9 +1750,9 @@ const ARCS = [
                   ]
                 },
                 {
-                  t: 'Lasciarlo tranquillo con il suo caffè',
+                  t: 'Lasciarlo tranquillo con la sua canna',
                   f: 'davide1=nulla',
-                  r: [[0, '*beve il caffè freddo in un sorso, lascia le monete sul tavolo ed esce*']]
+                  r: [[0, '*beve la tisana fredda in un sorso, lascia le monete sul tavolo ed esce*']]
                 }
               ]
             }
@@ -1763,7 +1763,7 @@ const ARCS = [
         t: 'Le otto e mezza',
         r: 0,
         l: [
-          [0, 'Buongiorno. Il caffè semplice, grazie.'],
+          [0, 'Buongiorno. La tisana semplice, grazie.'],
           [0, 'Ogni mattina esco di casa alle otto, con la borsa del pranzo.'],
           [0, 'Mia moglie crede che vada al lavoro. Anche mia figlia.'],
           [0, 'Sono quattro mesi che vengo qui, o al parco, o in biblioteca. Fino alle cinque.'],
@@ -1836,7 +1836,7 @@ const ARCS = [
                   ]
                 },
                 {
-                  t: '«Le porto un altro caffè? Oggi i cornetti sono buonissimi.»',
+                  t: '«Le porto un’altra tisana? Oggi i biscotti sono buonissimi.»',
                   f: 'davide3=evita',
                   r: [
                     [0, '*ti guarda un momento, come se aspettasse altro*'],
@@ -1880,7 +1880,7 @@ const ARCS = [
           [0, "L'ho trovato in cucina alle quattro, una notte. Abbiamo parlato fino all'alba. Ora va da un medico.", 'davide=fragile'],
           [1, 'Non è finita. Ma non sono più solo, là dentro.', 'davide=fragile'],
           [0, 'Gli tenga il suo tavolo, va bene? Gli fa bene sapere che qualcuno lo aspetta.', 'davide=fragile'],
-          [0, 'Lei è il barista? Mio padre è Davide. Il signore del caffè semplice.', 'davide=crisi'],
+          [0, 'Lei è il budtender? Mio padre è Davide. Il signore del locale semplice.', 'davide=crisi'],
           [0, "Due settimane fa ha avuto una crisi. Una notte. L'abbiamo trovato in tempo.", 'davide=crisi'],
           [0, 'Adesso è in un reparto, lo seguono. Starà meglio, dicono. Ci vuole tempo.', 'davide=crisi'],
           [0, 'Fingeva di andare al lavoro da quattro mesi. Non se ne era accorto nessuno. Nemmeno io.', 'davide=crisi'],
@@ -1894,7 +1894,7 @@ const ARCS = [
   {
     id: 'yusuf',
     t: 'Farina e sale',
-    d: 'Un ragazzo con la farina sulle maniche analizza i cornetti come un critico. Fa il turno di notte in pasticceria.',
+    d: 'Un ragazzo con la farina sulle maniche analizza i biscotti come un critico. Fa il turno di notte in pasticceria.',
     who: ['yusuf'],
     perk: 'yusuf',
     pt: 'I dolci di Yusuf in vetrina (+4 Atmosfera)',
@@ -1907,17 +1907,17 @@ const ARCS = [
         t: 'Sfoglia',
         r: 22,
         l: [
-          [0, '*spezza il cornetto e lo guarda controluce*'],
+          [0, '*spezza il biscotto e lo guarda controluce*'],
           [0, 'Burro vero. Ventisette strati, forse ventotto. Bravi.'],
-          [0, 'Scusate, deformazione professionale. Faccio cornetti dalle tre di notte, in una pasticceria qui dietro.'],
+          [0, 'Scusate, deformazione professionale. Faccio biscotti dalle tre di notte, in una pasticceria qui dietro.'],
           [
             0,
-            'Sono arrivato in Italia su una barca. Avevo sedici anni. Il primo cornetto della mia vita me lo ha dato un volontario, sul molo.'
+            'Sono arrivato in Italia su una barca. Avevo sedici anni. Il primo biscotto della mia vita me lo ha dato un volontario, sul molo.'
           ],
           [0, 'Era secco. Ma era il cibo più buono del mondo.'],
           {
             c: {
-              q: 'Yusuf ti porge metà cornetto, serissimo: «Assaggia. Dimmi cosa senti.»',
+              q: 'Yusuf ti porge metà biscotto, serissimo: «Assaggia. Dimmi cosa senti.»',
               o: [
                 {
                   t: '«Cosa sogni di fare, Yusuf?»',
@@ -1950,11 +1950,11 @@ const ARCS = [
           [1, 'Mio figlio è partito per la Germania nel 1970. Con una valigia di cartone.'],
           [1, 'Ogni domenica aspettavo la sua telefonata dal posto pubblico. Tre minuti, poi cadeva la linea.'],
           [0, "E lui com'era, là?"],
-          [1, "Solo, all'inizio. Poi qualcuno gli ha offerto un caffè. Così si comincia."],
+          [1, "Solo, all'inizio. Poi qualcuno gli ha offerto una tisana. Così si comincia."],
           [0, 'Sogno una pasticceria mia. Metà gambiana, metà napoletana.', 'yusuf1=sogno'],
           [1, 'Allora la prima sfogliatella la assaggio io.', 'yusuf1=sogno'],
-          [0, 'Qui il barista mi fa assaggiare i dolci e io do i voti. Sono severo.', 'yusuf1=assaggio'],
-          [1, 'Bravo. I baristi vanno tenuti in riga.', 'yusuf1=assaggio']
+          [0, 'Qui il budtender mi fa assaggiare i dolci e io do i voti. Sono severo.', 'yusuf1=assaggio'],
+          [1, 'Bravo. I budtender vanno tenuti in riga.', 'yusuf1=assaggio']
         ]
       },
       {
@@ -1963,14 +1963,14 @@ const ARCS = [
         l: [
           [0, 'Oggi un signore, qui al bancone, ha detto che rubo il lavoro agli italiani.'],
           [0, 'Ad alta voce. Tutti hanno guardato il pavimento.'],
-          [0, 'Io lavoro dalle tre di notte. Faccio i cornetti che lui mangia a colazione.'],
+          [0, 'Io lavoro dalle tre di notte. Faccio i biscotti che lui mangia a colazione.'],
           [0, 'E il permesso di soggiorno scade tra un mese. Se non mi rinnovano il contratto...'],
           {
             c: {
               q: 'Yusuf stringe il bicchiere. Nel locale tutti fanno finta di non ascoltare.',
               o: [
                 {
-                  t: '«Qui sei a casa. Chi non lo capisce, il caffè può prenderlo altrove.»',
+                  t: '«Qui sei a casa. Chi non lo capisce, la canna può fumarsela altrove.»',
                   f: 'yusuf=difendi',
                   r: [
                     [0, '*alza gli occhi, sorpreso*'],
@@ -1999,7 +1999,7 @@ const ARCS = [
           [0, 'Signora Rosa! Il permesso! Rinnovato, due anni!'],
           [1, "Lo sapevo. Ho acceso una candela a Sant'Antonio. E una al tuo santo, qualunque sia."],
           [0, 'Quel giorno al bancone qualcuno ha detto che questa è casa mia. Ci ho creduto.', 'yusuf=difendi'],
-          [1, "E quel signore non si è più visto. Il caffè l'ha trovato altrove.", 'yusuf=difendi'],
+          [1, "E quel signore non si è più visto. La canna se l'è fumata altrove.", 'yusuf=difendi'],
           [0, 'Quel giorno ho lasciato perdere. Ma la notte ci pensavo.', 'yusuf=lascia'],
           [1, 'La prossima volta non lasci perdere. Adesso ci siamo noi.', 'yusuf=lascia'],
           [0, 'Il capo mi ha fatto il contratto fisso. Primo pasticcere del turno di notte.'],
@@ -2169,7 +2169,7 @@ const ARCS = [
                 {
                   t: '«Rispondile. A volte le persone spariscono per paura, non per cattiveria.»',
                   f: 'alice4=amica',
-                  r: [[0, 'Per paura... Anche io avrei avuto paura, al posto suo. Le scrivo: «Vieni a prendere un caffè».']]
+                  r: [[0, 'Per paura... Anche io avrei avuto paura, al posto suo. Le scrivo: «Vieni a prendere una tisana».']]
                 },
                 {
                   t: '«Scegli tu chi tenere vicino. Non devi niente a nessuno.»',
@@ -2221,7 +2221,7 @@ const ARCS = [
     id: 'leo',
     t: 'Un nonno in prestito',
     d: 'Un ragazzo con le cuffie si siede sempre vicino a chi gioca a scacchi. Non gioca. Guarda.',
-    nota: 'Questa storia parla del lutto, vissuto da un ragazzo. Il dolore per la perdita di una persona cara non ha tempi giusti o sbagliati, e non si «supera» da soli: si impara, piano piano, a portarlo. Se stai vivendo una perdita, parlane con qualcuno di cui ti fidi: un familiare, un insegnante, lo psicologo della scuola. Se sei giovane e hai bisogno di parlare con qualcuno, Telefono Azzurro risponde al 19696, anche in chat.',
+    nota: 'Questa storia parla del lutto, vissuto da un ragazzo. Il dolore per la perdita di una persona cara non ha tempi giusti o sbagliati, e non si «supera» da soli: si impara, piano piano, a portarlo. Se stai vivendo una perdita, parlane con qualcuno di cui ti fidi: un familiare, un amico, lo sportello psicologico della tua università o il tuo medico. Se hai bisogno di parlare con qualcuno, Telefono Amico Italia risponde allo 02 2327 2327, anche su WhatsApp.',
     who: ['leo'],
     req: ['tazze'],
     rand: { from: 8, p: 0.4 },
@@ -2244,7 +2244,7 @@ const ARCS = [
           [0, 'Tutti mi dicono che devo andare avanti. Avanti dove? Non c’è un avanti. C’è solo un posto vuoto a tavola.'],
           {
             c: {
-              q: 'Leo fissa la panna che si scioglie. Ha quindici anni e la faccia di chi non dorme.',
+              q: 'Leo fissa la panna che si scioglie. Ha diciannove anni, il primo anno di università, e la faccia di chi non dorme.',
               o: [
                 {
                   t: '«Oggi non devi andare da nessuna parte. Puoi restare qui.»',
@@ -2294,10 +2294,10 @@ const ARCS = [
                   ]
                 },
                 {
-                  t: '«Aldo, gli racconti chi aspettava, quando ordinava due caffè?»',
+                  t: '«Aldo, gli racconti chi aspettava, quando ordinava due canne?»',
                   f: 'leo2=lidia',
                   r: [
-                    [1, 'Ah. Due caffè, sì. Per un anno ne ho ordinati due. Uno per mia moglie, Lidia. Che non c’era più.'],
+                    [1, 'Ah. Due canne, sì. Per un anno ne ho ordinati due. Uno per mia moglie, Lidia. Che non c’era più.'],
                     [0, 'E... adesso?'],
                     [1, 'Adesso uno. Ma non perché l’ho dimenticata. Perché ho imparato a portarla con me invece di aspettarla.'],
                     [0, '*si siede, piano, di fronte a lui*']
@@ -2314,7 +2314,7 @@ const ARCS = [
         who: ['leo'],
         l: [
           [0, '*sbatte lo zaino sulla sedia*'],
-          [0, 'A scuola la prof mi ha detto: «Dovresti averlo superato, ormai». Un mese. Un mese, e dovrei averlo superato.'],
+          [0, 'All’università un professore mi ha detto: «Dovresti averlo superato, ormai». Un mese. Un mese, e dovrei averlo superato.'],
           [0, 'A casa nessuno nomina il nonno. Mia madre piange in bagno con l’acqua aperta, così non si sente. Ma si sente.'],
           [0, '*poi, più piano*  Sa qual è la cosa peggiore? L’ultima volta che l’ho visto, ero al telefono.'],
           [0, 'Lui mi parlava della scacchiera nuova che stava facendo. Io dicevo «sì, sì, nonno», senza alzare gli occhi.'],
@@ -2417,7 +2417,7 @@ const ARCS = [
         [0, 'Nonno Aldo, quello è il mio re. Il tuo è quello lì, sotto la tazza.']
       ],
       [
-        [0, 'Oggi a scuola ho preso otto in storia. Ho pensato: devo dirlo al nonno.'],
+        [0, 'Oggi ho passato l’esame di storia. Ventotto. Ho pensato: devo dirlo al nonno.'],
         [1, 'E l’hai detto. Sono qui.']
       ]
     ]
@@ -2431,15 +2431,15 @@ const ARCS = [
     rand: { from: 10, p: 0.4 },
     gap: 1,
     perk: 'corrado',
-    pt: 'Il giornale del caffè (+3 Atmosfera)',
+    pt: 'Il giornale del locale (+3 Atmosfera)',
     end: {
       'corrado4=pioggia': {
         n: 'La Gazzetta della Pioggia',
         perk: 'corrado',
-        pt: 'Il giornale del caffè: «La Gazzetta della Pioggia» (+3 Atmosfera)'
+        pt: 'Il giornale del locale: «La Gazzetta della Pioggia» (+3 Atmosfera)'
       },
-      'corrado4=bancone': { n: 'Il Bancone', perk: 'corrado', pt: 'Il giornale del caffè: «Il Bancone» (+3 Atmosfera)' },
-      'corrado4=tazzina': { n: 'La Tazzina', perk: 'corrado', pt: 'Il giornale del caffè: «La Tazzina» (+3 Atmosfera)' }
+      'corrado4=bancone': { n: 'Il Bancone', perk: 'corrado', pt: 'Il giornale del locale: «Il Bancone» (+3 Atmosfera)' },
+      'corrado4=tazzina': { n: 'La Cartina', perk: 'corrado', pt: 'Il giornale del locale: «La Cartina» (+3 Atmosfera)' }
     },
     ch: [
       {
@@ -2447,7 +2447,7 @@ const ARCS = [
         r: 30,
         l: [
           [0, '*si siede, apre un taccuino consumato e comincia a scrivere senza ordinare*'],
-          [0, 'Un caffè lungo, grazie. Lungo come questa giornata.'],
+          [0, 'Una canna lunga, grazie. Lunga come questa giornata.'],
           [0, '*scrive ancora: «ore 18, la pioggia batte di traverso, al tavolo due una ragazza ride da sola al telefono»*'],
           [0, 'Scusi. È un vizio. Ho fatto il giornalista per trentacinque anni. Le mani continuano anche se il giornale non c’è più.'],
           {
@@ -2488,8 +2488,8 @@ const ARCS = [
                   t: '«Le cose belle che succedono qui meriterebbero qualcuno che le racconti.»',
                   f: 'corrado2=meritano',
                   r: [
-                    [0, '*alza gli occhi, sorpreso* ...Lo pensa davvero? Qui? In un bar?'],
-                    [0, 'Scusi. In un caffè. È diverso, lo so.']
+                    [0, '*alza gli occhi, sorpreso* ...Lo pensa davvero? Qui? In un weed shop?'],
+                    [0, 'Scusi. In un weed shop. È diverso, lo so.']
                   ]
                 },
                 {
@@ -2524,11 +2524,11 @@ const ARCS = [
               q: 'Nonna Rosa ti lancia un’occhiata complice. Vuole il tuo aiuto per convincerlo a qualcosa.',
               o: [
                 {
-                  t: '«E se scrivesse del caffè? Delle persone che vengono qui?»',
+                  t: '«E se scrivesse del locale? Delle persone che vengono qui?»',
                   f: 'corrado3=caffe',
                   r: [
                     [1, 'Ecco. L’ha detto meglio di me.'],
-                    [0, 'Un giornale... di un caffè? Ma chi lo leggerebbe?'],
+                    [0, 'Un giornale... di un weed shop? Ma chi lo leggerebbe?'],
                     [1, 'Tutti, Corrado. Qui dentro succede più che in tutta la città.']
                   ]
                 },
@@ -2552,7 +2552,7 @@ const ARCS = [
         who: ['corrado', 'davide'],
         l: [
           [0, '*entra con una cartellina sotto il braccio e un sorriso nuovo*'],
-          [0, 'Ho scritto. Tre pagine. Le notizie del caffè, quello che sento al bancone, una curiosità, il meteo.'],
+          [0, 'Ho scritto. Tre pagine. Le notizie del locale, quello che sento al bancone, una curiosità, il meteo.'],
           [1, 'Scusate se mi intrometto. Facevo l’impaginatore, prima. Posso vedere?'],
           [0, 'Prego. È un disastro, lo so. Senza un grafico le pagine sembrano lettere della banca.'],
           [
@@ -2571,7 +2571,7 @@ const ARCS = [
                   r: [[0, 'La Gazzetta della Pioggia. Un po’ come la vecchia, un po’ come questo posto. Mi piace.']]
                 },
                 { t: '«Il Bancone»', f: 'corrado4=bancone', r: [[1, 'Il Bancone. Corto, si ricorda. Da impaginatore approvo.']] },
-                { t: '«La Tazzina»', f: 'corrado4=tazzina', r: [[0, 'La Tazzina. Piccolo, caldo, si legge in un sorso. Perfetto.']] }
+                { t: '«La Cartina»', f: 'corrado4=tazzina', r: [[0, 'La Cartina. Sottile, leggera, si legge in un tiro. Perfetto.']] }
               ]
             }
           }
@@ -2586,7 +2586,7 @@ const ARCS = [
           [0, 'Numero uno. Venti copie. Le ho lasciate qui sul bancone: chi vuole le prende.'],
           [1, '«La Gazzetta della Pioggia». Il titolo l’ho disegnato io, con le gocce che scendono dalle lettere.', 'corrado4=pioggia'],
           [1, '«Il Bancone». Titolo grosso, nero, in alto. Come i giornali di una volta.', 'corrado4=bancone'],
-          [1, '«La Tazzina». Ci ho messo una tazzina al posto della i. Non dirmi niente, lo so che è bellissima.', 'corrado4=tazzina'],
+          [1, '«La Cartina». Ci ho messo una fogliolina al posto della i. Non dirmi niente, lo so che è bellissima.', 'corrado4=tazzina'],
           [1, 'Ne sono rimaste tre. In un’ora. Un signore ne ha prese due: una per la sorella.'],
           [
             0,
@@ -2594,7 +2594,7 @@ const ARCS = [
           ],
           [0, 'Quarant’anni di Gazzetta e non mi ero mai divertito così.', 'corrado2=meritano'],
           [0, 'Sai, avevi ragione tu. Le cose succedono anche qui. Forse soprattutto qui.', 'corrado2=meritano'],
-          [0, 'Mi mancava come una mano, ricordi? Ecco, l’ho ritrovata. Era in un caffè.', 'corrado2=manca'],
+          [0, 'Mi mancava come una mano, ricordi? Ecco, l’ho ritrovata. Era in un weed shop.', 'corrado2=manca'],
           [1, 'Ogni quanto esce?'],
           [0, 'Ogni tre giorni. Notizie, curiosità, dicerie, annunci. Chi vuole mi lascia un biglietto nel barattolo delle mance.'],
           [0, 'E il primo annuncio lo pubblico gratis: «Cercasi lettori. Nessuna esperienza richiesta».']
@@ -2617,5 +2617,5 @@ const CINE = [
   { d: 5.5, txt: 'Una città che non dorme mai. E non smette mai di piovere.' },
   { d: 5.5, txt: 'In una via laterale, una vetrina chiusa da anni.' },
   { d: 6.5, txt: 'Finché qualcuno decide di riaccendere le luci.' },
-  { d: 5.8, txt: 'Un caffè alla volta. Una storia alla volta.' }
+  { d: 5.8, txt: 'Un tiro alla volta. Una storia alla volta.' }
 ];

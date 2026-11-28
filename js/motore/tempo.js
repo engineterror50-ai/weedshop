@@ -126,7 +126,7 @@ function tempoTracce() {
       while (st.muro.length > Math.min(3, posti)) st.muro.pop();
       memo(A, 'muro', { v: 1.5 });
       traccia('foto', { X: A.n, C: p.cap });
-      toast(`La foto di ${A.n} è così amata che ora è appesa al muro del caffè`);
+      toast(`La foto di ${A.n} è così amata che ora è appesa al muro del locale`);
     }
   }
   st.targhe = st.targhe || {};

@@ -198,6 +198,7 @@ function pickOrder(c) {
     if (rainy() && p.rain) x *= p.rain;
     if (w === 'neve' && p.snow) x *= p.snow;
     if (c.type === 'studente' && it.id === 'caffe') x *= 3;
+    if (FUMABILI.includes(it.i)) x *= 2.5; // in un weed shop si viene soprattutto a fumare
     return x;
   });
 }
@@ -442,7 +443,7 @@ function fillT(lines, A, B) {
     const t = l[1]
       .replace(/\{A\}/g, A ? A.name : '')
       .replace(/\{B\}/g, B ? B.name : '')
-      .replace(/\{item\}/g, it.n);
+      .replace(/[\s\S]*/, s => conItem(s, it));
     return [l[0], t, l[2]];
   });
 }
@@ -982,7 +983,18 @@ function updCust(c, dt) {
             if (t) say(c, t, sayDur(t) + (c.reg && c.reg.key ? 0.6 : 0), c.reg ? c.name : '');
           }
         }
-        if (Math.random() < dt * 0.4)
+        if (fuma(c)) {
+          // fuma tranquillo: ogni tanto una boccata che sale e si allarga
+          c.puffT = (c.puffT == null ? rnd(1, 4) : c.puffT) - dt;
+          if (c.puffT <= 0 && !c.sleep) {
+            c.puffT = rnd(3.5, 7);
+            const fx = c.x - c.seat.side * 2;
+            for (let i = 0; i < 6; i++)
+              parts.push({ x: fx + rnd(-1, 1), y: c.y - 17, vx: rnd(-3, 3) - c.seat.side * 2, vy: rnd(-7, -4), t: 2.6, max: 2.6, k: 'smoke' });
+          }
+          if (Math.random() < dt * 1.2)
+            parts.push({ x: tbl.x + c.seat.side * 6 + rnd(-1, 1), y: c.y - 16, vx: rnd(-1, 1), vy: -4, t: 2, max: 2, k: 'smoke' });
+        } else if (Math.random() < dt * 0.4)
           parts.push({ x: tbl.x + c.seat.side * 6, y: c.y - 15, vx: rnd(-1, 1), vy: -5, t: 1.4, max: 1.4, k: 'steam' });
         if (c.sitT <= 0) {
           c.sleep = 0;
@@ -1426,7 +1438,7 @@ function update(dt) {
   if (hour() >= 24 && st.midDay !== st.day) {
     st.midDay = st.day;
     sfx('chime');
-    toast('Mezzanotte. La città rallenta, il caffè no.');
+    toast('Mezzanotte. La città rallenta, il locale no.');
     egg('mezzanotte');
   }
   if (Math.random() < dt * 0.05 && !people.some(p => p.rare) && st.rareDay !== st.day && st.day >= 2) tryRare();

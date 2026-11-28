@@ -37,8 +37,12 @@ const GRAM = {
   ],
   scena: [
     'la vetrina è piena di gocce che fanno a gara',
-    'il vapore della tazza disegna ghirigori',
-    'la macchina del caffè canta piano',
+    'il fumo disegna ghirigori',
+    'il vaporizzatore canta piano',
+    'qualcuno al tavolo in fondo sta girando una canna con calma da artista',
+    'una nuvola di fumo si ferma sotto la lampada',
+    'si sente il rumore del grinder che gira',
+    'al tavolo accanto si passano la canna senza dire una parola',
     'qualcuno ride al tavolo in fondo',
     'il gatto si è acciambellato sul bancone',
     'le luci si riflettono nelle pozzanghere',
@@ -46,14 +50,14 @@ const GRAM = {
     'la strada luccica come un fiume',
     'la musica arriva a pezzetti tra le chiacchiere',
     'un ombrello rosso passa davanti alla vetrina',
-    'la tazza mi scalda le mani',
+    'il primo tiro mi scioglie le spalle',
     'la pioggia batte piano sul tetto',
-    'il barista fischietta qualcosa',
+    'il budtender fischietta qualcosa',
     'una coppia si divide l’ultimo biscotto',
     'le sedie scricchiolano come vecchie amiche',
     'la condensa scende piano sul vetro',
     'un bambino schiaccia il naso contro la vetrina',
-    'le tazze tintinnano sul vassoio',
+    'i barattoli tintinnano sul vassoio',
     'fuori un tram passa illuminato',
     'la lampada fa un cerchio caldo sul tavolo'
   ],
@@ -71,18 +75,21 @@ const GRAM = {
     'Mi sembra di respirare meglio',
     'Va tutto bene, almeno per un po’',
     'Mi viene voglia di restare fino alla chiusura',
-    'Mi sento fortunat{o}'
+    'Mi sento fortunat{o}',
+    'Mi sta salendo piano, ed è bellissimo',
+    'Sono sciolt{o} come non mi capitava da giorni',
+    'Zero para, solo pace'
   ],
   sensazione_piano: ['si sta bene qui', 'nessuno mi guarda, e va bene così', 'mi piace questo silenzio', 'forse resto ancora un po’'],
   motivo: [
     'qui nessuno mi chiede niente',
     'la gente si saluta per nome',
-    'il {item} è caldo al punto giusto',
+    'il {item} è buono al punto giusto',
     'fuori piove e dentro no',
     'c’è sempre qualcuno che ride',
     'ogni sedia ha la sua storia',
     'la pioggia mette tutti d’accordo',
-    'il barista si ricorda il mio nome',
+    'il budtender si ricorda il mio nome',
     'il tempo qui dentro va più piano',
     'ci si sente meno soli'
   ],
@@ -95,19 +102,22 @@ const GRAM = {
     'imparerei a disegnare, solo per disegnare questo posto'
   ],
   gesto: [
-    'soffia sulla tazza',
+    'soffia via il fumo',
     'guarda fuori, con il mento appoggiato alla mano',
-    'gira il cucchiaino tre volte, poi altre tre',
+    'gira il filtro tra le dita tre volte, poi altre tre',
+    'picchietta la cenere nel posacenere',
+    'lecca la cartina e chiude la canna con cura',
+    'tira fuori le cartine lunghe dalla tasca',
     'disegna un cuore sulla condensa del vetro',
     'si stiracchia piano',
     'chiude gli occhi per un momento',
     'conta le gocce sul vetro',
     'si sistema la sciarpa',
     'appoggia la testa al vetro',
-    'sorride guardando la tazza',
+    'sorride guardando il fumo salire',
     'sfoglia un tovagliolo come fosse un libro',
     'tamburella con le dita sul tavolo',
-    'si scalda le mani attorno alla tazza',
+    'si rigira l’accendino tra le mani',
     'guarda la porta ogni volta che si apre'
   ],
   pensierino: [
@@ -118,7 +128,8 @@ const GRAM = {
     'decido che stasera non guardo il telefono'
   ],
   lamento: [
-    'Il {item} era più caldo l’altra volta',
+    'Il {item} era più carico l’altra volta',
+    'Le cartine corte non si possono vedere',
     'Troppa gente, troppo rumore. Ma va bene',
     'Ai miei tempi pioveva meno. O forse di più',
     'Questa sedia scricchiola. Come me',
@@ -131,10 +142,11 @@ const GRAM = {
     'Oggi è una giornata perfetta',
     'Mi viene da abbracciare tutti',
     'Il {item} più buono della settimana',
+    'Che cime, stasera',
     'Che serata!'
   ],
   battuta: [
-    'Se il caffè fosse una persona, sarebbe la mia migliore amica',
+    'Se il locale fosse una persona, sarebbe la mia migliore amica',
     'Sono qui da così tanto che dovrei pagare l’affitto',
     'La pioggia è il modo della città di dire «resta ancora»',
     'Il gatto mi ignora con grande professionalità',
@@ -178,7 +190,7 @@ const GRAM = {
   ],
   dilemma: [
     'è meglio la pioggia di notte o quella di mattina',
-    'il cornetto va inzuppato o no',
+    'il biscotto va inzuppato o no',
     'si può essere felici con poco',
     'esiste davvero il colpo di fulmine',
     'il gatto del bancone ci giudica',
@@ -223,9 +235,9 @@ const GRAM = {
     'due sconosciuti hanno scoperto di avere lo stesso ombrello',
     'il gatto ha rubato un tovagliolo e l’ha portato in trionfo',
     'qualcuno ha cantato a bassa voce tutto un album',
-    'un signore ha chiesto un caffè «senza caffè»',
-    'una bambina ha battezzato la macchina del caffè «Gigi»',
-    'qualcuno ha lasciato una poesia sotto la tazza',
+    'un signore ha chiesto una canna «senza erba»',
+    'una bambina ha battezzato la vaporizzatore «Gigi»',
+    'qualcuno ha lasciato una poesia sotto il posacenere',
     'due amici hanno giocato a tris sul tovagliolo per un’ora'
   ],
   testimone: [
@@ -238,15 +250,15 @@ const GRAM = {
     'un ombrello a pois',
     'un libro con la dedica',
     'una sciarpa arancione',
-    'un mazzo di chiavi con un portachiavi a forma di tazzina',
+    'un mazzo di chiavi con un portachiavi a forma di foglia',
     'un guanto spaiato'
   ],
   luogo: ['sotto il tavolo in fondo', 'vicino alla porta', 'sul davanzale', 'accanto alla cassa'],
   record: [
-    'tre cappuccini ordinati nello stesso minuto',
+    'tre tisane ordinati nello stesso minuto',
     'il silenzio più lungo, durante un temporale',
     'la risata più forte, al tavolo vicino alla finestra',
-    'il cornetto inzuppato più a lungo, quasi un minuto'
+    'il biscotto inzuppato più a lungo, quasi un minuto'
   ],
   diceria: [
     '{testimone_cap} giura di aver visto {X} e {Y} {insieme}. Sarà vero?',
@@ -254,7 +266,7 @@ const GRAM = {
     'Pare che {X} abbia {regalo} a {Y}. Noi non diciamo niente. Quasi.'
   ],
   insieme: [
-    'dividere un cornetto',
+    'dividere un biscotto',
     'ridere sotto lo stesso ombrello',
     'scegliere un libro insieme in libreria',
     'fare la fila al cinema dell’angolo',
@@ -264,7 +276,7 @@ const GRAM = {
     'dare da mangiare ai piccioni al parco'
   ],
   regalo: [
-    'lasciato un biglietto sotto la tazza',
+    'lasciato un biglietto sotto il posacenere',
     'regalato un mazzo di fiori gialli',
     'portato una fetta di torta',
     'prestato la sciarpa preferita'
@@ -298,8 +310,8 @@ Object.assign(GRAM, {
   'lamento@pioggia': ['Ho le scarpe che fanno «ciac» a ogni passo', 'Ombrello rotto, di nuovo. Il terzo del mese'],
   'gioia@pioggia': ['Pioggia vera, finalmente', 'Che bello il rumore della pioggia'],
   'battuta@pioggia': ['In questa città si nasce con l’ombrello in mano', 'La pioggia mi ha seguito fin qui. Ora mi aspetta fuori'],
-  'scena@temporale': ['un tuono fa tremare le tazzine', 'i lampi illuminano la strada a scatti', 'il vento sbatte la tenda della vetrina'],
-  'sensazione@temporale': ['Col temporale fuori, questo posto sembra una nave sicura', 'Ogni tuono mi fa stringere la tazza'],
+  'scena@temporale': ['un tuono fa tremare i barattoli', 'i lampi illuminano la strada a scatti', 'il vento sbatte la tenda della vetrina'],
+  'sensazione@temporale': ['Col temporale fuori, questo posto sembra una nave sicura', 'Ogni tuono mi fa cadere la cenere'],
   'gesto@temporale': ['sobbalza a un tuono, poi ride', 'conta i secondi tra il lampo e il tuono'],
   'scena@sereno': [
     'il sole entra di sbieco e scalda il tavolo',
@@ -309,14 +321,14 @@ Object.assign(GRAM, {
   'sensazione@sereno': ['Con questo sole viene voglia di fare progetti', 'Il sole mi mette di buonumore'],
   'gesto@sereno': ['chiude gli occhi al sole, come un gatto', 'si toglie la giacca e la appoggia sulla sedia'],
   'desiderio@sereno': ['andrei a fare un giro al parco, dopo', 'mangerei un gelato, anche se è presto'],
-  'scena@nuvoloso': ['il cielo è grigio come la schiuma del {item}', 'le nuvole passano basse sopra i tetti'],
+  'scena@nuvoloso': ['il cielo è grigio come il fumo', 'le nuvole passano basse sopra i tetti'],
   'sensazione@nuvoloso': ['Una giornata grigia, ma qui dentro è colorata', 'Con le nuvole basse si pensa meglio'],
   'scena@nebbia': [
     'la nebbia ha mangiato l’altro lato della strada',
     'i lampioni sembrano lune nella nebbia',
     'la gente esce dalla nebbia come in un sogno'
   ],
-  'sensazione@nebbia': ['Con questa nebbia il caffè sembra un’isola', 'La nebbia rende tutto più misterioso'],
+  'sensazione@nebbia': ['Con questa nebbia il locale sembra un’isola', 'La nebbia rende tutto più misterioso'],
   'gesto@nebbia': ['pulisce il vetro appannato con la manica', 'scruta la nebbia cercando qualcuno'],
   'scena@neve': [
     'la neve si posa piano sul davanzale',
@@ -330,7 +342,7 @@ Object.assign(GRAM, {
   'gioia@neve': ['Nevica! Nevica davvero', 'Che magia, la neve'],
 
   /* l'ora del giorno */
-  'ora@mattina': ['Di prima mattina', 'Con il primo caffè della giornata', 'Mentre la città si sveglia'],
+  'ora@mattina': ['Di prima mattina', 'Con la prima tisana della giornata', 'Mentre la città si sveglia'],
   'scena@mattina': [
     'il pane caldo profuma da dietro il bancone',
     'la luce del mattino è ancora timida',
@@ -391,7 +403,7 @@ Object.assign(GRAM, {
   /* l'umore di chi parla */
   'pensiero@giu': ['*{gesto_giu}*', '{ora}, {scena}. {conforto}.', '{pesantezza}. {conforto}.'],
   gesto_giu: [
-    'fissa la tazza senza bere',
+    'fissa la canna spenta senza riaccenderla',
     'appoggia la fronte alla mano',
     'guarda la pioggia per un tempo lunghissimo',
     'si stringe nel cappotto'
@@ -413,10 +425,10 @@ Object.assign(GRAM, {
   motivo_felice: ['è andato tutto bene', 'ho ricevuto una bella notizia', 'mi hanno detto una cosa gentile', 'il mondo oggi mi sorride'],
 
   /* il locale */
-  'scena@pieno': ['non c’è un tavolo libero', 'le chiacchiere si mescolano in un unico brusio', 'il barista corre come un ballerino'],
+  'scena@pieno': ['non c’è un tavolo libero', 'le chiacchiere si mescolano in un unico brusio', 'il budtender corre come un ballerino'],
   'sensazione@pieno': ['Mi piace quando c’è tanta gente', 'Tutta la città sembra essere qui stasera'],
   'lamento@pieno': ['Non si sente niente con tutto questo chiasso', 'Ho dovuto aspettare per sedermi. Ai miei tempi...'],
-  'scena@vuoto': ['siamo rimasti in pochissimi', 'il locale è silenzioso come una biblioteca', 'si sente solo la macchina del caffè'],
+  'scena@vuoto': ['siamo rimasti in pochissimi', 'il locale è silenzioso come una biblioteca', 'si sente solo il vaporizzatore'],
   'sensazione@vuoto': ['Mi piace il locale così, mezzo vuoto', 'Sembra tutto per me'],
 
   /* i giorni di festa */
@@ -436,9 +448,9 @@ Object.assign(GRAM, {
   'dilemma@pioggia': ['è meglio un ombrello grande o due piccoli', 'la pioggia la si ama o la si odia'],
   'dilemma@notte': ['si pensa meglio di notte o di giorno', 'chi va a letto presto si perde qualcosa'],
   'dilemma@inverno': ['è meglio la neve o il sole d’inverno', 'la cioccolata va con la panna o senza'],
-  'dilemma@estate': ['è meglio il mare o la montagna', 'il caffè freddo è ancora caffè'],
+  'dilemma@estate': ['è meglio il mare o la montagna', 'la tisana fredda è ancora tisana'],
   'aneddoto@pioggia': ['l’ombrello mi si è girato al contrario davanti a tutti', 'ho saltato una pozzanghera e ci sono atterrat{o} dentro'],
-  'aneddoto@mattina': ['ho messo il sale nel caffè, invece dello zucchero', 'sono uscit{o} con due scarpe diverse'],
+  'aneddoto@mattina': ['ho messo il sale nella tisana, invece dello zucchero', 'sono uscit{o} con due scarpe diverse'],
   'aneddoto@autunno': [
     'una foglia mi è entrata nel colletto e l’ho portata fin qui',
     'ho comprato le castagne e le ho mangiate tutte per strada'
@@ -449,7 +461,7 @@ Object.assign(GRAM, {
   'fatto_buffo@pioggia': ['un cliente ha fatto asciugare i calzini sul termosifone', 'si è formata una fila per il portaombrelli'],
   'fatto_buffo@neve': [
     'qualcuno ha portato dentro una palla di neve per farla vedere al gatto',
-    'un pupazzo di neve ha avuto la sciarpa del barista'
+    'un pupazzo di neve ha avuto la sciarpa del budtender'
   ],
   'fatto_buffo@notte': ['alle tre di notte si è formato un coro spontaneo', 'un nottambulo ha chiesto la colazione a mezzanotte'],
   'fatto_buffo@festa': [

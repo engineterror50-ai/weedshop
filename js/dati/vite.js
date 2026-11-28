@@ -16,13 +16,13 @@ const FILI = [
       ],
       [
         [0, 'Domani è il giorno. Non ho ancora finito di ripassare.'],
-        [0, "*le mani tremano un po' sulla tazza*"],
+        [0, "*le mani tremano un po' mentre chiude la canna*"],
         {
           c: {
             q: '{A} ti guarda con gli occhi stanchi. «Che faccio, ripasso tutta la notte?»',
             o: [
               { t: '«Vai a dormire. Sai già tutto.»', f: '@a', r: [[0, '...Forse hai ragione. Il cervello ha bisogno di riposo.']] },
-              { t: '«Un ultimo ripasso. Il caffè lo offro io.»', f: '@b', r: [[0, 'Grazie. Allora resto fino alla chiusura.']] }
+              { t: '«Un ultimo ripasso. La tisana la offro io.»', f: '@b', r: [[0, 'Grazie. Allora resto fino alla chiusura.']] }
             ]
           }
         }
@@ -48,7 +48,7 @@ const FILI = [
         [0, '*guarda la porta ogni due minuti*']
       ],
       [
-        [0, 'È ancora lì. Gli ho portato un cornetto.'],
+        [0, 'È ancora lì. Gli ho portato un biscotto.'],
         [0, 'Non ha la medaglietta, ma ha il collare.'],
         {
           c: {
@@ -61,7 +61,7 @@ const FILI = [
         }
       ],
       [
-        [0, 'Si chiama Chicco. Come i chicchi di caffè.', '@a'],
+        [0, 'Si chiama Chicco. Come un chicco di riso, piccolo così.', '@a'],
         [0, 'Dorme ai piedi del letto e russa.', '@a'],
         [0, "L'ha riconosciuto una signora anziana. Piangeva di gioia.", '@b'],
         [0, 'Mi ha invitato a pranzo domenica. Anche il cane.', '@b'],
@@ -95,7 +95,7 @@ const FILI = [
       ],
       [
         [0, 'Mi hanno chiesto cosa mi rende felice.', '@a'],
-        [0, 'Ho detto: un caffè sotto la pioggia. Hanno riso. Poi mi hanno preso!', '@a'],
+        [0, 'Ho detto: un fumo sotto la pioggia. Hanno riso. Poi mi hanno preso!', '@a'],
         [0, 'Hanno sfogliato i disegni in silenzio per dieci minuti.', '@b'],
         [0, 'Poi hanno detto: «Quando inizia?»', '@b'],
         [0, 'Da lunedì passo qui prima del lavoro. Tutti i giorni.']
@@ -121,7 +121,7 @@ const FILI = [
             q: "«Uno parla della pioggia, l'altro di questo posto. Quale?»",
             o: [
               { t: '«La pioggia. Tutti la capiscono.»', f: '@a', r: [[0, '«Gocce che bussano». Sì, suona bene.']] },
-              { t: '«Questo posto. Scrivi di noi.»', f: '@b', r: [[0, 'Di noi... e di chi fa il caffè. Mi piace.']] }
+              { t: '«Questo posto. Scrivi di noi.»', f: '@b', r: [[0, 'Di noi... e di chi ci rolla le canne. Mi piace.']] }
             ]
           }
         }
@@ -254,7 +254,7 @@ const FILI = [
     ok: r => r.tr.includes('brontolone'),
     b: [
       [
-        [0, 'Il caffè è troppo caldo. La sedia è troppo bassa.'],
+        [0, 'Il locale è troppo caldo. La sedia è troppo bassa.'],
         [0, 'E piove. Piove sempre.'],
         [0, '*brontola qualcosa sottovoce*']
       ],
@@ -263,7 +263,7 @@ const FILI = [
         [0, 'Che sciocchezza. Io sorrido. Dentro.'],
         {
           c: {
-            q: '{A} fissa la tazza, accigliato.',
+            q: '{A} fissa il posacenere, accigliato.',
             o: [
               {
                 t: '«Le offro un biscotto. Per sorridere fuori.»',
@@ -290,7 +290,7 @@ const FILI = [
         [0, 'Scherzo. Ma era molto sorpresa.', '@a'],
         [0, 'Ho raccontato la sua barzelletta a mia figlia.', '@b'],
         [0, 'Ha riso così tanto che le è andato il tè di traverso.', '@b'],
-        [0, 'Va bene. Il caffè non è troppo caldo. È perfetto.']
+        [0, 'Va bene. Il locale non è troppo caldo. È perfetto.']
       ]
     ],
     e: { a: 'ha imparato a sorridere grazie a un biscotto', b: 'ha fatto ridere sua figlia con una barzelletta pessima' }
@@ -557,7 +557,7 @@ FILI.push(
     ok: r => arcDone('romanzo'),
     b: [
       [
-        [0, 'Ho letto il libro del professore. «Il caffè sotto la pioggia».'],
+        [0, 'Ho letto il libro del professore. «Il fumo sotto la pioggia».'],
         [0, "Al capitolo sette c'è un cliente che ordina sempre {item}."],
         [0, '...Io ordino sempre {item}.']
       ],
@@ -615,7 +615,7 @@ FILI.push(
               {
                 t: '«Prima suona per noi, a locale vuoto.»',
                 f: '@b',
-                r: [[0, 'A locale vuoto. Solo per il barista e il gatto. Si può fare.']]
+                r: [[0, 'A locale vuoto. Solo per il budtender e il gatto. Si può fare.']]
               }
             ]
           }
@@ -730,12 +730,12 @@ FILI.push(
       [
         [0, 'Tokyo è enorme. Mi sono perso diciotto volte. Ogni volta qualcuno mi ha aiutato.', '@a'],
         [0, "Ho detto «ame» al tassista. Ha sorriso e ha aperto l'ombrello per me.", '@a'],
-        [0, 'Marta e Gio mi hanno portato al caffè col gatto. Il gatto odia anche me.', '@b'],
+        [0, 'Marta e Gio mi hanno portato al locale col gatto. Il gatto odia anche me.', '@b'],
         [0, 'Gio ha detto: «Allora sei dei nostri».', '@b'],
-        [0, 'Ti ho portato un regalo. Una tazza col gatto. Ti odia anche lei.']
+        [0, 'Ti ho portato un regalo. Un grinder col gatto. Ti odia anche lei.']
       ]
     ],
-    e: { a: 'è andato a Tokyo da solo, perdendosi diciotto volte', b: 'è andato a Tokyo da Marta e Gio, e il gatto del caffè lo odia' }
+    e: { a: 'è andato a Tokyo da solo, perdendosi diciotto volte', b: 'è andato a Tokyo da Marta e Gio, e il gatto del locale lo odia' }
   },
   {
     id: 'compleanno',
@@ -878,7 +878,7 @@ FILI.push(
       [
         [0, 'Il produttore ha ceduto. «Tavolo vicino alla finestra» è il primo singolo.', '@a'],
         [0, "La passano alla radio. Mia l'ha sentita in taxi e ha fatto fermare la macchina.", '@a'],
-        [0, "L'ho registrata qui, a mezzanotte. Si sente la macchina del caffè e la pioggia.", '@b'],
+        [0, "L'ho registrata qui, a mezzanotte. Si sente la vaporizzatore e la pioggia.", '@b'],
         [0, "L'abbiamo messa in fondo all'album. Traccia nascosta. La preferita di tutti.", '@b'],
         [0, 'Ti ho messo nei ringraziamenti. «Al bancone».']
       ]
@@ -894,15 +894,15 @@ FILI.push(
       [
         [0, 'Voglio inventare un piatto nuovo. Tutto mio. Non di mia madre, non di nonna Rosa.'],
         [0, 'Ma ogni volta che provo, viene fuori il ramen.'],
-        [0, "*fissa la tazza, cercando un'idea*"]
+        [0, "*fissa il fumo, cercando un'idea*"]
       ],
       [
         [0, 'Ho due idee. Tutte e due strane.'],
         {
           c: {
-            q: '«Ramen al caffè o gnocchi giapponesi?»',
+            q: '«Ramen al locale o gnocchi giapponesi?»',
             o: [
-              { t: '«Ramen al caffè. È folle.»', f: '@a', r: [[0, 'Folle. Come questo posto. Lo provo stanotte.']] },
+              { t: '«Ramen al locale. È folle.»', f: '@a', r: [[0, 'Folle. Come questo posto. Lo provo stanotte.']] },
               {
                 t: '«Gnocchi giapponesi. Le tue due case.»',
                 f: '@b',
@@ -913,14 +913,14 @@ FILI.push(
         }
       ],
       [
-        [0, 'Il ramen al caffè... è terribile. Terribile!', '@a'],
+        [0, 'Il ramen al locale... è terribile. Terribile!', '@a'],
         [0, "Ma Tommy l'ha assaggiato e ha detto che è il piatto più divertente del mondo. Lo teniamo come scherzo per gli amici.", '@a'],
         [0, 'Gli gnocchi giapponesi! Nonna Rosa ne ha mangiati due piatti. Ha pianto. Ha detto che era il fumo.', '@b'],
         [0, 'Li ho chiamati «Due nonne». Sono in menù da lunedì.', '@b'],
         [0, 'Ho capito una cosa: un piatto tuo nasce dalle persone che ami.']
       ]
     ],
-    e: { a: 'ha inventato il ramen al caffè: un disastro bellissimo', b: 'ha inventato gli gnocchi «Due nonne»' }
+    e: { a: 'ha inventato il ramen al locale: un disastro bellissimo', b: 'ha inventato gli gnocchi «Due nonne»' }
   },
   {
     id: 'k_rosa',
@@ -979,7 +979,7 @@ FILI.push(
               {
                 t: '«Quello su questo bar. È il tuo pubblico.»',
                 f: '@a',
-                r: [[0, 'Il gatto, il barista, il caffè finito... Sì. È casa.']]
+                r: [[0, 'Il gatto, il budtender, il locale finito... Sì. È casa.']]
               },
               { t: '«Quello su di te. È il più vero.»', f: '@b', r: [[0, 'Su di me... quello dove racconto che nessuno rideva mai. Ok.']] }
             ]
@@ -1027,7 +1027,7 @@ FILI.push(
         [0, 'Il mercoledì vado al mare. Anche se piove. Soprattutto se piove.', '@a'],
         [0, 'Ho aperto il secondo locale. Ma lo gestisce una ragazza bravissima.', '@b'],
         [0, "È una che ha lavorato qui, da voi. Me l'avete insegnata voi, la fiducia.", '@b'],
-        [0, 'Adesso ordino il caffè e lo bevo seduta. Rivoluzionario.']
+        [0, 'Adesso ordino la tisana e la bevo seduta. Rivoluzionario.']
       ]
     ],
     e: { a: 'ha detto di no a un secondo locale, e ora si riposa il mercoledì', b: 'ha aperto un secondo locale, imparando a fidarsi' }
@@ -1171,7 +1171,7 @@ const FILI2 = [
                 t: '«Il balcone. Per guardare la pioggia.»',
                 f: '@a',
                 r: [
-                  [0, 'HA! Il barista ha parlato.'],
+                  [0, 'HA! Il budtender ha parlato.'],
                   [1, 'Va bene. Ma la doccia la scelgo io.']
                 ]
               },
@@ -1179,7 +1179,7 @@ const FILI2 = [
                 t: '«La vasca. Per scaldarsi dopo la pioggia.»',
                 f: '@b',
                 r: [
-                  [1, 'Visto? Lo sa anche il barista.'],
+                  [1, 'Visto? Lo sa anche il budtender.'],
                   [0, 'Va bene. Ma ci metto le piante, nel bagno.']
                 ]
               }
@@ -1189,7 +1189,7 @@ const FILI2 = [
       ],
       [
         [0, 'Abbiamo messo due sedie sul balcone. Guardiamo i tetti sotto la pioggia.', '@a'],
-        [1, 'E litighiamo su chi prepara il caffè. Nessuno dei due lo fa bene come qui.', '@a'],
+        [1, 'E litighiamo su chi rolla. Nessuno dei due lo fa bene come qui.', '@a'],
         [1, 'La vasca è il posto più bello della casa. Ci leggo per ore.', '@b'],
         [0, "Io ci ho messo le piante. Adesso sembra una giungla con l'acqua calda.", '@b'],
         [0, 'Casa nostra. Che parole strane.'],
@@ -1230,7 +1230,7 @@ const FILI2 = [
                 f: '@b',
                 r: [
                   [1, 'DUE?'],
-                  [0, 'Il barista è un genio.']
+                  [0, 'Il budtender è un genio.']
                 ]
               }
             ]
@@ -1277,7 +1277,7 @@ const FILI2 = [
                 f: '@b',
                 r: [
                   [1, 'La torta del bar in montagna! Perfetto.'],
-                  [0, 'Va bene. Ma la prima notte di nozze passiamo di qui per un caffè.']
+                  [0, 'Va bene. Ma la prima notte di nozze passiamo di qui per un giro.']
                 ]
               }
             ]
@@ -1285,12 +1285,12 @@ const FILI2 = [
         }
       ],
       [
-        [0, 'Il locale pieno di fiori. Il gatto col fiocco. Il barista commosso.', '@a'],
+        [0, 'Il locale pieno di fiori. Il gatto col fiocco. Il budtender commosso.', '@a'],
         [1, 'E tutti i clienti in piedi ad applaudire. Anche quelli che non conoscevamo.', '@a'],
         [1, 'La chiesa in montagna, la neve, e la vostra torta nel portabagagli.', '@b'],
         [0, 'Due ore di curve. È arrivata intera. È un miracolo.', '@b'],
         [0, 'Siamo sposati. Che parola enorme.'],
-        [1, 'Mettiamola nel caffè. Con due cucchiaini.']
+        [1, 'Mettiamola nel locale. Accanto al bancone.']
       ]
     ],
     e: { a: 'si sono sposati nel locale, tra i fiori e gli applausi', b: 'si sono sposati in montagna, con la torta del locale' },
@@ -1325,7 +1325,7 @@ const FILI2 = [
                 ]
               },
               {
-                t: '«Lascialo sul tavolo e vai a prendere un caffè.»',
+                t: '«Lascialo sul tavolo e vai a prendere una tisana.»',
                 f: '@b',
                 r: [
                   [0, '*appoggia il tovagliolo e scappa al bancone*'],
@@ -1339,7 +1339,7 @@ const FILI2 = [
       [
         [1, 'Ho tenuto il tovagliolo. È nel mio portafoglio.'],
         [0, 'Davvero?'],
-        [1, 'Ti va di uscire? Non per un caffè. Per una cena vera.', '@a'],
+        [1, 'Ti va di uscire? Non per una canna. Per una cena vera.', '@a'],
         [0, 'Una cena vera! Mi metto la camicia.', '@a'],
         [1, "La risposta l'ho scritta anch'io. Su un tovagliolo. Tieni.", '@b'],
         [0, '«Sì»... con tre punti esclamativi.', '@b']
@@ -1365,21 +1365,21 @@ const FILI2 = [
           c: {
             q: '«Decidi tu. Ci fidiamo.»',
             o: [
-              { t: '«Una tazzina. Piccola.»', f: '@a', r: [[0, 'Una tazzina. Per tutti i caffè presi insieme.']] },
+              { t: '«Una fogliolina. Piccola.»', f: '@a', r: [[0, 'Una fogliolina. Per tutte le sere passate qui insieme.']] },
               { t: '«Una goccia di pioggia.»', f: '@b', r: [[1, 'Una goccia. Il giorno che ci siamo conosciuti pioveva.']] }
             ]
           }
         }
       ],
       [
-        [0, 'Guarda! Una tazzina sul polso. Sono svenuto solo una volta.', '@a'],
+        [0, 'Guarda! Una fogliolina sul polso. Sono svenuto solo una volta.', '@a'],
         [1, 'Due. Sei svenuto due volte. Io ho le foto.', '@a'],
         [1, "La goccia è venuta benissimo. La sua è un po' storta.", '@b'],
         [0, 'È storta perché ho riso. Mi hai fatto ridere apposta.', '@b'],
         [0, "Ora siamo amici per sempre. Ufficialmente. Con l'inchiostro."]
       ]
     ],
-    e: { a: 'si sono tatuati due tazzine uguali', b: 'si sono tatuati due gocce di pioggia' }
+    e: { a: 'si sono tatuati due foglioline uguali', b: 'si sono tatuati due gocce di pioggia' }
   },
   {
     id: 'bancarella',
@@ -1438,7 +1438,7 @@ const FILI2 = [
             q: 'Si guardano di nascosto, tutti e due. Poi guardano te.',
             o: [
               {
-                t: 'Porta due caffè allo stesso tavolo',
+                t: 'Porta due canne allo stesso tavolo',
                 f: '@a',
                 r: [
                   [1, '...Non li ho ordinati.'],
@@ -1450,7 +1450,7 @@ const FILI2 = [
                 f: '@b',
                 r: [
                   [0, 'Una cosa bella? Ehm... ride in un modo stupido. Stupido bello.'],
-                  [1, 'E lui ricorda sempre come prendo il caffè. Sempre.']
+                  [1, 'E lui ricorda sempre come mi piace la canna. Sempre.']
                 ]
               }
             ]
@@ -1460,13 +1460,13 @@ const FILI2 = [
       [
         [1, 'Ti ho portato il libro. Con dentro un biglietto.'],
         [0, 'E io ti ho portato un regalo. In ritardo di sei mesi.'],
-        [1, 'Quei due caffè, quel giorno... sono stati il miglior regalo.', '@a'],
-        [0, 'Due caffè e una tregua. Il barista sa il fatto suo.', '@a'],
+        [1, 'Quei due canne, quel giorno... sono stati il miglior regalo.', '@a'],
+        [0, 'Due canne e una tregua. Il budtender sa il fatto suo.', '@a'],
         [0, 'Ripensavo a quella cosa bella che hai detto. Ridi davvero in modo stupido.', '@b'],
         [1, 'Stupido bello. Hai detto stupido bello.', '@b']
       ]
     ],
-    e: { a: 'hanno fatto pace davanti a due caffè non ordinati', b: 'hanno fatto pace dicendosi una cosa bella' }
+    e: { a: 'hanno fatto pace davanti a due canne non ordinati', b: 'hanno fatto pace dicendosi una cosa bella' }
   },
   {
     id: 'gara',
@@ -1543,7 +1543,7 @@ const FILI2 = [
       ],
       [
         [0, "L'album è pieno di foto fatte a questo tavolo.", '@a'],
-        [1, "In ognuna c'è una tazza diversa. Le abbiamo contate: quarantadue.", '@a'],
+        [1, "In ognuna c'è un tavolo diverso. Le abbiamo contate: quarantadue.", '@a'],
         [1, 'Abbiamo disegnato tutti i ricordi che mancavano. Alcuni li abbiamo inventati.', '@b'],
         [0, 'Quelli inventati sono i più veri, sai?', '@b'],
         [0, 'Un album nuovo, per una famiglia vecchia.'],

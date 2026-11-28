@@ -357,7 +357,7 @@ function trFill(t, cast, sp) {
   t = t
     .replace(/\{P\}/g, P ? P.t : 'quello che inseguiva')
     .replace(/\{Q\}/g, Q ? Q.t.toLowerCase() : '')
-    .replace(/\{item\}/g, ((sp && sp.order) || MENU[0]).n);
+    .replace(/[\s\S]*/, s => conItem(s, (sp && sp.order) || MENU[0]));
   return gO(t, (sp && sp.reg) || {});
 }
 // fa partire un passo con i personaggi già seduti (mem, nell'ordine di who)

@@ -14,8 +14,8 @@ const arcEnd = arc => {
   }
   return { perk: arc.perk, pt: arc.pt };
 };
-const KEY = 'cafe_pioggia_v2',
-  KEY1 = 'cafe_pioggia_v1';
+const KEY = 'weed_pioggia_v2',
+  KEY1 = 'weed_pioggia_v1';
 const DEF = {
   v: 2,
   mfin: 'acciaio', // macchina del caffè: finitura in uso, finiture comprate, adesivo, adesivi comprati, accessori comprati e nascosti
@@ -278,4 +278,58 @@ function ips() {
   while (earnLog.length && earnLog[0][0] < cut) earnLog.shift();
   const s = earnLog.reduce((a, e) => a + e[1], 0);
   return started && T > 15 ? s / Math.min(40, T) : st.ips || 0;
+}
+// chi ha in mano qualcosa da fumare (canne, bong, vaporizzate)
+const FUMABILI = ['joint', 'jlemon', 'bong', 'vape'];
+// chi ha preso da mangiare o da bere spesso si accende lo stesso una canna (tranne i personaggi delle storie)
+const fuma = c => {
+  const it = c && c.order && itemOf(c.order.id);
+  if (!it) return false;
+  if (FUMABILI.includes(it.i)) return true;
+  if (c.fA == null) c.fA = !(c.reg && c.reg.key) && !c.tut && Math.random() < 0.5 ? 1 : 0;
+  return !!c.fA;
+};
+// mette il nome di quello che si ordina al posto di {item}, con articoli e aggettivi giusti
+// (le frasi sono scritte al maschile: «il {item} è caldo» → «la canna è calda», «i pancake sono caldi»)
+const ITEM_ART = {
+  il: ['la', 'i'],
+  un: ['una', 'dei'],
+  'un altro': ['un’altra', 'altri'],
+  del: ['della', 'dei'],
+  al: ['alla', 'ai'],
+  nel: ['nella', 'nei'],
+  col: ['con la', 'coi'],
+  sul: ['sulla', 'sui'],
+  dal: ['dalla', 'dai'],
+  mio: ['mia', 'miei'],
+  tuo: ['tua', 'tuoi'],
+  suo: ['sua', 'suoi'],
+  nostro: ['nostra', 'nostri'],
+  vostro: ['vostra', 'vostri'],
+  altro: ['altra', 'altri'],
+  primo: ['prima', 'primi'],
+  solito: ['solita', 'soliti'],
+  questo: ['questa', 'questi'],
+  quel: ['quella', 'quei'],
+  buon: ['buona', 'buoni'],
+  nuovo: ['nuova', 'nuovi']
+};
+const ITEM_AGG = ['caldo', 'carico', 'pronto', 'perfetto', 'buono', 'freddo', 'ottimo', 'buonissimo', 'speciale'];
+function conItem(t, it) {
+  const n = (it && it.n) || 'canna',
+    g = !it || it.a === 'Una' ? 1 : it.a === 'Dei' ? 2 : 0;
+  t = String(t);
+  if (!g) return t.replace(/\{item\}/g, n);
+  t = t.replace(/(^|[^\wàèéìòù])(un altro|il|un|del|al|nel|col|sul|dal|mio|tuo|suo|nostro|vostro|altro|primo|solito|questo|quel|buon|nuovo) \{item\}/gi, (m, pre, a) => {
+    let r = ITEM_ART[a.toLowerCase()][g - 1];
+    if (a[0] !== a[0].toLowerCase()) r = r[0].toUpperCase() + r.slice(1);
+    return pre + r + ' {item}';
+  });
+  // gli aggettivi subito dopo (anche con «è», «era», «sembra» in mezzo)
+  t = t.replace(/\{item\}((?: (?:è|era|sembra|sono))?(?: più| meno)? )(\w+)/g, (m, mid, w) => {
+    if (!ITEM_AGG.includes(w)) return m;
+    if (g === 2) mid = mid.replace(/ (è|era|sembra) /, (x, v) => ' ' + { è: 'sono', era: 'erano', sembra: 'sembrano' }[v] + ' ');
+    return '{item}' + mid + (g === 1 ? w.replace(/o$/, 'a') : w.replace(/o$/, 'i').replace(/e$/, 'i'));
+  });
+  return t.replace(/\{item\}/g, n);
 }

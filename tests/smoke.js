@@ -5,7 +5,7 @@
 const path = require('path');
 const { chromium } = require('playwright');
 const FILE = 'file://' + path.resolve(__dirname, '..', 'index.html');
-const KEY = 'cafe_pioggia_v2';
+const KEY = 'weed_pioggia_v2';
 let fails = 0;
 const ok = (cond, msg) => {
   console.log((cond ? '  ✓ ' : '  ✗ ') + msg);
@@ -894,7 +894,7 @@ async function playMini(page, kind, itemId) {
       return r;
     }, fine.d0);
     ok(
-      fine.shown && /L’anno del caffè/.test(fine.txt) && /nuovi habitué/.test(fine.txt) && !fine2.again && fine2.shownYear === 1,
+      fine.shown && /L’anno del locale/.test(fine.txt) && /nuovi habitué/.test(fine.txt) && !fine2.again && fine2.shownYear === 1,
       'l’ultima sera dell’anno mostra il riepilogo: storie, vite, habitué, coppie (una volta sola)'
     );
     // vite uniche e regia: un momento alla volta, chi aspetta fa segno, il locale si calma, il testo va avanti col tocco
@@ -1450,7 +1450,7 @@ async function playMini(page, kind, itemId) {
     await rp.evaluate(() => {
       localStorage.clear();
       localStorage.setItem(
-        'cafe_pioggia_v2',
+        'weed_pioggia_v2',
         JSON.stringify({
           v: 2,
           name: 'Ritorno',
@@ -1555,7 +1555,7 @@ async function playMini(page, kind, itemId) {
     await ap.evaluate(() => {
       localStorage.clear();
       localStorage.setItem(
-        'cafe_pioggia_v2',
+        'weed_pioggia_v2',
         JSON.stringify({ v: 2, name: 'Diretta', tutOff: 1, introDone: 1, day: 3, served: 50, coins: 777, nov: 99 })
       );
     });
@@ -1690,7 +1690,7 @@ async function playMini(page, kind, itemId) {
     await sp.waitForTimeout(2500);
     const gone = await sp.evaluate(() => !document.getElementById('splash'));
     await sp.close();
-    ok(shown && gone, 'schermata di caricamento «Caffè sotto la pioggia»: compare e poi sparisce');
+    ok(shown && gone, 'schermata di caricamento «Fumo sotto la pioggia»: compare e poi sparisce');
   }
 
   console.log('Gioco attivo: ora di punta e bisogni ai tavoli');
@@ -2183,7 +2183,7 @@ async function playMini(page, kind, itemId) {
     for (let i = 0; i < 300; i++) {
       if (
         await page.evaluate(
-          () => /19696/.test((document.querySelector('#mbox') || {}).textContent || '') && !document.querySelector('#modal').hidden
+          () => /2327 2327/.test((document.querySelector('#mbox') || {}).textContent || '') && !document.querySelector('#modal').hidden
         )
       )
         break;
@@ -2208,8 +2208,8 @@ async function playMini(page, kind, itemId) {
       };
     });
     ok(
-      seen.join(',') === '1,2,3,4,5' && end.flags === 'resta,mossa,colpa,qui' && end.perk && end.key && aldoC4 && /19696/.test(end.note),
-      `Leo: cinque capitoli (${seen.join(',')}), scelte ${end.flags}, Aldo gioca con lui il giovedì (${aldoC4}), premio ${end.perk}, resta ${end.key}, nota con Telefono Azzurro (${/19696/.test(end.note)})`
+      seen.join(',') === '1,2,3,4,5' && end.flags === 'resta,mossa,colpa,qui' && end.perk && end.key && aldoC4 && /2327 2327/.test(end.note),
+      `Leo: cinque capitoli (${seen.join(',')}), scelte ${end.flags}, Aldo gioca con lui il giovedì (${aldoC4}), premio ${end.perk}, resta ${end.key}, nota con Telefono Amico (${/2327 2327/.test(end.note)})`
     );
     if (await page.isVisible('#modal .btns button')) await page.click('#modal .btns button >> nth=0');
     await page.evaluate(() => {
@@ -2821,7 +2821,7 @@ async function playMini(page, kind, itemId) {
   const dlPath = await dl.path();
   const fileOk = JSON.parse(require('fs').readFileSync(dlPath, 'utf8')).name === name;
   ok(
-    fileOk && /caffe-sotto-la-pioggia-giorno-\d+\.json/.test(dl.suggestedFilename()),
+    fileOk && /fumo-sotto-la-pioggia-giorno-\d+\.json/.test(dl.suggestedFilename()),
     `il salvataggio si scarica in un file (${dl.suggestedFilename()})`
   );
   await page.click('#modal .btns button >> nth=0');

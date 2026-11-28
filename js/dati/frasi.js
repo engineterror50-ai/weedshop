@@ -9,7 +9,7 @@ const REL = {
     ],
     [
       [0, 'Anche tu qui tutti i giorni?'],
-      [1, 'Quasi. Il {item} qui è una droga.'],
+      [1, 'Quasi. Il {item} qui è una magia.'],
       [0, 'Allora ci vedremo spesso, {B}.']
     ],
     [
@@ -78,7 +78,7 @@ const REL = {
   cotta: [
     [
       [0, '*arrossisce*'],
-      [1, 'Hai... schiuma sul naso.'],
+      [1, 'Hai... zucchero a velo sul naso.'],
       [0, 'Oh no.'],
       [1, 'Ti sta bene, in realtà.']
     ],
@@ -95,11 +95,11 @@ const REL = {
   ],
   coppia: [
     [
-      [0, 'Stesso tavolo del nostro primo caffè.'],
+      [0, 'Stesso tavolo della nostra prima canna.'],
       [1, 'Lo pretendo ogni volta.']
     ],
     [
-      [1, 'Mi passi lo zucchero, amore?'],
+      [1, 'Mi passi l’accendino, amore?'],
       [0, 'Solo se mi dai un bacio.'],
       [1, '*gli dà un bacio sulla guancia*']
     ],
@@ -179,12 +179,12 @@ const PAIRS = [
   ],
   [
     [0, 'Fuori sembra un film di fantascienza.'],
-    [1, 'Manca solo un robot che serve il caffè.']
+    [1, 'Manca solo un robot che rolla le canne.']
   ],
   [
     [0, 'Aspetto un bambino.'],
     [1, '...'],
-    [1, '*rovescia il cappuccino*'],
+    [1, '*rovescia la tisana*'],
     [0, 'Lo prendo come un sì entusiasta.']
   ],
   [
@@ -197,7 +197,7 @@ const PAIRS = [
     [0, 'Sei arrabbiata?'],
     [1, 'No.'],
     [0, 'Sei arrabbiata.'],
-    [1, 'Ho detto di no. Passami lo zucchero.']
+    [1, 'Ho detto di no. Passami l’accendino.']
   ],
   [
     [0, 'Ricordi quando venivamo qui a studiare?'],
@@ -206,8 +206,8 @@ const PAIRS = [
   ],
   [
     [0, 'Ho una cosa da chiederti.'],
-    [1, 'Se è il mio cornetto, no.'],
-    [0, '*ride* Non è il cornetto.']
+    [1, 'Se è il mio biscotto, no.'],
+    [0, '*ride* Non è il biscotto.']
   ],
   [
     [0, 'Mio fratello si sposa.'],
@@ -223,13 +223,23 @@ const PAIRS = [
 ];
 const SOLO = [
   'Che pace...',
-  '*sorseggia*',
+  '*fa un tiro lungo*',
   'Mmh, perfetto.',
+  'Oh, mi sta salendo piano piano.',
+  '*passa l’accendino al tavolo accanto*',
+  'Questa è bella carica, eh.',
+  'Sono cott{o}. Ma cott{o} bene.',
+  '*soffia un anello di fumo e lo guarda sparire*',
+  'Mi sa che mi è venuta la fame chimica.',
+  'Ho gli occhi rossi? Dimmi la verità.',
+  'Che cime, ragazzi. Che cime.',
+  '*picchietta la cenere nel posacenere*',
+  'Aspetta che la riaccendo, si è spenta.',
   'Ancora cinque minuti e torno a lavorare.',
   '*guarda fuori dalla finestra*',
   'Devo richiamare mia madre.',
   'Domani inizio la palestra. Domani.',
-  'Il profumo del caffè...',
+  'Il profumo dell’erba...',
   'Quasi quasi prendo un dolce.',
   '*scrive qualcosa sul telefono*',
   '*sospira contento*',
@@ -237,7 +247,7 @@ const SOLO = [
   'Sto bene qui.'
 ];
 const SOLOH = {
-  m: ['Primo caffè della giornata. Il migliore.', 'Ok, sono sveglio. Quasi.'],
+  m: ['Prima canna della serata. La migliore.', 'Ok, sono sveglio. Quasi.', 'Un tiro e la giornata riparte.'],
   n: ['Non riesco a dormire...', 'Le due di notte sono più belle qui.', 'La città di notte è bellissima.'],
   r: ['Adoro il rumore della pioggia.', "Ho dimenticato l'ombrello. Ovviamente."],
   s: ['Che sole oggi!', 'Dopo vado al parco.'],
@@ -245,20 +255,27 @@ const SOLOH = {
   f: ['Non si vede niente là fuori.', 'Questa nebbia è quasi poetica.']
 };
 const TAPL = [
-  'Ottimo caffè!',
+  'Ottima erba!',
   'Grazie, sto bene qui.',
+  'Tranquill{o}, sono sciolt{o}.',
+  'Bella! Tutto a posto.',
+  'Sono fatt{o}, ma felice.',
   'Mi piace questo posto.',
   'Ancora un attimo...',
-  'Il barista è bravissimo.',
+  'Il budtender è bravissimo.',
   'Che bella atmosfera.'
 ];
 const JOKES = [
-  "Il mio caffè ha l'ansia: è troppo ristretto.",
-  'Ho chiesto un decaffeinato. Mi hanno dato un abbraccio.',
-  'Perché il cornetto è triste? Si sente sempre in mezzo.',
-  'Ho provato lo yoga. Ora sono come un espresso: piccolo e nervoso.',
+  "La mia canna ha l'ansia: è girata troppo stretta.",
+  'Ho chiesto una canna leggera. Mi hanno dato un abbraccio.',
+  'Ho la fame chimica così forte che ho guardato il gatto con interesse.',
+  'Volevo fare un tiro solo. Era tre ore fa.',
+  'Mi sono messo in para perché il frigo mi guardava.',
+  'Ho chiuso la canna così bene che non si apre più. Nemmeno da accesa.',
+  'Perché il biscotto è triste? Si sente sempre in mezzo.',
+  'Ho provato lo yoga. Ora sono rilassato come dopo una canna. Quasi.',
   'Questo locale è così accogliente che ci ho spostato la residenza.',
-  'Mia nonna beve caffè alle due di notte. Poi dorme. Io no.'
+  'Mia nonna beve camomilla alle due di notte. Poi dorme. Io no.'
 ];
 const REV = {
   5: [
@@ -267,26 +284,28 @@ const REV = {
     '{item} perfetto, atmosfera da sogno.',
     'Ho trovato il mio angolo di pace.',
     'La musica, la luce, il {item}... tutto giusto.',
-    'Cinque stelle e un abbraccio al barista.'
+    'Cinque stelle e un abbraccio al budtender.',
+    'Cime da paura e zero para. Torno.'
   ],
   4: [
     'Molto carino, {item} buono.',
     'Bella atmosfera, tornerò.',
     'Personale gentile, posto rilassante.',
-    'Ottimo per una pausa tranquilla.'
+    'Ottimo per una pausa tranquilla.',
+    'Erba buona, peccato le cartine finite.'
   ],
   3: ['Nella media. Il {item} era ok.', 'Carino, niente di speciale.', 'Si sta bene, ma si può migliorare.'],
-  2: ["Ho aspettato un bel po'.", 'Il {item} era tiepido.', 'Troppa confusione.'],
-  1: ['Ho fatto in tempo a invecchiare in fila.', 'Mai più.', 'Me ne sono andato senza bere niente.']
+  2: ["Ho aspettato un bel po'.", 'Il {item} era così così.', 'Troppa confusione.'],
+  1: ['Ho fatto in tempo a invecchiare in fila.', 'Mai più.', 'Me ne sono andato senza fare un tiro.']
 };
 const REVW = {
-  attesa: ['Fila infinita, servono più baristi.', 'Ho aspettato troppo.'],
+  attesa: ['Fila infinita, servono più budtender.', 'Ho aspettato troppo.'],
   sporco: ['Tavoli sporchi ovunque.', 'Nessuno pulisce i tavoli?']
 };
 const REVT = {
   studente: { 5: 'Wi-fi ottimo, ho scritto mezza tesi qui.' },
   turista: { 5: 'Da non perdere se passate in città!' },
-  nonno: { 5: 'Come i caffè di una volta.' },
+  nonno: { 5: 'Come l’erba di una volta.' },
   nottambulo: { 5: 'Il mio rifugio delle due di notte.' },
   critico: {
     5: 'Un piccolo capolavoro di accoglienza. Imperdibile.',
@@ -329,11 +348,11 @@ REL.famiglia = [
 ];
 REL.sposati = [
   [
-    [0, 'Buon anniversario di caffè.'],
+    [0, 'Buon anniversario di canne.'],
     [1, 'Ogni giorno è un anniversario, qui.']
   ],
   [
-    [1, 'Hai lasciato la tazza nel lavandino.'],
+    [1, 'Hai lasciato il posacenere pieno.'],
     [0, 'Ti amo.'],
     [1, 'Non cambiare discorso.'],
     [0, 'Ti amo tantissimo.']
@@ -344,7 +363,7 @@ REL.sposati = [
   ],
   [
     [1, '*gli sistema il colletto*'],
-    [0, '*le ruba un sorso di {item}*']
+    [0, '*le ruba un po’ di {item}*']
   ]
 ];
 REL.amici.push(
@@ -400,7 +419,7 @@ REL.cotta.push(
   ],
   [
     [0, 'Che musica bella, eh?'],
-    [1, 'È la macchina del caffè.'],
+    [1, 'È la vaporizzatore.'],
     [0, '...Bella lo stesso.']
   ]
 );
@@ -418,12 +437,12 @@ REL.coppia.push(
   ],
   [
     [0, '*le prende la mano sotto il tavolo*'],
-    [1, '*fa finta di niente, ma sorride alla tazza*']
+    [1, '*fa finta di niente, ma sorride al posacenere*']
   ],
   [
     [1, 'Facciamo una foto? Per la mamma.'],
-    [0, 'Con la schiuma sul naso?'],
-    [1, 'Soprattutto con la schiuma sul naso.']
+    [0, 'Con lo zucchero a velo sul naso?'],
+    [1, 'Soprattutto con lo zucchero a velo sul naso.']
   ]
 );
 REL.rivali.push(
@@ -472,7 +491,7 @@ PAIRS.push(
     [1, 'In questa città diventeranno ricchissimi.']
   ],
   [
-    [0, 'Facciamo a metà del cornetto?'],
+    [0, 'Facciamo a metà del biscotto?'],
     [1, 'La metà più grande a me.'],
     [0, 'Allora la tagli tu.']
   ],
@@ -491,7 +510,7 @@ PAIRS.push(
     [1, 'Lo sapevo, in realtà.']
   ],
   [
-    [0, 'Sai che il barista ci guarda?'],
+    [0, 'Sai che il budtender ci guarda?'],
     [1, 'Ci guarda perché siamo i clienti migliori.'],
     [0, 'Oppure perché parli troppo forte.']
   ],
@@ -507,11 +526,11 @@ PAIRS.push(
 SOLO.push(
   '*guarda le gocce che corrono sul vetro, come in una gara*',
   'Questo posto ha un profumo che non so descrivere.',
-  '*disegna una faccina sulla schiuma con il cucchiaino*',
+  '*disegna una faccina nel fumo con il dito*',
   'Chissà se il gatto del bancone mi riconosce.',
   'Dovrei tornare a lavorare. Ancora un sorso.',
   '*sbadiglia e si stiracchia*',
-  'Oggi è una giornata da cappuccino doppio.',
+  'Oggi è una giornata da canna doppia.',
   '*ascolta la musica a occhi chiusi*',
   "Ho lasciato l'ombrello a casa. Classico.",
   'Che bello quando qualcuno ride al tavolo accanto.',
@@ -524,7 +543,7 @@ TAPL.push(
   'Mi hai fatto venire voglia di restare ancora.',
   'Bel posto. Ci porto i miei amici.',
   'Hai visto che pioggia?',
-  'Grazie, stavo pensando proprio a te. Al caffè, cioè.',
+  'Grazie, stavo pensando proprio a te. Alla canna, cioè.',
   '*ti fa un sorriso enorme*',
   'Sai che vengo qui da quando hai aperto?'
 );
@@ -533,7 +552,7 @@ const REGL = [
   'Sempre alla stessa ora, sempre lo stesso {item}. Sono prevedibile.',
   'Qui mi conoscono tutti. È una bella sensazione.',
   "*saluta qualcuno dall'altra parte della sala*",
-  'Vengo qui da così tanto che il barista sa già cosa ordino.',
+  'Vengo qui da così tanto che il budtender sa già cosa ordino.',
   "Questo è il mio angolo. Qualcuno l'ha capito.",
   'Il gatto del bancone mi ha fatto le fusa. Siamo amici, ufficialmente.',
   'Oggi è il mio giorno libero, e lo passo qui. Ovvio.'

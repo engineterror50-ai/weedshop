@@ -16,7 +16,7 @@ const cTxt = (t, sp, ot) =>
   gO(
     gX(t, ot.name)
       .replace(/\{X\}/g, ot.name)
-      .replace(/\{item\}/g, (ot.order || sp.order || MENU[0] || {}).n || 'caffè'),
+      .replace(/[\s\S]*/, s => conItem(s, ot.order || sp.order || MENU[0])),
     sp.reg || sp
   );
 const dice = (c, t, dopo) => timers.push({ t: dopo || 0.01, fn: () => !c.dead && say(c, t, sayDur(t), c.reg ? c.name : '') });

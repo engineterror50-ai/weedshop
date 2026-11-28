@@ -80,12 +80,12 @@ function mgInfo(k, c) {
   const id = c.order.id;
   if (k === 'monta' && (id === 'caffe' || id === 'affo'))
     return {
-      t: "Estrai l'espresso",
-      x: 'Tieni premuto per estrarre, lascia quando la crema è nel verde. Tre tazzine.',
+      t: 'Scalda la cartina',
+      x: 'Tieni premuto per accendere, lascia quando la brace è nel verde. Tre tirate.',
       b: 'Tieni premuto'
     };
   if (k === 'shaker') {
-    const t = { matcha: 'Frusta il matcha', choc: 'Mescola la cioccolata', smooth: 'Frulla!', iced: 'Shakera il latte' }[id];
+    const t = { matcha: 'Lascia in infusione', choc: 'Mescola la cioccolata', smooth: 'Frulla!', iced: 'Shakera la limonata' }[id];
     if (t) return Object.assign({}, MGI.shaker, { t });
   }
   return MGI[k];
@@ -511,7 +511,7 @@ function advice() {
     nc = nextChapter();
   const dirty = allSeats().filter(x => x.dirty).length,
     free = freeSeats().length;
-  if (queue.length >= 3 && ok(U('barista'))) return { u: U('barista'), why: 'La fila al bancone è lunga: serve un barista in più.' };
+  if (queue.length >= 3 && ok(U('barista'))) return { u: U('barista'), why: 'La fila al bancone è lunga: serve un budtender in più.' };
   if (dirty >= 3 && ok(U('waiter'))) return { u: U('waiter'), why: 'Ci sono tavoli sporchi: un cameriere li pulisce da solo.' };
   if (free === 0 && queue.length >= 2) {
     if (ok(U('tables'))) return { u: U('tables'), why: 'Tutti i posti sono occupati: aggiungi un tavolo.' };
@@ -524,7 +524,7 @@ function advice() {
       .sort((x, y) => x.c() - y.c());
     if (cands[0]) return { u: cands[0], why: `Mancano ${nc.r - a} di Atmosfera per il prossimo capitolo di «${nc.arc.t}».` };
   }
-  if (baristaLv() === 0 && ok(U('barista'))) return { u: U('barista'), why: 'Un barista serve i clienti anche quando non tocchi.' };
+  if (baristaLv() === 0 && ok(U('barista'))) return { u: U('barista'), why: 'Un budtender serve i clienti anche quando non tocchi.' };
   const cheap = UP.filter(ok).sort((x, y) => x.c() - y.c())[0];
   return cheap ? { u: cheap, why: 'Il miglioramento più conveniente adesso.' } : null;
 }
@@ -649,7 +649,7 @@ const UP = [
   {
     tab: 'Staff',
     id: 'barista',
-    n: () => (baristaLv() ? 'Barista più esperti' : 'Assumi un barista'),
+    n: () => (baristaLv() ? 'Budtender più esperti' : 'Assumi un budtender'),
     lv: () => st.barista,
     d: () => `Servono da soli · ${baristaRate().toFixed(1).replace('.', ',')} ordini/s`,
     c: () => Math.round(60 * Math.pow(2.05, st.barista)),
@@ -698,7 +698,7 @@ const UP = [
     tab: 'Staff',
     id: 'grinder',
     n: () =>
-      ['Macinino a mano', 'Macinino elettrico', 'Macinino professionale', 'Macinino da campionato'][st.grinder] || 'Macinino perfetto',
+      ['Grinder a mano', 'Grinder elettrico', 'Grinder professionale', 'Grinder da campionato'][st.grinder] || 'Grinder perfetto',
     lv: () => st.grinder,
     d: () => 'Ogni tuo tocco al bancone vale il 25% in più',
     c: () => Math.round(120 * Math.pow(3, st.grinder)),
@@ -708,9 +708,9 @@ const UP = [
   {
     tab: 'Staff',
     id: 'machine',
-    n: () => 'Macchina espresso',
+    n: () => 'Vaporizzatore',
     lv: () => st.machine,
-    d: () => 'Tocchi e baristi servono più in fretta',
+    d: () => 'Tocchi e budtender servono più in fretta',
     c: () => Math.round(30 * Math.pow(2, st.machine)),
     max: () => st.machine >= 12,
     b: () => st.machine++
@@ -722,7 +722,7 @@ const UP = [
     d: () =>
       MENU[st.menu]
         ? `Si vende a ${fmt(priceOf(MENU[st.menu]))} monete${MENU[st.menu].s === 'k' ? ' · piatto di cucina' : ''}`
-        : 'Hai tutto, dal caffè al ramen',
+        : 'Hai tutto, dalla canna al ramen',
     c: () => (MENU[st.menu] ? MENU[st.menu].c : 0),
     max: () => st.menu >= MENU.length,
     lock: () => (MENU[st.menu] && MENU[st.menu].s === 'k' && !st.cook ? 'Serve un cuoco' : ''),
@@ -731,12 +731,12 @@ const UP = [
   {
     tab: 'Menu',
     id: 'vetrina',
-    n: () => ['Vetrina dei dolci', 'Vetrina refrigerata', 'Pasticceria di lusso'][st.vetrina] || 'Vetrina al completo',
+    n: () => ['Vetrina dei dolci', 'Vetrina refrigerata', 'Vetrina dei dolci speciali'][st.vetrina] || 'Vetrina al completo',
     lv: () => st.vetrina,
-    d: () => 'Cornetti, torte e tiramisù costano il 15% in più',
+    d: () => 'Biscotti, torte e tiramisù costano il 15% in più',
     c: () => Math.round(800 * Math.pow(4, st.vetrina)),
     max: () => st.vetrina >= 3,
-    lock: () => (st.menu < 3 ? 'Serve il cornetto' : ''),
+    lock: () => (st.menu < 3 ? 'Serve il biscotto' : ''),
     b: () => st.vetrina++
   },
   {
@@ -797,7 +797,7 @@ function machHTML() {
     }</button></div>`;
   const cfg = machCfg();
   return (
-    `<div class="card2 mach"><h3>La tua macchina del caffè<small>+${machAtm()} Atmosfera</small></h3><img alt="Anteprima della macchina" src="${machPreview(cfg)}"><p class="ad">Finiture, adesivi e accessori. Ogni oggetto comprato dà +1 Atmosfera.</p></div>` +
+    `<div class="card2 mach"><h3>Il tuo vaporizzatore<small>+${machAtm()} Atmosfera</small></h3><img alt="Anteprima del vaporizzatore" src="${machPreview(cfg)}"><p class="ad">Finiture, adesivi e accessori. Ogni oggetto comprato dà +1 Atmosfera.</p></div>` +
     `<p class="note">Finitura</p>` +
     MACH.fin
       .map(f =>
@@ -805,9 +805,9 @@ function machHTML() {
       )
       .join('') +
     `<p class="note">Adesivo</p>` +
-    row('', 'Nessun adesivo', 'Macchina pulita', true, !st.mdec, 0, 'md') +
+    row('', 'Nessun adesivo', 'Vaporizzatore pulito', true, !st.mdec, 0, 'md') +
     MACH.dec
-      .map(f => row(f.id, f.n, 'Sul fianco della macchina', (st.mdecOwn || []).includes(f.id), st.mdec === f.id, f.c, 'md'))
+      .map(f => row(f.id, f.n, 'Sul fianco del vaporizzatore', (st.mdecOwn || []).includes(f.id), st.mdec === f.id, f.c, 'md'))
       .join('') +
     `<p class="note">Accessori</p>` +
     MACH.acc.map(f => row(f.id, f.n, f.d, (st.macc || []).includes(f.id), !(st.maccOff || []).includes(f.id), f.c, 'ma')).join('')
@@ -857,7 +857,7 @@ function tabHTML() {
     const ok = st.space >= 7 && st.runEarned >= 500000,
       stars = Math.max(1, Math.floor(Math.sqrt(st.runEarned / 250000)));
     return (
-      `<p class="note">Apri una nuova caffetteria in un altro quartiere. Ricominci da un locale piccolo, ma tieni cuori, storie, habitué, stili, e guadagni stelle che aumentano per sempre incassi e clienti (+50% a stella).</p><div class="card2"><h3>Stelle franchising<small>${st.frStars} ★</small></h3><p class="ad">Quartiere attuale: ${DIST[st.district].n}. Guadagnato in questo locale: ${fmt(st.runEarned)} / 500k. Sala: ${st.space}/7.</p></div>` +
+      `<p class="note">Apri un nuovo weed shop in un altro quartiere. Ricominci da un locale piccolo, ma tieni cuori, storie, habitué, stili, e guadagni stelle che aumentano per sempre incassi e clienti (+50% a stella).</p><div class="card2"><h3>Stelle franchising<small>${st.frStars} ★</small></h3><p class="ad">Quartiere attuale: ${DIST[st.district].n}. Guadagnato in questo locale: ${fmt(st.runEarned)} / 500k. Sala: ${st.space}/7.</p></div>` +
       Object.entries(DIST)
         .filter(([k]) => k !== st.district)
         .map(
@@ -886,7 +886,7 @@ const labCost = () => Math.round(Math.max(25, incomeRef() * 25));
 const labOpen = () => st.menu >= 3;
 function labHTML() {
   if (!labOpen())
-    return `<div class="card2"><h3>Laboratorio<small>chiuso</small></h3><p class="ad">Si apre quando nel menu c'è il cappuccino.</p></div>`;
+    return `<div class="card2"><h3>Laboratorio<small>chiuso</small></h3><p class="ad">Si apre quando nel menu c'è la tisana.</p></div>`;
   const got = st.recipes || [],
     c = labCost();
   return (
@@ -1098,7 +1098,7 @@ function cliHTML() {
           ]
             .filter(Boolean)
             .join(' · ');
-          return `<div class="card2"><h3><span class="who"><img alt="" src="${portrait(r.look)}">${esc(r.n)}${r.key ? ' <span class="tag">storia</span>' : ''}</span><small>${r.v} visite</small></h3>${rout ? `<p class="ad">${rout}</p>` : ''}<p class="ad">${TYPES[r.type] ? TYPES[r.type].n : 'Cliente'} · ordina ${fav ? fav.n : 'caffè'}${r.pet ? ' · con ' + PETA[r.pet.k] + ' ' + esc(r.pet.n) : ''} · ${rels} legami</p>${r.tr.map(t => `<span class="tag">${t}</span>`).join('')}<p class="ad">${esc(carattereN(r))} · umore ${esc(umoreN(r))}${(m => (m ? ' · ricorda ' + esc(m) : ''))(ricordoN(r))}${(P => (P ? `<br>insegue ${esc(P.t)} (${r.pj.s}/${P.passi})` : ''))(pjDi(r))}${(r.pjF || []).length ? ` · ${r.pjF.length} sogni inseguiti` : ''}</p><div class="bar"><i style="width:${r.f * 10}%"></i></div></div>`;
+          return `<div class="card2"><h3><span class="who"><img alt="" src="${portrait(r.look)}">${esc(r.n)}${r.key ? ' <span class="tag">storia</span>' : ''}</span><small>${r.v} visite</small></h3>${rout ? `<p class="ad">${rout}</p>` : ''}<p class="ad">${TYPES[r.type] ? TYPES[r.type].n : 'Cliente'} · ordina ${fav ? fav.n : 'canna'}${r.pet ? ' · con ' + PETA[r.pet.k] + ' ' + esc(r.pet.n) : ''} · ${rels} legami</p>${r.tr.map(t => `<span class="tag">${t}</span>`).join('')}<p class="ad">${esc(carattereN(r))} · umore ${esc(umoreN(r))}${(m => (m ? ' · ricorda ' + esc(m) : ''))(ricordoN(r))}${(P => (P ? `<br>insegue ${esc(P.t)} (${r.pj.s}/${P.passi})` : ''))(pjDi(r))}${(r.pjF || []).length ? ` · ${r.pjF.length} sogni inseguiti` : ''}</p><div class="bar"><i style="width:${r.f * 10}%"></i></div></div>`;
         })
         .join('')
     );
@@ -1211,7 +1211,7 @@ function downloadSave() {
   const blob = new Blob([JSON.stringify(st)], { type: 'application/json' }),
     a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `caffe-sotto-la-pioggia-giorno-${st.day}.json`;
+  a.download = `fumo-sotto-la-pioggia-giorno-${st.day}.json`;
   document.body.appendChild(a);
   a.click();
   setTimeout(() => {
@@ -1228,7 +1228,7 @@ document.addEventListener('change', e => {
   });
 });
 function setHTML() {
-  return `<div class="set"><label class="note" for="rn">Nome della caffetteria</label><div class="line"><input id="rn" maxlength="22"><button id="rnb">Salva</button></div>
+  return `<div class="set"><label class="note" for="rn">Nome del weed shop</label><div class="line"><input id="rn" maxlength="22"><button id="rnb">Salva</button></div>
  <div class="card2"><h3>Suoni</h3><div class="line"><button id="snd" style="flex:1">Suoni: ${st.sound ? 'sì' : 'no'}</button><button id="mus" style="flex:1">Musica: ${st.musicOn ? 'sì' : 'no'}${st.music ? '' : ' (serve il giradischi)'}</button></div>
  ${[
    ['m', 'Musica'],

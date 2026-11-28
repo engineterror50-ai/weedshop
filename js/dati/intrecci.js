@@ -13,11 +13,11 @@ const KEYS = {
       '*prende appunti su un tovagliolo, perché il taccuino è finito*',
       'Il segreto di un buon pezzo? Ascoltare il doppio di quanto scrivi.',
       'Al tavolo tre si parla di un trasloco. Lo sento dal tono: è una storia da prima pagina.',
-      'Mia moglie legge il giornale del caffè prima di me. Poi mi corregge le virgole.',
+      'Mia moglie legge il giornale del locale prima di me. Poi mi corregge le virgole.',
       'Una diceria è una notizia che non si è ancora vestita.',
       ['La Gazzetta della Pioggia: il numero di martedì è finito in mezz’ora.', 'corrado4=pioggia'],
       ['«Il Bancone» va forte. Il fornaio lo appende in vetrina.', 'corrado4=bancone'],
-      ['«La Tazzina» ha un lettore anche a Torino. Una nipote, ma conta.', 'corrado4=tazzina']
+      ['«La Cartina» ha un lettore anche a Torino. Una nipote, ma conta.', 'corrado4=tazzina']
     ]
   },
   leo: {
@@ -50,7 +50,7 @@ const KEYS = {
       ['La maestra Elsa vuole che l’anno prossimo prenda una classe tutta mia. Una classe mia!', 'alice2=scuola'],
       ['Trenta vasche, stamattina. Il bagnino mi saluta per nome.', 'alice2=piccolo'],
       ['Ho dato l’esame che mi mancava. Trenta. Con calma, ma ce l’ho fatta.', 'alice2=piccolo'],
-      ['Giorgia viene a prendermi il venerdì. Recuperiamo otto mesi di chiacchiere, un caffè alla volta.', 'alice4=amica'],
+      ['Giorgia viene a prendermi il venerdì. Recuperiamo otto mesi di chiacchiere, una tisana alla volta.', 'alice4=amica'],
       ['Sara dice che sono la sua paziente preferita. Io le dico che non sono più una paziente. Lei ride.', 'alice3=sara']
     ]
   },
@@ -61,7 +61,7 @@ const KEYS = {
     // nel finale più duro torna anche lui, ma qualche giorno dopo: è stato in reparto
     ok: () => arcDone('davide') && (!fl('davide=crisi') || st.day >= ((st.arcDay || {}).davide || 0) + 4),
     l: [
-      'Il caffè semplice. Ma oggi lo bevo caldo.',
+      'La tisana semplice. Ma oggi la bevo calda.',
       '*guarda la pioggia, stavolta con calma*',
       'Mia moglie dice che ho ricominciato a fischiettare. Non me ne ero accorto.',
       'Elena mi ha chiesto di insegnarle a impaginare. Dice che è per la tesi. Secondo me è una scusa per vedermi.',
@@ -79,7 +79,7 @@ const KEYS = {
     tr: ['sognatore', 'chiacchierone'],
     ok: () => arcDone('yusuf'),
     l: [
-      '*analizza il cornetto controluce* Ventotto strati. Migliorate.',
+      '*analizza il biscotto controluce* Troppo burro. Migliorate.',
       'Stanotte ho inventato un dolce col baobab e la ricotta. Il capo ha urlato. Poi ne ha mangiati tre.',
       'Mia madre ha visto la foto con voi. Ora chiede di Nonna Rosa ogni mattina.',
       'Studio per la patente. Le precedenze italiane sono un mistero più grande del mare.',
@@ -99,7 +99,7 @@ const KEYS = {
       'Questo tavolo ha visto più disegni miei che il mio studio.',
       '*mordicchia la matita*',
       'Il gatto del bancone non sta mai fermo. Modello pessimo.',
-      ['Ho ancora la macchia del caffè di Luca sul quaderno. Non la cancellerò mai.', 'pioggia=adesso'],
+      ['Ho ancora la macchia della tisana di Luca sul quaderno. Non la cancellerò mai.', 'pioggia=adesso'],
       ['Ogni tanto canticchio la canzone che mi ha scritto. Di nascosto.', 'pioggia=canzone'],
       ['Stesso tavolo per sempre. Lo abbiamo promesso davanti a tutti.', 'nozze=canzone'],
       ["Ho incorniciato l'omino con l'anello. È il disegno più brutto e più bello che ho.", 'nozze=disegno']
@@ -113,7 +113,7 @@ const KEYS = {
     l: [
       '*batte il ritmo sul tavolo con le dita*',
       'Ho una melodia in testa da tre giorni. Non se ne va.',
-      'Il rumore della macchina del caffè è in La. Lo giuro.',
+      'Il rumore della vaporizzatore è in La. Lo giuro.',
       'Mia mi ha disegnato mentre dormivo. Di nuovo.',
       '*scrive note su un tovagliolo*',
       'Le canzoni migliori le ho scritte con la pioggia fuori.',
@@ -128,10 +128,10 @@ const KEYS = {
     w: () => (fl('valigie=vai') ? 0.25 : 1),
     ok: () => (fl('valigie=vai') ? arcDone('tokyo') : arcDone('lettere')),
     l: [
-      ['Tokyo è bellissima. Ma il cappuccino è questo.', 'valigie=vai'],
+      ['Tokyo è bellissima. Ma la tisana è questa.', 'valigie=vai'],
       ['Tre giorni di ferie e siamo corsi qui. Gio voleva vedere il gatto del bancone.', 'valigie=vai'],
       ['Un anno lontana. Adesso non mi muovo più da questo tavolo.', 'valigie=resta'],
-      ['Gio mi ha mostrato il calendario. Tutte le croci. Una per ogni caffè.', 'valigie=resta'],
+      ['Gio mi ha mostrato il calendario. Tutte le croci. Una per ogni canna.', 'valigie=resta'],
       "*controlla l'orologio, poi si ricorda che non ha fretta*",
       'Ho imparato a dire «buongiorno» in giapponese. Lo dico a tutti.'
     ]
@@ -144,7 +144,7 @@ const KEYS = {
     ok: () => arcDone('valigie') && (fl('valigie=resta') || arcDone('tokyo')),
     l: [
       ['Il calendario è finito. Ne ho comprato un altro. Per segnare i giorni belli.', 'valigie=resta'],
-      ['Lì il cappuccino costa il triplo. Lo ripeterò finché vivo.', 'valigie=vai'],
+      ['Lì l’erba costa il triplo. Lo ripeterò finché vivo.', 'valigie=vai'],
       '*sfoglia il giornale e brontola*',
       'Questo posto non cambia mai. È per questo che torno.',
       'Marta dice che sono un brontolone. Ha ragione, ma non deve dirlo.'
@@ -159,9 +159,9 @@ const KEYS = {
       'Capitolo dodici. Pioveva, ovviamente.',
       '*corregge una bozza con la penna rossa*',
       'Mi scrivono lettori da tutta Italia. Uno da Tokyo.',
-      'Il segreto di un buon romanzo è un buon caffè. E il silenzio.',
+      'Il segreto di un buon romanzo è una buona canna. E il silenzio.',
       '*osserva i clienti sopra gli occhiali e prende appunti*',
-      ['Il barista del mio libro ha più fan di me. Sono geloso.', 'romanzo=eroe'],
+      ['Il budtender del mio libro ha più fan di me. Sono geloso.', 'romanzo=eroe'],
       ['Il personaggio che non si vede mai... i lettori mi chiedono chi sia. Non lo dirò.', 'romanzo=quinte']
     ]
   },
@@ -171,7 +171,7 @@ const KEYS = {
     tr: ['timido', 'sportivo'],
     ok: () => arcDone('romanzo'),
     l: [
-      'Dodici ore di turno. Questo caffè me lo sono meritato.',
+      'Dodici ore di turno. Questa canna me la sono meritata.',
       '*si toglie le scarpe sotto il tavolo*',
       'Stanotte è nata una bambina. Ha urlato più di tutti noi messi insieme.',
       "Il professore mi ha fatto diventare famosa. In reparto mi chiamano «l'eroina».",
@@ -199,14 +199,14 @@ const KEYS = {
     tr: ['sognatore', 'chiacchierone'],
     ok: () => arcDone('consegne'),
     l: [
-      '*annusa la tazza come se fosse un brodo*',
-      'Il segreto del brodo è la pazienza. Del caffè pure.',
+      '*annusa il barattolo come se fosse un brodo*',
+      'Il segreto del brodo è la pazienza. Della canna pure.',
       'Nonna Rosa mi ha chiamato tre volte oggi. Per sapere se ho mangiato.',
       ["Dopo il turno in cucina mi siedo dall'altra parte. È strano. È bello.", 'consegne=qui'],
-      ['Il mio locale è pieno. Ma il caffè lo prendo sempre qui.', 'consegne=suo'],
+      ['Il mio locale è pieno. Ma la canna la prendo sempre qui.', 'consegne=suo'],
       ['Nora dice che cucino come un veterinario: con troppa cura.', 'cuore=nora'],
       ["Bianca mi ruba il cappello ogni sera. Gliel'ho regalato.", 'cuore=bianca'],
-      ['Espresso ha rovesciato la salsa di soia sul letto. Di nuovo.', 'randagio=espresso'],
+      ['Haze ha rovesciato la salsa di soia sul letto. Di nuovo.', 'randagio=haze'],
       ['Pioggia dorme sul mio cuscino. Io dormo sul bordo.', 'randagio=pioggia']
     ]
   },
@@ -250,7 +250,7 @@ const KEYS = {
       "Gioco da sessant'anni. Dario da sessant'anni perde.",
       '*sorride guardando la scacchiera vuota*',
       ['Aldo migliora ogni giovedì. Tra poco ci batte tutti e due.', 'club=giovedi'],
-      ["Tre alfieri. Il nome l'ho preso dal barista. Gran nome.", 'club=alfieri']
+      ["Tre alfieri. Il nome l'ho preso dal budtender. Gran nome.", 'club=alfieri']
     ]
   },
   aldo: {
@@ -259,7 +259,7 @@ const KEYS = {
     tr: ['romantico', 'timido'],
     ok: () => arcDone('tazze'),
     l: [
-      'Un caffè solo. Adesso va bene così.',
+      'Una tisana sola. Adesso va bene così.',
       '*guarda la sedia di fronte, poi sorride*',
       'Lidia avrebbe adorato questa musica.',
       'Giada viene il giovedì. Il giovedì è il giorno più bello della settimana.',
@@ -289,12 +289,12 @@ const KEYS = {
     tr: ['chiacchierone', 'sognatore'],
     ok: () => arcDone('comico'),
     l: [
-      'Perché il barista non gioca a nascondino? Perché lo trovano sempre al bancone!',
+      'Perché il budtender non gioca a nascondino? Perché lo trovano sempre al bancone!',
       '*prova una battuta sottovoce e ride da solo*',
       'Ho un pezzo nuovo sulla pioggia. Fa piangere. Dal ridere, spero.',
       "Una signora mi ha riconosciuto al supermercato! Voleva sapere dov'è il pane.",
       ['Irene ha riso due volte questa settimana. Record.', 'comico=irene'],
-      ['Il pezzo sul barista e il caffè finito è diventato famoso. Scusa.', 'comico=bar']
+      ['Il pezzo sul budtender e l’erba finita è diventato famoso. Scusa.', 'comico=bar']
     ]
   },
   irene: {
@@ -321,7 +321,7 @@ const KEYS = {
       '*ha peli di gatto ovunque sul cappotto*',
       'Pio canta solo quando piove. Come certi musicisti.',
       "Ogni gatto del quartiere mi conosce. Ogni gatto del quartiere mi odia un po'.",
-      ['Espresso pesa sei chili. Kenji gli dà il ramen, lo so.', 'randagio=espresso'],
+      ['Haze pesa sei chili. Kenji gli dà il ramen, lo so.', 'randagio=haze'],
       ['Pioggia ha imparato ad aprire il frigo. Kenji è disperato.', 'randagio=pioggia'],
       ['Kenji mi prepara la cena ogni sera. La prescrizione funziona.', 'cuore=nora']
     ]
@@ -349,7 +349,7 @@ const KEYS = {
       '*occhiali da sole, anche se è notte*',
       'Il mio locale ha i tavoli più belli. Questo ha la gente più bella.',
       'Ho copiato la vostra lavagna. Non ditelo.',
-      'Mia nonna aveva un caffè, una volta. Era piccolo come questo.',
+      'Mia nonna aveva un locale, una volta. Era piccolo come questo.',
       ['Tavoli grandi, gente vicina. Il consiglio migliore che abbia mai ricevuto.', 'rivale=gente'],
       ['Prego ancora per i temporali. Funziona sempre.', 'rivale=pioggia']
     ]
@@ -395,8 +395,8 @@ const XS = [
       [0, '*lo guarda un momento, poi chiude il taccuino*'],
       [0, 'Sai che il mio direttore diceva che un giornale lo fanno due persone: chi scrive e chi lo rende leggibile?'],
       [1, 'E chi lo legge.'],
-      [0, 'E chi lo legge. Tre persone. Più il barista, che ce lo lascia appendere.'],
-      [1, '*ride* Il barista fa da redazione. Mettilo nel colophon.']
+      [0, 'E chi lo legge. Tre persone. Più il budtender, che ce lo lascia appendere.'],
+      [1, '*ride* Il budtender fa da redazione. Mettilo nel colophon.']
     ]
   },
   {
@@ -425,7 +425,7 @@ const XS = [
       [0, 'Le cose che ho ricominciato a fare. Dopo una malattia. Una lunga.'],
       [1, 'Anch’io sono stato... lontano. In un altro modo. Ma lontano.'],
       [0, 'Come si fa, secondo lei, quando torna la paura?'],
-      [1, 'Io la chiamo per nome. «Ah, sei tu». E poi bevo il caffè lo stesso. Caldo.'],
+      [1, 'Io la chiamo per nome. «Ah, sei tu». E poi bevo la tisana lo stesso. Calda.'],
       [0, '*scrive nel quaderno: «chiamare la paura per nome»*'],
       [1, 'Le giornate medie, sai, sono una conquista. Nessuno te lo dice.'],
       [0, 'Le giornate normali sono bellissime. Lo dico sempre anch’io.']
@@ -436,7 +436,7 @@ const XS = [
     w: ['yusuf', 'kenji'],
     req: () => arcDone('yusuf') && arcDone('consegne'),
     l: [
-      [1, 'Tu sei quello dei cornetti di notte? Li sento profumare quando chiudo la cucina.'],
+      [1, 'Tu sei quello dei biscotti di notte? Li sento profumare quando chiudo la cucina.'],
       [0, 'E tu quello del ramen. Nonna Rosa parla di te come di un nipote.'],
       [1, 'Anche di te. Ci ha adottati tutti e due, a quanto pare.'],
       [0, 'Tu sei nato qui?'],
@@ -452,14 +452,14 @@ const XS = [
     w: ['davide', 'yusuf'],
     req: () => arcDone('davide') && arcDone('yusuf'),
     l: [
-      [1, 'Signore, lei è sempre qui la mattina. Assaggi, cornetto appena sfornato.'],
+      [1, 'Signore, lei è sempre qui la mattina. Assaggi, biscotto appena sfornato.'],
       [0, '...È ancora caldo. Grazie, ragazzo.'],
       [1, "Mi hanno detto che lei stampava libri. Io non so leggere bene l'italiano. Ancora."],
       [0, "Io non sapevo più chi ero, senza lavoro. Ancora un po' non lo so."],
       [1, 'Sulla barca pensavo di non valere niente. Una cosa da buttare in mare per alleggerire.'],
-      [1, 'Poi qualcuno mi ha dato un cornetto secco. E ho pensato: allora valgo un cornetto. Si comincia da lì.'],
+      [1, 'Poi qualcuno mi ha dato un biscotto secco. E ho pensato: allora valgo un biscotto. Si comincia da lì.'],
       [0, '*ride, per la prima volta da tanto*'],
-      [0, 'Ti insegno a leggere i caratteri. Tu mi insegni i cornetti. Affare?'],
+      [0, 'Ti insegno a leggere i caratteri. Tu mi insegni i biscotti. Affare?'],
       [1, 'Affare. Ma il burro lo porto io.']
     ]
   },
@@ -586,11 +586,11 @@ const XS = [
       [0, 'Mi dicono che somiglio a mia nonna. Aveva un caffè in centro, negli anni settanta.'],
       [1, 'Il Caffè Aurora? Con le tende verdi?'],
       [0, '...Come lo sa?'],
-      [1, 'È lì che ho conosciuto Lidia. Nel 1974. Mi rovesciò il latte sui pantaloni.'],
+      [1, 'È lì che ho conosciuto Lidia. Nel 1974. Mi rovesciò la tisana sui pantaloni.'],
       [0, 'Nel locale di mia nonna?'],
       [1, "Senza sua nonna non avrei avuto cinquant'anni di felicità."],
       [0, '*si toglie gli occhiali da sole. Ha gli occhi lucidi*'],
-      [0, 'Allora il caffè oggi glielo offro io. Debito di famiglia.']
+      [0, 'Allora la tisana oggi gliela offro io. Debito di famiglia.']
     ]
   },
   {
@@ -611,7 +611,7 @@ const XS = [
     w: ['giada', 'tommy'],
     req: () => arcDone('tazze') && arcDone('comico'),
     l: [
-      [1, 'Perché il cornetto non va mai in palestra? Perché è già... sfogliato!'],
+      [1, 'Perché il biscotto non va mai in palestra? Perché è già... sbriciolato!'],
       [0, '*scoppia a ridere fortissimo*'],
       [1, '...Ha riso. HAI RISO! Nessuno ride mai!'],
       [0, 'Era bellissima! Ne hai altre?'],
@@ -671,7 +671,7 @@ const XS = [
       [1, 'Il tuo locale è a due strade dal mio! Facciamo uno scambio?', 'consegne=suo'],
       [1, 'Si cucina qui. Se lo vuoi, vieni a mangiarlo qui.', 'consegne=qui'],
       [0, "*sospira* Sempre tutti qui. Cos'ha questo posto?"],
-      [1, 'La pioggia. E il barista.']
+      [1, 'La pioggia. E il budtender.']
     ]
   },
   {
@@ -684,7 +684,7 @@ const XS = [
       [1, 'Lidia veniva a prendere il pane da me. Ogni mattina. Mi raccontava di te.'],
       [0, 'Cosa ti raccontava?'],
       [1, 'Che eri timido, e lento, e che le avevi rovinato i pantaloni nuovi.'],
-      [0, 'Era lei! Era lei che mi aveva rovesciato il latte!'],
+      [0, 'Era lei! Era lei che mi aveva rovesciato la tisana!'],
       [1, "Lo so. Me l'ha detto ridendo. Diceva che era la bugia più bella della sua vita."],
       [0, '*ride e piange insieme*']
     ]
@@ -710,7 +710,7 @@ const XS = [
     l: [
       [0, 'Lei è... il signor Aldo? Il marito della signora Lidia?'],
       [1, 'Ci conosciamo?'],
-      [0, "Ero di turno, quell'inverno. Lei parlava sempre di un caffè del giovedì."],
+      [0, "Ero di turno, quell'inverno. Lei parlava sempre di una tisana del giovedì."],
       [1, "...Lei c'era."],
       [0, 'Mi disse: «Quando non ci sarò, qualcuno gli porti un biscotto».'],
       [1, '*resta in silenzio a lungo*'],
@@ -741,7 +741,7 @@ const XS = [
       [0, 'Le portavo io. Leggevo le mosse sulla busta e facevo il tifo per te.'],
       [1, 'Ho perso.'],
       [0, 'Lo so. Ho pianto in bicicletta.'],
-      [1, 'Questa non la sapevo. Siediti, ti offro un caffè per il disturbo.']
+      [1, 'Questa non la sapevo. Siediti, ti offro un giro per il disturbo.']
     ]
   },
   {
@@ -780,11 +780,11 @@ const XEPI = [
     w: ['corrado'],
     req: () => arcDone('corrado') && st.day >= ((st.arcDay || {}).corrado || 0) + 6,
     l: [
-      [0, 'Mi hanno chiamato dalla vecchia Gazzetta. Cioè, da chi è rimasto. Vogliono ristampare i miei pezzi del caffè in un libretto.'],
+      [0, 'Mi hanno chiamato dalla vecchia Gazzetta. Cioè, da chi è rimasto. Vogliono ristampare i miei pezzi del locale in un libretto.'],
       [0, 'Il primo giorno mi ha chiesto cosa scrivevo. Nessuno me lo chiedeva più da un anno.', 'corrado1=leggi'],
       [0, 'Il primo giorno mi ha lasciato scrivere in pace. Sembra poco. Era tutto.', 'corrado1=lascia'],
       [0, '*appoggia sul bancone il taccuino consumato, quello dei primi giorni*'],
-      [0, 'Questo lo lascio a lei. Dentro c’è il caffè visto da un vecchio che pensava di aver finito le storie. Non le aveva finite.']
+      [0, 'Questo lo lascio a lei. Dentro c’è il locale visto da un vecchio che pensava di aver finito le storie. Non le aveva finite.']
     ]
   },
   {
@@ -814,7 +814,7 @@ const XEPI = [
       [0, 'Il primo giorno che sono entrata qui tenevo il cappotto addosso. Avevo paura anche delle tazze.'],
       [0, 'Mi hai lasciata stare. Senza farmi sentire malata. Non sai quanto conta.', 'alice1=stare'],
       [0, 'Mi hai chiesto cosa mi piaceva. Da lì è cominciato il quaderno. E tutto il resto.', 'alice1=prima'],
-      [0, '*appoggia sul bancone un disegno: una tazza, la pioggia, e una ragazza senza basco*'],
+      [0, '*appoggia sul bancone un disegno: una foglia, la pioggia, e una ragazza senza basco*'],
       [0, 'Questo l’ha fatto una mia alunna. Ha detto che sei tu, quello dietro al bancone.', 'alice2=scuola'],
       [0, 'Questo l’ho fatto io. Non so disegnare. Ma volevo che restasse qui.', 'alice2=piccolo']
     ]
@@ -834,7 +834,7 @@ const XEPI = [
         "In reparto c'era un ragazzo di vent'anni. Gli ho detto: c'è un bar dove non devi fingere. Gli ho dato l'indirizzo.",
         'davide=crisi'
       ],
-      [0, 'Un caffè semplice, per favore. Ma oggi lo bevo caldo.']
+      [0, 'Una tisana semplice, per favore. Ma oggi la bevo calda.']
     ]
   },
   {
@@ -846,7 +846,7 @@ const XEPI = [
       [0, 'Ho portato i miei dolci per la vetrina. Quelli col cocco sono per Nonna Rosa: li conta.'],
       [0, 'Quel giorno al bancone mi hai fatto sentire a casa. Non lo dimentico.', 'yusuf=difendi'],
       [0, "Ho smesso di lasciar perdere. Me l'ha insegnato quel giorno, e Nonna Rosa.", 'yusuf=lascia'],
-      [0, "Tre anni fa non sapevo cos'era un cornetto. Adesso li faccio per mezza città."]
+      [0, "Tre anni fa non sapevo cos'era un biscotto. Adesso li faccio per mezza città."]
     ]
   },
   // epiloghi da soli: dipendono dal finale scelto
@@ -855,10 +855,10 @@ const XEPI = [
     w: ['bruni'],
     req: () => arcDone('romanzo'),
     l: [
-      [0, 'Sa, ricevo lettere da lettori. Chiedono tutti del barista.', 'romanzo=eroe'],
+      [0, 'Sa, ricevo lettere da lettori. Chiedono tutti del budtender.', 'romanzo=eroe'],
       [0, 'Rispondo sempre: «È più simpatico dal vero».', 'romanzo=eroe'],
       [0, 'Sa, i lettori chiedono chi sia il personaggio che non compare mai.', 'romanzo=quinte'],
-      [0, 'Rispondo sempre: «Qualcuno che fa un ottimo caffè».', 'romanzo=quinte'],
+      [0, 'Rispondo sempre: «Qualcuno che rolla canne perfette».', 'romanzo=quinte'],
       [0, "*le fa l'occhiolino da sopra gli occhiali*"]
     ]
   },
@@ -870,7 +870,7 @@ const XEPI = [
       [0, 'Strano, sedermi qui dopo il turno. Di solito sono di là, ai fornelli.', 'consegne=qui'],
       [0, 'Grazie per avermi dato quella cucina. E il grembiule.', 'consegne=qui'],
       [0, "Il mio locale è pieno ogni sera. Ho dovuto mettere una lista d'attesa!", 'consegne=suo'],
-      [0, "E ad ogni cliente dico: per il caffè, c'è un posto solo. Questo.", 'consegne=suo'],
+      [0, "E ad ogni cliente dico: per una canna, c'è un posto solo. Questo.", 'consegne=suo'],
       [0, 'Nonna Rosa ha pianto il primo giorno. Ha detto che era il fumo.']
     ]
   },
@@ -891,10 +891,10 @@ const XEPI = [
     w: ['aldo'],
     req: () => arcDone('tazze'),
     l: [
-      [0, 'Ogni tanto mi siedo e guardo la sedia di fronte. Ma non ordino più due caffè.'],
+      [0, 'Ogni tanto mi siedo e guardo la sedia di fronte. Ma non ordino più due canne.'],
       [0, "Quella sera ti sei seduto lì. Proprio lì. Non l'ho mai dimenticato.", 'tazze=siedi'],
       [0, 'Quel biscotto, quella sera. Era proprio il suo preferito. Come facevi a saperlo?', 'tazze=biscotto'],
-      [0, 'Lidia diceva che i baristi sanno sempre tutto. Aveva ragione.']
+      [0, 'Lidia diceva che i budtender sanno sempre tutto. Aveva ragione.']
     ]
   },
   {
@@ -916,7 +916,7 @@ const XEPI = [
     l: [
       [0, "Quella notte mi hai lasciato dormire qui. Non te l'ho mai detto, ma mi ha salvato.", 'notturno=resta'],
       [0, "Quella notte mi hai detto che ce l'avrei fatta. Ci ripenso ogni volta che entro in reparto.", 'notturno=coraggio'],
-      [0, 'Adesso sono io a dirlo ai nuovi. Con un caffè, come Sara.']
+      [0, 'Adesso sono io a dirlo ai nuovi. Con una tisana, come Sara.']
     ]
   },
   {
@@ -925,7 +925,7 @@ const XEPI = [
     req: () => arcDone('scacchi'),
     l: [
       [0, 'Il torneo è diventato famoso. Vengono da fuori città per perdere contro Elio.', 'scacchi=torneo'],
-      [0, 'La bambina di nove anni adesso ne ha dieci. Ci batte tutti e due.', 'scacchi=torneo'],
+      [0, 'La signora di novant’anni adesso ne ha novantuno. Ci batte tutti e due.', 'scacchi=torneo'],
       [0, 'Hanno provato a sedersi al nostro tavolo. Ho indicato la targhetta. Con orgoglio.', 'scacchi=tavolo'],
       [0, 'Riservato. Il martedì, e quando vogliamo. È la frase più bella che abbia mai letto.', 'scacchi=tavolo'],
       [0, 'Non dite a Elio che sono felice. Ha già troppa autostima.']
@@ -946,7 +946,7 @@ const XEPI = [
     w: ['nora'],
     req: () => arcDone('randagio'),
     l: [
-      [0, "Espresso ha fatto un anno. Gli abbiamo fatto la torta. L'ha distrutta.", 'randagio=espresso'],
+      [0, "Haze ha fatto un anno. Gli abbiamo fatto la torta. L'ha distrutta.", 'randagio=haze'],
       [0, 'Pioggia ha fatto un anno. Ha festeggiato rovesciando un vaso.', 'randagio=pioggia'],
       [0, "Tutto per una scatola che miagolava, sotto la pioggia. Pensa un po'."]
     ]
@@ -956,7 +956,7 @@ const XEPI = [
     w: ['marta'],
     req: () => keyReg('marta') && arcDone('valigie'),
     l: [
-      [0, 'Siamo qui per una settimana. Gio voleva solo questo: un cappuccino al vostro bancone.', 'valigie=vai'],
+      [0, 'Siamo qui per una settimana. Gio voleva solo questo: una tisana al vostro bancone.', 'valigie=vai'],
       [0, "A Tokyo raccontiamo di voi. C'è un giapponese che vuole venire a vedervi.", 'valigie=vai'],
       [0, 'Un anno intero lontana. Ogni lettera di Gio parlava di questo posto.', 'valigie=resta'],
       [0, 'Ora sono tornata. E il calendario lo teniamo appeso, finito, per ricordo.', 'valigie=resta']

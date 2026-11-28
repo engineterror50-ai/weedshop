@@ -50,12 +50,12 @@ function ritorno(el, monete) {
   voci.forEach(t => logB('Di notte: ' + t));
   setTimeout(() => {
     showModal(
-      `<h2>Mentre eri via</h2><p class="note">Il caffè è rimasto chiuso per ${durataN(el)}. Ecco cosa è successo, intanto.</p><ul class="notte">${voci
+      `<h2>Mentre eri via</h2><p class="note">Il locale è rimasto chiuso per ${durataN(el)}. Ecco cosa è successo, intanto.</p><ul class="notte">${voci
         .map(t => `<li>${esc(t)}</li>`)
         .join('')}</ul>${monete > 0 ? `<p>In cassa ti aspettano <b>${fmt(monete)}</b> monete.</p>` : ''}`,
       [
         {
-          t: hour() < 12 ? 'Buongiorno!' : 'Apri il caffè',
+          t: hour() < 12 ? 'Buongiorno!' : 'Apri il locale',
           big: 1,
           fn: () => {
             hideModal();

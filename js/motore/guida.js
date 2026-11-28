@@ -7,7 +7,7 @@ const GUIDA = [
     id: 'servi',
     base: 1,
     when: () => st.served === 0 && queue[0] && queue[0].state === 'order' && !queue[0].special,
-    text: 'Ciao, cara! Sono Rosa, abito qui sopra. Vedi il cliente al bancone? Tocca «Servi» tante volte, finché la tazza è pronta.',
+    text: 'Ciao, cara! Sono Rosa, abito qui sopra. Vedi il cliente al bancone? Tocca «Servi» tante volte, finché la canna è pronta.',
     target: '#serve',
     done: () => st.served > 0
   },
@@ -15,7 +15,7 @@ const GUIDA = [
     id: 'barista',
     base: 1,
     when: () => st.barista === 0 && st.coins >= 60 && st.served >= 3,
-    text: 'Con queste monete puoi assumere un barista: servirà anche quando non tocchi. Apri «Migliora».',
+    text: 'Con queste monete puoi assumere un budtender: servirà anche quando non tocchi. Apri «Migliora».',
     target: '#bUp',
     done: () => panel === 'up' || st.barista > 0
   },
@@ -94,7 +94,7 @@ const GUIDA = [
     when: () => incid.length > 0 || machTilt > 0,
     text: () =>
       machTilt
-        ? 'La macchina fa i capricci e i baristi sono fermi! Dalle qualche colpetto: toccala finché riparte.'
+        ? 'Il vaporizzatore fa i capricci e i budtender sono fermi! Dagli qualche colpetto: toccalo finché riparte.'
         : 'Vedi il punto esclamativo? Qualcosa non va: un ombrello dimenticato, dei cocci, una pozzanghera. Toccalo e sistemi.',
     world: () => (machTilt ? { x: W - 20, y: 96 } : incid[0]),
     done: () => !incid.length && !machTilt
@@ -102,14 +102,14 @@ const GUIDA = [
   {
     id: 'punta',
     when: () => !!rush,
-    text: 'Ora di punta! La macchina non regge: tocca «Servi» più veloce che puoi. Più clienti servi di fila, più guadagni.',
+    text: 'Ora di punta! Il vaporizzatore non regge: tocca «Servi» più veloce che puoi. Più clienti servi di fila, più guadagni.',
     target: '#serve',
     done: () => !rush || rush.combo >= 3
   },
   {
     id: 'stili',
     when: () => st.coins >= 1500 && st.served >= 60,
-    text: 'Hai messo da parte qualcosa? In «Migliora», scheda Stili, puoi personalizzare la macchina del caffè e appendere insegne al neon.',
+    text: 'Hai messo da parte qualcosa? In «Migliora», scheda Stili, puoi personalizzare il vaporizzatore e appendere insegne al neon.',
     target: '#bUp',
     done: () => panel === 'up',
     time: 12
@@ -224,8 +224,8 @@ setInterval(() => guideTick(0.3), 300);
 // Intanto non entra nessun altro e l'orologio è fermo. Alla fine se ne va, e da lì in poi dà solo consigli sulle novità.
 const INTRO = [
   "Oh! Le luci sono accese! Finalmente. Io sono Rosa, abito qui sopra da sessant'anni. Lui è Ciuffo.",
-  "Quando ero giovane qui c'era un forno. Poi è rimasto chiuso tanto tempo, e la via si era fatta triste.",
-  'Ti dico un segreto: questo non sarà un posto dove si fanno solo caffè. Chi entra da quella porta porta con sé una storia.',
+  "Quando ero giovane qui c'era un forno. Adesso qui si viene a rilassarsi, solo i grandi però: niente ragazzini, e niente esagerare. Poi è rimasto chiuso tanto tempo, e la via si era fatta triste.",
+  'Ti dico un segreto: questo non sarà un posto dove si viene solo a fumare. Chi entra da quella porta porta con sé una storia.',
   'Le monete servono, certo. Ma il tesoro di {nome} saranno le persone: ascoltale, ricordati di loro. Quello che dirai cambierà le loro vite.',
   "Oggi resto un po' qui con te e ti faccio vedere come si fa. Apri le porte: arriva il primo cliente!"
 ];
@@ -345,13 +345,13 @@ const GINO = [
       ]
     }
   },
-  [0, 'Il caffè era buono. Grazie, davvero.']
+  [0, 'Era buona davvero. Grazie.']
 ];
 const TUT = [
   {
     id: 'cliente',
     start: () => (tut.c1 = tutCust({})),
-    text: 'Ecco il primo cliente! Aspetta che arrivi al bancone, poi tocca «Servi» tante volte, finché la tazza è pronta.',
+    text: 'Ecco il primo cliente! Aspetta che arrivi al bancone, poi tocca «Servi» tante volte, finché la canna è pronta.',
     target: '#serve',
     done: () => st.served > tut.s0
   },
@@ -392,7 +392,7 @@ const TUT = [
         say(c, 'Oh no, scusate! Che sbadato...', 2.4);
       }
     },
-    text: 'Ops! Mentre si alzava gli è scivolata la tazza. Tocca i cocci per raccoglierli, prima che qualcuno si faccia male.',
+    text: 'Ops! Mentre si alzava gli è scivolato il posacenere. Tocca i cocci per raccoglierli, prima che qualcuno si faccia male.',
     world: () => incid[0] || null,
     done: () => !incid.length
   },
@@ -419,7 +419,7 @@ const TUT = [
   },
   {
     id: 'barista',
-    text: 'Apri «Migliora» e assumi un barista: preparerà i caffè anche quando sei occupata ad ascoltare qualcuno.',
+    text: 'Apri «Migliora» e assumi un budtender: preparerà le canne anche quando sei occupata ad ascoltare qualcuno.',
     target: () => (panel !== 'up' ? '#bUp' : tab !== 'Staff' ? '#tabs button[data-tab="Staff"]' : 'button[data-u="barista"]'),
     done: () => st.barista > 0
   },
@@ -430,14 +430,14 @@ const TUT = [
       machTilt = 5;
       sfx('hiss');
     },
-    text: 'Ahi, la macchina fa i capricci e il barista è fermo! Dalle qualche colpetto: toccala finché riparte.',
+    text: 'Ahi, il vaporizzatore fa i capricci e il budtender è fermo! Dagli qualche colpetto: toccalo finché riparte.',
     world: () => (machTilt ? { x: W - 20, y: 96 } : null),
     done: () => !machTilt
   },
   {
     id: 'ospite',
     start: () => (tut.ospite = tutCust({ type: 'nonno', name: 'Gino', look: randLook('nonno') })),
-    text: 'Guarda chi entra... È Gino! Da ragazzo faceva il garzone del forno. Servilo pure (o lascia fare al barista), poi vediamo.',
+    text: 'Guarda chi entra... È Gino! Da ragazzo faceva il garzone del forno. Servilo pure (o lascia fare al budtender), poi vediamo.',
     world: () => (tut.ospite.state === 'sit' ? null : tut.ospite),
     done: () => !!tut.ospite.scene
   },

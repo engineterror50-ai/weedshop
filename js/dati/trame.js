@@ -85,7 +85,7 @@ const PROGETTI = [
       'Smetto di fumare. Questa volta per davvero.'
     ],
     su: [
-      'Una settimana senza. Sento i profumi. Questo caffè ha un profumo pazzesco.',
+      'Una settimana senza. Sento i profumi. Questo locale ha un profumo pazzesco.',
       'Ho fatto le scale senza fermarmi. Piccole vittorie.'
     ],
     giu: ['Oggi ne ho fumata una. Una. Mi sento in colpa.', 'Sono nervos{o} come un gatto sotto la pioggia.'],
@@ -111,7 +111,7 @@ const PROGETTI = [
     int: ['libri', 'arte'],
     passi: 5,
     an: [
-      'Sto scrivendo un romanzo. C’è un caffè, la pioggia e un gatto. Vi suona familiare?',
+      'Sto scrivendo un romanzo. C’è un weed shop, la pioggia e un gatto. Vi suona familiare?',
       'Ho ripreso in mano il romanzo che tenevo nel cassetto.'
     ],
     su: [
@@ -186,8 +186,8 @@ const PROGETTI = [
     int: ['arte'],
     passi: 4,
     an: ['Una galleria piccola piccola vuole i miei quadri. Una mostra. Mia.'],
-    su: ['Ho finito il quadro più grande. C’è questo caffè, di notte.', 'Ho scelto le cornici. Sembrano vere opere d’arte. Lo sono?'],
-    giu: ['Ho rovesciato il caffè su una tela. Ora è un quadro astratto.', 'Non mi piace più niente di quello che ho dipinto.'],
+    su: ['Ho finito il quadro più grande. C’è questo locale, di notte.', 'Ho scelto le cornici. Sembrano vere opere d’arte. Lo sono?'],
+    giu: ['Ho rovesciato la tisana su una tela. Ora è un quadro astratto.', 'Non mi piace più niente di quello che ho dipinto.'],
     si: ['La mostra è stata un successo! Hanno comprato due quadri. DUE!'],
     no: ['Alla mostra sono venute dieci persone. Ma una ha pianto davanti a un quadro. Mi basta.'],
     dubbio: ['E se la gente guarda i miei quadri e non sente niente?']
@@ -289,11 +289,11 @@ const PARERE = {
   o: {
     consola: 'È normale avere paura. Prenditi il tuo tempo.',
     sprona: 'Ce la puoi fare. Un passo alla volta, ma vai.',
-    scherza: 'Se va male, il primo caffè lo offro io.'
+    scherza: 'Se va male, la prima canna la offro io.'
   },
   bene: {
     consola: ['Grazie. Avevo bisogno che qualcuno me lo dicesse.', '*respira piano* Sì. Un po’ alla volta.'],
-    sprona: ['Hai ragione. Domani ci provo. Anzi, oggi.', 'Ok. Vado. Cioè, finisco il caffè e vado.'],
+    sprona: ['Hai ragione. Domani ci provo. Anzi, oggi.', 'Ok. Vado. Cioè, finisco la canna e vado.'],
     scherza: ['*ride* Allora mi conviene che vada male! No, scherzo.', 'Affare fatto. Ma spero di non dovertelo chiedere.']
   },
   male: {
@@ -307,12 +307,12 @@ const PARERE_DOPO = {
   si: {
     consola: 'Mi avevi detto di prendermi il mio tempo. L’ho fatto. E ce l’ho fatta.',
     sprona: 'Mi avevi detto «un passo alla volta». Te lo ricordi? Ce l’ho fatta.',
-    scherza: 'Ti ricordi il caffè offerto se andava male? Non ti serve offrirlo: è andata bene!'
+    scherza: 'Ti ricordi la canna offerta se andava male? Non ti serve offrirlo: è andata bene!'
   },
   no: {
     consola: 'Non è andata. Ma mi è tornato in mente quello che mi avevi detto: c’è tempo. Grazie.',
     sprona: 'Non è andata. Però ci ho provato davvero, come mi avevi detto. Non mi pento.',
-    scherza: 'Non è andata. Mi devi un caffè, ricordi? Mi tira su già l’idea.'
+    scherza: 'Non è andata. Mi devi una canna, ricordi? Mi tira su già l’idea.'
   }
 };
 
@@ -344,7 +344,7 @@ const QUARTIERE = [
     n: 'Il forno all’angolo riapre: lo ha preso la nipote del fornaio, con le stesse ricette.',
     dur: 4,
     solo: 1, // arriva solo dopo «Il forno chiude»
-    l: ['Il forno ha riaperto! Stesso profumo, stessi cornetti.', 'La nipote del fornaio ha le mani del nonno. Si sente nel pane.']
+    l: ['Il forno ha riaperto! Stesso profumo, stessi biscotti.', 'La nipote del fornaio ha le mani del nonno. Si sente nel pane.']
   },
   {
     id: 'concerto',
@@ -356,7 +356,7 @@ const QUARTIERE = [
   {
     id: 'mercatino',
     t: 'Il mercatino delle cose vecchie',
-    n: 'Domenica, nella via dietro il caffè, c’è il mercatino delle cose vecchie.',
+    n: 'Domenica, nella via dietro il locale, c’è il mercatino delle cose vecchie.',
     dur: 3,
     l: [
       'Al mercatino ho trovato un giradischi a cinque euro. Funziona!',
@@ -397,7 +397,7 @@ const QUARTIERE = [
   {
     id: 'lavori',
     t: 'Lavori in strada',
-    n: 'Hanno aperto la strada davanti al caffè: ruspe, transenne e un operaio che canta.',
+    n: 'Hanno aperto la strada davanti al locale: ruspe, transenne e un operaio che canta.',
     dur: 4,
     l: ['L’operaio dei lavori canta l’opera. Bene, anche.', 'Per arrivare qui ho fatto il giro dell’isolato. Ne valeva la pena.']
   },
@@ -440,7 +440,7 @@ const TRAME = [
         who: 'b',
         l: [
           [0, 'Posso dirti una cosa? Sono preoccupat{o} per {a}.'],
-          [0, 'Da qualche giorno è spent{a:o}. Ride poco, guarda la tazza. Non è da {a}.'],
+          [0, 'Da qualche giorno è spent{a:o}. Ride poco, guarda il vuoto. Non è da {a}.'],
           {
             c: {
               q: '{b} è in pensiero per {a}. Cosa consigli?',
@@ -451,7 +451,7 @@ const TRAME = [
                   r: [[0, 'Hai ragione. A volte basta chiedere «come stai» e aspettare la risposta vera.']]
                 },
                 {
-                  t: 'Porta {a} qui. Il primo caffè lo offro io.',
+                  t: 'Porta {a} qui. La prima canna la offro io.',
                   f: '@offro',
                   r: [[0, 'Davvero? Grazie. Qui si sta bene, magari si apre.']]
                 },
@@ -470,7 +470,7 @@ const TRAME = [
         gap: 1,
         l: [
           [1, 'Ehi. Come stai? Ma come stai davvero.', '@parla'],
-          [1, 'Ti ho portato qui perché qui si offre. Lo dice il barista.', '@offro'],
+          [1, 'Ti ho portato qui perché qui si offre. Lo dice il budtender.', '@offro'],
           [1, 'Non volevo disturbarti. Ma ci tenevo a vederti.', '@spazio'],
           [0, '...Non tanto bene, a dire il vero.'],
           [0, 'È un periodo in cui mi sembra tutto più pesante.'],
@@ -613,7 +613,7 @@ const TRAME = [
           [0, '{b}! Quanto tempo.'],
           [1, 'Troppo. Mi sei mancat{a:o}.'],
           [0, 'Anche tu. Promettimi che non ci perdiamo più.'],
-          [1, 'Promesso. Un caffè a settimana. Qui.']
+          [1, 'Promesso. Una canna a settimana. Qui.']
         ],
         fine: W => {
           W.rel('a', 'b', { a: 15, fi: 8 });
@@ -621,7 +621,7 @@ const TRAME = [
         }
       }
     ],
-    d: '{a} e {b} si erano persi di vista. Un messaggio, un caffè, e adesso si vedono ogni settimana.'
+    d: '{a} e {b} si erano persi di vista. Un messaggio, una canna, e adesso si vedono ogni settimana.'
   },
   {
     id: 'cupido',
@@ -643,7 +643,7 @@ const TRAME = [
                   r: [[0, 'Un no gentile... sì, quello lo posso sopportare. Forse.']]
                 },
                 {
-                  t: 'Scrivi un biglietto. Glielo porto io con il caffè.',
+                  t: 'Scrivi un biglietto. Glielo porto io con la tisana.',
                   f: '@biglietto',
                   r: [[0, '*scrive qualcosa su un tovagliolo, lo piega quattro volte e te lo dà*']]
                 },
@@ -663,10 +663,10 @@ const TRAME = [
         calc: W => (W.attrazione('b', 'a') >= 30 || Math.random() < 0.35 ? '@si' : '@no'),
         l: [
           [0, '{b}, ti devo dire una cosa. Da un po’.', '@dillo'],
-          [1, 'Il barista mi ha portato questo biglietto con il caffè. È tuo?', '@biglietto'],
-          [0, '*rovescia lo zucchero, e tutti e due ridono*', '@aspetta'],
+          [1, 'Il budtender mi ha portato questo biglietto con la tisana. È tuo?', '@biglietto'],
+          [0, '*rovescia le cartine, e tutti e due ridono*', '@aspetta'],
           [0, 'Mi piaci. Ecco. L’ho detto.'],
-          [1, '...Anche tu. Da quella volta che hai riso con la schiuma sul naso.', '@si'],
+          [1, '...Anche tu. Da quella volta che hai riso con lo zucchero a velo sul naso.', '@si'],
           [0, 'Davvero?', '@si'],
           [1, 'Davvero. Mi sa che il momento giusto era adesso.', '@si'],
           [1, 'Oh... sei una persona bellissima. Ma per me sei un’amicizia preziosa.', '@no'],
@@ -765,7 +765,7 @@ const TRAME = [
         gap: 1,
         l: [
           [1, 'Ciao! Io sono {b}. Ti vedo sempre qui, ma non ci siamo mai parlati.', '@vai'],
-          [1, 'Il barista mi ha detto che dovevamo conoscerci. Io sono {b}.', '@presento'],
+          [1, 'Il budtender mi ha detto che dovevamo conoscerci. Io sono {b}.', '@presento'],
           [0, 'Oh... ciao. Io sono {a}. Sono in città da poco.'],
           [1, 'Allora ti serve una guida. Il posto migliore ce l’hai già trovato.'],
           [0, '*sorride, per la prima volta un sorriso largo*']
@@ -821,7 +821,7 @@ const TRAME = [
           [0, 'Mi sento un po’ gelos{o} di {c}. Lo so, è stupido.', '@parla'],
           [1, 'Non è stupido. Grazie di avermelo detto. {c} è un’amicizia. Tu sei casa.', '@parla'],
           [0, 'Sai, ho deciso di fidarmi. Di te. Di noi.', '@fidati'],
-          [1, 'Che cosa bella da dire, così, a metà cappuccino.', '@fidati'],
+          [1, 'Che cosa bella da dire, così, a metà tisana.', '@fidati'],
           [0, '*prende la mano di {b} sopra il tavolo*']
         ],
         fine: W => W.rel('a', 'b', { fi: 18, a: 8, te: -15 })

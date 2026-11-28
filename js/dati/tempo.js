@@ -25,10 +25,10 @@ const TEMPO_BIMBI = ['Pietro', 'Viola', 'Tommaso', 'Gaia', 'Leone', 'Bianca', 'N
 const TEMPO_FRASI = {
   partenza: ['Domani parto per {L}. Mi mancherà questo posto.', 'Starò via un po’: {L}. Tenetemi il tavolo.'],
   ritorno: [
-    'Sono tornat{o} {Ld}! Quanto mi era mancato questo caffè.',
+    'Sono tornat{o} {Ld}! Quanto mi era mancato questo locale.',
     'Eccomi, di ritorno {Ld}. Vi ho portato dei biscotti. Pochi. Li ho mangiati in treno.'
   ],
-  lontano: ['Adesso abito lontano, ma quando posso passo. Questo posto è casa.', 'Mezz’ora di autobus per un caffè. Ne vale la pena.'],
+  lontano: ['Adesso abito lontano, ma quando posso passo. Questo posto è casa.', 'Mezz’ora di autobus per una canna. Ne vale la pena.'],
   sposati: ['Mi sono sposat{o}. Mi viene ancora da ridere quando lo dico.', '*gira la fede al dito, sorridendo*'],
   bebe: ['Non dormo da tre settimane. Ma guardate che bello {B}.', 'Il piccolo {B} ha sorriso stamattina. A me! Credo.'],
   pensione: ['Primo giorno di pensione. Ho messo la sveglia per sbaglio.', 'Adesso ho tutto il tempo del mondo. E lo passo qui.']
@@ -56,7 +56,7 @@ Object.assign(NOTIZIE, {
     io: ['Sono tornat{o}! Ti devo raccontare tutto.']
   },
   pensione: {
-    a: ['{X} è andat{X:o} in pensione! Adesso viene qui anche di mattina.', 'Pensione per {X}. Dice che adesso ha più tempo per il caffè.'],
+    a: ['{X} è andat{X:o} in pensione! Adesso viene qui anche di mattina.', 'Pensione per {X}. Dice che adesso ha più tempo per il locale.'],
     io: ['Sono in pensione! Da oggi il tempo è tutto mio.']
   }
 });
@@ -64,11 +64,11 @@ Object.assign(NOTIZIE, {
 Object.assign(GZ_PEZZI, {
   matrimonio: {
     t: ['Fiori d’arancio: {X} e {Y} sposi', 'Si sono detti sì: {X} e {Y}'],
-    x: ['Si sono conosciuti qui, tra un caffè e l’altro. Auguri dalla redazione e dal gatto.']
+    x: ['Si sono conosciuti qui, tra una canna e l’altra. Auguri dalla redazione e dal gatto.']
   },
   bebe: {
     t: ['Fiocco azzurro e rosa: benvenuto al bimbo di {X} e {Y}', 'Un nuovo piccolo cliente: il figlio di {X} e {Y}'],
-    x: ['Per ora ordina solo latte. Ma ha gusto.']
+    x: ['Per ora beve solo latte, a casa. Ma ha già gusto.']
   },
   trasloco: {
     t: ['{X} cambia casa', 'Arrivederci, non addio: {X} si trasferisce'],
@@ -77,12 +77,12 @@ Object.assign(GZ_PEZZI, {
   },
   ritorno: {
     t: ['Bentornat{X:o}, {X}!', '{X} è di nuovo tra noi'],
-    x: ['Torna con una valigia piena di racconti. Fatevi offrire un caffè, ne vale la pena.'],
+    x: ['Torna con una valigia piena di racconti. Fatevi offrire una canna, ne vale la pena.'],
     solo: 1
   },
   pensione: {
     t: ['{X} va in pensione', 'Una nuova vita per {X}: la pensione'],
-    x: ['Al posto della sveglia, il profumo del caffè. Una buona sostituzione.'],
+    x: ['Al posto della sveglia, il profumo del locale. Una buona sostituzione.'],
     solo: 1
   }
 });
@@ -90,7 +90,7 @@ Object.assign(GZ_PESO, { matrimonio: 9, bebe: 8, ritorno: 4, trasloco: 3, pensio
 
 // le tracce nel locale (nel Diario: «Il locale ricorda»)
 const TEMPO_TRACCE = {
-  matrimonio: 'Il matrimonio di {X} e {Y}: tutto è cominciato a un tavolo di questo caffè.',
+  matrimonio: 'Il matrimonio di {X} e {Y}: tutto è cominciato a un tavolo di questo locale.',
   bebe: 'È nato {B}, il bambino di {X} e {Y}.',
   foto: 'Al muro c’è la foto di {X}: «{C}»',
   targa: 'Sul tavolo {n} c’è una targhetta: «Il tavolo di {X}».',
@@ -105,7 +105,7 @@ Object.assign(PENSA.ric, {
   bebe: ['*sorride guardando una foto sul telefono: il bambino*'],
   viaggio: ['Ogni tanto ripenso al viaggio. Ma tornare qui è stato bellissimo.'],
   targa: ['C’è una targhetta col mio nome sul mio tavolo. Non so se ridere o commuovermi.'],
-  muro: ['La mia foto è appesa al muro del caffè. La guardo ogni volta che entro.']
+  muro: ['La mia foto è appesa al muro del locale. La guardo ogni volta che entro.']
 });
 Object.assign(RIC_N, {
   matrimonio: 'il matrimonio con {X}',

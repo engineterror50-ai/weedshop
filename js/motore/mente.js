@@ -403,7 +403,7 @@ function riempi(t, ctx) {
     .replace(/\{B\}/g, ctx.ot ? ctx.ot.name || ctx.ot.n : '')
     .replace(/\{X\}/g, ctx.X || '')
     .replace(/\{Y\}/g, ctx.Y || '')
-    .replace(/\{item\}/g, it.n)
+    .replace(/[\s\S]*/, s => conItem(s, it))
     .replace(/\{giorni\}/g, String(ctx.giorni != null ? ctx.giorni : R ? st.day - (R.d || st.day) : 0))
     .replace(/\{meteo\}/g, (R && METEO_P[R.wx]) || 'Pioveva')
     .replace(/\{nome\}/g, st.name || 'questo posto')
