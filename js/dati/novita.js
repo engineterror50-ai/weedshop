@@ -73,6 +73,10 @@ const NOVITA = [
   {
     id: 'weedshop',
     t: 'Fra’, hai visto? Sotto casa mia c’è un weed shop! Divanetti, la serra col coltivatore, i barattoli con le cime... Ci passo tutte le sere. Due regole: niente esagerare, e solo maggiorenni.'
+  },
+  {
+    id: 'cast',
+    t: 'Fra’, ho conosciuto un sacco di gente nuova qui sotto! Due tizi che parlano col gatto, una DJ che registra la pioggia, un signore di settantadue anni alla sua prima volta, un rapper che lavora al magazzino... Ognuno ha una storia. Ascoltali, eh.'
   }
 ];
 
