@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0716">
+<title>Caffè sotto la pioggia</title>
+<script>window.__t0 = performance.now();</script>
+<style>
+/* schermata di caricamento: qui dentro la pagina, così compare subito, prima di tutto il resto */
+#splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#2a1650 0%,#140a28 55%,#07040f 100%);transition:opacity .5s ease;overflow:hidden}
+#splash.out{opacity:0;pointer-events:none}
+#splash::before{content:'';position:absolute;inset:-40px;background:repeating-linear-gradient(105deg,transparent 0 14px,rgba(160,190,255,.07) 14px 15px);animation:sp-rain .6s linear infinite}
+@keyframes sp-rain{to{transform:translate(-8px,40px)}}
+.sp-box{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.sp-neon{font-family:'Pixelify Sans',ui-monospace,monospace;font-weight:700;font-size:clamp(28px,8vmin,58px);max-width:92vw;line-height:1.1;color:#ffe3f1;letter-spacing:1px;text-shadow:0 0 4px #fff,0 0 10px #ff4fa3,0 0 22px #ff4fa3,0 0 44px #ff3d9a;animation:sp-flick 4s infinite}
+@keyframes sp-flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+.sp-cup{position:relative;width:96px;height:80px}
+.sp-cup svg{position:absolute;left:0;bottom:0;width:96px;height:72px;image-rendering:pixelated;animation:sp-bob 2.4s ease-in-out infinite}
+@keyframes sp-bob{50%{transform:translateY(-3px)}}
+.sp-cup i{position:absolute;bottom:52px;width:6px;height:12px;background:rgba(255,255,255,.75);opacity:0;animation:sp-steam 2.2s ease-in infinite}
+.sp-cup i:nth-child(2){left:30px}.sp-cup i:nth-child(3){left:45px;animation-delay:.7s}.sp-cup i:nth-child(4){left:60px;animation-delay:1.4s}
+@keyframes sp-steam{0%{opacity:0;transform:translate(0,0)}25%{opacity:.8}100%{opacity:0;transform:translate(6px,-34px)}}
+.sp-load{font-family:'Pixelify Sans',ui-monospace,monospace;color:#b9a3cf;font-size:15px;letter-spacing:2px}
+.sp-load span{animation:sp-dot 1.2s infinite}.sp-load span:nth-child(2){animation-delay:.2s}.sp-load span:nth-child(3){animation-delay:.4s}
+@keyframes sp-dot{0%,60%,100%{opacity:.2}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#splash::before,.sp-neon,.sp-cup svg,.sp-cup i,.sp-load span{animation:none}.sp-cup i{opacity:.5}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/stile.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icone/favicon-48.png">
+<link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Caffè">
+</head>
+<body>
+<div id="splash" aria-label="Caricamento">
+  <div class="sp-box">
+    <div class="sp-neon">Caffè sotto la pioggia</div>
+    <div class="sp-cup">
+      <svg viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="10" width="14" height="1" fill="#e8dcf0"/><rect x="2" y="11" width="12" height="1" fill="#b8a8c8"/>
+        <rect x="3" y="3" width="9" height="7" fill="#fffaf2"/><rect x="3" y="3" width="9" height="1" fill="#7a4a2a"/>
+        <rect x="4" y="3" width="7" height="1" fill="#c98a4a"/><rect x="3" y="6" width="9" height="1" fill="#ff4fa3"/>
+        <rect x="12" y="4" width="2" height="1" fill="#fffaf2"/><rect x="13" y="4" width="1" height="4" fill="#fffaf2"/><rect x="12" y="7" width="2" height="1" fill="#fffaf2"/>
+        <rect x="4" y="9" width="7" height="1" fill="#e8dcf0"/>
+      </svg>
+      <i></i><i></i><i></i>
+    </div>
+    <div class="sp-load">Caricamento<span>.</span><span>.</span><span>.</span></div>
+  </div>
+</div>
+<canvas id="c"></canvas>
+
+<div id="hud" hidden>
+  <div class="chips">
+    <div class="chip" id="chC"><i class="coin"></i><b id="coins">0</b><small id="ips"></small></div>
+    <div class="chip" title="Cuori"><span id="icoH"></span><b id="hearts">0</b></div>
+    <div class="chip" title="Recensioni"><span id="icoS"></span><b id="rate">3,5</b></div>
+    <div class="chip opt" title="Atmosfera"><span id="icoA"></span><b id="atm">0</b></div>
+    <div class="chip clockc" id="clockc"><span id="icoW"></span><span id="clock"></span><i class="dayb"><i id="dayp"></i></i></div>
+  </div>
+  <div class="sp"></div>
+  <button data-p="up" id="bUp" aria-label="Migliora"></button>
+  <button data-p="cli" id="bCli" aria-label="Clienti"></button>
+  <button data-p="day" id="bDay" aria-label="Giorno"></button>
+  <button data-p="set" aria-label="Impostazioni" id="bSet"></button>
+</div>
+
+<button id="serve" hidden aria-label="Servi al bancone"><i class="ring"></i><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="2" fill="#ff4fa3"/><rect x="6" y="1" width="1" height="2" fill="#ff4fa3"/><rect x="1" y="4" width="8" height="5" fill="#f4f1de"/><rect x="2" y="4" width="6" height="1" fill="#5a3020"/><rect x="9" y="5" width="2" height="1" fill="#f4f1de"/><rect x="10" y="5" width="1" height="3" fill="#f4f1de"/><rect x="9" y="7" width="1" height="1" fill="#f4f1de"/><rect x="2" y="9" width="6" height="1" fill="#f4f1de"/><rect x="0" y="10" width="10" height="1" fill="#b9a3cf"/></svg><span>Servi</span></button>
+
+<aside id="panel">
+  <header><h2 id="ptitle">Migliora</h2><button id="pclose" aria-label="Chiudi"></button></header>
+  <div id="tabs"></div>
+  <div id="pbody"></div>
+</aside>
+
+<div id="toast"></div>
+
+<div id="rush" hidden></div>
+
+<div id="guide" hidden></div>
+<div id="regia" hidden></div>
+<div id="gring" hidden></div>
+
+<div id="reader" class="ov" hidden><div class="book">
+  <div class="bpage bleft"><div id="rport"></div><h3 id="rtitle"></h3><p id="rsub"></p><div id="rdots"></div></div>
+  <div class="bpage bright"><div id="rtext"></div></div>
+  <div class="bnav"><button id="rprev" aria-label="Capitolo precedente"></button><button id="rclose">Chiudi</button><button id="rnext" aria-label="Capitolo successivo"></button></div>
+</div></div>
+
+<div id="modal" class="ov" hidden><div class="box" id="mbox"></div></div>
+
+<div id="mini" class="ov" hidden><div class="box">
+  <h2 id="mtitle">Latte art</h2>
+  <p id="mtxt">Tocca quando la lancetta è nel verde. Tre versate.</p>
+  <div class="meter" id="mmeter"><i id="mfill"></i><div id="mzone"></div><div id="mneedle"></div></div>
+  <div id="mdots"><i></i><i></i><i></i></div>
+  <div id="mopts" class="mopts" hidden></div>
+  <canvas id="mcan" width="32" height="32" hidden></canvas>
+  <canvas id="mdraw" width="96" height="96" hidden></canvas>
+  <div class="btns"><button id="mbtn" class="big">Versa!</button></div>
+</div></div>
+
+<div id="start" class="ov"><div class="box">
+  <div id="intro">
+    <h1>Caffè sotto la pioggia</h1>
+    <p>Un piccolo locale, una città viva, clienti con le loro storie.</p>
+    <button id="go" class="big">Tocca per entrare</button>
+    <small>Si gioca in orizzontale · schermo intero al primo tocco · Creato da GlitchCraft</small>
+  </div>
+  <div id="naming" hidden>
+    <h2>Come si chiama la tua caffetteria?</h2>
+    <div class="nm"><input id="nameIn" maxlength="22" autocomplete="off" placeholder="Il nome sull'insegna"><button id="dice" aria-label="Nome a caso"></button></div>
+    <div id="chips"></div>
+    <button id="openBtn" class="big">Apri la caffetteria</button>
+  </div>
+</div></div>
+
+<button id="skip" hidden>Salta</button>
+
+<div id="rotate"><div class="ph"></div><div>Ruota il telefono in orizzontale</div></div>
+
+<!-- I file vanno caricati in quest'ordine: prima base, poi i contenuti (dati), poi il motore. -->
+<script src="js/motore/base.js"></script>
+<script src="js/motore/icone.js"></script>
+<script src="js/dati/personaggi.js"></script>
+<script src="js/dati/storie.js"></script>
+<script src="js/dati/mondo.js"></script>
+<script src="js/dati/frasi.js"></script>
+<script src="js/dati/animali.js"></script>
+<script src="js/dati/vite.js"></script>
+<script src="js/dati/vite-nuove.js"></script>
+<script src="js/dati/calendario.js"></script>
+<script src="js/dati/novita.js"></script>
+<script src="js/dati/intrecci.js"></script>
+<script src="js/dati/segreti.js"></script>
+<script src="js/dati/voci.js"></script>
+<script src="js/dati/trame.js"></script>
+<script src="js/dati/cortesie.js"></script>
+<script src="js/dati/giornale.js"></script>
+<script src="js/dati/grammatica.js"></script>
+<script src="js/dati/social.js"></script>
+<script src="js/dati/tempo.js"></script>
+<script src="js/dati/club.js"></script>
+<script src="js/motore/stato.js"></script>
+<script src="js/motore/citta.js"></script>
+<script src="js/motore/audio.js"></script>
+<script src="js/motore/simulazione.js"></script>
+<script src="js/motore/disegno-persone.js"></script>
+<script src="js/motore/disegno-locale.js"></script>
+<script src="js/motore/animali.js"></script>
+<script src="js/motore/vita.js"></script>
+<script src="js/motore/mente.js"></script>
+<script src="js/motore/trame.js"></script>
+<script src="js/motore/cortesie.js"></script>
+<script src="js/motore/giornale.js"></script>
+<script src="js/motore/social.js"></script>
+<script src="js/motore/tempo.js"></script>
+<script src="js/motore/club.js"></script>
+<script src="js/motore/regia.js"></script>
+<script src="js/motore/calendario.js"></script>
+<script src="js/motore/attivo.js"></script>
+<script src="js/motore/atmosfera.js"></script>
+<script src="js/motore/interfaccia.js"></script>
+<script src="js/motore/risultati.js"></script>
+<script src="js/motore/guida.js"></script>
+<script src="js/motore/ritorno.js"></script>
+<script src="js/motore/avvio.js"></script>
+<script src="js/motore/aggiorna.js"></script>
+</body>
+</html>
