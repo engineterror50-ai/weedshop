@@ -46,7 +46,7 @@ const NAMES = [
   'Samuele',
   'Irene',
   'Tariq',
-  'Bea',
+  'Bice',
   'Hiro',
   'Elena',
   'Matteo',
@@ -56,14 +56,14 @@ const NAMES = [
   'Ettore',
   'Lin',
   'Greta',
-  'Kofi',
+  'Kwame',
   'Alma',
   'Bruno',
   'Sofia',
   'Diego',
   'Mei',
   'Ivan',
-  'Lucia',
+  'Licia',
   'Amir',
   'Vera',
   'Tobia',
@@ -78,7 +78,7 @@ const NAMES = [
   'Ada',
   'Ugo',
   'Selin',
-  'Nico',
+  'Nicola',
   'Livia',
   'Teo',
   'Frida',
@@ -92,64 +92,11 @@ const NAMES = [
   'Clara',
   'Mattia',
   'Rin',
-  'Gaia',
+  'Giada',
   'Elia'
 ];
 const CH = {
-  corrado: {
-    n: 'Corrado',
-    l: { s: '#e8c0a0', h: '#b8b8c8', hs: 3, o: 1, c1: '#6a5a48', c2: '#3a3430', a: 'barba', act: 'news', sh: '#2a2018' }
-  },
-  davide: {
-    n: 'Davide',
-    l: { s: '#eab88f', h: '#6a5a50', hs: 0, o: 2, c1: '#5a6070', c2: '#3a3a48', a: 'barba', act: 'sip', sh: '#2a2430' }
-  },
-  elena: { n: 'Elena', l: { s: '#eab88f', h: '#6a4a3a', hs: 6, o: 1, c1: '#ef476f', c2: '#2b2d42', a: 'orecchino', act: 'phone' } },
-  yusuf: {
-    n: 'Yusuf',
-    l: { s: '#6b4129', h: '#1b1420', hs: 4, o: 1, c1: '#e8e0d0', c2: '#2b2d42', a: 'orecchino', ac: '#ffd166', sh: '#ffd166', act: 'phone' }
-  },
-  mia: {
-    n: 'Mia',
-    l: {
-      s: '#f6d2b0',
-      h: '#ff7eb6',
-      hs: 10,
-      o: 1,
-      c1: '#ffd166',
-      c2: '#2b2d42',
-      a: 'lentiggini',
-      ac: '#4ff0ff',
-      sh: '#ff4fa3',
-      act: 'sketch'
-    }
-  },
-  luca: {
-    n: 'Luca',
-    l: { s: '#eab88f', h: '#1b1420', hs: 0, o: 1, c1: '#118ab2', c2: '#3d3a50', a: 'cuffie', ac: '#ffd166', sh: '#f4f1de', act: 'phone' }
-  },
-  marta: {
-    n: 'Marta',
-    l: { s: '#f9e0c9', h: '#b44a2a', hs: 2, o: 2, c1: '#2ec4b6', c2: '#3d3a50', a: 'orecchino lentiggini', ac: '#ffd166', act: 'book' }
-  },
-  gio: { n: 'Gio', l: { s: '#c98d63', h: '#3b2418', hs: 4, o: 0, c1: '#e76f51', c2: '#2b2d42', a: 'barba', sh: '#f4f1de' } },
-  bruni: {
-    n: 'Prof. Bruni',
-    l: {
-      s: '#f9e0c9',
-      h: '#ece3d2',
-      hs: 5,
-      o: 4,
-      c1: '#3d6b4f',
-      c2: '#9a3a3a',
-      a: 'occhiali barba farfallino',
-      ac: '#9a3a3a',
-      act: 'news',
-      pet: { k: 'cane', n: 'Virgilio', c: '#f4e8d0', c2: '#c9a27a' }
-    }
-  },
-  sara: { n: 'Sara', l: { s: '#9a633f', h: '#3b2418', hs: 6, o: 0, c1: '#9ad7e8', c2: '#5b6190', a: 'infermiera', sh: '#f4f1de' } },
-  kenji: { n: 'Kenji', l: { s: '#f6d2b0', h: '#1b1420', hs: 8, o: 1, c1: '#ff9f43', c2: '#1f3b4d', hc: '#ffd166', a: '', act: 'phone' } },
+  // Nico, il ragazzo che abita di sopra (al posto di Nonna Rosa: l'id resta «rosa»)
   rosa: {
     n: 'Nico',
     l: {
@@ -167,106 +114,34 @@ const CH = {
       pet: { k: 'gatto', n: 'Ciuffo', c: '#e8a060', c2: '#b8703a' }
     }
   },
-  dario: {
-    n: 'Dario',
-    l: {
-      s: '#eab88f',
-      h: '#8a8aa0',
-      hs: 12,
-      o: 2,
-      c1: '#5b6190',
-      c2: '#3a2f2a',
-      hc: '#6a4a3a',
-      a: 'barba',
-      act: 'news',
-      pet: { k: 'cane', n: 'Re', c: '#8a5a3a', c2: '#5a3a22', s: 's' }
-    }
+  pippo: { n: 'Pippo', l: { s: '#eab88f', h: '#3b2418', hs: 4, o: 1, c1: '#ff9f43', c2: '#2b2d42', sh: '#7bd389', a: '' } },
+  dado: { n: 'Dado', l: { s: '#c98d63', h: '#1b1420', hs: 9, o: 1, c1: '#7bd389', c2: '#3d3a50', hc: '#ffd166', a: 'occhiali', act: 'sketch' } },
+  marta: {
+    n: 'Marta',
+    l: { s: '#f6d2b0', h: '#c77dff', hs: 6, o: 1, c1: '#1b1420', c2: '#3d405b', a: 'cuffie orecchino', ac: '#4ff0ff', sh: '#ff4fa3' }
   },
-  elio: {
-    n: 'Elio',
-    l: { s: '#6b4129', h: '#ece3d2', hs: 5, o: 0, c1: '#a3b18a', c2: '#3a2f2a', a: 'occhiali farfallino', ac: '#e63946', act: 'book' }
+  sami: { n: 'Sami', l: { s: '#c98d63', h: '#3b2418', hs: 4, o: 0, c1: '#8e7dff', c2: '#2b2d42', a: 'occhiali lentiggini', act: 'phone' } },
+  ottavio: {
+    n: 'Ottavio',
+    l: { s: '#f6d2b0', h: '#e8e4dc', hs: 5, o: 2, c1: '#8a6a4a', c2: '#4a4e69', hc: '#5a3a28', a: 'occhiali cappello farfallino', ac: '#e63946', act: 'news' }
   },
-  bianca: { n: 'Bianca', l: { s: '#f9e0c9', h: '#d9a441', hs: 13, o: 3, c1: '#fffaf2', c2: '#e8e0d0', a: 'orecchino', sh: '#ff9fc8' } },
-  aldo: {
-    n: 'Aldo',
-    l: {
-      s: '#eab88f',
-      h: '#e8e4dc',
-      hs: 5,
-      o: 2,
-      c1: '#6d597a',
-      c2: '#3a2f2a',
-      hc: '#3d3a50',
-      a: 'occhiali sciarpa cappello',
-      ac: '#c9a227',
-      act: 'news'
-    }
+  lucia: {
+    n: 'Lucia',
+    l: { s: '#f9e0c9', h: '#1b1420', hs: 3, o: 4, c1: '#3d405b', c2: '#2b2d42', a: 'occhiali rossetto', ac: '#d6245a', act: 'book' }
   },
-  giada: {
-    n: 'Giada',
-    l: {
-      s: '#eab88f',
-      h: '#3b2418',
-      hs: 11,
-      o: 3,
-      c1: '#90be6d',
-      c2: '#264653',
-      a: 'lentiggini',
-      ac: '#ffd166',
-      act: 'book',
-      pet: { k: 'coniglio', n: 'Fragola', c: '#f4f1de', c2: '#ffc0d0' }
-    }
+  tonio: {
+    n: 'Tonio',
+    l: { s: '#9a633f', h: '#1b1420', hs: 8, o: 1, c1: '#2b2d42', c2: '#3d405b', hc: '#e63946', a: 'barba orecchino', ac: '#ffd166', sh: '#f4f1de' }
   },
-  tommy: {
-    n: 'Tommy',
-    l: { s: '#c98d63', h: '#ff9f43', hs: 7, o: 1, c1: '#c77dff', c2: '#2b2d42', a: 'orecchino', sh: '#4ff0ff', act: 'guitar' }
+  gaia: { n: 'Gaia', l: { s: '#f6d2b0', h: '#8a4a22', hs: 2, o: 0, c1: '#9ad7e8', c2: '#5b6190', a: 'infermiera', sh: '#f4f1de', act: 'phone' } },
+  kofi: {
+    n: 'Kofi',
+    l: { s: '#6b4129', h: '#1b1420', hs: 0, o: 1, c1: '#06d6a0', c2: '#2b2d42', a: 'cuffie', ac: '#ffd166', sh: '#e63946', act: 'phone' }
   },
-  irene: {
-    n: 'Irene',
-    l: { s: '#f6d2b0', h: '#1b1420', hs: 6, o: 4, c1: '#3d405b', c2: '#f4f1de', a: 'occhiali rossetto', ac: '#ff4fa3', act: 'sketch' }
-  },
-  nora: {
-    n: 'Nora',
-    l: {
-      s: '#c98d63',
-      h: '#6ad1ff',
-      hs: 1,
-      o: 3,
-      c1: '#7bd389',
-      c2: '#264653',
-      a: 'fiore orecchino',
-      act: 'camera',
-      pet: { k: 'uccellino', n: 'Pio', c: '#4fb8ff', c2: '#2a7ad0' }
-    }
-  },
-  ugo: { n: 'Ugo', l: { s: '#eab88f', h: '#7a4a22', hs: 9, o: 2, c1: '#118ab2', c2: '#2b2d42', hc: '#e63946', a: 'barba' } },
-  vittoria: {
-    n: 'Vittoria',
-    l: { s: '#f9e0c9', h: '#1b1420', hs: 1, o: 4, c1: '#e63946', c2: '#1b1420', a: 'occhiali orecchino rossetto', ac: '#1b1420' }
-  },
-  leo: {
-    n: 'Leo',
-    l: { s: '#e0ac85', h: '#2b1d16', hs: 7, o: 1, c1: '#3d5a4c', c2: '#2b2d42', ac: '#e63946', a: 'cuffie', act: 'phone', sh: '#f4f1de' }
-  },
-  alice: {
-    n: 'Alice',
-    l: {
-      s: '#f1c6a7',
-      h: '#5a3a28',
-      hs: 12,
-      o: 2,
-      c1: '#e8b4b8',
-      c2: '#4a4e69',
-      hc: '#7b9acc',
-      ac: '#f4d35e',
-      a: 'sciarpa',
-      act: 'book',
-      sh: '#5a3a28'
-    }
-  },
-  pietro: {
-    n: 'Pietro',
-    l: { s: '#9a633f', h: '#1b1420', hs: 4, o: 0, c1: '#ffd166', c2: '#3d3a50', a: 'cuffie', ac: '#4ff0ff', sh: '#e63946', act: 'phone' }
+  ruggero: { n: 'Ruggero', l: { s: '#d9a07a', h: '#6a6a6a', hs: 0, o: 0, c1: '#5a6a4a', c2: '#2b2d42', a: 'barba', sh: '#5a3a28' } },
+  vale: {
+    n: 'Vale',
+    l: { s: '#eab88f', h: '#e76f51', hs: 2, o: 1, c1: '#2ec4b6', c2: '#2b2d42', a: 'orecchino lentiggini', ac: '#ff9fc8', sh: '#ffd166' }
   }
 };
 const TRAITS = ['romantico', 'chiacchierone', 'timido', 'brontolone', 'artista', 'sportivo', 'sognatore', 'nerd'];

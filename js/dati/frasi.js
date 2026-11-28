@@ -1,4 +1,4 @@
-// Frasi: legami tra habitué (REL), coppie, battute da soli, tocchi, recensioni, battute di Tommy.
+// Frasi: legami tra habitué (REL), coppie, battute da soli, tocchi, recensioni, battute e rime di Tonio al microfono aperto.
 
 const REL = {
   intro: [
@@ -264,6 +264,15 @@ const TAPL = [
   'Ancora un attimo...',
   'Il budtender è bravissimo.',
   'Che bella atmosfera.'
+];
+// le rime di Tonio al microfono aperto
+const RIME = [
+  'Sotto i palazzi la luna non c’è, ma c’è una canna che aspetta me.',
+  'Carico i bancali dalle sei alle due, ma stasera le rime sono tutte tue.',
+  'Piove sul vetro, piove sul cuore: qui dentro il fumo sa di buonumore.',
+  'Il gatto ci guarda, prende appunti: siamo fatti, ma siamo tutti giunti.',
+  'Fame chimica, frigo vuoto: Pippo mangia pure il loto.',
+  'Chi ricomincia da una cosa piccola, alza la mano: qui nessuno ride piano.'
 ];
 const JOKES = [
   "La mia canna ha l'ansia: è girata troppo stretta.",

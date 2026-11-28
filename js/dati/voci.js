@@ -75,29 +75,18 @@ const AFF_TR = {
 // Come parlano i personaggi chiave: tratti in più rispetto a KEYS, interessi propri e (facoltativo) le manopole.
 // OGNI personaggio chiave nuovo va aggiunto qui (il test lo controlla).
 const MENTI_K = {
-  corrado: { int: ['pettegolezzi', 'libri', 'ricordi'], p: { ape: 0.9, soc: 0.7, cal: 0.7 } },
-  leo: { int: ['giochi', 'ricordi', 'studio'] },
-  alice: { int: ['libri', 'studio', 'stelle'], p: { cal: 0.8 } },
-  davide: { int: ['lavoro', 'libri'], p: { sens: 0.85 } },
-  yusuf: { int: ['cibo', 'viaggi', 'lavoro'], p: { cal: 0.8 } },
-  mia: { int: ['arte', 'amore', 'musica'] },
-  luca: { int: ['musica', 'amore', 'stelle'] },
-  marta: { int: ['sport', 'cibo', 'pettegolezzi'] },
-  gio: { int: ['ricordi', 'calcio', 'amore'] },
-  bruni: { int: ['libri', 'ricordi', 'giochi'] },
-  sara: { int: ['lavoro', 'sport', 'animali'], p: { cal: 0.85 } },
-  pietro: { int: ['sport', 'animali', 'lavoro'] },
-  kenji: { int: ['viaggi', 'cibo', 'arte'] },
-  rosa: { int: ['ricordi', 'cibo', 'pettegolezzi'], p: { cal: 0.95, iro: 0.6 } },
-  dario: { int: ['lavoro', 'sport', 'calcio'] },
-  elio: { int: ['libri', 'stelle', 'giochi'] },
-  aldo: { int: ['giochi', 'ricordi', 'calcio'], p: { cal: 0.8 } },
-  giada: { int: ['arte', 'giochi', 'animali'] },
-  tommy: { int: ['film', 'musica', 'pettegolezzi'], p: { iro: 0.95 } },
-  irene: { int: ['libri', 'studio', 'animali'] },
-  nora: { int: ['sport', 'viaggi', 'amore'] },
-  ugo: { int: ['pettegolezzi', 'amore', 'cibo'] },
-  vittoria: { int: ['arte', 'ricordi', 'musica'] }
+  rosa: { int: ['animali', 'pettegolezzi', 'musica'], p: { soc: 0.95, ene: 0.9 } },
+  pippo: { int: ['giochi', 'stelle', 'cibo'], p: { iro: 0.9, soc: 0.9 } },
+  dado: { int: ['arte', 'animali', 'ricordi'], p: { cal: 0.8, soc: 0.4 } },
+  marta: { int: ['musica', 'amore', 'viaggi'], p: { ene: 0.8 } },
+  sami: { int: ['musica', 'giochi', 'studio'], p: { soc: 0.2, cal: 0.7 } },
+  ottavio: { int: ['ricordi', 'calcio', 'pettegolezzi'], p: { bro: 0.6, soc: 0.8 } },
+  lucia: { int: ['lavoro', 'libri', 'film'], p: { iro: 0.7, cal: 0.4 } },
+  tonio: { int: ['musica', 'ricordi', 'lavoro'], p: { sens: 0.8 } },
+  gaia: { int: ['lavoro', 'film', 'animali'], p: { soc: 0.8, ene: 0.8, cal: 0.8 } },
+  kofi: { int: ['viaggi', 'sport', 'cibo'], p: { ene: 0.95, soc: 0.9 } },
+  ruggero: { int: ['lavoro', 'animali', 'ricordi'], p: { soc: 0.3, cal: 0.7 } },
+  vale: { int: ['amore', 'cibo', 'arte'], p: { rom: 0.9 } }
 };
 // come descrivere il carattere nel Diario (la manopola più alta di ognuna)
 const CAR_N = {
@@ -483,7 +472,7 @@ const TEMI = {
     a: [
       'Ti va una partita a carte, una di queste sere?',
       'Sto finendo un videogioco da quaranta ore. Mi mancherà.',
-      'Aldo dice che gli scacchi sono come la vita. Io perdo a tutti e due.'
+      'Ottavio dice che la briscola è come la vita. Io perdo a tutte e due.'
     ],
     si: [
       'Ci sto. Ma ti avverto: barò solo un pochino.',

@@ -4,973 +4,439 @@
 // hanno abitudini, frasi proprie, animali, legami già nati nelle storie, vite nuove e incontri tra storie diverse.
 const fl = f => checkFlag(f);
 const KEYS = {
-  corrado: {
-    type: 'lettore',
-    fav: 'caffe',
-    tr: ['chiacchierone', 'sognatore'],
-    ok: () => arcDone('corrado'),
-    l: [
-      '*prende appunti su un tovagliolo, perché il taccuino è finito*',
-      'Il segreto di un buon pezzo? Ascoltare il doppio di quanto scrivi.',
-      'Al tavolo tre si parla di un trasloco. Lo sento dal tono: è una storia da prima pagina.',
-      'Mia moglie legge il giornale del locale prima di me. Poi mi corregge le virgole.',
-      'Una diceria è una notizia che non si è ancora vestita.',
-      ['La Gazzetta della Pioggia: il numero di martedì è finito in mezz’ora.', 'corrado4=pioggia'],
-      ['«Il Bancone» va forte. Il fornaio lo appende in vetrina.', 'corrado4=bancone'],
-      ['«La Cartina» ha un lettore anche a Torino. Una nipote, ma conta.', 'corrado4=tazzina']
-    ]
-  },
-  leo: {
-    type: 'studente',
-    fav: 'choc',
-    tr: ['timido', 'nerd'],
-    ok: () => arcDone('leo'),
-    l: [
-      '*sistema i pezzi sulla scacchiera, uno per uno, con calma*',
-      'Oggi ho sognato il nonno. Mi spiegava l’arrocco. Mi sono svegliato contento.',
-      'Certi giorni mi manca così tanto che mi fa male la pancia. Allora vengo qui.',
-      'Il professore di tecnica dice che ho le mani da falegname. Come lui.',
-      ['La scacchiera di nonno Nino è sempre al suo posto. La tocco appena entro, per salutarla.', 'leo4=qui'],
-      ['La mamma ha vinto la sua prima partita. Ha urlato. Abbiamo riso fino a piangere.', 'leo4=mamma'],
-      ['Ho riletto la lettera per il nonno. La tengo nel portafoglio.', 'leo3=lettera'],
-      ['«Per Leo, quando vuoi.» Adesso lo so cosa voleva dire.', 'leo3=colpa']
-    ]
-  },
-  alice: {
-    type: 'lettore',
-    fav: 'choc',
-    tr: ['timido', 'sognatore'],
-    ok: () => arcDone('alice'),
-    l: [
-      '*scrive nel quaderno del «dopo». Ormai è al terzo quaderno*',
-      'I capelli mi arrivano alle orecchie. Mia madre dice che sembro un carciofo. Un carciofo felice.',
-      'Il controllo è tra un mese. Ci penso meno. Non zero, ma meno.',
-      'Certi giorni sono ancora stanca alle quattro del pomeriggio. Allora mi siedo qui e aspetto che passi.',
-      ['Oggi abbiamo fatto la lettera G. «G come gatto». Un bambino ha detto «G come Gino». Ho riso per dieci minuti.', 'alice2=scuola'],
-      ['La maestra Elsa vuole che l’anno prossimo prenda una classe tutta mia. Una classe mia!', 'alice2=scuola'],
-      ['Trenta vasche, stamattina. Il bagnino mi saluta per nome.', 'alice2=piccolo'],
-      ['Ho dato l’esame che mi mancava. Trenta. Con calma, ma ce l’ho fatta.', 'alice2=piccolo'],
-      ['Giorgia viene a prendermi il venerdì. Recuperiamo otto mesi di chiacchiere, una tisana alla volta.', 'alice4=amica'],
-      ['Sara dice che sono la sua paziente preferita. Io le dico che non sono più una paziente. Lei ride.', 'alice3=sara']
-    ]
-  },
-  davide: {
+  rosa: {
     type: 'normale',
     fav: 'caffe',
-    tr: ['timido', 'brontolone'],
-    // nel finale più duro torna anche lui, ma qualche giorno dopo: è stato in reparto
-    ok: () => arcDone('davide') && (!fl('davide=crisi') || st.day >= ((st.arcDay || {}).davide || 0) + 4),
+    tr: ['chiacchierone', 'sognatore'],
+    ok: () => arcDone('filosofi'),
     l: [
-      'La tisana semplice. Ma oggi la bevo calda.',
-      '*guarda la pioggia, stavolta con calma*',
-      'Mia moglie dice che ho ricominciato a fischiettare. Non me ne ero accorto.',
-      'Elena mi ha chiesto di insegnarle a impaginare. Dice che è per la tesi. Secondo me è una scusa per vedermi.',
-      ['Giovedì dalla dottoressa. Ho imparato che ci si può arrabbiare anche con la tristezza.', 'davide=salvo'],
-      ['I ragazzi del corso mi chiamano «maestro». Io faccio finta che mi dia fastidio.', 'davide=salvo'],
-      ['Oggi è una giornata media. Le giornate medie sono una conquista.', 'davide=fragile'],
-      ['Uno alla volta. I giorni, dico. Uno alla volta.', 'davide=fragile'],
-      ['In reparto ho imparato una cosa: chiedere aiuto non è perdere.', 'davide=crisi'],
-      ['Mi hanno detto che mi avete tenuto il tavolo. Non sapete cosa vuol dire.', 'davide=crisi']
+      'Fra’, ho visto un piccione con una cartina nel becco. Giuro.',
+      'Ciuffo stanotte ha dormito sui miei piedi. Piedi caldi, cuore caldo.',
+      'Abito qui sopra e scendo tipo dieci volte al giorno. È un problema? Non è un problema.',
+      '*fa vedere a tutti una foto di Ciuffo addormentato in una scatola*',
+      'Mia nonna diceva che qui c’era il pane più buono della città. Adesso c’è la gente più bella.',
+      ['Il giornale lo stampo io, eh. Il merito è mio almeno al trenta per cento.', 'fanzine3=bianco'],
+      ['Ho ancora una copia rosa del numero zero. Varrà una fortuna, un giorno.', 'fanzine3=rosa'],
+      ['La bici di mio nonno adesso fa più chilometri di quando c’era lui. Sarebbe contento.', 'kofi3=cantina']
     ]
   },
-  yusuf: {
-    type: 'nottambulo',
-    fav: 'corn',
-    tr: ['sognatore', 'chiacchierone'],
-    ok: () => arcDone('yusuf'),
+  pippo: {
+    type: 'normale',
+    fav: 'caffe',
+    tr: ['chiacchierone', 'sognatore'],
+    ok: () => arcDone('filosofi'),
     l: [
-      '*analizza il biscotto controluce* Troppo burro. Migliorate.',
-      'Stanotte ho inventato un dolce col baobab e la ricotta. Il capo ha urlato. Poi ne ha mangiati tre.',
-      'Mia madre ha visto la foto con voi. Ora chiede di Nonna Rosa ogni mattina.',
-      'Studio per la patente. Le precedenze italiane sono un mistero più grande del mare.',
-      ['Quando qualcuno mi guarda storto, penso a quel giorno al bancone. E sto dritto.', 'yusuf=difendi'],
-      ['Ho smesso di lasciar perdere. Ora rispondo. Con educazione, ma rispondo.', 'yusuf=lascia']
+      'Domanda impossibile del giorno: se fumi sotto la pioggia, il fumo si bagna?',
+      'Dado è in ritardo. Dado è sempre in ritardo. Lo aspetto da quindici anni.',
+      'Fame chimica livello cinque. Allarme rosso.',
+      '*guarda il soffitto con aria da filosofo greco*',
+      ['Il gatto oggi mi ha guardato due volte. Il dossier si allunga.', 'filosofi=spia'],
+      ['Il gatto mi ha giudicato di nuovo. Ha ragione lui, comunque.', 'filosofi=gatto'],
+      ['Il nuovo numero del Fattone esce giovedì. Notizie gentilissime.', 'fanzine4=fattone'],
+      ['Ho scritto un pezzo per la Gazzetta. Dado dice che è troppo poco elegante.', 'fanzine4=nuvola'],
+      ['La Cartina di questa settimana si legge in mezzo tiro. Record.', 'fanzine4=cartina']
     ]
   },
-  mia: {
+  dado: {
     type: 'artista',
     fav: 'capp',
-    tr: ['artista', 'romantico'],
-    ok: () => arcDone('pioggia'),
+    tr: ['timido', 'artista'],
+    ok: () => arcDone('filosofi'),
     l: [
-      'Oggi disegno solo mani. Le mani dicono tutto.',
-      '*schizza la pioggia sul vetro*',
-      'Luca dice che disegno più lui che la città. Ha ragione.',
-      'Questo tavolo ha visto più disegni miei che il mio studio.',
-      '*mordicchia la matita*',
-      'Il gatto del bancone non sta mai fermo. Modello pessimo.',
-      ['Ho ancora la macchia della tisana di Luca sul quaderno. Non la cancellerò mai.', 'pioggia=adesso'],
-      ['Ogni tanto canticchio la canzone che mi ha scritto. Di nascosto.', 'pioggia=canzone'],
-      ['Stesso tavolo per sempre. Lo abbiamo promesso davanti a tutti.', 'nozze=canzone'],
-      ["Ho incorniciato l'omino con l'anello. È il disegno più brutto e più bello che ho.", 'nozze=disegno']
-    ]
-  },
-  luca: {
-    type: 'musicista',
-    fav: 'caffe',
-    tr: ['sognatore', 'romantico'],
-    ok: () => arcDone('pioggia'),
-    l: [
-      '*batte il ritmo sul tavolo con le dita*',
-      'Ho una melodia in testa da tre giorni. Non se ne va.',
-      'Il rumore della vaporizzatore è in La. Lo giuro.',
-      'Mia mi ha disegnato mentre dormivo. Di nuovo.',
-      '*scrive note su un tovagliolo*',
-      'Le canzoni migliori le ho scritte con la pioggia fuori.',
-      ['Tommy vuole una canzone sul ramen. Ci sto pensando seriamente.', 'band=macinati'],
-      ['Doppio Ristretto, primo album. Un giorno.', 'band=doppio']
+      '*disegna il gatto per la ventesima volta*',
+      'Pippo dice cose assurde, ma io le disegno e diventano belle.',
+      'Mio papà diceva che ero scemo ma buono. Ci provo ancora, a essere buono.',
+      'Ho disegnato tutti i divanetti del locale. Il nostro è il più comodo, per la cronaca.',
+      ['Ho ritrovato l’accendino verde. Era nella mia tasca. Da tre settimane.', 'fanzine2=perfetta']
     ]
   },
   marta: {
-    type: 'normale',
-    fav: 'capp',
-    tr: ['chiacchierone', 'sportivo'],
-    w: () => (fl('valigie=vai') ? 0.25 : 1),
-    ok: () => (fl('valigie=vai') ? arcDone('tokyo') : arcDone('lettere')),
-    l: [
-      ['Tokyo è bellissima. Ma la tisana è questa.', 'valigie=vai'],
-      ['Tre giorni di ferie e siamo corsi qui. Gio voleva vedere il gatto del bancone.', 'valigie=vai'],
-      ['Un anno lontana. Adesso non mi muovo più da questo tavolo.', 'valigie=resta'],
-      ['Gio mi ha mostrato il calendario. Tutte le croci. Una per ogni canna.', 'valigie=resta'],
-      "*controlla l'orologio, poi si ricorda che non ha fretta*",
-      'Ho imparato a dire «buongiorno» in giapponese. Lo dico a tutti.'
-    ]
-  },
-  gio: {
-    type: 'normale',
-    fav: 'capp',
-    tr: ['brontolone', 'romantico'],
-    w: () => (fl('valigie=vai') ? 0.25 : 1),
-    ok: () => arcDone('valigie') && (fl('valigie=resta') || arcDone('tokyo')),
-    l: [
-      ['Il calendario è finito. Ne ho comprato un altro. Per segnare i giorni belli.', 'valigie=resta'],
-      ['Lì l’erba costa il triplo. Lo ripeterò finché vivo.', 'valigie=vai'],
-      '*sfoglia il giornale e brontola*',
-      'Questo posto non cambia mai. È per questo che torno.',
-      'Marta dice che sono un brontolone. Ha ragione, ma non deve dirlo.'
-    ]
-  },
-  bruni: {
-    type: 'lettore',
-    fav: 'caffe',
-    tr: ['nerd', 'brontolone'],
-    ok: () => arcDone('romanzo'),
-    l: [
-      'Capitolo dodici. Pioveva, ovviamente.',
-      '*corregge una bozza con la penna rossa*',
-      'Mi scrivono lettori da tutta Italia. Uno da Tokyo.',
-      'Il segreto di un buon romanzo è una buona canna. E il silenzio.',
-      '*osserva i clienti sopra gli occhiali e prende appunti*',
-      ['Il budtender del mio libro ha più fan di me. Sono geloso.', 'romanzo=eroe'],
-      ['Il personaggio che non si vede mai... i lettori mi chiedono chi sia. Non lo dirò.', 'romanzo=quinte']
-    ]
-  },
-  sara: {
     type: 'nottambulo',
-    fav: 'caffe',
-    tr: ['timido', 'sportivo'],
-    ok: () => arcDone('romanzo'),
+    fav: 'affo',
+    tr: ['sognatore', 'artista'],
+    ok: () => arcDone('dj'),
     l: [
-      'Dodici ore di turno. Questa canna me la sono meritata.',
-      '*si toglie le scarpe sotto il tavolo*',
-      'Stanotte è nata una bambina. Ha urlato più di tutti noi messi insieme.',
-      "Il professore mi ha fatto diventare famosa. In reparto mi chiamano «l'eroina».",
-      '*si addormenta un secondo, poi si sveglia di colpo*',
-      'Pietro ormai mi corregge le flebo. Sono fiera e offesa.'
+      '*ascolta la pioggia con le cuffie a metà sulle orecchie*',
+      'Stasera la pioggia è in quattro quarti. La adoro.',
+      'Ho dormito sei ore stanotte. Record mondiale.',
+      ['Venerdì suoniamo insieme. Porta le orecchie.', 'dj4=insieme'],
+      ['Sami e io andiamo piano. Piano piano. È bellissimo.', 'dj4=tempo']
     ]
   },
-  pietro: {
-    type: 'nottambulo',
-    fav: 'caffe',
-    tr: ['timido', 'sportivo'],
-    ok: () => arcDone('notturno'),
+  sami: {
+    type: 'musicista',
+    fav: 'matcha',
+    tr: ['timido', 'nerd'],
+    ok: () => arcDone('dj'),
     l: [
-      'Turno finito. Nessuno è peggiorato. Notte buona.',
-      '*ripassa un manuale di anatomia*',
-      'Sara dice che sono pronto per formare i nuovi. Io non mi sento pronto.',
-      'Ho le mani che non tremano più. Quasi mai.',
-      ['Ogni tanto mi siedo al tavolo di quella notte. Dove mi sono addormentato.', 'notturno=resta'],
-      ['Il giorno dopo sono tornato in reparto. E quello dopo. Non ho più smesso.', 'notturno=coraggio']
+      '*registra il soffio del vaporizzatore col microfono, serissimo*',
+      'Ho... un suono nuovo. Il gatto che sbadiglia.',
+      'Marta parla, io ascolto. Funziona benissimo.',
+      '*sorride guardando la porta, aspettando Marta*'
     ]
   },
-  kenji: {
-    type: 'nottambulo',
-    fav: 'ramen',
-    tr: ['sognatore', 'chiacchierone'],
-    ok: () => arcDone('consegne'),
-    l: [
-      '*annusa il barattolo come se fosse un brodo*',
-      'Il segreto del brodo è la pazienza. Della canna pure.',
-      'Nonna Rosa mi ha chiamato tre volte oggi. Per sapere se ho mangiato.',
-      ["Dopo il turno in cucina mi siedo dall'altra parte. È strano. È bello.", 'consegne=qui'],
-      ['Il mio locale è pieno. Ma la canna la prendo sempre qui.', 'consegne=suo'],
-      ['Nora dice che cucino come un veterinario: con troppa cura.', 'cuore=nora'],
-      ["Bianca mi ruba il cappello ogni sera. Gliel'ho regalato.", 'cuore=bianca'],
-      ['Haze ha rovesciato la salsa di soia sul letto. Di nuovo.', 'randagio=haze'],
-      ['Pioggia dorme sul mio cuscino. Io dormo sul bordo.', 'randagio=pioggia']
-    ]
-  },
-  rosa: {
-    type: 'nonno',
-    fav: 'cake',
-    tr: ['chiacchierone', 'brontolone'],
-    ok: () => arcDone('consegne'),
-    l: [
-      '*lavora a maglia una sciarpa lunghissima*',
-      'Questa sciarpa è per Kenji. Non lo sa. Non deve saperlo.',
-      "I giovani d'oggi non mangiano. Li vedo, sai.",
-      'Ciuffo stanotte ha dormito sui miei piedi. Ho i piedi caldi e il cuore pure.',
-      "Sessant'anni fa questo era un forno. Si stava bene anche allora.",
-      ['Ugo passa a prendermi alle sei. Puntuale come la posta.', 'postino=subito'],
-      ['Quella lettera la tengo sotto il cuscino. Non ditelo a Ugo.', 'postino=casa']
-    ]
-  },
-  dario: {
-    type: 'nonno',
-    fav: 'caffe',
-    tr: ['brontolone', 'sportivo'],
-    ok: () => arcDone('scacchi'),
-    l: [
-      'Cavallo in f3. No. Sì. No.',
-      '*sistema i pezzi sulla scacchiera, anche se è da solo*',
-      'Elio è in ritardo. Come nel 1982.',
-      'Re, stai fermo. Re! Il cane, non il pezzo.',
-      ['Il torneo di questo mese ha trenta iscritti. Trenta! Io ho perso al secondo turno.', 'scacchi=torneo'],
-      ['Ogni tanto accarezzo la targhetta. Elio non deve vedermi.', 'scacchi=tavolo']
-    ]
-  },
-  elio: {
+  ottavio: {
     type: 'nonno',
     fav: 'matcha',
-    tr: ['nerd', 'timido'],
-    ok: () => arcDone('scacchi'),
+    tr: ['chiacchierone', 'brontolone'],
+    ok: () => arcDone('ottavio'),
     l: [
-      '*legge un libro di aperture scacchistiche*',
-      "Il dottore dice che il cuore va bene. Dario dice che non ce l'ho.",
-      "Gioco da sessant'anni. Dario da sessant'anni perde.",
-      '*sorride guardando la scacchiera vuota*',
-      ['Aldo migliora ogni giovedì. Tra poco ci batte tutti e due.', 'club=giovedi'],
-      ["Tre alfieri. Il nome l'ho preso dal budtender. Gran nome.", 'club=alfieri']
+      '*ripassa il quadernetto delle parole nuove, muovendo le labbra*',
+      'Oggi al circolo ho detto «bella zio» al presidente. Mi ha guardato malissimo.',
+      'Il pouf mi ha battuto di nuovo. Due a zero per lui.',
+      'La schiena va meglio. Sarà la medicina della dottoressa o sarà la compagnia. Io dico la compagnia.',
+      ['Mia figlia oggi mi ha chiesto com’era la tisana. Si sta incuriosendo.', 'ottavio3=figlia'],
+      ['Mia figlia mi ha risposto con una lettera. Con la calligrafia bella anche lei.', 'ottavio3=spiega']
     ]
   },
-  aldo: {
-    type: 'nonno',
-    fav: 'caffe',
-    tr: ['romantico', 'timido'],
-    ok: () => arcDone('tazze'),
-    l: [
-      'Una tisana sola. Adesso va bene così.',
-      '*guarda la sedia di fronte, poi sorride*',
-      'Lidia avrebbe adorato questa musica.',
-      'Giada viene il giovedì. Il giovedì è il giorno più bello della settimana.',
-      ['Il disegno di Giada è appeso sopra il nostro tavolo. Lo guardo ogni volta.', 'lezioni=nonno'],
-      ['Sto imparando gli scacchi. Lidia rideva sempre quando perdevo.', 'club=giovedi'],
-      ['Il giovedì gioco con Leo. Perdo sempre. Non sono mai stato così contento di perdere.', 'leo4=qui'],
-      ['Leo mi chiama «nonno in prestito». Io faccio finta di brontolare. Poi lo racconto a tutti.', 'leo4=mamma']
-    ]
-  },
-  giada: {
-    type: 'studente',
-    fav: 'bubble',
-    tr: ['artista', 'timido'],
-    ok: () => arcDone('tazze'),
-    l: [
-      '*disegna di nascosto i clienti*',
-      "Domani ho l'esame di storia dell'arte. Ho ripassato disegnando.",
-      'Il nonno è più felice. Si vede da come mescola lo zucchero.',
-      'Fragola ha mangiato il mio cappello. Di nuovo.',
-      ['Mia dice che tra poco la supero. Mente, ma è gentile.', 'lezioni=pioggia'],
-      ["La nonna Lidia disegnava anche lei. L'ho scoperto da poco.", 'lezioni=nonno']
-    ]
-  },
-  tommy: {
-    type: 'musicista',
-    fav: 'smooth',
-    tr: ['chiacchierone', 'sognatore'],
-    ok: () => arcDone('comico'),
-    l: [
-      'Perché il budtender non gioca a nascondino? Perché lo trovano sempre al bancone!',
-      '*prova una battuta sottovoce e ride da solo*',
-      'Ho un pezzo nuovo sulla pioggia. Fa piangere. Dal ridere, spero.',
-      "Una signora mi ha riconosciuto al supermercato! Voleva sapere dov'è il pane.",
-      ['Irene ha riso due volte questa settimana. Record.', 'comico=irene'],
-      ['Il pezzo sul budtender e l’erba finita è diventato famoso. Scusa.', 'comico=bar']
-    ]
-  },
-  irene: {
+  lucia: {
     type: 'lettore',
-    fav: 'affo',
-    tr: ['timido', 'nerd'],
-    ok: () => arcDone('comico'),
+    fav: 'matcha',
+    tr: ['brontolone', 'romantico'],
+    ok: () => arcDone('lucia'),
     l: [
-      '*legge senza alzare gli occhi*',
-      'Non sto sorridendo. È la luce.',
-      'Tommy mi manda battute alle tre di notte. Rispondo con un punto.',
-      '*scrive qualcosa su un quaderno nero, poi lo nasconde*',
-      ['Siamo andati a cena. Ha fatto una battuta sul menù. Sono rimasta.', 'comico=irene'],
-      ['Ho riso in pubblico, quella sera. Non succederà più. Forse.', 'comico=bar']
+      'Oggi ho riso due volte. Ne voglio tre entro venerdì.',
+      '*legge un fascicolo e ogni tanto annuisce, severissima*',
+      'La lavanderia qui accanto non l’ho più usata. Vengo direttamente qui.',
+      ['Nello studio con le finestre si sente la pioggia. Lavoro meglio.', 'lucia3=studio'],
+      ['La signora della crostata mi ha mandato i biscotti. Sto ingrassando di gratitudine.', 'lucia3=ricorso']
     ]
   },
-  nora: {
+  tonio: {
+    type: 'musicista',
+    fav: 'caffe',
+    tr: ['sognatore', 'timido'],
+    ok: () => arcDone('tonio'),
+    l: [
+      '*scrive rime su un tovagliolo, muovendo le labbra*',
+      'Stanotte al magazzino ho trovato una rima con «bancale». Non te la dico, è brutta.',
+      'Mia madre è venuta a sentirmi. Ha pianto, e poi mi ha detto che ero stonato.',
+      ['Al club mi hanno richiamato. Due date. Due!', 'tonio4=palco'],
+      ['Al microfono aperto ieri c’era una nonna che rappava. Distrutti tutti.', 'tonio4=ragazzi']
+    ]
+  },
+  gaia: {
     type: 'nottambulo',
-    fav: 'tira',
-    tr: ['sportivo', 'romantico'],
-    ok: () => arcDone('randagio'),
-    l: [
-      'Turno al canile. Tre cuccioli adottati. Giornata perfetta.',
-      '*ha peli di gatto ovunque sul cappotto*',
-      'Pio canta solo quando piove. Come certi musicisti.',
-      "Ogni gatto del quartiere mi conosce. Ogni gatto del quartiere mi odia un po'.",
-      ['Haze pesa sei chili. Kenji gli dà il ramen, lo so.', 'randagio=haze'],
-      ['Pioggia ha imparato ad aprire il frigo. Kenji è disperato.', 'randagio=pioggia'],
-      ['Kenji mi prepara la cena ogni sera. La prescrizione funziona.', 'cuore=nora']
-    ]
-  },
-  ugo: {
-    type: 'normale',
-    fav: 'corn',
+    fav: 'matcha',
     tr: ['chiacchierone', 'romantico'],
-    ok: () => arcDone('lettere') || arcDone('tokyo'),
+    ok: () => arcDone('gaia'),
     l: [
-      "Trent'anni di posta. Conosco ogni cassetta della città.",
-      '*conta le cartoline sul muro*',
-      'Il nuovo postino corre troppo. Non saluta nessuno.',
-      "Le lettere d'amore pesano di più. È scienza postale.",
-      ['In pensione cammino lo stesso. Ma senza la borsa, e con Rosa.', 'postino=subito'],
-      ['Rosa non mi ha ancora detto cosa pensa della lettera. Ma mi fa trovare il tè.', 'postino=casa']
+      'Ho staccato! E stasera non penso al reparto. Promesso.',
+      '*ride forte per una cosa sul telefono, poi si scusa con tutto il locale*',
+      'La psicologa mi ha detto di fare una cosa bella al giorno. Oggi era questa.',
+      ['Martedì giorno libero. Sacro. Neanche il telefono.', 'gaia4=proteggi'],
+      ['Kofi dice che la mia risata fa tremare i barattoli. Ne facciamo tremare uno?', 'gaia4=risata']
     ]
   },
-  vittoria: {
-    type: 'normale',
-    fav: 'affo',
-    tr: ['brontolone', 'artista'],
-    ok: () => arcDone('rivale'),
+  kofi: {
+    type: 'fretta',
+    fav: 'iced',
+    tr: ['chiacchierone', 'sportivo'],
+    ok: () => arcDone('kofi'),
     l: [
-      '*occhiali da sole, anche se è notte*',
-      'Il mio locale ha i tavoli più belli. Questo ha la gente più bella.',
-      'Ho copiato la vostra lavagna. Non ditelo.',
-      'Mia nonna aveva un locale, una volta. Era piccolo come questo.',
-      ['Tavoli grandi, gente vicina. Il consiglio migliore che abbia mai ricevuto.', 'rivale=gente'],
-      ['Prego ancora per i temporali. Funziona sempre.', 'rivale=pioggia']
+      'Pausa di dieci minuti! Asciugamano!',
+      'Ama ha passato un altro esame. Ballo per tre giorni.',
+      '*conta le consegne sulle dita e sorride*',
+      'La gentilezza è un boomerang. Lo dico a tutti i clienti delle consegne.',
+      ['Il barattolo della colletta l’ho tenuto. Ci metto le mance per il prossimo rider sfortunato.', 'kofi3=colletta'],
+      ['La bici del nonno di Nico adesso ha un nome: Frigorifero.', 'kofi3=cantina']
+    ]
+  },
+  ruggero: {
+    type: 'normale',
+    fav: 'caffe',
+    tr: ['timido', 'brontolone'],
+    ok: () => arcDone('ruggero'),
+    w: () => 0.8,
+    l: [
+      '*ha le unghie piene di terra e non se ne vergogna più*',
+      'Oggi le piante hanno bevuto bene. Io pure.',
+      'Una cosa giusta al giorno. Oggi ho riparato la sedia del circolo.',
+      ['Domenica ho scritto la lettera numero sei.', 'ruggero4=rispondi'],
+      ['La foto del mare ce l’ho nel portafoglio. Ogni tanto la guardo.', 'ruggero4=aspetta']
+    ]
+  },
+  vale: {
+    type: 'studente',
+    fav: 'capp',
+    tr: ['romantico', 'artista'],
+    ok: () => arcDone('vale'),
+    l: [
+      'Bea vi saluta tutti. Soprattutto il gatto.',
+      '*fa vedere a tutti una foto di Bea con una teglia di lasagne*',
+      'Mio padre adesso chiama Bea per le ricette. Mi ha sostituita.',
+      'Ci sposiamo? No. Forse. Fra un po’. Non ditelo a mia madre, che compra già il cappello.'
     ]
   }
 };
-// legami che esistono già dalle storie
+
+// legami di partenza tra personaggi che restano: [a, b, da quando, che legame]
 const KSEED = [
-  ['corrado', 'rosa', () => arcDone('corrado'), () => 'amici'],
-  ['corrado', 'davide', () => arcDone('corrado'), () => 'amici'],
-  ['leo', 'aldo', () => arcDone('leo'), () => 'famiglia'],
-  ['leo', 'giada', () => arcDone('leo'), () => 'amici'],
-  ['alice', 'sara', () => arcDone('alice'), () => (fl('alice3=sara') ? 'migliori' : 'amici')],
-  ['yusuf', 'rosa', () => arcDone('yusuf'), () => 'famiglia'],
-  ['mia', 'luca', () => arcDone('pioggia'), () => (arcDone('nozze') ? 'sposati' : 'coppia')],
-  ['marta', 'gio', () => arcDone('valigie'), () => 'coppia'],
-  ['luca', 'tommy', () => arcDone('band'), () => 'migliori'],
-  ['tommy', 'irene', () => arcDone('comico'), () => (fl('comico=irene') ? 'coppia' : 'amici')],
-  ['kenji', 'rosa', () => arcDone('consegne'), () => 'famiglia'],
-  ['kenji', 'nora', () => arcDone('randagio'), () => (arcDone('cuore') ? (fl('cuore=nora') ? 'coppia' : 'amici') : 'cotta')],
-  ['dario', 'elio', () => arcDone('scacchi'), () => 'migliori'],
-  ['aldo', 'dario', () => arcDone('club'), () => 'amici'],
-  ['aldo', 'elio', () => arcDone('club'), () => 'amici'],
-  ['aldo', 'giada', () => arcDone('tazze'), () => 'famiglia'],
-  ['giada', 'mia', () => arcDone('lezioni'), () => 'amici'],
-  ['sara', 'bruni', () => arcDone('romanzo'), () => 'amici'],
-  ['sara', 'pietro', () => arcDone('notturno'), () => 'amici'],
-  ['bruni', 'mia', () => arcDone('seguito'), () => 'amici'],
-  ['gio', 'ugo', () => arcDone('lettere'), () => 'amici'],
-  ['ugo', 'rosa', () => arcDone('postino'), () => 'coppia'],
-  ['vittoria', 'tommy', () => arcDone('festa'), () => 'amici'],
-  ['vittoria', 'luca', () => arcDone('festa'), () => 'amici']
+  ['pippo', 'dado', () => arcDone('filosofi'), () => 'migliori'],
+  ['rosa', 'pippo', () => arcDone('filosofi'), () => 'amici'],
+  ['rosa', 'dado', () => arcDone('fanzine'), () => 'amici'],
+  ['marta', 'sami', () => arcDone('dj'), () => 'coppia'],
+  ['rosa', 'ottavio', () => arcDone('ottavio'), () => 'amici'],
+  ['lucia', 'pippo', () => arcDone('lucia'), () => 'amici'],
+  ['tonio', 'marta', () => arcDone('tonio') && arcDone('dj'), () => 'amici'],
+  ['gaia', 'kofi', () => arcDone('gaia') && arcDone('kofi'), () => 'migliori'],
+  ['rosa', 'kofi', () => arcDone('kofi'), () => 'amici'],
+  ['ruggero', 'ottavio', () => arcDone('ruggero'), () => 'amici'],
+  ['ruggero', 'lucia', () => arcDone('ruggero') && arcDone('lucia') && fl('ruggero2=lucia'), () => 'amici']
 ];
-/* ----- incroci tra storie diverse (una volta sola) e epiloghi ----- */
+
+// incontri tra storie diverse: succedono una volta sola, quando i due si trovano allo stesso tavolo
 const XS = [
   {
-    id: 'x_corrado_davide',
-    w: ['corrado', 'davide'],
-    req: () => arcDone('corrado') && arcDone('davide'),
+    id: 'x_rosa_marta',
+    w: ['rosa', 'marta'],
+    req: () => arcDone('filosofi') && arcDone('dj'),
     l: [
-      [1, 'Ho portato le prove di stampa del numero nuovo. Ho cambiato il carattere dei titoli.'],
-      [0, 'Davide, sono le dieci di sera. Domani è domenica.'],
-      [1, 'Lo so. È che quando impagino non penso ad altro. Prima pensavo sempre ad altro.'],
-      [0, '*lo guarda un momento, poi chiude il taccuino*'],
-      [0, 'Sai che il mio direttore diceva che un giornale lo fanno due persone: chi scrive e chi lo rende leggibile?'],
-      [1, 'E chi lo legge.'],
-      [0, 'E chi lo legge. Tre persone. Più il budtender, che ce lo lascia appendere.'],
-      [1, '*ride* Il budtender fa da redazione. Mettilo nel colophon.']
+      [0, 'Tu sei quella della consolle! Io abito proprio qui sopra.'],
+      [1, 'Oddio. Ti sveglio, la notte?'],
+      [0, 'Fra’, mi addormento col tuo basso che passa dal pavimento. Meglio di una ninna nanna.'],
+      [1, '*ride* Allora venerdì ti dedico un pezzo. Si chiamerà «Il soffitto di Nico».'],
+      [0, 'Ciuffo vuole i diritti d’autore. In croccantini.']
     ]
   },
   {
-    id: 'x_leo_giada',
-    w: ['leo', 'giada'],
-    req: () => arcDone('leo') && arcDone('tazze'),
+    id: 'x_ottavio_pippo',
+    w: ['ottavio', 'pippo'],
+    req: () => arcDone('ottavio') && arcDone('filosofi'),
     l: [
-      [1, 'Allora sei tu il ragazzo degli scacchi. Il nonno parla sempre di te.'],
-      [0, 'Ah. Tu sei Giada. Lui parla sempre di te, invece. Dei tuoi disegni.'],
-      [1, 'Ti confesso una cosa: all’inizio ero un po’ gelosa. Il giovedì era solo nostro.'],
-      [0, 'Scusa. Non volevo prendermi il tuo nonno. È che il mio...'],
-      [1, 'Lo so. Me l’ha detto. *sorride*  Poi ho visto che il nonno ride di più, da quando ci sei. E la gelosia è passata.'],
-      [1, 'Facciamo così: il giovedì è di tutti e due. Lui gioca con te, e io vi disegno.'],
-      [0, 'Affare fatto. Ma non disegnarmi mentre perdo.'],
-      [1, 'Troppo tardi. Ne ho già tre.']
+      [0, 'Giovanotto, lei che parla tanto: mi dice una parola nuova per il quadernetto?'],
+      [1, '*si illumina* «Sbatti». Vuol dire «che fatica».'],
+      [0, '*scrive* Sbatti. E se volessi dire che mi piace una cosa?'],
+      [1, '«Spacca.»'],
+      [0, 'La briscola del martedì spacca, ma alzarsi dal pouf è uno sbatti.'],
+      [1, '*con le lacrime agli occhi* Dado, vieni a sentire. Abbiamo un nuovo maestro.']
     ]
   },
   {
-    id: 'x_alice_davide',
-    w: ['alice', 'davide'],
-    req: () => arcDone('alice') && arcDone('davide'),
+    id: 'x_ottavio_lucia',
+    w: ['ottavio', 'lucia'],
+    req: () => arcDone('ottavio') && arcDone('lucia'),
     l: [
-      [1, 'Scusa, questo è il tavolo vicino alla finestra? Di solito mi siedo qui.'],
-      [0, 'Oh, scusi! Mi sposto.'],
-      [1, 'No, resta. C’è posto per due. ...Quel quaderno, cos’è?'],
-      [0, 'Le cose che ho ricominciato a fare. Dopo una malattia. Una lunga.'],
-      [1, 'Anch’io sono stato... lontano. In un altro modo. Ma lontano.'],
-      [0, 'Come si fa, secondo lei, quando torna la paura?'],
-      [1, 'Io la chiamo per nome. «Ah, sei tu». E poi bevo la tisana lo stesso. Calda.'],
-      [0, '*scrive nel quaderno: «chiamare la paura per nome»*'],
-      [1, 'Le giornate medie, sai, sono una conquista. Nessuno te lo dice.'],
-      [0, 'Le giornate normali sono bellissime. Lo dico sempre anch’io.']
+      [0, 'Signora avvocata, una domanda tecnica. Se nel testamento lascio i pouf al circolo, è valido?'],
+      [1, 'È valido. Ma è una punizione crudele per il circolo.'],
+      [0, '*ride così forte che il cappello gli scivola*'],
+      [1, '*ride anche lei, poi si guarda intorno, sorpresa*'],
+      [1, 'Ho fatto una battuta. Ho fatto una battuta davvero.'],
+      [0, 'Ne faccia altre. Alla nostra età bisogna ridere almeno tre volte al giorno.']
     ]
   },
   {
-    id: 'x_yusuf_kenji',
-    w: ['yusuf', 'kenji'],
-    req: () => arcDone('yusuf') && arcDone('consegne'),
+    id: 'x_gaia_vale',
+    w: ['gaia', 'vale'],
+    req: () => arcDone('gaia') && arcDone('vale'),
     l: [
-      [1, 'Tu sei quello dei biscotti di notte? Li sento profumare quando chiudo la cucina.'],
-      [0, 'E tu quello del ramen. Nonna Rosa parla di te come di un nipote.'],
-      [1, 'Anche di te. Ci ha adottati tutti e due, a quanto pare.'],
-      [0, 'Tu sei nato qui?'],
-      [1, 'Sì. Mia madre è arrivata da Osaka con una valigia e una ricetta. Il ramen è la valigia che si è portata dietro.'],
-      [0, 'Io ho portato la ricetta del pane di mia nonna. Nella testa. La valigia era nel mare.'],
-      [1, 'Allora facciamo un piatto insieme. Ramen e pane gambiano.'],
-      [0, 'Nonna Rosa dirà che è troppo salato.'],
-      [1, 'Lo dice sempre. È il suo modo di dire «ti voglio bene».']
+      [1, 'Scusa... tu sei l’infermiera che ride forte? Me l’hanno indicata come attrazione del locale.'],
+      [0, '*ride forte, appunto* Colpevole.'],
+      [1, 'Io sono quella che ha nascosto la fidanzata dietro un letto pieghevole.'],
+      [0, 'E come è finita?'],
+      [1, 'Con mio padre che mangia tre porzioni di lasagne. E lei?'],
+      [0, 'Con nove ore di sonno e una psicologa con le scarpe da ginnastica.'],
+      [1, 'Brindiamo alle cose dette ad alta voce.'],
+      [0, 'Alle cose dette ad alta voce.']
     ]
   },
   {
-    id: 'x_davide_yusuf',
-    w: ['davide', 'yusuf'],
-    req: () => arcDone('davide') && arcDone('yusuf'),
+    id: 'x_kofi_tonio',
+    w: ['kofi', 'tonio'],
+    req: () => arcDone('kofi') && arcDone('tonio'),
     l: [
-      [1, 'Signore, lei è sempre qui la mattina. Assaggi, biscotto appena sfornato.'],
-      [0, '...È ancora caldo. Grazie, ragazzo.'],
-      [1, "Mi hanno detto che lei stampava libri. Io non so leggere bene l'italiano. Ancora."],
-      [0, "Io non sapevo più chi ero, senza lavoro. Ancora un po' non lo so."],
-      [1, 'Sulla barca pensavo di non valere niente. Una cosa da buttare in mare per alleggerire.'],
-      [1, 'Poi qualcuno mi ha dato un biscotto secco. E ho pensato: allora valgo un biscotto. Si comincia da lì.'],
-      [0, '*ride, per la prima volta da tanto*'],
-      [0, 'Ti insegno a leggere i caratteri. Tu mi insegni i biscotti. Affare?'],
-      [1, 'Affare. Ma il burro lo porto io.']
+      [1, 'Tu sei il rider della bici rubata? Il quartiere non parla d’altro.'],
+      [0, 'E tu sei quello della strofa lenta! La canto in bici, sotto la pioggia.'],
+      [1, 'Sto scrivendo un pezzo sui turni di notte. Mi manca una strofa su chi consegna.'],
+      [0, 'Allora scrivi questo: la notte la città mangia, e noi siamo le forchette.'],
+      [1, '*resta a bocca aperta, poi tira fuori il quaderno* Fra’. Questa me la rubo.'],
+      [0, 'Te la regalo. È un boomerang: torna.']
     ]
   },
   {
-    id: 'x_davide_dario',
-    w: ['davide', 'dario'],
-    req: () => arcDone('davide') && arcDone('scacchi'),
+    id: 'x_ruggero_lucia',
+    w: ['ruggero', 'lucia'],
+    req: () => arcDone('ruggero') && arcDone('lucia'),
     l: [
-      [1, 'Lei. Sì, lei. Sa giocare a scacchi?'],
-      [0, "Da ragazzo. In tipografia, nelle pause. Non ci gioco da trent'anni."],
-      [1, 'Elio è dal dottore e io ho bisogno di battere qualcuno.'],
-      [0, '*sposta un pedone, piano*'],
-      [1, 'Hm. Lei pensa prima di muovere. Mi piace.'],
-      [0, 'Ultimamente penso troppo. Sto imparando a farlo meglio.'],
-      [1, 'Allora il martedì venga qui. Gli scacchi sono la medicina dei vecchi testardi.'],
-      [0, 'Non sono vecchio.'],
-      [1, 'Ma testardo sì. Si vede da come tiene la torre.']
+      [0, 'Avvocata. La devo ringraziare, o la devo pagare?', 'ruggero2=lucia'],
+      [0, 'Lei è l’avvocata di cui parlano tutti? Quella delle finestre che si aprono?', 'ruggero2=serra'],
+      [1, 'Lei mi deve un pomodoro della serra. Uno dei suoi. Ho sentito che sono i migliori.'],
+      [0, '*sorride, un po’ arrugginito* Gliene porto una cassetta.'],
+      [1, 'Una cassetta è corruzione. Uno basta.'],
+      [0, 'Allora uno. Ma grosso.']
     ]
   },
   {
-    id: 'x_davide_ugo',
-    w: ['davide', 'ugo'],
-    req: () => arcDone('davide') && (arcDone('lettere') || arcDone('tokyo')),
+    id: 'x_dado_sami',
+    w: ['dado', 'sami'],
+    req: () => arcDone('filosofi') && arcDone('dj'),
     l: [
-      [1, "Lei è quello della tipografia Ferrari? Vi portavo la posta. Trent'anni."],
-      [0, 'Ugo! Il postino che fischiava La Traviata!'],
-      [1, 'Quando avete chiuso, la mia borsa è diventata più leggera. E più triste.'],
-      [0, "Anch'io. Più leggero e più triste."],
-      [1, 'Io sono andato in pensione e per un mese non sapevo cosa fare delle mani.'],
-      [1, 'Poi ho capito: le persone. Non la posta. Mi mancavano le persone.'],
-      [0, 'Le persone. Sì. Credo sia lo stesso per me.'],
-      [1, 'Allora domani facciamo il mio vecchio giro. Passiamo davanti alla tipografia. Ci fermiamo e la salutiamo.']
-    ]
-  },
-  {
-    id: 'x_rosa_mia',
-    w: ['rosa', 'mia'],
-    req: () => arcDone('consegne') && arcDone('pioggia'),
-    l: [
-      [0, 'Tu sei la ragazza del quaderno. Quella del musicista.'],
-      [1, 'Mia. Piacere, signora Rosa.'],
-      [0, 'Quel ragazzo con le cuffie... mangia abbastanza?'],
-      [1, 'Mangia biscotti. Tanti biscotti.'],
-      [0, 'Biscotti! Non è mangiare. Portamelo domenica, gli faccio le polpette.'],
-      [1, '*ride* Non so se sopravvivrà.'],
-      [0, 'Kenji è sopravvissuto. Ed era più magro.']
-    ]
-  },
-  {
-    id: 'x_kenji_luca',
-    w: ['kenji', 'luca'],
-    req: () => arcDone('consegne') && arcDone('pioggia'),
-    l: [
-      [0, 'Ehi, io ti conosco! Ti portavo il ramen alle tre di notte.'],
-      [1, 'Lo studio di registrazione sopra la lavanderia!'],
-      [0, 'Mancia sempre in monetine. E una volta in plettri.'],
-      [1, 'Erano plettri buoni!'],
-      [0, 'Li ho ancora. Ne uso uno per mescolare il brodo.'],
-      [1, 'Allora la mia musica è nel tuo ramen. Mi sembra giusto.']
-    ]
-  },
-  {
-    id: 'x_tommy_dario',
-    w: ['tommy', 'dario'],
-    req: () => arcDone('comico') && arcDone('scacchi'),
-    l: [
-      [0, 'Signore! Sa perché il re degli scacchi è sempre stanco?'],
-      [1, 'No. E non voglio saperlo.'],
-      [0, 'Perché si muove sempre di una casella... alla volta!'],
+      [0, '*disegna in silenzio*'],
+      [1, '*registra in silenzio*'],
+      [0, '...'],
       [1, '...'],
-      [1, 'Questa era davvero brutta, ragazzo.'],
-      [0, 'Ma ha sorriso!'],
-      [1, 'Era una smorfia di dolore. Siediti, ti insegno a perdere con dignità.']
+      [0, '*gli mostra il disegno: Sami con le cuffie, e la pioggia che entra nel microfono*'],
+      [1, '*gli fa sentire nelle cuffie il suono della matita di Dado sul foglio*'],
+      [0, 'È la conversazione più bella che ho avuto quest’anno.'],
+      [1, 'An-anche io.']
     ]
   },
   {
-    id: 'x_irene_bruni',
-    w: ['irene', 'bruni'],
-    req: () => arcDone('comico') && arcDone('romanzo'),
+    id: 'x_marta_gaia',
+    w: ['marta', 'gaia'],
+    req: () => arcDone('dj') && arcDone('gaia'),
     l: [
-      [0, 'Professore. Ho letto il suo libro. Tre volte.'],
-      [1, 'Tre! E le è piaciuto?'],
-      [0, "C'è una cliente che non ride mai. Al tavolo vicino alla finestra."],
-      [1, 'Ah. Sì.'],
-      [0, 'Sono io, vero?'],
-      [1, '...Ho cambiato il colore dei capelli. Per discrezione.'],
-      [0, '*ride. Davvero, per un secondo*'],
-      [1, 'Oh. Adesso devo riscrivere il capitolo.']
+      [0, 'Anche tu lavori di notte? Si riconoscono subito, quelli della notte.'],
+      [1, 'Dalle occhiaie?'],
+      [0, 'Dagli occhi che brillano lo stesso.'],
+      [1, 'Io ho imparato a staccare, finalmente. Un giorno libero vero a settimana.'],
+      [0, 'Insegnamelo. Io stacco solo quando mi si scarica il telefono.'],
+      [1, 'Primo passo: lascia le cuffie a casa, il martedì.'],
+      [0, '*guarda le cuffie come un figlio* ...Ci proverò.']
     ]
   },
   {
-    id: 'x_nora_rosa',
-    w: ['nora', 'rosa'],
-    req: () => arcDone('randagio') && arcDone('consegne'),
+    id: 'x_kofi_ottavio',
+    w: ['kofi', 'ottavio'],
+    req: () => arcDone('kofi') && arcDone('ottavio'),
     l: [
-      [1, 'Tu sei la dottoressa dei gatti. Quella del ragazzo.'],
-      [0, 'Nora. E lui è... Kenji è Kenji.'],
-      [1, 'Gli dai da mangiare?'],
-      [0, 'Lui dà da mangiare a me. E al gatto. E a mezzo quartiere.'],
-      [1, 'Bene. Allora sei approvata.'],
-      [0, 'Approvata per cosa?'],
-      [1, 'Lo saprai. Le nonne sanno le cose prima.']
+      [1, 'Giovanotto, lei è quello che porta le pizze in bici anche con la grandine?'],
+      [0, 'Pioggia, vento, neve: Kofi consegna!'],
+      [1, 'Da giovane facevo il postino. In bici anch’io. Le salite di questo quartiere le conosco tutte.'],
+      [0, 'Allora mi dica la strada senza salite per via del Pozzo!'],
+      [1, 'Non esiste. Ma c’è un bar a metà dove ti offrono un bicchiere d’acqua. Diga che la manda Ottavio.'],
+      [0, '*ride* Dica, non diga.'],
+      [1, 'Ecco, adesso anche lei mi corregge. Come mia figlia.']
     ]
   },
   {
-    id: 'x_sara_kenji',
-    w: ['sara', 'kenji'],
-    req: () => arcDone('romanzo') && arcDone('consegne'),
+    id: 'x_tonio_ruggero',
+    w: ['tonio', 'ruggero'],
+    req: () => arcDone('tonio') && arcDone('ruggero'),
     l: [
-      [1, 'Il pronto soccorso! Vi portavo i ravioli alle quattro del mattino.'],
-      [0, 'Il ragazzo dei ravioli! Ci hai salvato più turni tu dei medici.'],
-      [1, 'Ne mettevo sempre due in più. Per chi aveva pianto.'],
-      [0, 'Lo sapevamo. Li chiamavamo «i ravioli della consolazione».'],
-      [1, 'Adesso li cucino anche qui. Stessa ricetta.'],
-      [0, 'Allora passo più spesso. Per le notti difficili.']
+      [0, 'Tu sei quello della serra. Nico dice che hai ricominciato da zero.'],
+      [1, 'E tu sei quello del microfono. Pure tu, no? Da zero.'],
+      [0, 'Da zero no. Da un quaderno vecchio.'],
+      [1, 'Io da un orto di due metri per due.'],
+      [0, '*alza la canna* A chi ricomincia da una cosa piccola.'],
+      [1, 'A chi ricomincia.']
     ]
   },
   {
-    id: 'x_vittoria_aldo',
-    w: ['vittoria', 'aldo'],
-    req: () => arcDone('rivale') && arcDone('tazze'),
+    id: 'x_pippo_gaia',
+    w: ['pippo', 'gaia'],
+    req: () => arcDone('filosofi') && arcDone('gaia'),
     l: [
-      [1, 'Signorina, lei mi ricorda qualcuno. Il naso, la voce...'],
-      [0, 'Mi dicono che somiglio a mia nonna. Aveva un caffè in centro, negli anni settanta.'],
-      [1, 'Il Caffè Aurora? Con le tende verdi?'],
-      [0, '...Come lo sa?'],
-      [1, 'È lì che ho conosciuto Lidia. Nel 1974. Mi rovesciò la tisana sui pantaloni.'],
-      [0, 'Nel locale di mia nonna?'],
-      [1, "Senza sua nonna non avrei avuto cinquant'anni di felicità."],
-      [0, '*si toglie gli occhiali da sole. Ha gli occhi lucidi*'],
-      [0, 'Allora la tisana oggi gliela offro io. Debito di famiglia.']
+      [0, 'Lei è infermiera? Posso fare una domanda impossibile di medicina?'],
+      [1, 'Se è sul gatto spia, no.'],
+      [0, '...Come fa a saperlo?'],
+      [1, 'Lo sanno tutti, Pippo. È sul giornale.'],
+      [0, '*si gira verso il gatto* Ci ha venduti. Lo sapevo.'],
+      [1, '*ride fortissimo, e tremano due barattoli*']
     ]
   },
   {
-    id: 'x_ugo_mia',
-    w: ['ugo', 'mia'],
-    req: () => (arcDone('lettere') || arcDone('tokyo')) && arcDone('pioggia'),
+    id: 'x_vale_lucia',
+    w: ['vale', 'lucia'],
+    req: () => arcDone('vale') && arcDone('lucia'),
     l: [
-      [0, "Mia! Ti ricordi il plico che ho consegnato a quell'editore, l'anno scorso?"],
-      [1, 'I miei disegni! Non mi hanno mai risposto.'],
-      [0, "Hanno risposto adesso. Ce l'ho in borsa. L'ultima lettera da postino, giuro."],
-      [1, '*apre la busta con le mani che tremano*'],
-      [1, 'Vogliono un libro illustrato. UN LIBRO.'],
-      [0, "Le buste buone si riconoscono dal peso. Te l'avevo detto."]
-    ]
-  },
-  {
-    id: 'x_giada_tommy',
-    w: ['giada', 'tommy'],
-    req: () => arcDone('tazze') && arcDone('comico'),
-    l: [
-      [1, 'Perché il biscotto non va mai in palestra? Perché è già... sbriciolato!'],
-      [0, '*scoppia a ridere fortissimo*'],
-      [1, '...Ha riso. HAI RISO! Nessuno ride mai!'],
-      [0, 'Era bellissima! Ne hai altre?'],
-      [1, 'Ne ho trecento. Tu sei il mio nuovo pubblico preferito.'],
-      [0, 'Il nonno dice che le tue battute sono terribili.'],
-      [1, 'Il nonno ha ragione. Ma tu ridi lo stesso. È questo il segreto.']
-    ]
-  },
-  {
-    id: 'x_pietro_luca',
-    w: ['pietro', 'luca'],
-    req: () => arcDone('notturno') && arcDone('pioggia'),
-    l: [
-      [0, 'Tu sei Luca? Quello di «Tavolo vicino alla finestra»?'],
-      [1, 'Sì... la conosci?'],
-      [0, 'La ascolto in pausa, alle quattro, in reparto. Tutte le notti.'],
-      [1, 'Davvero? Nel tuo reparto?'],
-      [0, "L'ho fatta sentire a un signore che non dormiva. Si è addormentato al secondo ritornello."],
-      [1, 'È la recensione più bella che abbia mai avuto.']
-    ]
-  },
-  {
-    id: 'x_marta_mia',
-    w: ['marta', 'mia'],
-    req: () => arcDone('valigie') && arcDone('pioggia') && keyReg('marta'),
-    l: [
-      [0, 'Tu sei Mia. Mi hai disegnata il giorno del litigio, vero?'],
-      [1, 'Oddio. Te ne sei accorta?'],
-      [0, 'Gio mi ha mandato la foto del disegno. A Tokyo.', 'valigie=vai'],
-      [0, "Gio me l'ha fatto vedere quando sono tornata. Era sul calendario.", 'valigie=resta'],
-      [1, 'Eravate così arrabbiati. E così innamorati. Non potevo non disegnarvi.'],
-      [0, 'Ce lo regali? Per il nostro tavolo.'],
-      [1, 'Solo se mi raccontate come è finita. Per il prossimo disegno.']
-    ]
-  },
-  {
-    id: 'x_gio_dario',
-    w: ['gio', 'dario'],
-    req: () => arcDone('valigie') && arcDone('scacchi'),
-    l: [
-      [1, 'Ragazzo, giochi a scacchi?'],
-      [0, 'Ho imparato per passare il tempo. Quando Marta era lontana.', 'valigie=resta'],
-      [0, 'Gioco per corrispondenza con un signore di Osaka. Da Tokyo.', 'valigie=vai'],
-      [1, 'Allora siediti. Vediamo cosa ti hanno insegnato la nostalgia e la distanza.'],
-      [0, '*apre con il pedone del re*'],
-      [1, 'Apertura da innamorato. Si vede subito.']
-    ]
-  },
-  {
-    id: 'x_vittoria_kenji',
-    w: ['vittoria', 'kenji'],
-    req: () => arcDone('rivale') && arcDone('consegne'),
-    l: [
-      [0, 'Tu sei il ragazzo del ramen. Lo voglio nel mio menù.'],
-      [1, 'Il ramen di Nonna Rosa non si vende a chiunque.'],
-      [0, 'Non sono chiunque. Sono la tua vicina più elegante.'],
-      [1, 'Il tuo locale è a due strade dal mio! Facciamo uno scambio?', 'consegne=suo'],
-      [1, 'Si cucina qui. Se lo vuoi, vieni a mangiarlo qui.', 'consegne=qui'],
-      [0, "*sospira* Sempre tutti qui. Cos'ha questo posto?"],
-      [1, 'La pioggia. E il budtender.']
-    ]
-  },
-  {
-    id: 'x_aldo_rosa',
-    w: ['aldo', 'rosa'],
-    req: () => arcDone('tazze') && arcDone('consegne'),
-    l: [
-      [1, 'Aldo! Sei Aldo, il marito di Lidia?'],
-      [0, 'Rosa... Rosa del forno?'],
-      [1, 'Lidia veniva a prendere il pane da me. Ogni mattina. Mi raccontava di te.'],
-      [0, 'Cosa ti raccontava?'],
-      [1, 'Che eri timido, e lento, e che le avevi rovinato i pantaloni nuovi.'],
-      [0, 'Era lei! Era lei che mi aveva rovesciato la tisana!'],
-      [1, "Lo so. Me l'ha detto ridendo. Diceva che era la bugia più bella della sua vita."],
-      [0, '*ride e piange insieme*']
-    ]
-  },
-  {
-    id: 'x_pietro_tommy',
-    w: ['pietro', 'tommy'],
-    req: () => arcDone('notturno') && arcDone('comico'),
-    l: [
-      [0, 'Tommy? Ti serve un pubblico difficile?'],
-      [1, 'Il più difficile del mondo è seduto di fronte a me tutte le sere. Si chiama Irene.'],
-      [0, 'Pediatria. Venti bambini con la febbre, sabato pomeriggio.'],
-      [1, '...Venti bambini?'],
-      [0, 'Ridono di tutto. Anche delle tue battute.'],
-      [1, 'Ci sto. Porto i cucchiaini per fare la batteria.'],
-      [0, 'Niente cucchiaini, sono contagiosi. Porta solo te stesso.']
-    ]
-  },
-  {
-    id: 'x_sara_aldo',
-    w: ['sara', 'aldo'],
-    req: () => arcDone('romanzo') && arcDone('tazze'),
-    l: [
-      [0, 'Lei è... il signor Aldo? Il marito della signora Lidia?'],
-      [1, 'Ci conosciamo?'],
-      [0, "Ero di turno, quell'inverno. Lei parlava sempre di una tisana del giovedì."],
-      [1, "...Lei c'era."],
-      [0, 'Mi disse: «Quando non ci sarò, qualcuno gli porti un biscotto».'],
-      [1, '*resta in silenzio a lungo*'],
-      [1, "Qualcuno l'ha fatto. Proprio qui."],
-      [0, 'Lo sapevo che glielo avrebbero portato.']
-    ]
-  },
-  {
-    id: 'x_luca_bruni',
-    w: ['luca', 'bruni'],
-    req: () => arcDone('pioggia') && arcDone('romanzo'),
-    l: [
-      [1, 'Giovanotto. Ho sentito la sua canzone. «Tavolo vicino alla finestra».'],
-      [0, 'Professore! Ho letto il suo libro in una notte.'],
-      [1, 'Allora siamo pari. Lei mi ha tenuto sveglio con la musica.'],
-      [0, 'Ho scritto una canzone sul suo libro. Si chiama «Chi resta sveglio».'],
-      [1, 'Questo è il titolo del mio seguito!'],
-      [0, '...Davvero? Allora dobbiamo uscire lo stesso giorno.']
-    ]
-  },
-  {
-    id: 'x_ugo_dario',
-    w: ['ugo', 'dario'],
-    req: () => (arcDone('lettere') || arcDone('tokyo')) && arcDone('scacchi'),
-    l: [
-      [0, 'Dario! Ti ricordi le partite per posta? Una mossa a settimana.'],
-      [1, 'Con quel tizio di Genova. Durò quattro anni.'],
-      [0, 'Le portavo io. Leggevo le mosse sulla busta e facevo il tifo per te.'],
-      [1, 'Ho perso.'],
-      [0, 'Lo so. Ho pianto in bicicletta.'],
-      [1, 'Questa non la sapevo. Siediti, ti offro un giro per il disturbo.']
-    ]
-  },
-  {
-    id: 'x_elio_nora',
-    w: ['elio', 'nora'],
-    req: () => arcDone('scacchi') && arcDone('randagio'),
-    l: [
-      [1, 'Lei è la veterinaria nuova? Avevo un gatto. Si chiamava Alfiere.'],
-      [0, 'Bel nome. Che fine ha fatto?'],
-      [1, 'Diciotto anni felici. Dormiva sulla scacchiera e io perdevo le partite.'],
-      [0, "Al canile c'è un vecchio gatto grigio. Nessuno lo vuole perché ha dodici anni."],
-      [1, 'Dodici anni? Siamo coetanei, in gatti.'],
-      [0, 'Venga domani. Si chiama Torre.'],
-      [1, "*ride* Il destino ha senso dell'umorismo."]
-    ]
-  },
-  {
-    id: 'x_irene_nora',
-    w: ['irene', 'nora'],
-    req: () => arcDone('comico') && arcDone('randagio'),
-    l: [
-      [1, 'Leggi sempre gli stessi tre libri?'],
-      [0, 'Sono tre libri molto buoni.'],
-      [1, 'Io guardo sempre lo stesso gatto. Al canile. Da un mese.'],
-      [0, 'Perché non lo adotti?'],
-      [1, 'E tu perché non dici a Tommy che ti fa ridere?'],
-      [0, '...Touché.'],
-      [1, 'Facciamo un patto: tu glielo dici, io adotto il gatto.'],
-      [0, 'Affare fatto. Ma lo dico la settimana prossima.']
+      [1, 'Mi hanno detto che sei la ragazza delle lasagne. Se tuo padre non si fosse fatto vivo, sappi che facevo causa.'],
+      [0, '*ride* A mio padre? Per cosa?'],
+      [1, 'Per mancata lasagna. Un reato gravissimo.'],
+      [0, 'Bea ti adorerà. Vieni a cena, domenica?'],
+      [1, 'Io a cena da qualcuno? Di domenica? ...Ci vengo. Porto io il vino. E il codice civile, non si sa mai.']
     ]
   }
 ];
+
+// epiloghi: qualche giorno dopo la fine della storia, il personaggio torna e racconta com'è andata
+const epiDopo = (id, g) => arcDone(id) && st.day >= ((st.arcDay || {})[id] || 0) + (g || 6);
 const XEPI = [
   {
-    id: 'e_corrado',
-    w: ['corrado'],
-    req: () => arcDone('corrado') && st.day >= ((st.arcDay || {}).corrado || 0) + 6,
+    id: 'e_tonio',
+    w: ['tonio'],
+    req: () => epiDopo('tonio'),
     l: [
-      [0, 'Mi hanno chiamato dalla vecchia Gazzetta. Cioè, da chi è rimasto. Vogliono ristampare i miei pezzi del locale in un libretto.'],
-      [0, 'Il primo giorno mi ha chiesto cosa scrivevo. Nessuno me lo chiedeva più da un anno.', 'corrado1=leggi'],
-      [0, 'Il primo giorno mi ha lasciato scrivere in pace. Sembra poco. Era tutto.', 'corrado1=lascia'],
-      [0, '*appoggia sul bancone il taccuino consumato, quello dei primi giorni*'],
-      [0, 'Questo lo lascio a lei. Dentro c’è il locale visto da un vecchio che pensava di aver finito le storie. Non le aveva finite.']
+      [0, 'Mi ha chiamato una radio. Non quella grande: una piccola, di quartiere. Vogliono «Turno di notte».'],
+      [0, 'Ho detto di sì a una condizione: che la mandino alle tre di notte. Per quelli del magazzino.'],
+      [0, 'Il primo giorno ti ricordavi la strofa lenta. Ti devo una strofa, ormai.', 'tonio1=fan'],
+      [0, 'Il primo giorno mi hai lasciato essere solo Tonio. Adesso sono solo Tonio, ma con un microfono.', 'tonio1=solo'],
+      [0, '*appoggia sul bancone il quaderno vecchio* Questo lo lascio qui. Se qualcuno ha bisogno di ricominciare, che lo legga.']
     ]
   },
   {
-    id: 'e_leo',
-    w: ['leo'],
-    req: () => arcDone('leo') && st.day >= ((st.arcDay || {}).leo || 0) + 6,
+    id: 'e_gaia',
+    w: ['gaia'],
+    req: () => epiDopo('gaia'),
     l: [
-      [0, 'Oggi sarebbe stato il compleanno di nonno Nino. Settantotto anni.'],
-      [0, 'A casa abbiamo fatto la sua torta, quella con le noci. È venuta brutta. L’abbiamo mangiata tutta.'],
-      [0, 'Volevo festeggiare anche qui. Era un po’ anche il suo posto, ormai, anche se non c’è mai stato.'],
-      [0, 'Il primo giorno mi hai lasciato stare. Avevo bisogno solo di quello: di un posto dove non dovevo andare avanti.', 'leo1=resta'],
-      [
-        0,
-        'Il primo giorno mi hai chiesto com’era. Nessuno me l’aveva chiesto. Tutti volevano solo che smettessi di essere triste.',
-        'leo1=nonno'
-      ],
-      [0, '*appoggia sul bancone un pedone di legno, intagliato a mano, un po’ storto*'],
-      [0, 'L’ho fatto io. Il primo. È per il locale. Così c’è un pezzo di noi due, qui.']
+      [0, 'In reparto abbiamo fatto una cosa. Una stanzetta con un divanetto e le tisane. Per noi, tra un turno e l’altro.'],
+      [0, 'L’abbiamo chiamata «il weed shop». Senza weed, eh. Ma col divanetto.'],
+      [0, 'Una collega giovane mi ha detto che si sente spenta. Le ho dato il numero della psicologa con le scarpe da ginnastica.'],
+      [0, 'È così che si fa, no? Quello che hanno fatto per te, lo fai per qualcun altro.']
     ]
   },
   {
-    id: 'e_alice',
-    w: ['alice'],
-    req: () => arcDone('alice') && st.day >= ((st.arcDay || {}).alice || 0) + 6,
+    id: 'e_kofi',
+    w: ['kofi'],
+    req: () => epiDopo('kofi'),
     l: [
-      [0, 'Volevo dirtelo prima che a chiunque altro: controllo dei sei mesi. Tutto bene.'],
-      [0, 'Il primo giorno che sono entrata qui tenevo il cappotto addosso. Avevo paura anche delle tazze.'],
-      [0, 'Mi hai lasciata stare. Senza farmi sentire malata. Non sai quanto conta.', 'alice1=stare'],
-      [0, 'Mi hai chiesto cosa mi piaceva. Da lì è cominciato il quaderno. E tutto il resto.', 'alice1=prima'],
-      [0, '*appoggia sul bancone un disegno: una foglia, la pioggia, e una ragazza senza basco*'],
-      [0, 'Questo l’ha fatto una mia alunna. Ha detto che sei tu, quello dietro al bancone.', 'alice2=scuola'],
-      [0, 'Questo l’ho fatto io. Non so disegnare. Ma volevo che restasse qui.', 'alice2=piccolo']
+      [0, 'Notizia! Ama viene in Italia, quest’estate! Un tirocinio all’ospedale, quello di Gaia!'],
+      [0, 'La porto qui il primo giorno. Le faccio vedere il barattolo, il divanetto, Nico, il gatto.'],
+      [0, 'Le dirò: questo è il quartiere che ha lanciato il boomerang. Adesso tocca a noi.']
     ]
   },
   {
-    id: 'e_davide',
-    w: ['davide'],
-    req: () => arcDone('davide'),
+    id: 'e_ruggero',
+    w: ['ruggero'],
+    req: () => epiDopo('ruggero'),
     l: [
-      [0, 'Volevo dirle una cosa, adesso che riesco a dirla.', 'davide=salvo'],
-      [0, 'Quella sera, se lei non me lo avesse chiesto, non so dove sarei.', 'davide=salvo'],
-      [0, 'Ci sono ancora giorni pesanti. Ma ho imparato a dirlo, quando arrivano.', 'davide=fragile'],
-      [0, 'E lei mi ha tenuto il tavolo. Sembra niente. Non è niente.', 'davide=fragile'],
-      [0, 'Sono tornato. Mia figlia mi ha detto che mi avete tenuto il tavolo.', 'davide=crisi'],
-      [
-        0,
-        "In reparto c'era un ragazzo di vent'anni. Gli ho detto: c'è un bar dove non devi fingere. Gli ho dato l'indirizzo.",
-        'davide=crisi'
-      ],
-      [0, 'Una tisana semplice, per favore. Ma oggi la bevo calda.']
+      [0, 'Mia figlia è venuta. Qui. Ieri, mentre eri di là.'],
+      [0, 'Si è seduta a quel tavolo. Non abbiamo parlato tanto. Mi ha chiesto delle piante.'],
+      [0, 'Le ho spiegato come si cura una pianta che sembrava morta. Lei ha detto: «Come te». Poi è andata via.'],
+      [0, 'Torna sabato. Ha detto sabato.']
     ]
   },
   {
-    id: 'e_yusuf',
-    w: ['yusuf'],
-    req: () => arcDone('yusuf'),
+    id: 'e_vale',
+    w: ['vale'],
+    req: () => epiDopo('vale'),
     l: [
-      [0, "Ho una notizia: mia sorella si sposa a dicembre. E io ci vado. Col passaporto, sull'aereo."],
-      [0, 'Ho portato i miei dolci per la vetrina. Quelli col cocco sono per Nonna Rosa: li conta.'],
-      [0, 'Quel giorno al bancone mi hai fatto sentire a casa. Non lo dimentico.', 'yusuf=difendi'],
-      [0, "Ho smesso di lasciar perdere. Me l'ha insegnato quel giorno, e Nonna Rosa.", 'yusuf=lascia'],
-      [0, "Tre anni fa non sapevo cos'era un biscotto. Adesso li faccio per mezza città."]
-    ]
-  },
-  // epiloghi da soli: dipendono dal finale scelto
-  {
-    id: 'e_bruni',
-    w: ['bruni'],
-    req: () => arcDone('romanzo'),
-    l: [
-      [0, 'Sa, ricevo lettere da lettori. Chiedono tutti del budtender.', 'romanzo=eroe'],
-      [0, 'Rispondo sempre: «È più simpatico dal vero».', 'romanzo=eroe'],
-      [0, 'Sa, i lettori chiedono chi sia il personaggio che non compare mai.', 'romanzo=quinte'],
-      [0, 'Rispondo sempre: «Qualcuno che rolla canne perfette».', 'romanzo=quinte'],
-      [0, "*le fa l'occhiolino da sopra gli occhiali*"]
+      [0, 'Mia madre si è iscritta a un gruppo di genitori. Quelli che hanno figli come me. Ci va il giovedì.'],
+      [0, 'Dice che ci sono signore che piangevano tanto, all’inizio. Adesso organizzano le grigliate.'],
+      [0, 'Mio padre non ci va. Ma la porta in macchina, e la aspetta fuori. Ogni giovedì.'],
+      [0, 'Il tempo non è un no. Avevi ragione tu.', 'vale3=tempo'],
+      [0, 'Gli avevo scritto chi era Bea. Adesso lo sa meglio di me.', 'vale3=scrivi']
     ]
   },
   {
-    id: 'e_kenji',
-    w: ['kenji'],
-    req: () => arcDone('consegne'),
+    id: 'e_ottavio',
+    w: ['ottavio'],
+    req: () => epiDopo('ottavio'),
     l: [
-      [0, 'Strano, sedermi qui dopo il turno. Di solito sono di là, ai fornelli.', 'consegne=qui'],
-      [0, 'Grazie per avermi dato quella cucina. E il grembiule.', 'consegne=qui'],
-      [0, "Il mio locale è pieno ogni sera. Ho dovuto mettere una lista d'attesa!", 'consegne=suo'],
-      [0, "E ad ogni cliente dico: per una canna, c'è un posto solo. Questo.", 'consegne=suo'],
-      [0, 'Nonna Rosa ha pianto il primo giorno. Ha detto che era il fumo.']
+      [0, 'Ho riempito il quadernetto. Tutto. Duecento parole.'],
+      [0, 'Ne ho fatto una fotocopia per il circolo. La chiamano «la Bibbia di Ottavio».'],
+      [0, 'Mia moglie rideva sempre delle parole nuove. Le scriveva sul frigo. Adesso le scrivo io.'],
+      [0, '*picchietta il quaderno* Al frigo ci sono arrivato. Mi manca solo di saper dire «fra’» come si deve.']
     ]
   },
   {
-    id: 'e_vittoria',
-    w: ['vittoria'],
-    req: () => arcDone('rivale'),
+    id: 'e_lucia',
+    w: ['lucia'],
+    req: () => epiDopo('lucia'),
     l: [
-      [0, 'Volevo dirtelo: ho messo tavoli lunghi, dove la gente si siede vicina.', 'rivale=gente'],
-      [0, 'Due sconosciuti si sono messi insieme al mio tavolo grande. Mi hanno invitata alle nozze.', 'rivale=gente'],
-      [0, "L'altra sera un temporale ha riempito il mio locale. Sessanta ombrelli all'ingresso.", 'rivale=pioggia'],
-      [0, "Ho messo un portaombrelli enorme. È il pezzo d'arredo più fotografato.", 'rivale=pioggia'],
-      [0, 'Non dirlo in giro, ma sei il mio concorrente preferito.']
-    ]
-  },
-  {
-    id: 'e_aldo',
-    w: ['aldo'],
-    req: () => arcDone('tazze'),
-    l: [
-      [0, 'Ogni tanto mi siedo e guardo la sedia di fronte. Ma non ordino più due canne.'],
-      [0, "Quella sera ti sei seduto lì. Proprio lì. Non l'ho mai dimenticato.", 'tazze=siedi'],
-      [0, 'Quel biscotto, quella sera. Era proprio il suo preferito. Come facevi a saperlo?', 'tazze=biscotto'],
-      [0, 'Lidia diceva che i budtender sanno sempre tutto. Aveva ragione.']
-    ]
-  },
-  {
-    id: 'e_irene',
-    w: ['irene'],
-    req: () => arcDone('comico'),
-    l: [
-      [0, 'Siamo andati a cena, io e Tommy.', 'comico=irene'],
-      [0, 'Ha fatto una battuta sul menù. Non me ne sono andata.', 'comico=irene'],
-      [0, 'Da quella sera Tommy racconta a tutti che ho riso. In pubblico.', 'comico=bar'],
-      [0, 'Non è vero. Ho tossito con molta allegria.', 'comico=bar'],
-      [0, '*nasconde un sorriso dietro il libro*']
-    ]
-  },
-  {
-    id: 'e_pietro',
-    w: ['pietro'],
-    req: () => arcDone('notturno'),
-    l: [
-      [0, "Quella notte mi hai lasciato dormire qui. Non te l'ho mai detto, ma mi ha salvato.", 'notturno=resta'],
-      [0, "Quella notte mi hai detto che ce l'avrei fatta. Ci ripenso ogni volta che entro in reparto.", 'notturno=coraggio'],
-      [0, 'Adesso sono io a dirlo ai nuovi. Con una tisana, come Sara.']
-    ]
-  },
-  {
-    id: 'e_dario',
-    w: ['dario'],
-    req: () => arcDone('scacchi'),
-    l: [
-      [0, 'Il torneo è diventato famoso. Vengono da fuori città per perdere contro Elio.', 'scacchi=torneo'],
-      [0, 'La signora di novant’anni adesso ne ha novantuno. Ci batte tutti e due.', 'scacchi=torneo'],
-      [0, 'Hanno provato a sedersi al nostro tavolo. Ho indicato la targhetta. Con orgoglio.', 'scacchi=tavolo'],
-      [0, 'Riservato. Il martedì, e quando vogliamo. È la frase più bella che abbia mai letto.', 'scacchi=tavolo'],
-      [0, 'Non dite a Elio che sono felice. Ha già troppa autostima.']
-    ]
-  },
-  {
-    id: 'e_luca',
-    w: ['luca'],
-    req: () => arcDone('band'),
-    l: [
-      [0, 'I Doppio Ristretto hanno un concerto in un vero teatro!', 'band=doppio'],
-      [0, 'I Macinati suonano al festival del quartiere. Tommy ha fatto stampare le magliette.', 'band=macinati'],
-      [0, 'Tutto è cominciato a questo bancone. Con due cucchiaini e un batterista improvvisato.']
-    ]
-  },
-  {
-    id: 'e_nora',
-    w: ['nora'],
-    req: () => arcDone('randagio'),
-    l: [
-      [0, "Haze ha fatto un anno. Gli abbiamo fatto la torta. L'ha distrutta.", 'randagio=haze'],
-      [0, 'Pioggia ha fatto un anno. Ha festeggiato rovesciando un vaso.', 'randagio=pioggia'],
-      [0, "Tutto per una scatola che miagolava, sotto la pioggia. Pensa un po'."]
+      [0, 'Il mio vecchio capo è venuto nel mio studio. Voleva convincermi a tornare.'],
+      [0, 'Gli ho aperto la finestra. Ha detto: «Che fa?». Ho detto: «Le faccio sentire la pioggia. Da voi non si sente».'],
+      [0, 'Se n’è andato. Io ho riso. Quattro volte, oggi. Nuovo record.']
     ]
   },
   {
     id: 'e_marta',
     w: ['marta'],
-    req: () => keyReg('marta') && arcDone('valigie'),
+    req: () => epiDopo('dj', 8),
     l: [
-      [0, 'Siamo qui per una settimana. Gio voleva solo questo: una tisana al vostro bancone.', 'valigie=vai'],
-      [0, "A Tokyo raccontiamo di voi. C'è un giapponese che vuole venire a vedervi.", 'valigie=vai'],
-      [0, 'Un anno intero lontana. Ogni lettera di Gio parlava di questo posto.', 'valigie=resta'],
-      [0, 'Ora sono tornata. E il calendario lo teniamo appeso, finito, per ricordo.', 'valigie=resta']
-    ]
-  },
-  {
-    id: 'e_rosa',
-    w: ['rosa'],
-    req: () => arcDone('postino'),
-    l: [
-      [0, 'Ugo mi porta a passeggio tutte le sere. Fa il suo vecchio giro.'],
-      [0, 'Ci fermiamo davanti a ogni cassetta. Lui mi racconta chi ci abita.', 'postino=subito'],
-      [0, 'La sua lettera la rileggo prima di dormire. Ormai la so a memoria.', 'postino=casa'],
-      [0, "Alla mia età. Chi l'avrebbe detto."]
+      [0, 'Il pezzo con la pioggia l’hanno messo in una playlist enorme. Gente in Giappone ascolta la tua vetrina.'],
+      [0, 'Nei crediti abbiamo scritto: «registrato in un weed shop dove piove sempre».'],
+      [0, 'Sami voleva scrivere anche il nome del gatto. Gli ho detto che il gatto vuole restare anonimo.']
     ]
   }
 ];

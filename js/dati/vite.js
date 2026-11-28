@@ -449,11 +449,11 @@ FILI.push(
       [
         [0, 'Chicco è strano. Mangia per tre e dorme tutto il giorno.'],
         [0, '*accarezza Chicco sotto il tavolo*'],
-        [0, 'Ho preso appuntamento dalla veterinaria. Nora, quella del gattino.']
+        [0, 'Ho preso appuntamento dalla veterinaria. Quella del gattino.']
       ],
       [
         [0, 'Chicco non è un lui. È una lei. E aspetta cinque cuccioli.'],
-        [0, 'Nora ha riso per dieci minuti.'],
+        [0, 'La veterinaria ha riso per dieci minuti.'],
         {
           c: {
             q: '«Cinque cuccioli! Che faccio, li tengo tutti?»',
@@ -476,7 +476,7 @@ FILI.push(
         }
       ],
       [
-        [0, 'Nonna Rosa ne ha preso uno. Lo ha chiamato Brodo.', '@a'],
+        [0, 'Nico ne ha preso uno. Lo ha chiamato Brodo. Ciuffo è gelosissimo.', '@a'],
         [0, 'Il professore un altro. Dice che gli detta le frasi.', '@a'],
         [0, 'Ho una casa piena di cuccioli e di pipì. Sono felicissimo.', '@b'],
         [0, 'Ho dovuto comprare un divano nuovo. Lo hanno già mangiato.', '@b'],
@@ -487,86 +487,86 @@ FILI.push(
   },
   {
     id: 'scacchiera',
-    t: 'La scacchiera',
-    ok: r => arcDone('scacchi'),
+    t: 'La briscola del martedì',
+    ok: r => arcDone('ruggero'),
     b: [
       [
-        [0, 'Guardo sempre i due signori che giocano a scacchi. Dario ed Elio.'],
-        [0, 'Non ho mai capito come si muove il cavallo.'],
-        [0, '*imita una L con le dita*']
+        [0, 'Guardo sempre i due signori che giocano a briscola. Ottavio e Ruggero.'],
+        [0, 'Non ho mai capito quando si butta il carico.'],
+        [0, '*fa finta di avere le carte in mano e le guarda di nascosto*']
       ],
       [
-        [0, 'Ho chiesto a Dario di insegnarmi. Mi ha guardato come un pedone.'],
-        [0, 'Poi Elio ha detto: «Insegniamo insieme». Ora litigano su cosa insegnarmi.'],
+        [0, 'Ho chiesto a Ottavio di insegnarmi. Mi ha guardato come un due di picche.'],
+        [0, 'Poi Ruggero ha detto: «Insegniamo insieme». Ora litigano su cosa insegnarmi.'],
         {
           c: {
             q: '«Chi dei due ascolto?»',
             o: [
-              { t: '«Dario: attacca sempre.»', f: '@a', r: [[0, 'Attacco sempre. Mi piace. Anche se perdo.']] },
-              { t: "«Elio: aspetta l'errore dell'altro.»", f: '@b', r: [[0, 'Pazienza. Non è il mio forte. Proverò.']] }
+              { t: '«Ottavio: rischia sempre.»', f: '@a', r: [[0, 'Rischio sempre. Mi piace. Anche se perdo.']] },
+              { t: "«Ruggero: aspetta l'errore dell'altro.»", f: '@b', r: [[0, 'Pazienza. Non è il mio forte. Proverò.']] }
             ]
           }
         }
       ],
       [
-        [0, 'Ho battuto un ragazzo al torneo! In dodici mosse, attaccando come un matto.', '@a'],
-        [0, 'Dario ha urlato di gioia. Elio ha detto che ho avuto fortuna.', '@a'],
-        [0, "Ho aspettato quaranta mosse. Poi l'altro ha sbagliato. Scacco!", '@b'],
-        [0, 'Elio mi ha stretto la mano. Dario ha detto che mi annoio a guardarmi.', '@b'],
+        [0, 'Ho vinto il torneo del circolo! Rischiando come un matto.', '@a'],
+        [0, 'Ottavio ha urlato di gioia. Ruggero ha detto che ho avuto fortuna.', '@a'],
+        [0, "Ho aspettato tutta la partita. Poi l'altro ha sbagliato. Presa!", '@b'],
+        [0, 'Ruggero mi ha stretto la mano. Ottavio ha detto che mi annoio a guardarmi.', '@b'],
         [0, 'Ora ho due maestri che litigano su di me. È bellissimo.']
       ]
     ],
-    e: { a: 'ha imparato gli scacchi da Dario, attaccando sempre', b: 'ha imparato gli scacchi da Elio, con pazienza' }
+    e: { a: 'ha imparato la briscola da Ottavio, rischiando sempre', b: 'ha imparato la briscola da Ruggero, con pazienza' }
   },
   {
     id: 'ricetta',
-    t: 'La ricetta di Nonna Rosa',
-    ok: r => arcDone('consegne'),
+    t: 'La ricetta di Ottavio',
+    ok: r => arcDone('ottavio'),
     b: [
       [
-        [0, 'Ho mangiato il ramen di Kenji. Ho pianto. Non so perché.'],
+        [0, 'Ottavio ha portato al circolo i biscotti di sua moglie. Li ha fatti lui, con la sua ricetta. Ho pianto. Non so perché.'],
         [0, 'Voglio imparare a farlo. Per mia madre, che è lontana.'],
-        [0, 'Ma la ricetta è segreta. Di Nonna Rosa.']
+        [0, 'Ma la ricetta è segreta. Era di sua moglie.']
       ],
       [
-        [0, 'Ho chiesto a Nonna Rosa la ricetta.'],
+        [0, 'Ho chiesto a Ottavio la ricetta.'],
         [0, 'Mi ha chiesto se mangio abbastanza. Poi mi ha dato un biscotto. Poi niente ricetta.'],
         {
           c: {
-            q: '«Come convinco una nonna?»',
+            q: '«Come convinco un nonno?»',
             o: [
               { t: '«Portale tu qualcosa che hai cucinato.»', f: '@a', r: [[0, 'Cucinare per lei? Ho paura. Ma va bene.']] },
-              { t: '«Chiedi a Kenji di intercedere.»', f: '@b', r: [[0, 'Kenji? Lui la chiama nonna. Ci provo.']] }
+              { t: '«Chiedi a Nico di intercedere.»', f: '@b', r: [[0, 'Nico? Lui lo chiama nonno. Ci provo.']] }
             ]
           }
         }
       ],
       [
-        [0, 'Le ho portato le mie polpette. Ha detto «troppo sale».', '@a'],
+        [0, 'Gli ho portato le mie polpette. Ha detto «troppo sale».', '@a'],
         [0, 'Poi me ne ha chieste altre tre. E mi ha dato la ricetta. Scritta a mano.', '@a'],
-        [0, 'Kenji ha parlato con lei. Lei ha detto: «Solo se viene a cucinare da me la domenica».', '@b'],
-        [0, 'Ora la domenica cucino con Nonna Rosa. La ricetta me la dice un pezzetto alla volta.', '@b'],
+        [0, 'Nico ha parlato con lui. Lui ha detto: «Solo se viene a cucinare da me la domenica».', '@b'],
+        [0, 'Ora la domenica cucino con Ottavio. La ricetta me la dice un pezzetto alla volta.', '@b'],
         [0, 'Stasera la cucino per mia madre, in videochiamata. Piangeremo insieme.']
       ]
     ],
-    e: { a: 'ha conquistato la ricetta di Nonna Rosa con le sue polpette', b: 'cucina con Nonna Rosa ogni domenica' }
+    e: { a: 'ha conquistato la ricetta di Ottavio con le sue polpette', b: 'cucina con Ottavio ogni domenica' }
   },
   {
     id: 'personaggio',
-    t: 'Dentro il romanzo',
-    ok: r => arcDone('romanzo'),
+    t: 'Dentro il giornale',
+    ok: r => arcDone('fanzine'),
     b: [
       [
-        [0, 'Ho letto il libro del professore. «Il fumo sotto la pioggia».'],
-        [0, "Al capitolo sette c'è un cliente che ordina sempre {item}."],
+        [0, 'Ho letto il giornale di Pippo e Dado. C’è una rubrica: «Chi è il cliente misterioso?».'],
+        [0, "Dice che c'è un cliente che ordina sempre {item}."],
         [0, '...Io ordino sempre {item}.']
       ],
       [
-        [0, 'Ne sono sicuro: il cliente del capitolo sette sono io.'],
+        [0, 'Ne sono sicuro: il cliente misterioso sono io.'],
         [0, 'Ha la mia sciarpa. E il mio modo di guardare fuori.'],
         {
           c: {
-            q: '«Glielo chiedo, al professore?»',
+            q: '«Glielo chiedo, a Pippo?»',
             o: [
               {
                 t: '«Chiediglielo. Gli farà piacere.»',
@@ -582,30 +582,30 @@ FILI.push(
         }
       ],
       [
-        [0, 'Il professore ha detto: «Ovviamente è lei. Si è riconosciuto dalla sciarpa?»', '@a'],
-        [0, 'Mi ha firmato la copia. «Al cliente del capitolo sette».', '@a'],
-        [0, "Non l'ho chiesto. Ma ieri il professore mi ha guardato e ha sorriso.", '@b'],
-        [0, "E nel nuovo capitolo il cliente del sette... trova l'amore. Che dice, è un segno?", '@b'],
+        [0, 'Pippo ha detto: «Ovviamente sei tu. Ti sei riconosciuto dalla sciarpa?»', '@a'],
+        [0, 'Mi ha firmato la copia. «Al cliente misterioso, che non lo è più».', '@a'],
+        [0, "Non l'ho chiesto. Ma ieri Dado mi ha guardato e ha sorriso.", '@b'],
+        [0, "E nel nuovo numero il cliente misterioso... trova l'amore. Che dice, è un segno?", '@b'],
         [0, 'Non ero mai stato un personaggio. È una bella sensazione.']
       ]
     ],
     e: {
-      a: 'ha scoperto di essere un personaggio del romanzo del professore',
-      b: 'ha tenuto il mistero del capitolo sette, e il professore gli ha scritto un lieto fine'
+      a: 'ha scoperto di essere il cliente misterioso del giornale del locale',
+      b: 'ha tenuto il mistero, e il giornale del locale gli ha scritto un lieto fine'
     }
   },
   {
     id: 'concerto',
     t: 'Il primo concerto',
-    ok: r => arcDone('band'),
+    ok: r => arcDone('dj'),
     b: [
       [
-        [0, 'Ho sentito suonare quel gruppo, qui. Il chitarrista e quello delle pentole.'],
+        [0, 'Ho sentito suonare la DJ, qui. Marta. Con la pioggia dentro i pezzi.'],
         [0, 'Da piccolo suonavo il violino. Poi ho smesso.'],
         [0, '*muove le dita sul tavolo, come sulle corde*']
       ],
       [
-        [0, 'Luca mi ha chiesto se voglio fare un pezzo con loro. Con il violino.'],
+        [0, 'Marta mi ha chiesto se voglio fare un pezzo con lei. Con il violino.'],
         [0, 'Non suono da quindici anni.'],
         {
           c: {
@@ -622,8 +622,8 @@ FILI.push(
         }
       ],
       [
-        [0, 'Ho sbagliato una nota. Tommy ha fatto una battuta. Hanno riso tutti. Anche io.', '@a'],
-        [0, 'Ora sono il violinista ufficiale. Dice Luca.', '@a'],
+        [0, 'Ho sbagliato una nota. Sami l’ha rimessa nel pezzo apposta. Hanno riso tutti. Anche io.', '@a'],
+        [0, 'Ora sono il violinista ufficiale. Dice Marta.', '@a'],
         [0, 'Quella sera a locale vuoto il gatto non è scappato. Ho preso coraggio.', '@b'],
         [0, 'Poi ho suonato al concerto. Senza sbagliare. Quasi.', '@b'],
         [0, 'Ho ritrovato una cosa che avevo perso. Qui dentro.']
@@ -700,7 +700,7 @@ FILI.push(
   {
     id: 'giapponese',
     t: 'Lezioni di giapponese',
-    ok: r => arcDone('tokyo') || arcDone('consegne'),
+    ok: r => arcDone('kofi'),
     b: [
       [
         [0, 'Sto imparando il giapponese. Tre parole al giorno.'],
@@ -708,7 +708,7 @@ FILI.push(
         [0, 'Mi sembra giusto iniziare da qui.']
       ],
       [
-        [0, 'Kenji mi corregge la pronuncia. Ride come un matto.'],
+        [0, 'Un rider del quartiere ha studiato giapponese. Mi corregge la pronuncia. Ride come un matto.'],
         [0, 'Voglio andare a Tokyo in primavera. Da solo.'],
         {
           c: {
@@ -716,11 +716,11 @@ FILI.push(
             o: [
               { t: '«Vai. Le avventure non aspettano.»', f: '@a', r: [[0, 'Da solo. Con il dizionario e il coraggio.']] },
               {
-                t: '«Chiedi a Marta e Gio di ospitarti.»',
+                t: '«Chiedi al rider se ha amici a Tokyo.»',
                 f: '@b',
                 r: [
-                  [0, 'Marta e Gio? Quelli delle cartoline? Mi conoscono appena!'],
-                  [0, '...Ma Ugo dice che sono gentilissimi.']
+                  [0, 'Amici a Tokyo? Lui ha amici dappertutto, è vero.'],
+                  [0, '...Kofi dice che la gentilezza è un boomerang. Ci provo.']
                 ]
               }
             ]
@@ -730,12 +730,12 @@ FILI.push(
       [
         [0, 'Tokyo è enorme. Mi sono perso diciotto volte. Ogni volta qualcuno mi ha aiutato.', '@a'],
         [0, "Ho detto «ame» al tassista. Ha sorriso e ha aperto l'ombrello per me.", '@a'],
-        [0, 'Marta e Gio mi hanno portato al locale col gatto. Il gatto odia anche me.', '@b'],
-        [0, 'Gio ha detto: «Allora sei dei nostri».', '@b'],
+        [0, 'Gli amici di Kofi mi hanno portato in un locale col gatto. Il gatto odia anche me.', '@b'],
+        [0, 'Hanno detto: «Allora sei dei nostri».', '@b'],
         [0, 'Ti ho portato un regalo. Un grinder col gatto. Ti odia anche lei.']
       ]
     ],
-    e: { a: 'è andato a Tokyo da solo, perdendosi diciotto volte', b: 'è andato a Tokyo da Marta e Gio, e il gatto del locale lo odia' }
+    e: { a: 'è andato a Tokyo da solo, perdendosi diciotto volte', b: 'è andato a Tokyo dagli amici di un rider, e il gatto del locale lo odia' }
   },
   {
     id: 'compleanno',
@@ -755,9 +755,9 @@ FILI.push(
             q: '«Ora devo inventarmi Gennaro. Aiuto!»',
             o: [
               {
-                t: '«Gennaro esiste. Lo fa Tommy, il comico.»',
+                t: '«Gennaro esiste. Lo fa Pippo, quello del divanetto.»',
                 f: '@a',
-                r: [[0, 'Tommy che fa Gennaro? È perfetto. È terribile. È perfetto.']]
+                r: [[0, 'Pippo che fa Gennaro? È perfetto. È terribile. È perfetto.']]
               },
               {
                 t: "«Dille la verità. La sorpresa sarà un'altra.»",
@@ -769,14 +769,14 @@ FILI.push(
         }
       ],
       [
-        [0, "Tommy è venuto vestito da Gennaro. Ha parlato con mia madre per un'ora.", '@a'],
+        [0, "Pippo è venuto vestito da Gennaro. Ha parlato con mia madre per un'ora.", '@a'],
         [0, 'Lei ha capito tutto al secondo minuto. Ma ha retto il gioco. Ha pianto dal ridere.', '@a'],
         [0, 'Lo sapeva della festa. Ma non sapeva che sarebbe venuta sua sorella, dalla Sicilia.', '@b'],
         [0, "Non si vedevano da vent'anni. Si sono abbracciate qui, davanti alla vetrina.", '@b'],
         [0, "Settant'anni e la festa più bella della sua vita. Nel tuo locale."]
       ]
     ],
-    e: { a: 'ha festeggiato la madre con Tommy travestito da Gennaro', b: "ha fatto ritrovare la madre e la zia dopo vent'anni" }
+    e: { a: 'ha festeggiato la madre con Pippo travestito da Gennaro', b: "ha fatto ritrovare la madre e la zia dopo vent'anni" }
   },
   {
     id: 'temporali',
@@ -810,341 +810,6 @@ FILI.push(
       ]
     ],
     e: { a: 'ha vinto la paura dei temporali contando i secondi', b: 'ha scoperto che i temporali fanno meno paura in compagnia' }
-  }
-);
-// vite dei personaggi chiave (hanno la precedenza sulle altre)
-FILI.push(
-  {
-    id: 'k_mia',
-    p: 1,
-    t: 'La prima mostra',
-    ok: r => r.key === 'mia',
-    b: [
-      [
-        [0, 'Una galleria vuole i miei disegni. Tutti quelli fatti qui.'],
-        [0, 'Duecento persone sconosciute, disegnate a questo tavolo.'],
-        [0, 'E se si riconoscono e si arrabbiano?']
-      ],
-      [
-        [0, 'Ho bisogno di un titolo per la mostra.'],
-        {
-          c: {
-            q: 'Mia ti mostra due cartellini scritti a mano.',
-            o: [
-              { t: '«Clienti abituali.»', f: '@a', r: [[0, 'Clienti abituali... Sembra una cosa da bar. Perfetto.']] },
-              { t: '«Chi entra quando piove.»', f: '@b', r: [[0, 'Chi entra quando piove. Mi vengono i brividi. Sì.']] }
-            ]
-          }
-        }
-      ],
-      [
-        [0, '«Clienti abituali». La gente leggeva il cartellino e rideva. Poi cercava la propria faccia.', '@a'],
-        [0, '«Chi entra quando piove». Una signora ha pianto davanti al ritratto di suo marito.', '@b'],
-        [0, 'Si sono riconosciuti tutti. Nessuno si è arrabbiato. Anzi.'],
-        [0, 'Nonna Rosa ha comprato il suo ritratto. E quello di Kenji.'],
-        [0, "Luca ha suonato all'inaugurazione. Doveva fare tre pezzi, ne ha fatti undici."],
-        [0, "Il titolo è piaciuto tantissimo. Era un po' tuo."]
-      ]
-    ],
-    e: { a: 'ha fatto la sua prima mostra: «Clienti abituali»', b: 'ha fatto la sua prima mostra: «Chi entra quando piove»' }
-  },
-  {
-    id: 'k_luca',
-    p: 1,
-    t: "L'album",
-    ok: r => r.key === 'luca',
-    b: [
-      [
-        [0, 'Ci hanno proposto di registrare un album. Un album vero.'],
-        [0, 'Ma vogliono che cambiamo le canzoni. Più «radiofoniche».'],
-        [0, 'Non so neanche cosa voglia dire.']
-      ],
-      [
-        [0, 'Il produttore vuole togliere «Tavolo vicino alla finestra». Dice che è troppo lenta.'],
-        {
-          c: {
-            q: 'Luca ha gli occhi stanchi. «Cedo o rischio di perdere tutto?»',
-            o: [
-              {
-                t: '«Quella canzone resta. Senza discussioni.»',
-                f: '@a',
-                r: [[0, 'Senza discussioni. Hai ragione. È il motivo per cui suono.']]
-              },
-              { t: '«Registrala da solo, qui, a locale chiuso.»', f: '@b', r: [[0, 'Qui... con il rumore della pioggia vera. Ci sto.']] }
-            ]
-          }
-        }
-      ],
-      [
-        [0, 'Il produttore ha ceduto. «Tavolo vicino alla finestra» è il primo singolo.', '@a'],
-        [0, "La passano alla radio. Mia l'ha sentita in taxi e ha fatto fermare la macchina.", '@a'],
-        [0, "L'ho registrata qui, a mezzanotte. Si sente la vaporizzatore e la pioggia.", '@b'],
-        [0, "L'abbiamo messa in fondo all'album. Traccia nascosta. La preferita di tutti.", '@b'],
-        [0, 'Ti ho messo nei ringraziamenti. «Al bancone».']
-      ]
-    ],
-    e: { a: 'ha difeso la sua canzone, che è diventata il primo singolo', b: 'ha registrato la sua canzone al locale, con la pioggia vera' }
-  },
-  {
-    id: 'k_kenji',
-    p: 1,
-    t: 'Il piatto nuovo',
-    ok: r => r.key === 'kenji',
-    b: [
-      [
-        [0, 'Voglio inventare un piatto nuovo. Tutto mio. Non di mia madre, non di nonna Rosa.'],
-        [0, 'Ma ogni volta che provo, viene fuori il ramen.'],
-        [0, "*fissa il fumo, cercando un'idea*"]
-      ],
-      [
-        [0, 'Ho due idee. Tutte e due strane.'],
-        {
-          c: {
-            q: '«Ramen al locale o gnocchi giapponesi?»',
-            o: [
-              { t: '«Ramen al locale. È folle.»', f: '@a', r: [[0, 'Folle. Come questo posto. Lo provo stanotte.']] },
-              {
-                t: '«Gnocchi giapponesi. Le tue due case.»',
-                f: '@b',
-                r: [[0, 'Le mie due case... Nonna Rosa e mia madre nello stesso piatto.']]
-              }
-            ]
-          }
-        }
-      ],
-      [
-        [0, 'Il ramen al locale... è terribile. Terribile!', '@a'],
-        [0, "Ma Tommy l'ha assaggiato e ha detto che è il piatto più divertente del mondo. Lo teniamo come scherzo per gli amici.", '@a'],
-        [0, 'Gli gnocchi giapponesi! Nonna Rosa ne ha mangiati due piatti. Ha pianto. Ha detto che era il fumo.', '@b'],
-        [0, 'Li ho chiamati «Due nonne». Sono in menù da lunedì.', '@b'],
-        [0, 'Ho capito una cosa: un piatto tuo nasce dalle persone che ami.']
-      ]
-    ],
-    e: { a: 'ha inventato il ramen al locale: un disastro bellissimo', b: 'ha inventato gli gnocchi «Due nonne»' }
-  },
-  {
-    id: 'k_rosa',
-    p: 1,
-    t: 'Il telefonino',
-    ok: r => r.key === 'rosa',
-    b: [
-      [
-        [0, 'I nipoti mi hanno regalato un telefonino. Di quelli con lo schermo.'],
-        [0, 'Ho chiamato Kenji sei volte per sbaglio. Con la guancia.'],
-        [0, '*tiene il telefono lontanissimo dagli occhi*']
-      ],
-      [
-        [0, 'Voglio imparare a fare le videochiamate. Per vedere i nipoti a Milano.'],
-        {
-          c: {
-            q: 'Rosa ti porge il telefono. «Chi me lo insegna?»',
-            o: [
-              {
-                t: '«Giada. È paziente e disegna anche le istruzioni.»',
-                f: '@a',
-                r: [[0, 'La nipote di Aldo? Che cara. Le porterò la torta.']]
-              },
-              { t: '«Kenji. Così lo vedi più spesso.»', f: '@b', r: [[0, 'Kenji! Così controllo anche se mangia. Due piccioni.']] }
-            ]
-          }
-        }
-      ],
-      [
-        [0, 'Giada mi ha fatto un libretto disegnato. Con le frecce e i gattini.', '@a'],
-        [0, 'Ieri ho visto i nipoti. Avevano tutti la faccia sporca di cioccolato.', '@a'],
-        [0, 'Kenji mi ha insegnato. Ora lo chiamo ogni sera in video.', '@b'],
-        [0, 'Gli guardo il piatto. Se è vuoto, sono contenta.', '@b'],
-        [0, 'Alla mia età, la tecnologia. Ma è solo un modo nuovo di voler bene.']
-      ]
-    ],
-    e: { a: 'ha imparato le videochiamate grazie al libretto disegnato da Giada', b: 'controlla ogni sera in video che Kenji mangi' }
-  },
-  {
-    id: 'k_tommy',
-    p: 1,
-    t: 'Il provino',
-    ok: r => r.key === 'tommy',
-    b: [
-      [
-        [0, 'Mi hanno chiamato per un provino. In televisione. TELEVISIONE.'],
-        [0, 'Devo portare cinque minuti dei miei pezzi migliori.'],
-        [0, 'Ho cinque minuti di pezzi. Totali.']
-      ],
-      [
-        [0, 'Ho scritto due pezzi nuovi. Uno sul bar, uno su di me.'],
-        {
-          c: {
-            q: '«Quale porto al provino?»',
-            o: [
-              {
-                t: '«Quello su questo bar. È il tuo pubblico.»',
-                f: '@a',
-                r: [[0, 'Il gatto, il budtender, il locale finito... Sì. È casa.']]
-              },
-              { t: '«Quello su di te. È il più vero.»', f: '@b', r: [[0, 'Su di me... quello dove racconto che nessuno rideva mai. Ok.']] }
-            ]
-          }
-        }
-      ],
-      [
-        [0, "Ho fatto il pezzo sul bar. Il giudice ha chiesto l'indirizzo. Vuole venire!", '@a'],
-        [0, 'Non mi hanno preso. Ma il giudice è diventato un cliente. È qui ogni sabato.', '@a'],
-        [0, 'Ho raccontato di quando nessuno rideva. Poi ho detto: «Poi ho conosciuto Irene».', '@b'],
-        [0, 'Hanno riso tutti. Mi hanno richiamato per la seconda puntata!', '@b'],
-        [0, 'Qualunque cosa succeda, il mio palco preferito è il vostro.']
-      ]
-    ],
-    e: {
-      a: 'ha portato il bar al provino, e il giudice è diventato un cliente',
-      b: 'ha raccontato se stesso al provino ed è passato alla seconda puntata'
-    }
-  },
-  {
-    id: 'k_vittoria',
-    p: 1,
-    t: 'Troppo lavoro',
-    ok: r => r.key === 'vittoria',
-    b: [
-      [
-        [0, 'Il mio locale va benissimo. Lavoro diciotto ore al giorno.'],
-        [0, 'Non dormo. Non mangio. Non mi siedo mai. Tranne qui.'],
-        [0, '*appoggia la testa sul tavolo, per un attimo*']
-      ],
-      [
-        [0, 'Vogliono che apra un secondo locale. Più grande.'],
-        {
-          c: {
-            q: 'Vittoria ti guarda, stanchissima. «Dico sì?»',
-            o: [
-              { t: '«Dì di no. Ti meriti di vivere.»', f: '@a', r: [[0, "No. Non l'ho mai detto. Proviamo."]] },
-              { t: '«Dì sì, ma assumi qualcuno di cui fidarti.»', f: '@b', r: [[0, 'Fidarmi... è la cosa più difficile. Ci provo.']] }
-            ]
-          }
-        }
-      ],
-      [
-        [0, 'Ho detto di no. E ho preso un giorno libero alla settimana.', '@a'],
-        [0, 'Il mercoledì vado al mare. Anche se piove. Soprattutto se piove.', '@a'],
-        [0, 'Ho aperto il secondo locale. Ma lo gestisce una ragazza bravissima.', '@b'],
-        [0, "È una che ha lavorato qui, da voi. Me l'avete insegnata voi, la fiducia.", '@b'],
-        [0, 'Adesso ordino la tisana e la bevo seduta. Rivoluzionario.']
-      ]
-    ],
-    e: { a: 'ha detto di no a un secondo locale, e ora si riposa il mercoledì', b: 'ha aperto un secondo locale, imparando a fidarsi' }
-  },
-  {
-    id: 'k_ugo',
-    p: 1,
-    t: 'La lettera mai consegnata',
-    ok: r => r.key === 'ugo',
-    b: [
-      [
-        [0, "In trent'anni ho consegnato tutte le lettere. Tutte tranne una."],
-        [0, 'Nel 1998. Indirizzo sbagliato, nessun mittente.'],
-        [0, "Ce l'ho ancora. Non sono mai riuscito a buttarla."]
-      ],
-      [
-        [0, 'Ho trovato un indizio. La calligrafia è la stessa di un biglietto sul muro delle cartoline.'],
-        {
-          c: {
-            q: '«La apro, per capire a chi era?»',
-            o: [
-              { t: "«No. Cerca chi l'ha scritta.»", f: '@a', r: [[0, 'Hai ragione. Un postino non apre le lettere. Mai.']] },
-              {
-                t: '«Mostrala al professore. Lui legge le persone.»',
-                f: '@b',
-                r: [[0, 'Il professore! Lui capisce le storie dalle virgole.']]
-              }
-            ]
-          }
-        }
-      ],
-      [
-        [0, "L'ha scritta la signora del quarto piano, quella col cane bianco. A un ragazzo partito per l'America.", '@a'],
-        [0, "Gliel'ho riportata. Ha riso e pianto. «Ormai siamo sposati da vent'anni», ha detto. «Si chiamava ritorno».", '@a'],
-        [0, 'Il professore ha guardato la busta e ha detto: «È di Nonna Rosa. Riconosco quelle R».', '@b'],
-        [0, "Rosa l'aveva scritta a un pasticcere. Mai spedita, poi persa. «Meglio così», ha detto. «Era il pasticcere sbagliato».", '@b'],
-        [0, 'Adesso le ho consegnate tutte. Posso andare in pensione davvero.']
-      ]
-    ],
-    e: {
-      a: 'ha consegnato la sua ultima lettera, dopo venticinque anni',
-      b: "ha scoperto che l'ultima lettera mai consegnata era di Nonna Rosa"
-    }
-  },
-  {
-    id: 'k_sara',
-    p: 1,
-    t: 'Le ferie',
-    ok: r => r.key === 'sara',
-    b: [
-      [
-        [0, 'Il reparto mi obbliga a prendere le ferie. Tre settimane.'],
-        [0, 'Non faccio ferie da sei anni. Non so cosa si fa.'],
-        [0, '*fissa il calendario come se fosse un paziente grave*']
-      ],
-      [
-        [0, 'Ho due idee per le ferie. Una è il mare.'],
-        [0, "L'altra è restare in città e dormire. Solo dormire."],
-        {
-          c: {
-            q: '«Cosa faccio?»',
-            o: [
-              { t: '«Il mare. Da sola, con un libro.»', f: '@a', r: [[0, 'Il libro del professore. Lo rileggo sulla sabbia.']] },
-              {
-                t: '«Resta. E vieni qui ogni giorno di giorno, per una volta.»',
-                f: '@b',
-                r: [[0, "Di giorno! Non l'ho mai visto di giorno, questo posto."]]
-              }
-            ]
-          }
-        }
-      ],
-      [
-        [0, 'Sono stata al mare. Ho dormito sulla sabbia dodici ore.', '@a'],
-        [0, 'Un bagnino mi ha chiesto se stavo bene. Gli ho misurato la pressione per abitudine.', '@a'],
-        [0, 'Di giorno qui è tutto diverso. Ci sono i nonni, gli studenti, il sole.', '@b'],
-        [0, 'Ho visto il gatto sveglio, per la prima volta. Ha gli occhi gialli!', '@b'],
-        [0, 'Torno in reparto riposata. Pietro ha già fatto tre errori senza di me. Mi sono mancati.']
-      ]
-    ],
-    e: { a: 'ha fatto le prime ferie in sei anni, al mare', b: 'ha scoperto il locale di giorno, durante le ferie' }
-  },
-  {
-    id: 'k_giada',
-    p: 1,
-    t: "L'accademia",
-    ok: r => r.key === 'giada',
-    b: [
-      [
-        [0, "C'è un concorso per l'accademia di belle arti. Serve un portfolio."],
-        [0, 'Ho solo disegni fatti qui. Del nonno, della pioggia, dei clienti.'],
-        [0, 'Non so se bastano.']
-      ],
-      [
-        [0, 'Ho preparato tutto. Ma il nonno vuole che studi legge, come suo fratello.'],
-        {
-          c: {
-            q: 'Giada stringe la cartellina. «Glielo dico, del concorso?»',
-            o: [
-              { t: '«Diglielo. Il nonno ti capirà.»', f: '@a', r: [[0, 'Hai ragione. Il nonno capisce tutto. Prima o poi.']] },
-              { t: '«Fai il concorso. Gli dirai dopo.»', f: '@b', r: [[0, 'Una sorpresa... Il nonno odia le sorprese. Ma ok.']] }
-            ]
-          }
-        }
-      ],
-      [
-        [0, "Gliel'ho detto. Ha guardato i disegni per un'ora. Poi ha detto: «Anche Lidia disegnava».", '@a'],
-        [0, 'Mi ha accompagnato al concorso. Ha aspettato fuori quattro ore. Sono entrata!', '@a'],
-        [0, "Sono entrata all'accademia! L'ho detto al nonno solo dopo.", '@b'],
-        [0, 'Si è arrabbiato tre secondi. Poi mi ha regalato la scatola di matite della nonna.', '@b'],
-        [0, "Il primo disegno dell'accademia sarà questo locale."]
-      ]
-    ],
-    e: {
-      a: "è entrata all'accademia di belle arti, col nonno che aspettava fuori",
-      b: "è entrata all'accademia e ha ricevuto le matite della nonna"
-    }
   }
 );
 /* ----- vite a due: coppie, amici, rivali, famiglie ----- */
@@ -1204,7 +869,7 @@ const FILI2 = [
     k: ['coppia', 'fidanzati', 'sposati'],
     b: [
       [
-        [0, 'Hai visto i gatti del canile? Sul sito di Nora.'],
+        [0, 'Hai visto i gatti del canile? Sul sito della veterinaria.'],
         [1, 'Ne ho visti trentadue. Li ho guardati tutti. Due volte.'],
         [0, "Ce n'è uno arancione con un orecchio piegato."],
         [1, 'Lo sapevo. Lo sapevo che avresti scelto quello.']
@@ -1397,7 +1062,7 @@ const FILI2 = [
           c: {
             q: '«Biscotti fatti in casa o piante in vaso?»',
             o: [
-              { t: '«Biscotti. Con la ricetta di qualcuno qui.»', f: '@a', r: [[0, 'Nonna Rosa! Glielo chiediamo con tanta gentilezza.']] },
+              { t: '«Biscotti. Con la ricetta di qualcuno qui.»', f: '@a', r: [[0, 'Ottavio! Quelli di sua moglie. Glielo chiediamo con tanta gentilezza.']] },
               {
                 t: '«Piante. Tutte con un nome scritto sul vaso.»',
                 f: '@b',
@@ -1408,7 +1073,7 @@ const FILI2 = [
         }
       ],
       [
-        [0, "I biscotti sono finiti in un'ora. Nonna Rosa vuole il venti per cento.", '@a'],
+        [0, "I biscotti sono finiti in un'ora. Ottavio vuole il venti per cento.", '@a'],
         [1, 'Le abbiamo dato il trenta. Ci ha fatto paura.', '@a'],
         [1, 'Abbiamo venduto «Gustavo» il cactus a un bambino. Ha pianto di gioia.', '@b'],
         [0, 'Ogni domenica la gente torna a dirci come stanno le piante. Come parenti.', '@b'],
