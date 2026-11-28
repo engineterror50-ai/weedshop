@@ -1,10 +1,10 @@
-# Appunti per Claude — «Caffè sotto la pioggia»
+# Appunti per Claude — «Fumo sotto la pioggia»
 
 Questo file viene letto automaticamente all'inizio di ogni sessione. Serve per riprendere il lavoro esattamente da dove era rimasto.
 
 ## Il progetto e la visione
 
-Gioco **cozy incrementale in pixel art** ambientato in un caffè notturno sotto la pioggia, con **storie potenzialmente infinite** create dai clienti e da come il giocatore interagisce con loro. Deve **toccare il cuore**: anche temi forti e attuali (depressione, perdita del lavoro, lutto…) trattati con delicatezza. Grafica caruccia e curata, gioco attivo (non un semplice clicker).
+Gioco **cozy incrementale in pixel art** ambientato in un **weed shop** notturno sotto la pioggia (nato come copia di «Caffè sotto la pioggia» e poi trasformato: non deve assolutamente sembrare la caffetteria di prima), con **storie potenzialmente infinite** create dai clienti e da come il giocatore interagisce con loro. Deve **toccare il cuore**: anche temi forti e attuali (depressione, perdita del lavoro, lutto…) trattati con delicatezza. Grafica caruccia e curata, gioco attivo (non un semplice clicker).
 
 Preferenze dell'utente:
 
@@ -12,8 +12,11 @@ Preferenze dell'utente:
 - Ogni blocco di lavoro va **messo online**: PR verso `main` e merge (GitHub Pages pubblica da `main`).
 - Finire sempre il lavoro iniziato: **non lasciare niente rotto** (test verdi prima di consegnare).
 - Gli screenshot del risultato sono graditi.
-- **Ogni aggiornamento che interessa al giocatore va annunciato da Nonna Rosa**: aggiungere una riga in fondo a `NOVITA` (`js/dati/novita.js`), con un id nuovo e un testo nella voce di Rosa. Le cose tecniche nostre (test, codice, correzioni invisibili) no. Mai cambiare l'ordine o gli id: `st.nov` conta quante novità il giocatore ha già sentito.
-- Nome del gioco: **«Caffè sotto la pioggia»** (anche nel titolo della schermata iniziale).
+- **Ogni aggiornamento che interessa al giocatore va annunciato da Nico** (il ragazzo che abita sopra il locale, ha preso il posto di Nonna Rosa; nel codice l'id è ancora `rosa`): aggiungere una riga in fondo a `NOVITA` (`js/dati/novita.js`), con un id nuovo e un testo nella voce di Nico (giovane, entusiasta, un po' di gergo: «fra'»). Le cose tecniche nostre (test, codice, correzioni invisibili) no. Mai cambiare l'ordine o gli id: `st.nov` conta quante novità il giocatore ha già sentito.
+- Nome del gioco: **«Fumo sotto la pioggia»** (anche nel titolo della schermata iniziale).
+- **Gergo vero dei fumatori** nelle chiacchiere (girare/chiudere una canna, tiro, cime, cartine, «sono cotto», «in para», fame chimica…). Le tisane restano nelle storie delicate.
+- **Solo adulti**: nessun minorenne tra i clienti o nelle storie (Leo è stato portato a 19 anni). Avviso 18+ nella schermata iniziale e sulla porta. Mai presentare la cannabis come cura per depressione o ansia.
+- Palette: verde neon (`--pink` in CSS ora vale `#5ee38a`), fondi verde scuro, accenti viola delle luci da coltivazione.
 
 ## Struttura (sito statico, nessuna build)
 
@@ -37,7 +40,7 @@ Altri file: `css/stile.css`, `sw.js` (service worker), `manifest.webmanifest`, `
 
 - La regola CSS `canvas{position:fixed;inset:0;...}` vale per tutti i canvas: quelli dentro i pannelli (`#mcan`, `#mdraw`) devono avere `position:static`.
 - **Ogni nuovo file** va aggiunto anche alla lista `FILE` di `sw.js` (il test lo controlla).
-- **A OGNI PUBBLICAZIONE aumentare `VERSIONE` in `sw.js`**: è il segnale con cui chi sta giocando riceve subito la versione nuova (`aggiorna.js`). Senza, l'aggiornamento arriva solo a chi riapre il gioco.
+- **A OGNI PUBBLICAZIONE aumentare `VERSIONE` in `sw.js`** (formato `weed-vN`; il service worker cancella solo le cache che iniziano con `weed-`, così non tocca quelle del caffè sullo stesso dominio; il salvataggio è `weed_pioggia_v2`): è il segnale con cui chi sta giocando riceve subito la versione nuova (`aggiorna.js`). Senza, l'aggiornamento arriva solo a chi riapre il gioco.
 - Nomi globali: evitare collisioni con `window` (es. `moveTo` è stato rinominato `walkTo`) e tra file (tutti gli script condividono lo stesso spazio: un `const` ripetuto blocca tutto il gioco all'avvio; es. `burst` esiste in atmosfera.js, in audio.js si usa `noiseHit`). Dopo aver aggiunto funzioni globali, aprire la pagina e controllare che non ci siano errori.
 - Nei test il salvataggio include `tutOff:1, introDone:1` e `incT=1e12; machTilt=0`, altrimenti guida, intro e incidenti casuali interferiscono. Lo splash viene saltato con `navigator.webdriver` (a meno di `?splash`).
 - `CHAP_PER_DAY=3`: massimo 3 capitoli al giorno, uno per storia. Nei test azzerare `st.ds.chap`. Per l'ora di punta, azzerare `st.ds.rushPlan=[]`.

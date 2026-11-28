@@ -99,16 +99,17 @@ const WI = {
 };
 const PXS = {
   croissant: {
-    p: { a: '#f0b050', b: '#c98030', c: '#8a5020', d: '#ffe0a0' },
+    // un brownie con la fogliolina di zucchero sopra (la chiave resta «croissant»)
+    p: { a: '#6a4028', b: '#4a2a18', c: '#8a5a38', g: '#7bd389', d: '#3a2010' },
     r: [
       '............',
-      '....aaaa....',
-      '..aaddddaa..',
-      '.abaddddaba.',
-      'abbaabbaabba',
-      'bbcbbccbbcbb',
-      '.cc.cbbc.cc.',
-      '.....cc.....',
+      '.....g......',
+      '....ggg.....',
+      '.cccccgccc..',
+      '.aaaaaaaaab.',
+      '.aabaaaabab.',
+      '.aaaabaaaab.',
+      '.bbbbbbbbbd.',
       '............'
     ]
   },
