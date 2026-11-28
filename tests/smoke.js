@@ -543,7 +543,18 @@ async function playMini(page, kind, itemId) {
       `una vita completa in 3 visite con una scelta: «${res.done && res.done.t}» → ${res.done && res.done.e}`
     );
     await page.evaluate(() => (window.__cafe.speed = 1));
-    if (await page.isVisible('#modal .btns button')) await page.click('#modal .btns button >> nth=-1'); // una finestra rimasta aperta
+    // finestre rimaste aperte (una scelta di una storia partita nel frattempo, un avviso...): si chiudono prima del Diario
+    await page.evaluate(() => {
+      const C = window.__cafe;
+      C.scenes.length = 0;
+      C.regiaReset();
+    });
+    for (let i = 0; i < 20; i++) {
+      if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
+      else if (await page.isVisible('#modal .btns button')) await page.click('#modal .btns button >> nth=-1');
+      else break;
+      await sleep(120);
+    }
     await page.click('#hud button[data-p="cli"]');
     await sleep(150);
     await page.click('#tabs button:has-text("Vite")');
