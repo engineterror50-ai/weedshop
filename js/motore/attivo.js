@@ -231,7 +231,7 @@ function incidentTick(dt) {
   }
   incid = incid.filter(I => I.t > 0);
   if (machTilt) {
-    if (Math.random() < dt * 2) parts.push({ x: W - 20 + rnd(-6, 6), y: 82, vx: rnd(-8, 8), vy: rnd(-14, -6), t: 1, max: 1, k: 'steam' });
+    if (Math.random() < dt * 2) parts.push({ x: W - 20 + rnd(-6, 6), y: 80, vx: rnd(-8, 8), vy: rnd(-14, -6), t: 1.6, max: 1.6, k: 'smoke' });
   }
   if (!regia.live) incT -= dt;
   if (incT > 0 || incid.length >= 2 || rush || st.served < 40) return;

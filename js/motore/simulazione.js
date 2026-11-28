@@ -202,6 +202,68 @@ function pickOrder(c) {
     return x;
   });
 }
+// Chi fuma, seduto: la canna prima si rolla (cartina, erba sbriciolata, si lecca, si accende), poi si fuma a tiri.
+// Il bong fa le bolle e a volte fa tossire; il vaporizzatore fa nuvoloni. Dopo tre tiri si è fatti:
+// occhi socchiusi, testa che ciondola, ridarella, fame chimica, e a notte fonda un pisolino.
+function fumoTick(c, dt, tbl) {
+  const k = fumoKind(c);
+  if (!k) return false;
+  if (!c.smk) c.smk = k === 'canna' ? (Math.random() < 0.7 ? { ph: 'rolla', t: rnd(4, 6) } : { ph: 'accende', t: 1 }) : { ph: 'fuma', t: 0 };
+  const S = c.smk,
+    fx = c.x - c.seat.side * 2;
+  if (S.ph !== 'fuma') {
+    S.t -= dt;
+    c.sip = 0;
+    if (S.ph === 'rolla' && Math.random() < dt * 4)
+      parts.push({ x: c.x + c.face * 4 + rnd(-1, 1), y: c.y - 9, vx: rnd(-2, 2), vy: 4, t: 0.6, max: 0.6, k: 'erba' });
+    if (S.ph === 'accende' && Math.random() < dt * 6)
+      parts.push({ x: c.x + c.face * 6, y: c.y - 15, vx: rnd(-1, 1), vy: -4, t: 1.2, max: 1.2, k: 'smoke' });
+    if (S.t <= 0) {
+      if (S.ph === 'rolla') Object.assign(S, { ph: 'lecca', t: 0.8 });
+      else if (S.ph === 'lecca') Object.assign(S, { ph: 'accende', t: 1.1 });
+      else {
+        S.ph = 'fuma';
+        c.sipT = rnd(0.4, 1.2);
+      }
+    }
+    return true;
+  }
+  if (c.puffNow && !c.sleep) {
+    c.puffNow = 0;
+    const big = k !== 'canna',
+      n = big ? 14 : 6;
+    for (let i = 0; i < n; i++)
+      parts.push({
+        x: fx + rnd(-1, 1),
+        y: c.y - 17,
+        vx: rnd(-3, 3) - c.seat.side * (big ? 5 : 2),
+        vy: rnd(-7, -3),
+        t: big ? 3.4 : 2.6,
+        max: big ? 3.4 : 2.6,
+        k: 'smoke'
+      });
+    // ogni tanto un anello di fumo
+    if (k === 'canna' && Math.random() < 0.25) parts.push({ x: fx, y: c.y - 18, vx: -c.seat.side * 4, vy: -3, t: 2.4, max: 2.4, k: 'anello' });
+    // il bong a volte fa tossire
+    if (k === 'bong' && Math.random() < 0.35) c.tosse = 1.3;
+  }
+  if (c.tosse > 0) {
+    c.tosse -= dt;
+    if (Math.random() < dt * 8) parts.push({ x: fx, y: c.y - 17, vx: rnd(-6, 6), vy: rnd(-5, -2), t: 1.2, max: 1.2, k: 'smoke' });
+  }
+  if ((c.tiri || 0) >= 3 && !c.sleep) {
+    c.fatto = 1;
+    if (c.ride > 0) c.ride -= dt;
+    else if (!c.emo && Math.random() < dt * 0.05) {
+      c.ride = 1.8; // la ridarella
+      emo(c, 'ride', 1.8);
+    } else if (!c.emo && Math.random() < dt * 0.025) emo(c, 'fame', 2.4); // la fame chimica
+    if (hour() >= 24 && c.tiri >= 6 && Math.random() < dt * 0.008) c.sleep = 1;
+  }
+  if (Math.random() < dt * 0.8)
+    parts.push({ x: tbl.x + c.seat.side * 6 + rnd(-1, 1), y: c.y - 16, vx: rnd(-1, 1), vy: -4, t: 2, max: 2, k: 'smoke' });
+  return true;
+}
 function walkTo(c, tx, ty, dt) {
   const dx = tx - c.x,
     dy = ty - c.y,
@@ -269,7 +331,7 @@ function serve(c, quality) {
   rushServe(c, price);
   st.served++;
   sfx('coin');
-  sfx('cup');
+  sfx(FUMABILI.includes(it.i) ? 'accendino' : 'cup'); // la canna si accende con lo scatto dell'accendino
   if (st.ds) {
     st.ds.served++;
     st.ds.items[it.id] = (st.ds.items[it.id] || 0) + 1;
@@ -305,7 +367,7 @@ function serve(c, quality) {
     if (st.ds) st.ds.specials++;
     qProgress('special');
   }
-  for (let i = 0; i < 4; i++) parts.push({ x: W - 19 + rnd(-1, 1), y: 84, vx: rnd(-3, 3), vy: rnd(-10, -6), t: 1.2, max: 1.2, k: 'steam' });
+  for (let i = 0; i < 4; i++) parts.push({ x: W - 19 + rnd(-1, 1), y: 80, vx: rnd(-3, 3), vy: rnd(-10, -6), t: 1.8, max: 1.8, k: 'smoke' });
   let seat = null;
   const tp = TYPES[c.type] || {};
   if (c.res) seat = allSeats().find(s => s.res === c.res) || null;
@@ -948,7 +1010,7 @@ function updCust(c, dt) {
         c.why = 'sporco';
       }
       c.sipT -= dt;
-      if (c.sipT < 0) {
+      if (c.sipT < 0 && !(c.smk && c.smk.ph !== 'fuma')) {
         c.sipT = rnd(3, 7);
         c.sip = 0.9;
       }
@@ -989,16 +1051,8 @@ function updCust(c, dt) {
             if (t) say(c, t, sayDur(t) + (c.reg && c.reg.key ? 0.6 : 0), c.reg ? c.name : '');
           }
         }
-        if (fuma(c)) {
-          // fuma tranquillo: ogni tanto una boccata che sale e si allarga
-          if (c.puffNow && !c.sleep) {
-            c.puffNow = 0;
-            const fx = c.x - c.seat.side * 2;
-            for (let i = 0; i < 6; i++)
-              parts.push({ x: fx + rnd(-1, 1), y: c.y - 17, vx: rnd(-3, 3) - c.seat.side * 2, vy: rnd(-7, -4), t: 2.6, max: 2.6, k: 'smoke' });
-          }
-          if (Math.random() < dt * 1.2)
-            parts.push({ x: tbl.x + c.seat.side * 6 + rnd(-1, 1), y: c.y - 16, vx: rnd(-1, 1), vy: -4, t: 2, max: 2, k: 'smoke' });
+        if (fumoTick(c, dt, tbl)) {
+          // fuma: rolla, accende, tira, soffia; e dopo qualche tiro è fatto
         } else if (Math.random() < dt * 0.4)
           parts.push({ x: tbl.x + c.seat.side * 6, y: c.y - 15, vx: rnd(-1, 1), vy: -5, t: 1.4, max: 1.4, k: 'steam' });
         if (c.sitT <= 0) {

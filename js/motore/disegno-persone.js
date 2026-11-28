@@ -185,6 +185,79 @@ function drawHair(L) {
       break; // fiocco
   }
 }
+// le mani di chi fuma: rollare, leccare la cartina, accendere, il tiro (canna, bong, vaporizzatore), la canna tra le dita
+function drawFumo(c, L, x, f, ty, ey, ax) {
+  const k = fumoKind(c),
+    S = c.smk || { ph: 'fuma' },
+    braccio = shade(L.c1, 0.75),
+    R = (px, py, w, h, col) => {
+      g.fillStyle = col;
+      g.fillRect(px, py, w, h);
+    },
+    alMento = () => {
+      R(ax, ty + 1, 2, 2, braccio);
+      R(f > 0 ? x + 3 : x - 4, ey + 5, 2, 2, braccio);
+    },
+    brace = (bx, by, forte) => R(bx, by, 1, 1, forte ? '#ffd166' : Math.sin(T * 2.5 + x) > 0.3 ? '#ffb040' : '#ff7a30');
+  if (S.ph === 'rolla') {
+    // la cartina sul tavolo, l'erba sbriciolata, le dita che girano
+    const mv = Math.round(Math.sin(T * 9) * 1);
+    R(ax, ty + 1, 2, 3, braccio);
+    R(f > 0 ? x + 2 : x - 6, ty + 5, 5, 1, '#f4f1de');
+    R(f > 0 ? x + 3 : x - 5, ty + 4, 3, 1, '#5cc07a');
+    R((f > 0 ? x + 3 : x - 4) + mv, ty + 3, 2, 1, L.s);
+    return;
+  }
+  if (S.ph === 'lecca') {
+    // si lecca la cartina per chiuderla
+    alMento();
+    R(f > 0 ? x + 3 : x - 6, ey + 5, 4, 1, '#f4f1de');
+    g.fillStyle = '#ff8fab';
+    hp(6, 6, 1, 1);
+    return;
+  }
+  if (S.ph === 'accende' || (c.sip > 0 && k === 'canna')) {
+    // la canna alla bocca; quando la accende, l'accendino con la fiamma
+    alMento();
+    R(f > 0 ? x + 3 : x - 5, ey + 4, 3, 1, '#f4f1de');
+    brace(f > 0 ? x + 6 : x - 6, ey + 4, c.sip > 0.45 || S.ph === 'accende');
+    if (S.ph === 'accende') {
+      const lx = f > 0 ? x + 6 : x - 6;
+      R(lx, ey + 5, 1, 2, '#e63946');
+      R(lx, ey + 3 - (Math.floor(T * 12) % 2), 1, 1, Math.floor(T * 15) % 2 ? '#ffd166' : '#ff9f43');
+    }
+    return;
+  }
+  if (c.sip > 0 && k === 'bong') {
+    // il bong davanti alla faccia: l'acqua fa le bolle e la ciotola si accende
+    const bx = f > 0 ? x + 5 : x - 7;
+    R(ax, ty + 1, 2, 2, braccio);
+    R(f > 0 ? x + 3 : x - 4, ty + 2, 2, 2, braccio);
+    R(bx, ey + 4, 2, ty + 3 - (ey + 4), 'rgba(170,235,200,.8)');
+    R(bx - 1, ty + 3, 4, 4, 'rgba(170,235,200,.8)');
+    R(bx - 1, ty + 4, 4, 3, 'rgba(70,180,120,.75)');
+    if (Math.random() < 0.7) R(bx - 1 + ri(0, 3), ty + 4 + ri(0, 2), 1, 1, '#ffffff');
+    R(f > 0 ? bx + 2 : bx - 2, ty + 3, 2, 1, '#9a9aaa');
+    if (c.sip > 0.4) R(f > 0 ? bx + 3 : bx - 2, ty + 2 - (Math.floor(T * 12) % 2), 1, 1, '#ff9f43');
+    return;
+  }
+  if (c.sip > 0 && k === 'vapo') {
+    // la penna del vaporizzatore alla bocca, con la lucina viola
+    alMento();
+    R(f > 0 ? x + 3 : x - 5, ey + 4, 3, 1, '#3d405b');
+    R(f > 0 ? x + 6 : x - 6, ey + 4, 1, 1, Math.sin(T * 6) > 0 ? '#c77dff' : '#8e5ea2');
+    return;
+  }
+  // a riposo: il braccio sul tavolo, con la canna (o la penna) tra le dita
+  R(ax, ty + 1, 2, 3, braccio);
+  R(ax + (f > 0 ? 1 : 0), ty + 4, 1, 1, L.s);
+  const jx = ax + (f > 0 ? 2 : -3);
+  if (k === 'canna') {
+    R(jx, ty + 4, 3, 1, '#f4f1de');
+    brace(f > 0 ? jx + 3 : jx - 1, ty + 4);
+    if (Math.random() < 0.04) parts.push({ x: f > 0 ? jx + 3 : jx - 1, y: ty + 3, vx: rnd(-1, 1), vy: -5, t: 1.6, max: 1.6, k: 'smoke' });
+  } else if (k === 'vapo') R(jx, ty + 4, 2, 1, '#3d405b');
+}
 function drawEmote(x, y, k) {
   // nuvoletta bianca con icona
   g.fillStyle = 'rgba(27,20,32,.35)';
@@ -217,7 +290,15 @@ function drawEmote(x, y, k) {
       [3, 3],
       [2, 4]
     ]);
-  else if (k === 'angry')
+  else if (k === 'ride')
+    // la ridarella: faccina con gli occhi chiusi e la bocca spalancata
+    P('#ff9f43', [[0, 1], [1, 0], [3, 0], [4, 1], [0, 3], [1, 4], [2, 4], [3, 4], [4, 3], [1, 3], [2, 3], [3, 3]]);
+  else if (k === 'fame') {
+    // la fame chimica: una fetta di pizza
+    P('#ffd166', [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [1, 1], [2, 1], [3, 1], [1, 2], [2, 2], [3, 2], [2, 3], [2, 4]]);
+    P('#e63946', [[1, 1], [3, 2]]);
+    P('#c98a4a', [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]]);
+  } else if (k === 'angry')
     P('#ff3b3b', [
       [0, 0],
       [1, 1],
@@ -581,8 +662,11 @@ function drawPerson(c) {
   const sleep = c.sleep,
     dz = sleep ? 1 : 0;
   HF = f;
-  HX = f > 0 ? x - 3 : x - 4;
-  HY = ty - 7 + dz;
+  // chi è fatto ciondola la testa a tempo; con la ridarella o la tosse la testa scatta
+  const scuote = sit && !sleep && (c.ride > 0 || c.tosse > 0) ? Math.floor(T * 16) % 2 : 0,
+    ciondola = sit && !sleep && c.fatto && Math.sin(T * 2.2 + c.id) > 0.55 ? 1 : 0;
+  HX = (f > 0 ? x - 3 : x - 4) + scuote;
+  HY = ty - 7 + dz + ciondola;
   const sk = L.s,
     sd = shade(sk, 0.84);
   g.fillStyle = sk;
@@ -604,7 +688,7 @@ function drawPerson(c) {
   // dopo qualche tiro: occhi socchiusi e un po' arrossati, lo sguardo rilassato
   const chill = sit && (c.tiri || 0) >= 2 && !love;
   g.fillStyle = DK;
-  if (sleep || blink) {
+  if (sleep || blink || c.ride > 0) {
     hp(3, 4, 2, 1);
     hp(6, 4, 1, 1);
   } else if (chill) {
@@ -634,7 +718,11 @@ function drawPerson(c) {
     hp(2, 4, 1, 1);
     hp(7, 4, 1, 1);
   }
-  if (happy && !sleep) {
+  if (c.ride > 0 && !sleep) {
+    // la ridarella: bocca aperta
+    g.fillStyle = DK;
+    hp(4, 5, 2, 2);
+  } else if (happy && !sleep) {
     g.fillStyle = A.includes('rossetto') ? '#d6245a' : shade(sk, 0.5);
     hp(4, 5, 2, 1);
   } else if (A.includes('rossetto')) {
@@ -707,15 +795,8 @@ function drawPerson(c) {
     g.fillRect(x + f * 4, ty - 2, 1, 14);
     g.fillStyle = '#222';
     g.fillRect(x + f * 4 - 1, ty - 3, 3, 2);
-  } else if (sit && c.sip > 0 && c.act !== 'laptop' && c.act !== 'guitar' && c.act !== 'knit' && fuma(c)) {
-    // un tiro: la canna alla bocca, la brace che si accende
-    g.fillStyle = shade(L.c1, 0.75);
-    g.fillRect(ax, ty + 1, 2, 2);
-    g.fillRect(f > 0 ? x + 3 : x - 4, ey + 5, 2, 2);
-    g.fillStyle = '#f4f1de';
-    g.fillRect(f > 0 ? x + 3 : x - 5, ey + 4, 3, 1);
-    g.fillStyle = c.sip > 0.45 ? '#ffd166' : '#ff7a30';
-    g.fillRect(f > 0 ? x + 6 : x - 6, ey + 4, 1, 1);
+  } else if (sit && !sleep && c.act !== 'laptop' && c.act !== 'guitar' && c.act !== 'knit' && (!c.act || c.act === 'sip') && fumoKind(c)) {
+    drawFumo(c, L, x, f, ty, ey, ax);
   } else if (sit && c.sip > 0 && c.act !== 'laptop' && c.act !== 'guitar' && c.act !== 'knit') {
     g.fillStyle = shade(L.c1, 0.75);
     g.fillRect(ax, ty + 1, 2, 2);
@@ -730,15 +811,6 @@ function drawPerson(c) {
     g.fillRect(ax + sw, ty + 1, 2, sit ? 3 : 4);
     g.fillStyle = L.s;
     g.fillRect(ax + sw + (f > 0 ? 1 : 0), ty + (sit ? 4 : 5), 1, 1);
-    if (sit && !sleep && (!c.act || c.act === 'sip') && fuma(c)) {
-      // la canna tra le dita, con la brace che pulsa piano
-      const jx = ax + sw + (f > 0 ? 2 : -3);
-      g.fillStyle = '#f4f1de';
-      g.fillRect(jx, ty + 4, 3, 1);
-      g.fillStyle = Math.sin(T * 2.5 + x) > 0.3 ? '#ffb040' : '#ff7a30';
-      g.fillRect(f > 0 ? jx + 3 : jx - 1, ty + 4, 1, 1);
-      if (Math.random() < 0.04) parts.push({ x: f > 0 ? jx + 3 : jx - 1, y: ty + 3, vx: rnd(-1, 1), vy: -5, t: 1.6, max: 1.6, k: 'smoke' });
-    }
   }
   if (sit && !sleep) {
     const px = x + f * 3;

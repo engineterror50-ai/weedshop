@@ -220,6 +220,7 @@ function miniLoop() {
   if (mini !== m || m.done) return;
   $('#mneedle').style.left = `calc(${m.pos * 100}% - 2px)`;
   $('#mfill').style.width = (m.k === 'padella' || m.k === 'latte' ? 0 : Math.min(100, m.pos * 100)) + '%';
+  miniLive(m); // il disegno dal vivo: la canna, il pallone, la cima
   m.raf = requestAnimationFrame(miniLoop);
 }
 function miniScore(sc, msg) {

@@ -334,3 +334,9 @@ function conItem(t, it) {
   });
   return t.replace(/\{item\}/g, n);
 }
+// cosa sta fumando: 'canna', 'bong', 'vapo' (o niente)
+const fumoKind = c => {
+  if (!fuma(c)) return '';
+  const it = itemOf(c.order.id);
+  return it.i === 'bong' ? 'bong' : it.i === 'vape' ? 'vapo' : 'canna';
+};

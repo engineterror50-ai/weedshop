@@ -11,8 +11,9 @@ const PXU = {
     r: ['k........k', 'k..a..a..k', 'k.aa..aa.k', 'kaaaaaaaak', 'kaaaaaaaak', 'k.aa..aa.k', 'k..a..a..k', 'k........k']
   },
   chairs: {
-    p: { r: '#c94f7c', R: '#ff6fa0', d: '#5a3a28' },
-    r: ['..rrrrrr..', '..rRRRRr..', '..rRRRRr..', '.rrrrrrrr.', '.rRRRRRRr.', '.rrrrrrrr.', '.d......d.', '.d......d.']
+    // un divanetto morbido
+    p: { r: '#3f8f6b', R: '#7bd389', d: '#2a5a40', y: '#ffd166' },
+    r: ['..........', '.rrrrrrrr.', '.rRRRRRRr.', 'rrRRRRRRrr', 'rRrrrrrrRr', 'rRRRyRRRRr', 'rrrrrrrrrr', '.d......d.']
   },
   neon: {
     p: { p: '#ff4fa3', c: '#4ff0ff', k: '#6a5a7a' },
@@ -20,8 +21,9 @@ const PXU = {
   },
   wifi: { p: { c: '#4ff0ff', d: '#2a8a9a' }, r: ['..cccccc..', '.c......c.', 'c..dddd..c', '..d....d..', '....cc....', '....cc....'] },
   decor: {
+    // una piantina di canapa in vaso
     p: { g: '#7bd389', G: '#3a8a4a', t: '#c96a3a', T: '#e08a4a' },
-    r: ['...g..g...', '..ggggg...', '.gg.gg.gg.', '..ggGgg...', '...gGg....', '....G.....', '..tttttt..', '..tTTTTt..', '...tttt...']
+    r: ['....g.....', '.g..g..g..', '..g.g.g...', '...ggg....', '.gg.G.gg..', '....G.....', '..tttttt..', '..tTTTTt..', '...tttt...']
   },
   music: {
     p: { k: '#1b1420', K: '#4a3a5a', p: '#ff4fa3', w: '#fffaf2' },
@@ -51,8 +53,9 @@ const PXU = {
     r: ['.o....o...', '.oo..oo...', '.oooooo...', '.ogoogo...', '.oooooo...', '..oppo....', '.oooooo..o', '.oooooooo.', '.oooooo...']
   },
   barista: {
-    p: { h: '#5a3a28', s: '#eab88f', g: '#1b1420', w: '#f4f1de', b: '#2b2d42' },
-    r: ['...hhhh...', '..hhhhhh..', '..hssssh..', '..sgssgs..', '...ssss...', '..wwwwww..', '.wwbbbbww.', '.ss.bb.ss.', '....bb....']
+    // il budtender: berretto verde e felpa con la foglia
+    p: { h: '#2f7a4a', y: '#ffd166', s: '#eab88f', g: '#1b1420', w: '#3f9a5c', l: '#a8e08a', b: '#2b2d42' },
+    r: ['....y.....', '..hhhhhh..', '..hssssh..', '..sgssgs..', '...ssss...', '..wwwwww..', '.wwwlwwww.', '.ss.bb.ss.', '....bb....']
   },
   waiter: {
     p: { s: '#d6ded6', w: '#f4f1de', k: '#8a8a9a', K: '#5a5a6a', o: '#ff7a30' },

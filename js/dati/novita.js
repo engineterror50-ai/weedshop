@@ -77,6 +77,10 @@ const NOVITA = [
   {
     id: 'cast',
     t: 'Fra’, ho conosciuto un sacco di gente nuova qui sotto! Due tizi che parlano col gatto, una DJ che registra la pioggia, un signore di settantadue anni alla sua prima volta, un rapper che lavora al magazzino... Ognuno ha una storia. Ascoltali, eh.'
+  },
+  {
+    id: 'animazioni',
+    t: 'Fra’, guarda i tavoli: c’è chi si rolla la canna col grinder, chi lecca la cartina, chi accende e tira, chi fa le bolle col bong e poi tossisce. E dopo un po’... occhi a fessura, ridarella e fame chimica. Che spettacolo.'
   }
 ];
 
