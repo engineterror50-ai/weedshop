@@ -639,7 +639,7 @@ async function playMini(page, kind, itemId) {
         const reg = {
           id,
           n,
-          look: C.CH.luca.l,
+          look: C.CH.tonio.l,
           type: 'normale',
           fav: 'caffe',
           v: 3,
