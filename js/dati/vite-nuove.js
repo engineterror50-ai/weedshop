@@ -9,6 +9,11 @@
 // nomi femminili tra quelli dei clienti (per accordare le parole e per le vite di mamme e papà)
 const NOMI_F = [
   'Giulia',
+  'Vale',
+  'Valentina',
+  'Bice',
+  'Licia',
+  'Giada',
   'Aiko',
   'Chiara',
   'Léa',
@@ -51,135 +56,246 @@ const NOMI_F = [
 const donna = r => !!r && NOMI_F.includes(String(r.n || r.name || '').split(' ')[0]);
 
 FILI.push(
+  // vite dei personaggi chiave del weed shop (hanno la precedenza sulle altre)
   {
-    id: 'k_corrado',
+    id: 'k_tonio',
     p: 1,
-    t: 'L’inchiesta del gatto',
-    ok: r => r.key === 'corrado',
+    t: 'La radio delle tre',
+    ok: r => r.key === 'tonio',
     b: [
       [
-        [0, 'Ho un’inchiesta. Seria. Qualcuno, ogni notte, lascia una ciotola di latte davanti alla libreria.'],
-        [0, 'Il gatto della libreria è ingrassato di due chili. Il quartiere vuole sapere chi è.']
+        [0, 'Mi ha scritto un ragazzino... no, un ragazzo, avrà vent’anni. Dice che «Turno di notte» l’ha tirato fuori da un periodo brutto.'],
+        [0, 'Io non sapevo cosa rispondere. Ho scritto «grazie» e poi ho cancellato. Troppo poco.']
       ],
       [
-        [0, 'L’ho scoperto. È la signora del quarto piano. Novant’anni. Scende alle tre di notte, con la vestaglia.'],
-        [0, 'Mi ha pregato di non scriverlo. Dice che il gatto è l’unico che la aspetta sveglio.'],
+        [0, 'Il ragazzo mi ha mandato le sue rime. Sono goffe, arrabbiate, bellissime. Come le mie a diciannove anni.'],
         {
           c: {
-            q: 'Corrado ha lo scoop. Ma la signora gli ha chiesto di tacere.',
+            q: 'Tonio ti fa leggere il messaggio: «Che gli dico?»',
             o: [
-              {
-                t: '«Certe storie si custodiscono, non si pubblicano.»',
-                f: '@a',
-                r: [[0, 'Hai ragione. Il primo dovere di un giornalista è non fare male a chi non se lo merita.']]
-              },
-              {
-                t: '«Scrivila con gentilezza. Il quartiere potrebbe farle compagnia.»',
-                f: '@b',
-                r: [[0, 'Con gentilezza... senza il nome. «Una vicina che non dorme». Sì. Si può fare.']]
-              }
+              { t: '«Invitalo al microfono aperto. Fallo salire per primo.»', f: '@a', r: [[0, 'Per primo. Come hanno fatto con me. Sì.']] },
+              { t: '«Scrivigli una strofa in risposta. Rime contro rime.»', f: '@b', r: [[0, 'Una strofa di risposta... Come le sfide di una volta. Mi piace.']] }
             ]
           }
         }
       ],
       [
-        [0, 'Non l’ho scritto. Ma sono passato da lei, una sera. Abbiamo dato il latte al gatto insieme.', '@a'],
-        [0, 'Adesso ogni giovedì le porto il giornale. Lo legge con la lente, dalla prima all’ultima riga.', '@a'],
-        [
-          0,
-          'L’ho scritto, senza nome. Il giorno dopo davanti alla libreria c’erano tre ciotole e un biglietto: «Buonanotte, vicina».',
-          '@b'
-        ],
-        [0, 'Adesso non scende più da sola. Ogni notte qualcuno passa a salutarla. Il gatto è ingrassato di altri due chili.', '@b']
+        [0, 'È venuto. Tremava più di me. Ha fatto la sua strofa e il locale gli ha fatto un applauso da stadio.', '@a'],
+        [0, 'Ci siamo scritti strofe per una settimana. Adesso è un pezzo intero. A due voci.', '@b'],
+        [0, 'Una volta pensavo che la parte bella fosse finita. Invece adesso tocca a me passare il microfono.']
       ]
     ],
-    e: {
-      a: 'ha custodito il segreto della vicina del gatto, e ora le porta il giornale ogni giovedì',
-      b: 'ha raccontato con gentilezza la vicina del gatto, e il quartiere le ha fatto compagnia'
-    }
+    e: { a: 'ha fatto salire sul palco un ragazzo che scriveva rime di nascosto', b: 'ha scritto un pezzo a due voci con un ragazzo che lo ascoltava da piccolo' }
   },
   {
-    id: 'k_leo',
+    id: 'k_gaia',
     p: 1,
-    t: 'Il primo torneo',
-    ok: r => r.key === 'leo',
+    t: 'La stanza delle tisane',
+    ok: r => r.key === 'gaia',
     b: [
       [
-        [0, 'Nonno Aldo mi ha iscritto a un torneo. Un torneo vero, con l’orologio e tutto.'],
-        [0, 'Io non volevo. Poi ho pensato a nonno Nino: lui ci teneva tantissimo, che un giorno giocassi un torneo.'],
-        [0, 'Sabato. Ho paura di bloccarmi.']
+        [0, 'In reparto è arrivata una ragazza nuova. Giovanissima. Mi ricorda me tre anni fa: corre, sorride, non mangia.'],
+        [0, 'Ieri l’ho trovata a piangere nel magazzino delle garze. Ha detto «è la polvere».']
       ],
       [
-        [0, 'Domani è il giorno. Ho portato la scacchiera del nonno per allenarmi un’ultima volta.'],
-        [0, 'Posso portare un suo pezzo in tasca? È stupido?'],
+        [0, 'Le voglio bene, a quella ragazza. Ma non so come dirle quello che ho imparato senza sembrare la vecchia che fa la predica.'],
         {
           c: {
-            q: 'Leo stringe la regina col naso storto. «La porto con me?»',
+            q: 'Gaia gira il cucchiaino nella tisana: «Come gliene parlo?»',
             o: [
-              { t: '«Portala. Così gioca un po’ anche lui.»', f: '@a', r: [[0, 'Così gioca anche lui. Sì. In tasca, vicino al cuore.']] },
-              {
-                t: '«Lasciala qui. La troverai ad aspettarti, comunque vada.»',
-                f: '@b',
-                r: [[0, 'Ad aspettarmi... Va bene. Così ho un motivo per tornare a raccontare.']]
-              }
+              { t: '«Raccontale la tua storia. Non darle consigli: raccontale.»', f: '@a', r: [[0, 'La mia storia. Anche il sorriso di plastica. Ok.']] },
+              { t: '«Portala qui dopo il turno. Il resto viene da sé.»', f: '@b', r: [[0, 'Il divanetto fa miracoli. Lo dico per esperienza.']] }
             ]
           }
         }
       ],
       [
-        [0, 'Terzo! Su ventiquattro! Ho stretto la regina in tasca a ogni partita.', '@a'],
-        [0, 'Nonno Aldo ha urlato così forte che l’arbitro l’ha ammonito. Io ridevo e piangevo insieme.', '@a'],
-        [0, 'Ho perso la finale. Ma ci sono arrivato. In finale!', '@b'],
-        [0, 'Sono venuto subito qui a riprendere la regina. Le ho raccontato tutto, sottovoce. Stupido, lo so.', '@b'],
-        [0, 'Nonno Nino sarebbe stato contento. Lo so perché lo sono anch’io. Un po’ è la stessa cosa.']
+        [0, 'Le ho raccontato tutto. Ha pianto. Poi ha chiamato lo sportello. Da sola.', '@a'],
+        [0, 'L’ho portata qui. Ha riso con Pippo per un’ora. Poi mi ha chiesto il numero della psicologa.', '@b'],
+        [0, 'In reparto adesso ci diciamo una cosa, quando una di noi è al limite: «Andiamo a fare una tisana». E lo sappiamo tutte cosa vuol dire.']
       ]
     ],
-    e: { a: 'è arrivato terzo al suo primo torneo, con la regina di nonno Nino in tasca', b: 'è arrivato in finale al suo primo torneo' }
+    e: { a: 'ha aiutato una collega giovane raccontandole la sua stanchezza', b: 'ha portato una collega giovane sul divanetto, e da lì è ripartita' }
   },
   {
-    id: 'k_alice',
+    id: 'k_kofi',
     p: 1,
-    t: 'La recita',
-    ok: r => r.key === 'alice',
+    t: 'Il gruppo dei rider',
+    ok: r => r.key === 'kofi',
     b: [
       [
-        [0, 'A fine anno i bambini fanno la recita. E indovina chi la deve organizzare? Io.'],
-        [0, 'Ventidue bambini, una storia, un palco che è la palestra con le tende.'],
-        [0, 'Un anno fa non riuscivo a salire le scale. Adesso devo dirigere uno spettacolo.']
+        [0, 'Nel gruppo dei rider siamo diventati quaranta. Ci scriviamo tutta la notte: dove piove forte, chi ha bucato, chi ha bisogno.'],
+        [0, 'Uno nuovo è arrivato da due settimane. Non parla italiano. Si perde sempre.']
       ],
       [
-        [0, 'C’è un problema. Tommaso, il più timido, vuole fare l’albero. Solo l’albero. Senza battute.'],
-        [0, 'Gli altri ridono di lui. E io so cosa vuol dire, voler sparire.'],
+        [0, 'L’app gli ha tolto le consegne perché è troppo lento. Ma è lento perché non conosce le strade!'],
         {
           c: {
-            q: '«Lo lascio fare l’albero o lo incoraggio a dire qualcosa?»',
+            q: 'Kofi stringe il telefono: «Come lo aiuto?»',
             o: [
-              {
-                t: '«Lascialo fare l’albero. Il più bello che si sia mai visto.»',
-                f: '@a',
-                r: [[0, 'L’albero più bello del mondo. Gli faccio le foglie una per una.']]
-              },
-              {
-                t: '«Dagli una battuta sola. Piccola. Sua.»',
-                f: '@b',
-                r: [[0, 'Una battuta sola... «Anche gli alberi ascoltano». La scrivo stasera.']]
-              }
+              { t: '«Fagli da guida per una settimana. In bici, insieme.»', f: '@a', r: [[0, 'Una settimana di scuola di Kofi. Le salite gliele insegno tutte.']] },
+              { t: '«Chiedi a Ottavio: conosce ogni strada, faceva il postino.»', f: '@b', r: [[0, 'Ottavio! Il postino in bici! Perfetto!']] }
             ]
           }
         }
       ],
       [
-        [0, 'Tommaso era un albero meraviglioso. Fermo, fierissimo. Alla fine tutti hanno applaudito l’albero.', '@a'],
-        [0, 'Sua madre mi ha abbracciata e piangeva. Ha detto che non l’aveva mai visto così contento.', '@a'],
-        [0, 'Tommaso ha detto la sua battuta. Piano, ma l’hanno sentita tutti: «Anche gli alberi ascoltano».', '@b'],
-        [0, 'Poi ha fatto un inchino che non era previsto. Il pubblico è impazzito.', '@b'],
-        [0, 'Sai cosa ho pensato, dietro le tende? Che sono contenta di essere qui. Proprio qui, adesso.']
+        [0, 'Abbiamo pedalato insieme sette notti. Adesso lui è più veloce di me in salita. Che vergogna. Che bello.', '@a'],
+        [0, 'Ottavio gli ha disegnato una mappa a mano, con i bar dove danno l’acqua. La chiamano «la mappa del nonno».', '@b'],
+        [0, 'Boomerang. Lo dicevo, io.']
       ]
     ],
-    e: {
-      a: 'ha diretto la recita, con l’albero più bello del mondo',
-      b: 'ha diretto la recita, e il bambino più timido ha detto la sua battuta'
-    }
+    e: { a: 'ha insegnato le strade del quartiere a un rider appena arrivato', b: 'ha fatto disegnare da Ottavio la mappa dei rider del quartiere' }
+  },
+  {
+    id: 'k_ottavio',
+    p: 1,
+    t: 'Il ballo del circolo',
+    ok: r => r.key === 'ottavio',
+    b: [
+      [
+        [0, 'Al circolo fanno il ballo di primavera. Io non ballo da quando c’era mia moglie.'],
+        [0, 'C’è una signora, Ines, che mi ha chiesto se ci vado. Ha detto «se ci vai tu, ci vado anch’io». Che vorrà dire?']
+      ],
+      [
+        [0, 'Ho settantadue anni e sono in para per un ballo. Uso la parola giusta, vero?'],
+        {
+          c: {
+            q: 'Ottavio si sistema il farfallino: «Ci vado o non ci vado?»',
+            o: [
+              { t: '«Ci vada. E la inviti lei, Ines.»', f: '@a', r: [[0, 'La invito io. Come nel 1971. Mamma mia.']] },
+              { t: '«Ci vada con il circolo. Si balla in gruppo, senza pensieri.»', f: '@b', r: [[0, 'In gruppo. Il trenino. Al trenino non si può dire di no.']] }
+            ]
+          }
+        }
+      ],
+      [
+        [0, 'Ho invitato Ines. Abbiamo ballato un lento. Mi ha pestato i piedi tre volte. Una gioia.', '@a'],
+        [0, 'Trenino di quaranta pensionati. Ines era dietro di me. Si teneva alle mie spalle. Ancora ci penso.', '@b'],
+        [0, 'Mia moglie avrebbe riso tantissimo. E poi mi avrebbe detto: «Bravo, Ottavio».']
+      ]
+    ],
+    e: { a: 'ha invitato Ines al ballo di primavera del circolo', b: 'ha guidato il trenino del circolo, con Ines dietro di lui' }
+  },
+  {
+    id: 'k_vale',
+    p: 1,
+    t: 'La proposta',
+    ok: r => r.key === 'vale',
+    b: [
+      [
+        [0, 'Devo dirti un segreto. Bea vuole chiedermi di sposarla. Lo so perché ha nascosto un anello nel barattolo del sale.'],
+        [0, 'Io cucino. Io uso il sale. Lei non ci ha pensato.']
+      ],
+      [
+        [0, 'Il problema è che anch’io ho comprato un anello. Per chiederlo a lei. Sabato.'],
+        {
+          c: {
+            q: 'Vale ride e si dispera insieme: «Che faccio?»',
+            o: [
+              { t: '«Lascia che te lo chieda lei. Poi tiri fuori il tuo.»', f: '@a', r: [[0, 'Due anelli. Due sì. Che scena.']] },
+              { t: '«Chiediglielo tu, qui, sabato. E fai finta di non sapere del sale.»', f: '@b', r: [[0, 'Qui, sul nostro divanetto. Ok. Recito benissimo.']] }
+            ]
+          }
+        }
+      ],
+      [
+        [0, 'Me l’ha chiesto in cucina, col barattolo del sale in mano. Io ho tirato fuori il mio. Abbiamo pianto sulle lasagne.', '@a'],
+        [0, 'Gliel’ho chiesto qui. Lei ha tirato fuori il suo dalla tasca: l’aveva spostato dal sale. Due sì nello stesso secondo.', '@b'],
+        [0, 'Mio padre ha già chiesto se può fare il discorso. Mia madre ha già comprato il cappello.']
+      ]
+    ],
+    e: { a: 'si è fidanzata con Bea, con un anello nascosto nel sale', b: 'ha chiesto a Bea di sposarla sul divanetto, ed era una proposta doppia' }
+  },
+  {
+    id: 'k_ruggero',
+    p: 1,
+    t: 'L’orto del circolo',
+    ok: r => r.key === 'ruggero',
+    b: [
+      [
+        [0, 'Al circolo mi hanno dato un pezzo di giardino. Ci voglio fare un orto. Pomodori, zucchine, basilico.'],
+        [0, 'Ottavio dice che il basilico non cresce in questo quartiere. Gli ho detto: anche io, all’inizio.']
+      ],
+      [
+        [0, 'Un ragazzo del quartiere ha rotto la recinzione dell’orto, l’altra notte. L’ho visto scappare. Lo conosco: abita in fondo alla via.'],
+        {
+          c: {
+            q: 'Ruggero si guarda le mani: «Lo denuncio o ci parlo?»',
+            o: [
+              { t: '«Parlaci. Tu sai meglio di tutti cosa vuol dire sbagliare.»', f: '@a', r: [[0, 'Lo so, sì. Meglio di tutti.']] },
+              { t: '«Fai decidere al circolo. Non devi portare tutto da solo.»', f: '@b', r: [[0, 'Da solo ho portato tanto. Va bene. Ne parliamo tutti insieme.']] }
+            ]
+          }
+        }
+      ],
+      [
+        [0, 'Gli ho parlato. Adesso viene ad annaffiare il martedì. Non dice niente, ma viene.', '@a'],
+        [0, 'Il circolo ha deciso: il ragazzo aggiusta la recinzione con me. Ci abbiamo messo due giorni. Abbiamo parlato tanto.', '@b'],
+        [0, 'I pomodori sono venuti. Il basilico pure. Ottavio dice che è un miracolo. Io dico che è pazienza.']
+      ]
+    ],
+    e: { a: 'ha trasformato in aiutante il ragazzo che gli aveva rotto l’orto', b: 'ha riparato la recinzione dell’orto insieme al ragazzo che l’aveva rotta' }
+  },
+  {
+    id: 'k_lucia',
+    p: 1,
+    t: 'La causa del gatto',
+    ok: r => r.key === 'lucia',
+    b: [
+      [
+        [0, 'Ho un nuovo cliente. Un pensionato che vuole fare causa al condominio perché non gli lasciano tenere il gatto.'],
+        [0, 'Una volta l’avrei mandato via. Adesso ho preso il fascicolo e una tisana.']
+      ],
+      [
+        [0, 'Il regolamento del condominio è del 1962. Vieta gatti, canarini e «grammofoni dopo le ventidue».'],
+        {
+          c: {
+            q: 'Lucia sorride al fascicolo: «Come la imposto?»',
+            o: [
+              { t: '«Seria. Codice alla mano. Che tremino.»', f: '@a', r: [[0, 'Codice alla mano. Il mio vecchio io sarebbe fiero. Per una volta.']] },
+              { t: '«Fai incontrare il gatto con l’amministratore. Funziona sempre.»', f: '@b', r: [[0, '*ride* La strategia del gatto. Non l’hanno mai insegnata a giurisprudenza.']] }
+            ]
+          }
+        }
+      ],
+      [
+        [0, 'Abbiamo vinto in due udienze. L’amministratore ha cambiato il regolamento. Anche i grammofoni ora sono legali.', '@a'],
+        [0, 'L’amministratore ha preso il gatto in braccio. Dieci minuti dopo firmava il cambio di regolamento.', '@b'],
+        [0, 'Il pensionato mi paga in uova. Fresche. Il mio vecchio studio non ci crederebbe mai.']
+      ]
+    ],
+    e: { a: 'ha vinto la causa del gatto contro un regolamento del 1962', b: 'ha vinto la causa del gatto facendo incontrare il gatto con l’amministratore' }
+  },
+  {
+    id: 'k_pippo',
+    p: 1,
+    t: 'Il libro delle domande',
+    ok: r => r.key === 'pippo',
+    b: [
+      [
+        [0, 'Dado ha avuto un’idea. Un libro. Con tutte le nostre domande impossibili. Duecento.'],
+        [0, 'Lui fa i disegni. Io faccio le domande. Le risposte non ci sono. È questo il bello.']
+      ],
+      [
+        [0, 'Una casa editrice piccola ci ha risposto! Vuole il libro! Ma vuole togliere la domanda sul gatto spia. Dice che «non si capisce».'],
+        {
+          c: {
+            q: 'Pippo è indignato: «La domanda del gatto è la più importante. Che facciamo?»',
+            o: [
+              { t: '«Tenetela. Il gatto è il cuore del libro.»', f: '@a', r: [[0, 'Il cuore del libro. Lo scrivo nella mail. In maiuscolo.']] },
+              { t: '«Toglietela dal libro e mettetela in copertina.»', f: '@b', r: [[0, '*si alza in piedi* In copertina. Sei un genio. Dado! DADO!']] }
+            ]
+          }
+        }
+      ],
+      [
+        [0, 'Abbiamo tenuto il gatto. L’editore ha letto il capitolo e ha riso. Ha detto: «Ok, il gatto resta».', '@a'],
+        [0, 'In copertina c’è il gatto, con gli occhiali da spia. È la copertina più bella del mondo.', '@b'],
+        [0, 'Il libro si chiama «Domande dal divanetto». La prima copia è per te. La seconda per il gatto.']
+      ]
+    ],
+    e: { a: 'ha pubblicato con Dado il libro delle domande impossibili, gatto compreso', b: 'ha pubblicato con Dado un libro con il gatto spia in copertina' }
   },
   {
     id: 'dimentica',

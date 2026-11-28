@@ -796,7 +796,7 @@ function tryStory() {
   const o = pick(c),
     arc = o.arc,
     ch = o.ch || null;
-  // finale calcolato da tutte le scelte fatte (es. Davide): si decide prima che i personaggi entrino
+  // finale calcolato da tutte le scelte fatte (calc): si decide prima che i personaggi entrino
   if (ch && ch.calc) st.flags[ch.calc.flag] = ch.calc.fn();
   const who = ch ? chapterWho(arc, ch) : arc.ch[arc.ch.length - 1].who || arc.who;
   let seats;
@@ -1067,12 +1067,12 @@ function syncStaff() {
   while (baristas.length > nb) baristas.pop();
   while (waiters.length > nw) waiters.pop();
   while (baristas.length < nb) {
-    const isB = st.perks.bianca && !baristas.some(b => b.bianca);
+    const isB = st.perks.ruggero && !baristas.some(b => b.bianca);
     baristas.push({
       id: ++uid,
       bianca: isB,
       look: isB
-        ? Object.assign({}, CH.bianca.l, { c1: '#f4f1de', o: 0, a: 'grembiule orecchino' })
+        ? Object.assign({}, CH.ruggero.l, { a: 'grembiule barba' }) // Ruggero, finita la sua storia, dà una mano al bancone
         : { s: pick(SKIN), h: pick(HAIR), hs: 9, hc: '#2f7a4a', o: 1, c1: '#3f9a5c', c2: '#2b2d42', a: 'grembiule' },
       x: counterX + 20 + baristas.length * 12,
       y: 105,
@@ -1499,8 +1499,8 @@ function update(dt) {
     if (!performer) {
       performer = {
         id: ++uid,
-        look: CH.tommy.l,
-        name: 'Tommy',
+        look: CH.tonio.l,
+        name: 'Tonio',
         x: Math.max(angX + 12, colX[cols - 1] - 30),
         y: 128,
         face: 1,
@@ -1517,7 +1517,7 @@ function update(dt) {
     }
     if (performer.jt <= 0) {
       performer.jt = rnd(7, 11);
-      say(performer, pick(JOKES), 4, 'Tommy');
+      say(performer, pick(Math.random() < 0.6 ? RIME : JOKES), 4, 'Tonio');
       setTimeout(
         () =>
           people

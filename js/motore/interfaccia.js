@@ -1051,7 +1051,7 @@ function cliHTML() {
         if (!D.length) return '';
         const nm = id => {
           const r = st.regs.find(x => x.id === id);
-          return r || { n: '?', look: CH.mia.l };
+          return r || { n: '?', look: CH.marta.l };
         };
         return `<div class="card2"><h3>Vite a due, in corso<small>${D.length}</small></h3>${D.map(([k, v]) => {
           const [a, b] = k.split('|').map(nm),

@@ -16,15 +16,15 @@ const NOVITA = [
   },
   {
     id: 'comodita',
-    t: 'Nelle impostazioni ora puoi regolare la musica, gli effetti e la pioggia, uno per uno. E anche la velocità del testo, o farlo più grande. Per i miei occhi è una benedizione.'
+    t: 'Nelle impostazioni ora puoi regolare la musica, gli effetti e la pioggia, uno per uno. E anche la velocità del testo, o farlo più grande. Per i miei occhi rossi è una benedizione.'
   },
   {
     id: 'alice',
-    t: 'Uno di questi giorni passerà una ragazza con un basco azzurro. Ha attraversato un periodo difficile. Falla stare, se ne ha bisogno.'
+    t: 'Uno di questi giorni passerà una ragazza col telefono a faccia in giù. Domenica ha un pranzo difficile. Falla stare, se ne ha bisogno.'
   },
   {
     id: 'leo',
-    t: 'C’è un ragazzo che ha perso da poco il suo nonno. Quando Aldo sarà di casa, prima o poi lo vedrai vicino al tavolo degli scacchi. Trattamelo bene.'
+    t: 'C’è un signore che è appena uscito dopo tanti anni. Quando Ottavio sarà di casa, prima o poi lo vedrai al tavolo della briscola. Trattamelo bene.'
   },
   {
     id: 'tema',
@@ -36,7 +36,7 @@ const NOVITA = [
   },
   {
     id: 'mente',
-    t: 'Ho notato una cosa, cara: i tuoi clienti hanno ognuno il suo carattere. Si ricordano le cose, si raccontano le novità, ogni tanto bisticciano e poi fanno pace. Ascoltali: non dicono mai due volte la stessa cosa. E nel Diario c’è scritto com’è fatto ognuno.'
+    t: 'Ho notato una cosa, fra’: i tuoi clienti hanno ognuno il suo carattere. Si ricordano le cose, si raccontano le novità, ogni tanto bisticciano e poi fanno pace. Ascoltali: non dicono mai due volte la stessa cosa. E nel Diario c’è scritto com’è fatto ognuno.'
   },
   {
     id: 'aggiornamenti',
@@ -44,19 +44,19 @@ const NOVITA = [
   },
   {
     id: 'mondo',
-    t: 'Sai, cara, il quartiere ormai vive da solo. Ognuno insegue un suo sogno, a volte ti chiederanno un parere, e succedono storie che nessuno ha scritto: amici in pensiero, cotte da confessare, vecchi rivali allo stesso tavolo. Le trovi nel Diario, alla voce Vite.'
+    t: 'Sai, fra’, il quartiere ormai vive da solo. Ognuno insegue un suo sogno, a volte ti chiederanno un parere, e succedono storie che nessuno ha scritto: amici in pensiero, cotte da confessare, vecchi rivali allo stesso tavolo. Le trovi nel Diario, alla voce Vite.'
   },
   {
     id: 'cortesie',
-    t: 'E hanno imparato la gentilezza: si offrono il locale, si cedono il posto, si prestano l’ombrello. Chi riceve, di solito ricambia. Chi non ricambia mai... beh, se lo ricordano.'
+    t: 'E hanno imparato la gentilezza: si offrono una canna, si cedono il posto, si prestano l’ombrello. Chi riceve, di solito ricambia. Chi non ricambia mai... beh, se lo ricordano.'
   },
   {
     id: 'corrado',
-    t: 'Ti ricordi della vecchia Gazzetta del Quartiere? Ha chiuso. Il suo giornalista, Corrado, gira con un taccuino e non sa più a chi raccontare le cose. Se passa, fallo sedere. E chiedigli cosa scrive.'
+    t: 'Pippo e Dado hanno un’idea gigante: un giornale del locale. Se te lo chiedono, dagli il permesso: sono innocui. Quasi.'
   },
   {
     id: 'parole',
-    t: 'Ho l’impressione che i tuoi clienti abbiano sempre qualcosa di nuovo da dire. Pensieri, chiacchiere, perfino le dicerie sul giornale: non ne senti mai due uguali. Come al mercato, cara.'
+    t: 'Ho l’impressione che i tuoi clienti abbiano sempre qualcosa di nuovo da dire. Pensieri, chiacchiere, perfino le dicerie sul giornale: non ne senti mai due uguali. Come al mercato, fra’.'
   },
   {
     id: 'gocce',
@@ -64,7 +64,7 @@ const NOVITA = [
   },
   {
     id: 'tempo',
-    t: 'Il tempo passa anche per i tuoi clienti, cara: c’è chi si sposa, chi diventa genitore, chi parte e poi torna. E il locale se lo ricorda: le foto più belle finiscono al muro, e chi si siede sempre allo stesso tavolo un giorno ci trova il suo nome.'
+    t: 'Il tempo passa anche per i tuoi clienti, fra’: c’è chi si sposa, chi diventa genitore, chi parte e poi torna. E il locale se lo ricorda: le foto più belle finiscono al muro, e chi si siede sempre allo stesso tavolo un giorno ci trova il suo nome.'
   },
   {
     id: 'club',
@@ -106,16 +106,16 @@ const NOTTE = {
   // una cosa tutta loro, per i personaggi che sono di casa
   chiave: {
     rosa: 'Nico ha annaffiato le piante del locale dalla finestra di sopra. Dice che avevano sete, e che le ha salutate una per una.',
-    mia: 'Mia ha disegnato qualcosa sul vetro appannato: un cuore e una foglia.',
-    luca: 'Qualcuno ha suonato la chitarra sotto la tettoia, piano piano. Sembrava Luca.',
-    aldo: 'Aldo ha lasciato sul tavolo del giovedì un biglietto: «Due cucchiaini, come sempre».',
-    leo: 'Leo è passato con la scacchiera sotto il braccio. Ha aspettato un po’, poi è andato a casa.',
-    alice: 'Alice ha lasciato un disegno di uno dei suoi bambini infilato nella porta: un sole con le gambe.',
-    davide: 'Davide è passato a piedi, fischiettando. Lo ha visto il fornaio.',
-    giada: 'Giada ha fatto uno schizzo della vetrina al buio. Dice che te lo porta domani.',
-    kenji: 'Kenji ha lasciato davanti alla porta un piccolo pacchetto: biscotti al tè verde.',
-    tommy: 'Tommy ha provato una battuta nuova alla vetrina. La vetrina non ha riso.',
-    yusuf: 'Yusuf è passato all’alba, dopo il turno al forno. Ha lasciato un biscotto ancora caldo.',
-    sara: 'Sara è passata dopo il turno di notte, ha guardato dentro, e ha sorriso.'
+    pippo: 'Pippo ha lasciato un biglietto sotto la porta: «Domanda impossibile della notte: le stelle fumano?».',
+    dado: 'Dado ha disegnato il gatto sul vetro appannato. Con gli occhiali da spia.',
+    marta: 'Marta ha registrato la pioggia sotto la tettoia, alle tre di notte. Dice che era in quattro quarti.',
+    sami: 'Sami ha lasciato un microfono appeso alla tettoia. Per non perdersi la pioggia di stanotte.',
+    ottavio: 'Ottavio è passato col cappello, ha letto l’orario sulla porta e ha detto «sbatti». Lo ha sentito il fornaio.',
+    lucia: 'Lucia è passata con un fascicolo sotto il braccio. Ha guardato dentro e ha sorriso. Una volta sola, ma l’ha fatto.',
+    tonio: 'Tonio ha provato una strofa nuova davanti alla vetrina, dopo il turno al magazzino. Il lampione ha tremolato a tempo.',
+    gaia: 'Gaia è passata dopo il turno di notte, ha guardato dentro e ha riso da sola. Forte.',
+    kofi: 'Kofi è passato in bici e ha suonato il campanello due volte davanti alla porta. Il suo modo di dire «buonanotte».',
+    ruggero: 'Ruggero ha lasciato davanti alla porta una piantina in un vaso, con un biglietto: «Per il bancone».',
+    vale: 'Vale e Bea hanno lasciato una teglia di lasagne avvolta nella stagnola, appesa alla maniglia.'
   }
 };

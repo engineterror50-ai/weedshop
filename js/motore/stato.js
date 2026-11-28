@@ -189,6 +189,7 @@ function perkAtm() {
   if (st.perks.alice) a += 4;
   if (st.perks.leo) a += 3;
   if (st.perks.corrado) a += 3;
+  if (st.perks.fanzine) a += 3;
   a += clubAtm(); // la serata di un club
   return a;
 }
@@ -231,7 +232,7 @@ function rating() {
 }
 const mult = () => (1 + 0.04 * st.hearts) * (1 + 0.5 * st.frStars);
 const tapPow = () => (0.34 + 0.12 * st.machine) * (1 + 0.25 * st.grinder) * (boostT > 0 ? 2 : 1);
-const baristaLv = () => st.barista + (st.perks.bianca ? 1 : 0);
+const baristaLv = () => st.barista + (st.perks.ruggero ? 1 : 0);
 const baristaRate = () => {
   const l = baristaLv();
   return l ? 0.3 * l * (1 + 0.06 * st.machine) : 0;

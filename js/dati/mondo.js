@@ -124,7 +124,7 @@ const EVENTS = {
   turisti: { n: 'Pullman di turisti', d: 'Turisti curiosi e mance generose' },
   concerto: { n: 'Notte reggae', d: 'Musicisti di strada passano a suonare' },
   innamorati: { n: 'Festa degli innamorati', d: 'Coppie ovunque' },
-  openmic: { n: 'Serata comica', d: 'Tommy si esibisce dalle 20:30' }
+  openmic: { n: 'Microfono aperto', d: 'Tonio rappa e fa ridere dalle 20:30' }
 };
 const CHAIRN = [
   'Pouf di stoffa',

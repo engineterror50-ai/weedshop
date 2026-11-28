@@ -159,7 +159,7 @@ function soPensieri(c, add) {
   const amico = S.posts.find(p => p.a !== r.id && p.like.includes(r.id) && st.day - p.d <= 2);
   if (amico) add(0.8, () => scegli(SO_PENSA.vista, 'sov', r).replace(/\{X\}/g, nomeDi(amico.a)));
 }
-// la foto più amata degli ultimi giorni, per il giornale di Corrado
+// la foto più amata degli ultimi giorni, per il giornale di Pippo e Dado
 function soFotoSettimana() {
   const L = (st.so ? st.so.posts : []).filter(p => st.day - p.d <= 4 && nomeDi(p.a));
   if (!L.length) return null;

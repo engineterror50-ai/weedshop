@@ -1,9 +1,9 @@
-// Il giornale del locale (il motore è in js/motore/giornale.js): finita la storia di Corrado, ogni tre giorni esce
+// Il giornale del locale (il motore è in js/motore/giornale.js): finita la storia di Pippo e Dado, ogni tre giorni esce
 // un numero scritto guardando il mondo: prima pagina, cronaca, dicerie (non sempre vere), sogni, quartiere,
-// curiosità, annunci (a cui qualcuno risponde), meteo e il corsivo di Corrado. I clienti lo leggono e ne parlano.
+// curiosità, annunci (a cui qualcuno risponde), meteo e il corsivo di Pippo. I clienti lo leggono e ne parlano.
 // Segnaposti: {X} {Y} persone, {P} un progetto, {T} titolo di una storia, {Q} il quartiere, {n} {g} {v} numeri.
 
-const GZ_NOMI = { pioggia: 'La Gazzetta della Pioggia', bancone: 'Il Bancone', tazzina: 'La Cartina' };
+const GZ_NOMI = { fattone: 'Il Fattone Quotidiano', nuvola: 'La Gazzetta della Nuvola', cartina: 'La Cartina' };
 
 // titoli per tipo di notizia (t) e due righe di pezzo (x)
 const GZ_PEZZI = {
@@ -75,20 +75,20 @@ const GZ_SMENTITA = [
 const GZ_LETTORI = {
   legge: [
     '*legge il giornale del locale, ridacchiando*',
-    'Questo Corrado scrive bene. Peccato le virgole.',
+    'Questo Pippo scrive bene. Peccato le virgole.',
     '*ritaglia un pezzo del giornale e se lo mette in tasca*',
     'Hai visto il giornale? «{T}». Lo sapevo!'
   ],
   citato: [
     'Sono finit{o} sul giornale! Mia madre lo incornicia.',
-    'Hanno scritto di me! Corrado, ti devo una canna.',
+    'Hanno scritto di me! Pippo, ti devo una canna.',
     '*rilegge tre volte il pezzo su di sé, tutt{o} ross{o}*'
   ],
   smentisce: [
-    'Io e {Y}? Ma figuriamoci! Corrado deve cambiare occhiali.',
+    'Io e {Y}? Ma figuriamoci! Pippo deve smettere di fumare mentre scrive.',
     'Chi ha messo in giro quella storia su me e {Y}? Voglio una smentita!'
   ],
-  arrossisce: ['Come fa Corrado a sapere di me e {Y}? Non l’ho detto a nessuno!', '*nasconde la faccia dietro il giornale*'],
+  arrossisce: ['Come fanno Pippo e Dado a sapere di me e {Y}? Non l’ho detto a nessuno! Sarà il gatto...', '*nasconde la faccia dietro il giornale*'],
   annuncio: [
     'Ho risposto all’annuncio di {Y} sul giornale. Ci vediamo sabato!',
     'Grazie al giornale ho conosciuto {Y}. Chi l’avrebbe detto.'
@@ -124,7 +124,7 @@ const GZ_RISPOSTA = [
   'All’annuncio di {X} ha risposto {Y}. Pare che si siano già dati appuntamento.',
   'Annuncio riuscito: {X} e {Y} si sono conosciuti grazie a queste pagine.'
 ];
-// il meteo di domani, secondo Corrado
+// il meteo di domani, secondo Dado
 const GZ_METEO = {
   sereno: 'Domani sole. Portate gli occhiali scuri e una scusa per restare al locale lo stesso.',
   nuvoloso: 'Domani nuvole. Niente di grave: il locale le scioglie.',
@@ -133,12 +133,12 @@ const GZ_METEO = {
   nebbia: 'Domani nebbia. Se non trovate la porta, seguite il profumo dell’erba.',
   neve: 'Domani neve! Cioccolata calda per tutti, e un pupazzo davanti alla vetrina.'
 };
-// il corsivo di Corrado: una riga in fondo, ogni numero diversa
+// il corsivo di Pippo: una riga in fondo, ogni numero diversa
 const GZ_CORSIVO = [
-  'Ho fatto il giornalista per trentacinque anni. Non ho mai scritto così tante notizie belle come in questo locale.',
+  'Prima di questo giornale non avevo mai finito niente. Neanche un pacchetto di cartine. Adesso abbiamo perso il conto dei numeri. Buon segno.',
   'Una città si misura da quante persone si salutano per nome. Qui dentro siamo a buon punto.',
   'Le dicerie sono il dolce del giornale: si leggono per ultime, e non fanno bene. Ma una ogni tanto...',
-  'Mia moglie dice che passo più tempo qui che a casa. Le ho risposto che qui c’è più da raccontare. Stasera dormo sul divano.',
+  'Mia madre dice che passo più tempo qui che a casa. Le ho risposto che qui c’è più da raccontare. Stasera dormo sul divanetto.',
   'Se avete una notizia, lasciatela nel barattolo delle mance. Se avete una mancia, anche.',
   'La pioggia è il miglior caporedattore: tiene tutti al chiuso, a raccontarsi le cose.'
 ];
@@ -146,6 +146,6 @@ const GZ_CORSIVO = [
 // i ricordi legati al giornale
 Object.assign(PENSA.ric, {
   annuncio: ['Ho conosciuto {X} grazie a un annuncio sul giornale. Il mondo è piccolo, il quartiere ancora di più.'],
-  diceria: ['Quel giornale ha scritto una sciocchezza su di me. Corrado mi deve una canna.']
+  diceria: ['Quel giornale ha scritto una sciocchezza su di me. Pippo e Dado mi devono una canna.']
 });
 Object.assign(RIC_N, { annuncio: 'quando ha conosciuto {X} grazie al giornale', diceria: 'la diceria di {X} sul giornale' });

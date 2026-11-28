@@ -60,7 +60,7 @@ Object.assign(NOTIZIE, {
     io: ['Sono in pensione! Da oggi il tempo è tutto mio.']
   }
 });
-// e sul giornale di Corrado
+// e sul giornale di Pippo e Dado
 Object.assign(GZ_PEZZI, {
   matrimonio: {
     t: ['Fiori d’arancio: {X} e {Y} sposi', 'Si sono detti sì: {X} e {Y}'],

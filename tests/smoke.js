@@ -33,7 +33,7 @@ const SAVE = {
   story: {},
   perks: {},
   flags: {},
-  tutOff: 1, // i consigli di Nonna Rosa hanno il loro test
+  tutOff: 1, // i consigli di Nico hanno il loro test
   introDone: 1 // anche la scena d'apertura
 };
 
@@ -481,7 +481,7 @@ async function playMini(page, kind, itemId) {
       const C = window.__cafe;
       C.speed = 8;
       C.st.tod = 0.2; // a metà giornata: a velocità 8 la fine del giorno non deve arrivare durante la prova
-      C.st.regs.push({ id: 'rtest', n: 'Tester', look: C.CH.mia.l, type: 'studente', fav: 'caffe', v: 5, f: 5, tr: ['nerd'] });
+      C.st.regs.push({ id: 'rtest', n: 'Tester', look: C.CH.marta.l, type: 'studente', fav: 'caffe', v: 5, f: 5, tr: ['nerd'] });
     });
     let ok3 = true;
     for (let step = 0; step < 3; step++) {
@@ -588,7 +588,7 @@ async function playMini(page, kind, itemId) {
         const reg = {
           id: 'rp' + i,
           n: 'Pet' + i,
-          look: C.CH.mia.l,
+          look: C.CH.marta.l,
           type: 'normale',
           fav: 'caffe',
           v: 3,
@@ -731,27 +731,26 @@ async function playMini(page, kind, itemId) {
     const k1 = await page.evaluate(() => {
       const C = window.__cafe,
         st = C.st;
-      st.story.pioggia = 4;
-      st.story.consegne = 3;
-      st.flags.pioggia = 'adesso';
-      st.flags.consegne = 'qui';
+      st.story.dj = 5;
+      st.story.filosofi = 4;
+      st.flags.dj4 = 'insieme';
       C.ensureKeyRegs();
-      const m = C.keyReg('mia'),
-        l = C.keyReg('luca'),
+      const m = C.keyReg('marta'),
+        l = C.keyReg('sami'),
         r = C.keyReg('rosa');
       return {
-        ok: !!(m && l && r && C.keyReg('kenji')),
+        ok: !!(m && l && r && C.keyReg('pippo') && C.keyReg('dado')),
         rel: m && l && st.rel[[m.id, l.id].sort().join('|')],
-        bianca: !!C.keyReg('bianca')
+        ruggero: !!C.keyReg('ruggero')
       };
     });
     ok(
-      k1.ok && k1.rel && k1.rel.k === 'coppia' && !k1.bianca,
-      `finita la storia, i personaggi chiave diventano habitué con i loro legami (Mia e Luca: ${k1.rel && k1.rel.k})`
+      k1.ok && k1.rel && k1.rel.k === 'coppia' && !k1.ruggero,
+      `finita la storia, i personaggi chiave diventano habitué con i loro legami (Marta e Sami: ${k1.rel && k1.rel.k})`
     );
-    // incontro tra storie diverse: Nonna Rosa e Mia allo stesso tavolo
+    // incontro tra storie diverse: Nico e Marta allo stesso tavolo
     await page.evaluate(
-      `(() => { const C = window.__cafe; C.regiaReset(); const [a, b] = (${seatPair})(C, C.keyReg('rosa'), C.keyReg('mia'), 4); C.relScene(a, b); })()`
+      `(() => { const C = window.__cafe; C.regiaReset(); const [a, b] = (${seatPair})(C, C.keyReg('rosa'), C.keyReg('marta'), 4); C.relScene(a, b); })()`
     );
     for (let i = 0; i < 200; i++) {
       const busy = await page.evaluate(() => window.__cafe.scenes.length > 0);
@@ -759,8 +758,8 @@ async function playMini(page, kind, itemId) {
       await sleep(100);
     }
     ok(
-      await page.evaluate(() => !!(window.__cafe.st.xs || {}).x_rosa_mia),
-      'incontro tra storie: Nonna Rosa e Mia si conoscono, una volta sola'
+      await page.evaluate(() => !!(window.__cafe.st.xs || {}).x_rosa_marta),
+      'incontro tra storie: Nico e Marta si conoscono, una volta sola'
     );
     await clear();
     // vita a due completa: tre incontri, una scelta, finale nel Diario
@@ -768,8 +767,8 @@ async function playMini(page, kind, itemId) {
       const C = window.__cafe,
         st = C.st;
       st.regs.push(
-        { id: 'ra', n: 'Ada', look: C.CH.irene.l, type: 'normale', fav: 'caffe', v: 5, f: 5, tr: [], petR: 1 },
-        { id: 'rb', n: 'Bruno', look: C.CH.gio.l, type: 'normale', fav: 'caffe', v: 5, f: 5, tr: [], petR: 1 }
+        { id: 'ra', n: 'Ada', look: C.CH.vale.l, type: 'normale', fav: 'caffe', v: 5, f: 5, tr: [], petR: 1 },
+        { id: 'rb', n: 'Bruno', look: C.CH.sami.l, type: 'normale', fav: 'caffe', v: 5, f: 5, tr: [], petR: 1 }
       );
       st.rel['ra|rb'] = { k: 'coppia', lv: 1, d: 1 };
       C.speed = 6;
@@ -799,7 +798,7 @@ async function playMini(page, kind, itemId) {
       const acc = [gO('Sono andat{o}', { n: 'Giulia' }), gO('Sono andat{o}', { n: 'Marco R.' })].join('|');
       const keep = st.fU.slice();
       st.fU = C.FILI.map(f => f.id).filter(id => id !== 'turni');
-      const mk = (id, n) => ({ id, n, look: C.CH.irene.l, type: 'nottambulo', fav: 'caffe', v: 5, f: 5, tr: [], petR: 1 });
+      const mk = (id, n) => ({ id, n, look: C.CH.vale.l, type: 'nottambulo', fav: 'caffe', v: 5, f: 5, tr: [], petR: 1 });
       const giulia = mk('rg1', 'Giulia'),
         marco = mk('rg2', 'Marco');
       st.regs.push(giulia, marco);
@@ -845,7 +844,7 @@ async function playMini(page, kind, itemId) {
       neve.wx === 'neve' && /calstrip/.test(neve.html) && /La prima neve/.test(neve.html),
       'feste: la prima neve fa nevicare davvero e il pannello Giorno mostra il calendario'
     );
-    const bd = await page.evaluate(`(() => { const C = window.__cafe, st = C.st; const mia = C.keyReg('mia'); if (!mia) return null;
+    const bd = await page.evaluate(`(() => { const C = window.__cafe, st = C.st; const mia = C.keyReg('marta'); if (!mia) return null;
       const d0 = st.day; let d = st.day; while (cal(d).i !== complI(mia)) d++; st.day = d; mia.bdY = 0;
       const [a] = (${seatPair})(C, mia, mia, 0); C.people.filter(p => p.reg === mia && p !== a).forEach(p => { p.dead = true; if (p.seat) p.seat.occ = null; });
       const h0 = st.hearts; calOnSit(a); const sc = C.scenes.find(s => s.story === 'compleanno'); window.__bd = { d0, h0 }; return !!sc; })()`);
@@ -862,8 +861,8 @@ async function playMini(page, kind, itemId) {
       return r;
     });
     ok(
-      bd && bd2.hearts && /Compleanno di Mia/.test(bd2.log),
-      `compleanni: Mia festeggia al locale e tutti cantano gli auguri («${bd2.log}»)`
+      bd && bd2.hearts && /Compleanno di Marta/.test(bd2.log),
+      `compleanni: Marta festeggia al locale e tutti cantano gli auguri («${bd2.log}»)`
     );
     await clear();
     const ann = await page.evaluate(`(() => { const C = window.__cafe, st = C.st;
@@ -902,8 +901,8 @@ async function playMini(page, kind, itemId) {
     await page.evaluate(() => (window.__cafe.regia.off = false));
     const rg =
       await page.evaluate(`(() => { const C = window.__cafe, st = C.st; if (rush) endRush(); if (st.ds) st.ds.rushPlan = []; /* durante l'ora di punta nessuno racconta */
-      st.regs.push({ id: 'rc', n: 'Carla', look: C.CH.irene.l, type: 'normale', fav: 'caffe', v: 5, f: 5, tr: [], petR: 1 },
-        { id: 'rd', n: 'Dario', look: C.CH.gio.l, type: 'normale', fav: 'caffe', v: 5, f: 5, tr: [], petR: 1 });
+      st.regs.push({ id: 'rc', n: 'Carla', look: C.CH.vale.l, type: 'normale', fav: 'caffe', v: 5, f: 5, tr: [], petR: 1 },
+        { id: 'rd', n: 'Dario', look: C.CH.sami.l, type: 'normale', fav: 'caffe', v: 5, f: 5, tr: [], petR: 1 });
       const rc = st.regs.find(r => r.id === 'rc'), rd = st.regs.find(r => r.id === 'rd');
       const [a] = (${seatPair})(C, rc, rc, 0); C.people.filter(p => p.reg === rc && p !== a).forEach(p => { p.dead = true; if (p.seat) p.seat.occ = null; });
       const [b] = (${seatPair})(C, rd, rd, 4); C.people.filter(p => p.reg === rd && p !== b).forEach(p => { p.dead = true; if (p.seat) p.seat.occ = null; });
@@ -1032,7 +1031,7 @@ async function playMini(page, kind, itemId) {
     console.log('La mente dei personaggi');
     const mente = await page.evaluate(`(() => {
       const C = window.__cafe, st = C.st, seat = ${seatPair};
-      const mk = (id, n, tr, type) => { let r = st.regs.find(x => x.id === id); if (!r) { r = { id, n, look: C.CH.irene.l, type: type || 'normale', fav: 'caffe', v: 6, f: 6, tr }; st.regs.push(r); } return r; };
+      const mk = (id, n, tr, type) => { let r = st.regs.find(x => x.id === id); if (!r) { r = { id, n, look: C.CH.vale.l, type: type || 'normale', fav: 'caffe', v: 6, f: 6, tr }; st.regs.push(r); } return r; };
       const out = {};
       // 1. niente ripetizioni: cinque frasi, cinque volte, tutte diverse
       const P = ['uno', 'due', 'tre', 'quattro', 'cinque'], own = {};
@@ -1122,7 +1121,7 @@ async function playMini(page, kind, itemId) {
     // progetti personali: tappe con alti e bassi, poi il traguardo; chi ha qualcosa da raccontare lo dice per primo
     const pj = await page.evaluate(`(() => {
       const C = window.__cafe, st = C.st;
-      const r = { id: 'wp', n: 'Marta P.', look: C.CH.irene.l, type: 'studente', fav: 'caffe', v: 8, f: 6, tr: ['sportivo'] };
+      const r = { id: 'wp', n: 'Marta P.', look: C.CH.vale.l, type: 'studente', fav: 'caffe', v: 8, f: 6, tr: ['sportivo'] };
       st.regs.push(r);
       const P = pjNuovo(r);
       if (!P) return { err: 'nessun progetto' };
@@ -1176,7 +1175,7 @@ async function playMini(page, kind, itemId) {
         {
           id: 'wa',
           n: 'Giulia',
-          look: C.CH.irene.l,
+          look: C.CH.vale.l,
           type: 'normale',
           fav: 'caffe',
           v: 9,
@@ -1184,7 +1183,7 @@ async function playMini(page, kind, itemId) {
           tr: ['romantico'],
           mn: { u: -0.7, mem: [], k: [] }
         },
-        { id: 'wb', n: 'Nadia', look: C.CH.mia.l, type: 'normale', fav: 'caffe', v: 9, f: 5, tr: ['artista'] }
+        { id: 'wb', n: 'Nadia', look: C.CH.marta.l, type: 'normale', fav: 'caffe', v: 9, f: 5, tr: ['artista'] }
       );
       st.rel['wa|wb'] = { k: 'amici', lv: 1, d: 1 };
       st.tr = [{ u: 99, id: 'pensiero', cast: { a: 'wa', b: 'wb' }, s: 0, d: st.day, log: [] }];
@@ -1319,7 +1318,7 @@ async function playMini(page, kind, itemId) {
       return gp;
     };
     const gp = await newGame();
-    // prima apre Nonna Rosa: locale vuoto, spiega che contano le storie
+    // prima apre Nico: locale vuoto, spiega che contano le storie
     let talking = false;
     for (let i = 0; i < 80 && !talking; i++) {
       talking = await gp.evaluate(() => !!intro && intro.phase === 'talk' && !document.querySelector('#guide').hidden);
@@ -1333,7 +1332,7 @@ async function playMini(page, kind, itemId) {
     }
     ok(
       talking && empty && /storia/.test(storyText) && (await gp.evaluate(() => !!tut && TUT[tut.i].id === 'cliente')),
-      'Nonna Rosa apre il primo giorno a locale vuoto, spiega che contano le storie e comincia il tutorial'
+      'Nico apre il primo giorno a locale vuoto, spiega che contano le storie e comincia il tutorial'
     );
     // tutto il tutorial, passo per passo, facendo quello che chiede
     const step = () => gp.evaluate(() => (tut ? TUT[tut.i].id : 'fine-tutorial'));
@@ -1372,7 +1371,7 @@ async function playMini(page, kind, itemId) {
         if (s === 'macchina' && machTilt) tapIncident(W - 20, 84);
         if (s === 'stella' && tut.ospite.invite) regiaTap(tut.ospite.x, tut.ospite.y - 10);
         if (regia.live) regiaNext();
-        // durante il tutorial entrano solo i clienti mandati da Nonna Rosa
+        // durante il tutorial entrano solo i clienti mandati da Nico
         return people.filter(p => !p.dead && p.state !== 'intro' && !p.tut).length;
       });
       if (r) calm = false;
@@ -1398,7 +1397,7 @@ async function playMini(page, kind, itemId) {
     const want =
       'cliente ascolta bisogno speciale cocci pulisci monete barista macchina ospite stella cuore diario diario2 atm fine fine-tutorial';
     ok(seen.join(' ') === want, `tutorial completo: ${seen.length - 1} passi (${seen.slice(0, -1).join(' › ')})`);
-    ok(ringOk && calm && clockOk, 'il cerchio indica cosa toccare, entrano solo i clienti di Nonna Rosa e l’orologio è fermo');
+    ok(ringOk && calm && clockOk, 'il cerchio indica cosa toccare, entrano solo i clienti di Nico e l’orologio è fermo');
     const gino = await gp.evaluate(() => ({
       reg: !!st.regs.find(r => r.id === 'r_gino'),
       fd: (st.fdone || []).find(f => f.rid === 'r_gino'),
@@ -1408,7 +1407,7 @@ async function playMini(page, kind, itemId) {
       gino.reg && gino.fd && gino.fd.log.length === 1 && gino.barista === 1,
       `il primo racconto: Gino diventa habitué e la sua storia è nel Diario («${gino.fd && gino.fd.e}»)`
     );
-    for (let i = 0; i < 60 && (await gp.evaluate(() => people.some(p => p.name === 'Nonna Rosa' && !p.dead))); i++)
+    for (let i = 0; i < 60 && (await gp.evaluate(() => people.some(p => p.name === 'Nico' && !p.dead))); i++)
       await gp.waitForTimeout(200);
     let back = false;
     for (let i = 0; i < 60 && !back; i++) {
@@ -1417,12 +1416,12 @@ async function playMini(page, kind, itemId) {
     }
     const end = await gp.evaluate(() => ({
       done: st.introDone === 1 && st.tutDone === 1,
-      rosa: people.some(p => p.name === 'Nonna Rosa' && !p.dead)
+      rosa: people.some(p => p.name === 'Nico' && !p.dead)
     }));
-    ok(end.done && !end.rosa && back, 'finito il tutorial Nonna Rosa se ne va e il locale si riempie');
+    ok(end.done && !end.rosa && back, 'finito il tutorial Nico se ne va e il locale si riempie');
     ok(
       await gp.evaluate(() => st.nov === NOVITA.length && !novita),
-      'in una partita nuova Nonna Rosa non racconta le novità: si scoprono giocando'
+      'in una partita nuova Nico non racconta le novità: si scoprono giocando'
     );
     await gp.close();
     // chi vuole, salta tutto
@@ -1442,7 +1441,7 @@ async function playMini(page, kind, itemId) {
     await gs.close();
   }
 
-  console.log('Mentre eri via e novità di Nonna Rosa');
+  console.log('Mentre eri via e novità di Nico');
   {
     const rp = await browser.newPage({ viewport: { width: 1000, height: 450 } });
     rp.on('pageerror', e => errors.push(e.message));
@@ -1517,7 +1516,7 @@ async function playMini(page, kind, itemId) {
       await rp.waitForTimeout(120);
     }
     const dopo = await rp.evaluate(() => ({ fine: !novita && document.querySelector('#guide').hidden, nov: st.nov === NOVITA.length }));
-    ok(nov === 4 && dopo.fine && dopo.nov, `Nonna Rosa racconta le novità al ritorno (${nov}), una volta sola`);
+    ok(nov === 4 && dopo.fine && dopo.nov, `Nico racconta le novità al ritorno (${nov}), una volta sola`);
     await rp.close();
   }
 
@@ -1593,7 +1592,7 @@ async function playMini(page, kind, itemId) {
     srv.close();
   }
 
-  console.log('Macchina del caffè e schermata di caricamento');
+  console.log('Vaporizzatore e schermata di caricamento');
   {
     // durante la lunga prova degli aggiornamenti la giornata può finire: si torna a metà giornata e si chiude la finestra
     await page.evaluate(() => (window.__cafe.st.tod = 0.3));
@@ -1800,7 +1799,7 @@ async function playMini(page, kind, itemId) {
       out.lamenta = c.mood < 60 && c.hurt;
       out.raccolti = tapIncident(200, LANE - 3) && !incid.some(i => i.k === 'cocci' && Math.abs(i.x - 200) < 1); // altri cocci (caduti a qualcuno) non contano
       // ombrello dimenticato da un habitué: glielo ridai quando torna
-      const reg = { id: 'rumb', n: 'Pia', look: window.__cafe.CH.mia.l, type: 'normale', fav: 'caffe', v: 3, f: 3, tr: [], petR: 1 };
+      const reg = { id: 'rumb', n: 'Pia', look: window.__cafe.CH.marta.l, type: 'normale', fav: 'caffe', v: 3, f: 3, tr: [], petR: 1 };
       st.regs.push(reg);
       newIncident('ombrello', 300, 120, { col: '#ffd166', owner: 'rumb', name: 'Pia' });
       tapIncident(300, 115);
@@ -1814,122 +1813,64 @@ async function playMini(page, kind, itemId) {
     ok(r.messo && r.ridato, "ombrello dimenticato: lo metti da parte e l'habitué lo ritrova (affetto +1)");
   }
 
-  console.log('Davide e Yusuf');
-  {
-    // il finale di Davide dipende da tutte le scelte: soprattutto dal chiedergli apertamente se pensa di togliersi la vita
-    const calc = await page.evaluate(() => {
-      const C = window.__cafe,
-        ch = C.ARCS.find(a => a.id === 'davide').ch[3],
-        out = {};
-      for (const [k, a, b, c] of [
-        ['salvo', 'caldo', 'lavagna', 'chiedi'],
-        ['fragile1', 'nulla', 'coraggio', 'chiedi'],
-        ['fragile2', 'domanda', 'parla', 'rassicura'],
-        ['crisi1', 'caldo', 'coraggio', 'rassicura'],
-        ['crisi2', 'caldo', 'lavagna', 'evita']
-      ]) {
-        Object.assign(C.st.flags, { davide1: a, davide2: b, davide3: c });
-        out[k] = ch.calc.fn();
-      }
-      C.st.flags.davide = 'crisi';
-      out.who = C.chapterWho(
-        C.ARCS.find(a => a.id === 'davide'),
-        ch
-      ).join(',');
-      return out;
-    });
-    ok(
-      calc.salvo === 'salvo' &&
-        calc.fragile1 === 'fragile' &&
-        calc.fragile2 === 'fragile' &&
-        calc.crisi1 === 'crisi' &&
-        calc.crisi2 === 'crisi' &&
-        calc.who === 'elena',
-      `finale di Davide calcolato dalle scelte (${Object.values(calc).join(' · ')})`
-    );
-    // una partita vera: quattro incontri in giorni diversi, scegliendo la prima risposta ogni volta
-    await page.evaluate(() => {
-      const C = window.__cafe,
-        st = C.st;
-      C.people.forEach(p => {
-        p.dead = true;
-        if (p.seat) p.seat.occ = null;
-      });
-      C.queue.length = 0;
-      ['davide1', 'davide2', 'davide3', 'davide'].forEach(k => delete st.flags[k]);
-      delete st.story.davide;
-      st.arcDay = {};
-      st.rolls = {};
-      C.ARCS.forEach(a => {
-        if (a.id !== 'davide') {
-          st.rt[a.id] = Date.now() + 1e9;
-        }
-      });
-      st.day = Math.max(st.day, 4);
-      st.tod = 0.3;
-      C.speed = 6;
-    });
+  // gioca una storia intera, un capitolo al giorno, scegliendo sempre la prima risposta
+  const playArc = async (id, n, fuori, prima) => {
+    await page.evaluate(() => (window.__cafe.speed = 6));
     const seen = [];
-    for (let k = 0; k < 4; k++) {
-      await page.evaluate(k => {
-        const C = window.__cafe,
-          st = C.st;
-        C.people.forEach(p => (p.dead = true));
-        C.slots.forEach(sl => sl.seats.forEach(q => Object.assign(q, { occ: null, dirty: false, res: null }))); // sedie libere: la storia deve trovare posto
-        C.queue.length = 0;
-        C.slots.forEach(sl => sl.seats.forEach(q => Object.assign(q, { occ: null, dirty: false, res: null })));
-        st.rolls.davide = { d: st.day, v: true };
-        if (st.ds) st.ds.chap = 0;
-        C.scenes.length = 0;
-        C.regiaReset();
-        if (k) st.arcDay.davide = st.day - 5;
-        // solo la storia di Davide è disponibile in questo momento
-        C.ARCS.forEach(a => {
-          if (a.id !== 'davide') ((a._r = a.ch.map(c => c.r)), a.ch.forEach(c => (c.r = 1e9)));
-        });
-      }, k);
+    for (let k = 0; k < n; k++) {
+      await page.evaluate(
+        ([id, k, prima]) => {
+          const C = window.__cafe,
+            st = C.st,
+            arc = C.ARCS.find(a => a.id === id);
+          C.people.forEach(p => (p.dead = true));
+          C.queue.length = 0;
+          C.scenes.length = 0;
+          C.regiaReset();
+          C.slots.forEach(sl => sl.seats.forEach(q => Object.assign(q, { occ: null, dirty: false, res: null }))); // sedie libere: la storia deve trovare posto
+          Object.entries(prima || {}).forEach(([a, v]) => (st.story[a] = Math.max(st.story[a] || 0, v))); // le storie che vengono prima
+          st.rolls = st.rolls || {};
+          st.rolls[id] = { d: st.day, v: true };
+          if (arc.rand) {
+            arc._from = arc._from == null ? arc.rand.from : arc._from;
+            arc.rand.from = 0;
+          }
+          st.arcDay = st.arcDay || {};
+          if (st.ds) st.ds.chap = 0;
+          if (k) st.arcDay[id] = st.day - 5;
+          C.ARCS.forEach(a => {
+            if (a.id !== id) ((a._r = a.ch.map(c => c.r)), a.ch.forEach(c => (c.r = 1e9)));
+          });
+        },
+        [id, k, prima]
+      );
       let got = false;
       for (let i = 0; i < 120 && !got; i++) {
-        await page.evaluate(() => window.__cafe.tryStory());
-        got = await page.evaluate(() => window.__cafe.people.some(p => !p.dead && p.story === 'davide'));
+        await page.evaluate(fuori => {
+          const C = window.__cafe;
+          // se uno dei personaggi è già seduto come habitué, la storia aspetta: lo facciamo uscire
+          C.people.forEach(p => {
+            if (!p.story && p.reg && fuori.includes(p.reg.key)) {
+              p.dead = true;
+              if (p.seat) p.seat.occ = null;
+            }
+          });
+          C.tryStory();
+        }, fuori);
+        got = await page.evaluate(id => window.__cafe.people.some(p => !p.dead && p.story === id), id);
         if (!got) await sleep(50);
       }
-      for (let i = 0; i < 400; i++) {
+      for (let i = 0; i < 700; i++) {
         if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
-        const done = await page.evaluate(k => (window.__cafe.st.story.davide || 0) > k, k);
-        if (done) break;
+        if (await page.evaluate(([id, k]) => (window.__cafe.st.story[id] || 0) > k, [id, k])) break;
+        if (i % 5 === 4) await page.evaluate(() => window.__cafe.regiaNext()); // come un giocatore che tocca il testo
         await sleep(80);
       }
-      seen.push(await page.evaluate(() => window.__cafe.st.story.davide || 0));
-      if (!got)
-        console.log(
-          '    perché non parte:',
-          await page.evaluate(() => {
-            const C = window.__cafe,
-              st = C.st,
-              arc = C.ARCS.find(a => a.id === 'davide'),
-              k = st.story.davide || 0;
-            return JSON.stringify({
-              libera: regiaFree(),
-              turno: capTurno(),
-              capitoliOggi: st.ds && st.ds.chap,
-              giornoOk: C.storyDayOk(arc, k),
-              req: arcReq(arc),
-              attiva: activeArcs.has('davide'),
-              occupati: arc.ch.some(c => C.chapterWho(arc, c).some(keyBusy)),
-              atm: atm(),
-              serve: arc.ch[k] && arc.ch[k].r,
-              tavolo: !!freeTable(),
-              sedie: freeSeats().length,
-              sporche: allSeats().filter(s => s.dirty).length,
-              riservate: allSeats().filter(s => s.res).length
-            });
-          })
-        );
-      await page.evaluate(() => {
+      seen.push(await page.evaluate(id => window.__cafe.st.story[id] || 0, id));
+      await page.evaluate(id => {
         const C = window.__cafe;
         C.people.forEach(p => {
-          if (p.story === 'davide') {
+          if (p.story === id) {
             p.dead = true;
             if (p.seat) p.seat.occ = null;
           }
@@ -1940,361 +1881,104 @@ async function playMini(page, kind, itemId) {
             delete a._r;
           }
         });
-      });
+      }, id);
     }
-    // la nota arriva qualche secondo dopo, quando non ci sono altre finestre aperte: rispondiamo a quelle che compaiono nel frattempo
+    return seen.join(',');
+  };
+  // la nota di aiuto arriva qualche secondo dopo, quando non ci sono altre finestre aperte
+  const aspettaNota = async re => {
     for (let i = 0; i < 150; i++) {
-      if (
-        await page.evaluate(
-          () => /Telefono Amico/.test((document.querySelector('#mbox') || {}).textContent || '') && !document.querySelector('#modal').hidden
-        )
-      )
+      if (await page.evaluate(re => new RegExp(re).test((document.querySelector('#mbox') || {}).textContent || '') && !document.querySelector('#modal').hidden, re))
         break;
       if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
       else if (await page.isVisible('#nd')) await page.click('#nd');
       // altre finestre (riepilogo dell'anno, un compleanno...) vanno chiuse, se no la nota aspetta
-      else if (
-        (await page.isVisible('#modal .btns button')) &&
-        !/LILT|Telefono/.test((await page.textContent('#mbox')) || '') // mai chiudere per sbaglio la nota di aiuto che si aspetta
-      )
+      else if ((await page.isVisible('#modal .btns button')) && !/Telefono|Help Line/.test((await page.textContent('#mbox')) || ''))
         await page.click('#modal .btns button >> nth=-1');
       await sleep(100);
     }
-    const end = await page.evaluate(() => ({
-      flag: window.__cafe.st.flags.davide,
-      note: document.querySelector('#mbox') && !document.querySelector('#modal').hidden ? document.querySelector('#mbox').textContent : ''
-    }));
-    ok(
-      seen.join(',') === '1,2,3,4' && end.flag === 'salvo' && /Telefono Amico/.test(end.note),
-      `Davide: quattro incontri in giorni diversi (${seen.join(',')}), finale «${end.flag}» e nota con i numeri di aiuto`
-    );
+    return page.evaluate(() => (!document.querySelector('#modal').hidden ? document.querySelector('#mbox').textContent : ''));
+  };
+  const finita = async () => {
     if (await page.isVisible('#modal .btns button')) await page.click('#modal .btns button >> nth=0');
     await page.evaluate(() => {
       const C = window.__cafe;
       C.speed = 1;
+      C.people.forEach(p => (p.dead = true));
+      C.queue.length = 0;
+      C.scenes.length = 0;
+      C.regiaReset();
       C.ARCS.forEach(a => {
         delete C.st.rt[a.id];
+        if (a._from != null) ((a.rand.from = a._from), delete a._from);
       });
     });
-  }
-
-  console.log('Alice (ricominciare dopo una malattia)');
-  {
-    await page.evaluate(() => (window.__cafe.speed = 6));
-    const seen = [];
-    let saraC4 = false;
-    for (let k = 0; k < 5; k++) {
-      await page.evaluate(k => {
+  };
+  const fine = (id, chiavi) =>
+    page.evaluate(
+      ([id, chiavi]) => {
         const C = window.__cafe,
-          st = C.st;
-        C.people.forEach(p => (p.dead = true));
-        C.slots.forEach(sl => sl.seats.forEach(q => Object.assign(q, { occ: null, dirty: false, res: null }))); // sedie libere: la storia deve trovare posto
-        C.queue.length = 0;
-        C.scenes.length = 0;
-        C.regiaReset();
-        C.slots.forEach(sl => sl.seats.forEach(q => Object.assign(q, { occ: null, dirty: false, res: null })));
-        st.rolls = st.rolls || {};
-        st.rolls.alice = { d: st.day, v: true };
-        C.ARCS.find(a => a.id === 'alice').rand.from = 0; // nella partita vera comincia dal giorno 6
-        st.arcDay = st.arcDay || {};
-        if (st.ds) st.ds.chap = 0;
-        if (k) st.arcDay.alice = st.day - 5;
-        C.ARCS.forEach(a => {
-          if (a.id !== 'alice') ((a._r = a.ch.map(c => c.r)), a.ch.forEach(c => (c.r = 1e9)));
-        });
-      }, k);
-      let got = false;
-      for (let i = 0; i < 120 && !got; i++) {
-        await page.evaluate(() => {
-          const C = window.__cafe;
-          // se Sara è già seduta nel locale come habitué, le storie con lei aspettano: la facciamo uscire
-          C.people.forEach(p => {
-            if (!p.story && p.reg && ['sara', 'alice'].includes(p.reg.key)) {
-              p.dead = true;
-              if (p.seat) p.seat.occ = null;
-            }
-          });
-          C.tryStory();
-        });
-        got = await page.evaluate(() => window.__cafe.people.some(p => !p.dead && p.story === 'alice'));
-        if (!got) await sleep(50);
-      }
-      for (let i = 0; i < 700; i++) {
-        if (k === 3 && (await page.evaluate(() => window.__cafe.people.some(p => !p.dead && p.story === 'alice' && p.key === 'sara'))))
-          saraC4 = true;
-        if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
-        if (await page.evaluate(k => (window.__cafe.st.story.alice || 0) > k, k)) break;
-        if (i % 5 === 4) await page.evaluate(() => window.__cafe.regiaNext()); // come un giocatore che tocca il testo
-        await sleep(80);
-      }
-      seen.push(await page.evaluate(() => window.__cafe.st.story.alice || 0));
-      await page.evaluate(() => {
-        const C = window.__cafe;
-        C.people.forEach(p => {
-          if (p.story === 'alice') {
-            p.dead = true;
-            if (p.seat) p.seat.occ = null;
-          }
-        });
-        C.ARCS.forEach(a => {
-          if (a._r) {
-            a.ch.forEach((c, i) => (c.r = a._r[i]));
-            delete a._r;
-          }
-        });
-      });
-    }
-    for (let i = 0; i < 150; i++) {
-      if (
-        await page.evaluate(
-          () => /LILT/.test((document.querySelector('#mbox') || {}).textContent || '') && !document.querySelector('#modal').hidden
-        )
-      )
-        break;
-      if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
-      else if (await page.isVisible('#nd')) await page.click('#nd');
-      // altre finestre (riepilogo dell'anno, un compleanno...) vanno chiuse, se no la nota aspetta
-      else if (
-        (await page.isVisible('#modal .btns button')) &&
-        !/LILT|Telefono/.test((await page.textContent('#mbox')) || '') // mai chiudere per sbaglio la nota di aiuto che si aspetta
-      )
-        await page.click('#modal .btns button >> nth=-1');
-      await sleep(100);
-    }
-    const end = await page.evaluate(() => {
-      const C = window.__cafe,
-        st = C.st;
-      return {
-        flags: ['alice1', 'alice2', 'alice3', 'alice4'].map(k => st.flags[k]).join(','),
-        perk: !!st.perks.alice,
-        note: !document.querySelector('#modal').hidden ? document.querySelector('#mbox').textContent : '',
-        key: C.KEYS.alice.ok()
-      };
-    });
-    ok(
-      seen.join(',') === '1,2,3,4,5' &&
-        end.flags === 'stare,scuola,sara,amica' &&
-        end.perk &&
-        end.key &&
-        saraC4 &&
-        /800 998877/.test(end.note),
-      `Alice: cinque capitoli (${seen.join(',')}), scelte ${end.flags}, Sara la accompagna ai risultati (${saraC4}), premio ${end.perk}, resta ${end.key}, nota con i numeri di aiuto (${/800 998877/.test(end.note)})`
+          st = C.st,
+          arc = C.ARCS.find(a => a.id === id);
+        return { flags: chiavi.map(k => st.flags[k]).join(','), perk: !!st.perks[arc.perk], key: !!(C.KEYS[id] && C.KEYS[id].ok()) };
+      },
+      [id, chiavi]
     );
-    if (await page.isVisible('#modal .btns button')) await page.click('#modal .btns button >> nth=0');
-    await page.evaluate(() => {
-      const C = window.__cafe;
-      C.speed = 1;
-      C.people.forEach(p => (p.dead = true));
-      C.queue.length = 0;
-      C.scenes.length = 0;
-      C.regiaReset();
-      C.ARCS.forEach(a => delete C.st.rt[a.id]);
-      C.ARCS.find(a => a.id === 'alice').rand.from = 6;
-    });
-  }
 
-  console.log('Leo (un nonno in prestito)');
+  console.log('Gaia (il turno di notte)');
   {
-    await page.evaluate(() => (window.__cafe.speed = 6));
-    const seen = [];
-    let aldoC4 = false;
-    for (let k = 0; k < 5; k++) {
-      await page.evaluate(k => {
-        const C = window.__cafe,
-          st = C.st;
-        C.people.forEach(p => (p.dead = true));
-        C.queue.length = 0;
-        C.scenes.length = 0;
-        C.regiaReset();
-        C.slots.forEach(sl => sl.seats.forEach(q => Object.assign(q, { occ: null, dirty: false, res: null })));
-        st.rolls = st.rolls || {};
-        st.rolls.leo = { d: st.day, v: true };
-        st.story.tazze = 4; // Leo arriva dopo la storia di Aldo
-        C.ARCS.find(a => a.id === 'leo').rand.from = 0; // nella partita vera comincia dal giorno 8
-        st.arcDay = st.arcDay || {};
-        if (st.ds) st.ds.chap = 0;
-        if (k) st.arcDay.leo = st.day - 5;
-        C.ARCS.forEach(a => {
-          if (a.id !== 'leo') ((a._r = a.ch.map(c => c.r)), a.ch.forEach(c => (c.r = 1e9)));
-        });
-      }, k);
-      let got = false;
-      for (let i = 0; i < 120 && !got; i++) {
-        await page.evaluate(() => {
-          const C = window.__cafe;
-          // se Aldo è già seduto nel locale come habitué, le storie con lui aspettano: lo facciamo uscire
-          C.people.forEach(p => {
-            if (!p.story && p.reg && ['aldo', 'leo', 'giada'].includes(p.reg.key)) {
-              p.dead = true;
-              if (p.seat) p.seat.occ = null;
-            }
-          });
-          C.tryStory();
-        });
-        got = await page.evaluate(() => window.__cafe.people.some(p => !p.dead && p.story === 'leo'));
-        if (!got) await sleep(50);
-      }
-      if (!got)
-        console.log(
-          '    (capitolo ' +
-            (k + 1) +
-            ' non partito: ' +
-            (await page.evaluate(() => {
-              const arc = ARCS.find(a => a.id === 'leo'),
-                k = st.story.leo || 0;
-              return JSON.stringify({
-                giorno: storyDayOk(arc, k),
-                atm: atm() + '/' + arc.ch[k].r,
-                occupati: chapterWho(arc, arc.ch[k]).filter(keyBusy),
-                tutti: arc.ch.map(c => chapterWho(arc, c).filter(keyBusy)).flat(),
-                attivo: activeArcs.has('leo'),
-                regia: regiaFree(),
-                turno: capTurno(),
-                tavolo: !!freeTable()
-              });
-            })) +
-            ')'
-        );
-      for (let i = 0; i < 700; i++) {
-        if (k === 3 && (await page.evaluate(() => window.__cafe.people.some(p => !p.dead && p.story === 'leo' && p.key === 'aldo'))))
-          aldoC4 = true;
-        if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
-        if (await page.evaluate(k => (window.__cafe.st.story.leo || 0) > k, k)) break;
-        if (i % 5 === 4) await page.evaluate(() => window.__cafe.regiaNext()); // come un giocatore che tocca il testo
-        await sleep(80);
-      }
-      seen.push(await page.evaluate(() => window.__cafe.st.story.leo || 0));
-      await page.evaluate(() => {
-        const C = window.__cafe;
-        C.people.forEach(p => {
-          if (p.story === 'leo') {
-            p.dead = true;
-            if (p.seat) p.seat.occ = null;
-          }
-        });
-        C.ARCS.forEach(a => {
-          if (a._r) {
-            a.ch.forEach((c, i) => (c.r = a._r[i]));
-            delete a._r;
-          }
-        });
-      });
-    }
-    for (let i = 0; i < 300; i++) {
-      if (
-        await page.evaluate(
-          () => /2327 2327/.test((document.querySelector('#mbox') || {}).textContent || '') && !document.querySelector('#modal').hidden
-        )
-      )
-        break;
-      if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
-      else if (await page.isVisible('#nd')) await page.click('#nd');
-      // altre finestre (riepilogo dell'anno, un compleanno...) vanno chiuse, se no la nota aspetta
-      else if (
-        (await page.isVisible('#modal .btns button')) &&
-        !/LILT|Telefono/.test((await page.textContent('#mbox')) || '') // mai chiudere per sbaglio la nota di aiuto che si aspetta
-      )
-        await page.click('#modal .btns button >> nth=-1');
-      await sleep(100);
-    }
-    const end = await page.evaluate(() => {
-      const C = window.__cafe,
-        st = C.st;
-      return {
-        flags: ['leo1', 'leo2', 'leo3', 'leo4'].map(k => st.flags[k]).join(','),
-        perk: !!st.perks.leo,
-        note: !document.querySelector('#modal').hidden ? document.querySelector('#mbox').textContent : '',
-        key: C.KEYS.leo.ok()
-      };
-    });
+    const seen = await playArc('gaia', 5, ['gaia', 'kofi']);
+    const note = await aspettaNota('Telefono Amico');
+    const end = await fine('gaia', ['gaia1', 'gaia2', 'gaia3', 'gaia4']);
     ok(
-      seen.join(',') === '1,2,3,4,5' && end.flags === 'resta,mossa,colpa,qui' && end.perk && end.key && aldoC4 && /2327 2327/.test(end.note),
-      `Leo: cinque capitoli (${seen.join(',')}), scelte ${end.flags}, Aldo gioca con lui il giovedì (${aldoC4}), premio ${end.perk}, resta ${end.key}, nota con Telefono Amico (${/2327 2327/.test(end.note)})`
+      seen === '1,2,3,4,5' && end.flags === 'resta,nome,chiama,proteggi' && end.perk && end.key && /02 2327 2327/.test(note) && /112/.test(note),
+      `Gaia: cinque capitoli (${seen}), scelte ${end.flags}, premio ${end.perk}, resta ${end.key}, nota con i numeri di aiuto (${/02 2327 2327/.test(note)})`
     );
-    if (await page.isVisible('#modal .btns button')) await page.click('#modal .btns button >> nth=0');
-    await page.evaluate(() => {
-      const C = window.__cafe;
-      C.speed = 1;
-      C.people.forEach(p => (p.dead = true));
-      C.queue.length = 0;
-      C.scenes.length = 0;
-      C.regiaReset();
-      C.ARCS.forEach(a => delete C.st.rt[a.id]);
-      C.ARCS.find(a => a.id === 'leo').rand.from = 8;
-    });
+    await finita();
   }
 
-  console.log('Corrado (l’ultima edizione) e il giornale del caffè');
+  console.log('Vale (Bea e i genitori)');
   {
-    await page.evaluate(() => (window.__cafe.speed = 6));
-    const seen = [];
-    for (let k = 0; k < 5; k++) {
-      await page.evaluate(k => {
-        const C = window.__cafe,
-          st = C.st;
-        C.people.forEach(p => (p.dead = true));
-        C.queue.length = 0;
-        C.scenes.length = 0;
-        C.regiaReset();
-        C.slots.forEach(sl => sl.seats.forEach(q => Object.assign(q, { occ: null, dirty: false, res: null })));
-        st.rolls = st.rolls || {};
-        st.rolls.corrado = { d: st.day, v: true };
-        st.story.davide = Math.max(st.story.davide || 0, 4); // Corrado arriva dopo la storia di Davide
-        C.ARCS.find(a => a.id === 'corrado').rand.from = 0;
-        st.arcDay = st.arcDay || {};
-        if (st.ds) st.ds.chap = 0;
-        if (k) st.arcDay.corrado = st.day - 5;
-        C.ARCS.forEach(a => {
-          if (a.id !== 'corrado') ((a._r = a.ch.map(c => c.r)), a.ch.forEach(c => (c.r = 1e9)));
-        });
-      }, k);
-      let got = false;
-      for (let i = 0; i < 120 && !got; i++) {
-        await page.evaluate(() => {
-          const C = window.__cafe;
-          // se Rosa, Davide o Corrado sono già seduti come habitué, la storia aspetta: li facciamo uscire
-          C.people.forEach(p => {
-            if (!p.story && p.reg && ['rosa', 'davide', 'corrado'].includes(p.reg.key)) {
-              p.dead = true;
-              if (p.seat) p.seat.occ = null;
-            }
-          });
-          C.tryStory();
-        });
-        got = await page.evaluate(() => window.__cafe.people.some(p => !p.dead && p.story === 'corrado'));
-        if (!got) await sleep(50);
-      }
-      for (let i = 0; i < 700; i++) {
-        if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
-        if (await page.evaluate(k => (window.__cafe.st.story.corrado || 0) > k, k)) break;
-        if (i % 5 === 4) await page.evaluate(() => window.__cafe.regiaNext());
-        await sleep(80);
-      }
-      seen.push(await page.evaluate(() => window.__cafe.st.story.corrado || 0));
-      await page.evaluate(() => {
-        const C = window.__cafe;
-        C.people.forEach(p => {
-          if (p.story === 'corrado') {
-            p.dead = true;
-            if (p.seat) p.seat.occ = null;
-          }
-        });
-        C.ARCS.forEach(a => {
-          if (a._r) {
-            a.ch.forEach((c, i) => (c.r = a._r[i]));
-            delete a._r;
-          }
-        });
-      });
-    }
+    const seen = await playArc('vale', 4, ['vale']);
+    const note = await aspettaNota('Help Line');
+    const end = await fine('vale', ['vale1', 'vale2', 'vale3']);
+    ok(
+      seen === '1,2,3,4' && end.flags === 'respira,rimanda,tempo' && end.perk && end.key && /800 713 713/.test(note),
+      `Vale: quattro capitoli (${seen}), scelte ${end.flags}, premio ${end.perk}, resta ${end.key}, nota con la Gay Help Line (${/800 713 713/.test(note)})`
+    );
+    await finita();
+  }
+
+  console.log('Tonio (strofe in magazzino) e Ruggero (fuori)');
+  {
+    const seen = await playArc('tonio', 5, ['tonio', 'marta']);
+    const end = await fine('tonio', ['tonio1', 'tonio2', 'tonio3', 'tonio4']);
+    ok(
+      seen === '1,2,3,4,5' && end.flags === 'fan,riga,diversa,palco' && end.perk && end.key,
+      `Tonio: cinque capitoli (${seen}), scelte ${end.flags}, premio ${end.perk}, resta ${end.key}`
+    );
+    await finita();
+    const seen2 = await playArc('ruggero', 5, ['ruggero', 'ottavio'], { ottavio: 4 });
+    const end2 = await fine('ruggero', ['ruggero1', 'ruggero2', 'ruggero3', 'ruggero4']);
+    const banco = await page.evaluate(() => baristaLv() > window.__cafe.st.barista);
+    ok(
+      seen2 === '1,2,3,4,5' && end2.flags === 'zero,serra,fidati,rispondi' && end2.perk && end2.key && banco,
+      `Ruggero (dopo Ottavio): cinque capitoli (${seen2}), scelte ${end2.flags}, dà una mano al bancone (${banco}), resta ${end2.key}`
+    );
+    await finita();
+  }
+
+  console.log('Pippo e Dado fondano il giornale del locale');
+  {
+    const seen = await playArc('fanzine', 5, ['pippo', 'dado', 'rosa'], { filosofi: 4 });
     // finita la storia, esce il primo numero del giornale, con il nome scelto
     const gz = await page.evaluate(() => {
       const C = window.__cafe,
         st = C.st;
       mondoOff = false;
       C.ensureKeyRegs();
-      const A = { id: 'gza', n: 'Ines', look: C.CH.irene.l, type: 'normale', fav: 'caffe', v: 9, f: 5, tr: ['romantico'] },
-        B = { id: 'gzb', n: 'Bruno G.', look: C.CH.gio.l, type: 'normale', fav: 'caffe', v: 9, f: 5, tr: ['artista'] };
+      const A = { id: 'gza', n: 'Ines', look: C.CH.vale.l, type: 'normale', fav: 'caffe', v: 9, f: 5, tr: ['romantico'] },
+        B = { id: 'gzb', n: 'Bruno G.', look: C.CH.sami.l, type: 'normale', fav: 'caffe', v: 9, f: 5, tr: ['artista'] };
       st.regs.push(A, B);
       st.news = [];
       st.pjLog = [];
@@ -2316,45 +2000,35 @@ async function playMini(page, kind, itemId) {
       c.dead = true;
       C.queue.splice(C.queue.indexOf(c), 1);
       return {
-        flags: ['corrado1', 'corrado2', 'corrado3', 'corrado4'].map(k => st.flags[k]).join(','),
-        perk: !!st.perks.corrado,
-        key: C.KEYS.corrado.ok(),
+        flags: ['fanzine1', 'fanzine2', 'fanzine3', 'fanzine4'].map(k => st.flags[k]).join(','),
+        perk: !!st.perks.fanzine,
+        key: C.KEYS.pippo.ok() && C.KEYS.dado.ok(),
         nome: ed && ed.nome,
         n: ed && ed.n,
         prima: ed && ed.pezzi[0] && ed.pezzi[0].t,
-        ines: !!ed && ed.pezzi.some(p => /Ines/.test(p.t)), // la notizia della coppia c'è (in prima pagina può esserci la storia di Corrado)
+        ines: !!ed && ed.pezzi.some(p => /Ines/.test(p.t)),
         sezioni: ed ? [...new Set(ed.pezzi.map(p => p.s))].join(', ') : '',
         letto
       };
     });
     ok(
-      seen.join(',') === '1,2,3,4,5' && gz.flags === 'leggi,meritano,caffe,pioggia' && gz.perk && gz.key,
-      `Corrado: cinque capitoli (${seen.join(',')}), scelte ${gz.flags}, premio ${gz.perk}, resta ${gz.key}`
+      seen === '1,2,3,4,5' && gz.flags === 'gentili,perfetta,rosa,fattone' && gz.perk && gz.key,
+      `Il giornale del divanetto: cinque capitoli (${seen}), scelte ${gz.flags}, premio ${gz.perk}, Pippo e Dado restano ${gz.key}`
     );
-    ok(
-      gz.nome === 'La Gazzetta della Pioggia' && gz.n === 1 && gz.ines,
-      `esce il giornale «${gz.nome}» (in prima pagina: «${gz.prima}»): ${gz.sezioni}`
-    );
+    ok(gz.nome === 'Il Fattone Quotidiano' && gz.n === 1 && gz.ines, `esce il giornale «${gz.nome}» (in prima pagina: «${gz.prima}»): ${gz.sezioni}`);
     ok(!!gz.letto, `chi finisce sul giornale lo legge e reagisce: «${gz.letto}»`);
     await page.click('#hud button[data-p="cli"]');
     await sleep(150);
     await page.click('#tabs button:has-text("Giornale")');
     await sleep(150);
-    ok(/La Gazzetta della Pioggia/.test(await page.textContent('#pbody')), 'il giornale si legge nel Diario');
+    ok(/Il Fattone Quotidiano/.test(await page.textContent('#pbody')), 'il giornale si legge nel Diario');
     await page.evaluate(() => {
       closePanel();
-      const C = window.__cafe,
-        st = C.st;
+      const st = window.__cafe.st;
       mondoOff = true;
       st.regs = st.regs.filter(r => !['gza', 'gzb'].includes(r.id));
-      C.speed = 1;
-      C.people.forEach(p => (p.dead = true));
-      C.queue.length = 0;
-      C.scenes.length = 0;
-      C.regiaReset();
-      C.ARCS.forEach(a => delete C.st.rt[a.id]);
-      C.ARCS.find(a => a.id === 'corrado').rand.from = 10;
     });
+    await finita();
   }
 
   console.log('Gocce, il social del quartiere');
@@ -2366,7 +2040,7 @@ async function playMini(page, kind, itemId) {
       C.people.forEach(p => (p.dead = true));
       C.slots.forEach(sl => sl.seats.forEach(q => Object.assign(q, { occ: null, dirty: false, res: null })));
       const mk = (id, n, tr) => {
-        const r = { id, n, look: C.CH.irene.l, type: 'normale', fav: 'caffe', v: 9, f: 5, tr };
+        const r = { id, n, look: C.CH.vale.l, type: 'normale', fav: 'caffe', v: 9, f: 5, tr };
         st.regs.push(r);
         return r;
       };
@@ -2448,7 +2122,7 @@ async function playMini(page, kind, itemId) {
         st = C.st;
       mondoOff = false;
       const mk = (id, n, x) => {
-        const r = Object.assign({ id, n, look: C.CH.irene.l, type: 'normale', fav: 'caffe', v: 35, f: 6, tr: ['romantico'] }, x || {});
+        const r = Object.assign({ id, n, look: C.CH.vale.l, type: 'normale', fav: 'caffe', v: 35, f: 6, tr: ['romantico'] }, x || {});
         st.regs.push(r);
         return r;
       };
@@ -2536,7 +2210,7 @@ async function playMini(page, kind, itemId) {
         ['clb', 'Ivo'],
         ['clc', 'Tina'],
         ['cld', 'Remo']
-      ].forEach(([id, n]) => st.regs.push({ id, n, look: C.CH.irene.l, type: 'normale', fav: 'caffe', v: 12, f: 6, tr: ['nerd'] }));
+      ].forEach(([id, n]) => st.regs.push({ id, n, look: C.CH.vale.l, type: 'normale', fav: 'caffe', v: 12, f: 6, tr: ['nerd'] }));
       st.rel['cla|clb'] = { k: 'amici', lv: 1, d: 1 };
       st.rel['clb|clc'] = { k: 'amici', lv: 1, d: 1 };
       st.club = [];

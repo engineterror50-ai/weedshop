@@ -151,57 +151,34 @@ const FESTE = [
 ];
 
 const COMPLEANNI = {
-  leo: [1, 4],
-  alice: [0, 3],
-  mia: [0, 2],
-  luca: [0, 6],
-  giada: [0, 9],
-  tommy: [0, 10],
-  marta: [1, 1],
-  sara: [1, 2],
-  gio: [1, 5],
-  kenji: [1, 8],
-  yusuf: [1, 9],
-  bruni: [2, 2],
-  irene: [2, 4],
-  dario: [2, 5],
-  davide: [2, 7],
-  corrado: [2, 9],
-  pietro: [2, 8],
-  aldo: [3, 2],
-  elio: [3, 3],
-  nora: [3, 4],
-  ugo: [3, 6],
-  rosa: [3, 7],
-  vittoria: [3, 8]
+  tonio: [0, 2],
+  vale: [0, 3],
+  gaia: [0, 6],
+  pippo: [1, 1],
+  dado: [1, 2],
+  kofi: [1, 5],
+  marta: [1, 8],
+  sami: [1, 9],
+  lucia: [2, 2],
+  ruggero: [2, 7],
+  ottavio: [3, 2],
+  rosa: [3, 7]
 };
 
 // una frase tutta loro, il giorno del compleanno
 const COMPL_L = {
-  corrado:
-    'Sessant’anni. Ho scritto il mio necrologio per scherzo, a venticinque. Lo rileggo ogni compleanno: per ora non ci ho azzeccato niente.',
-  leo: 'Nonno Nino mi regalava sempre qualcosa di legno, fatto da lui. Quest’anno nonno Aldo mi ha regalato una torre. Intagliata da lui. Storta. Bellissima.',
-  alice: 'L’anno scorso il compleanno l’ho passato in ospedale. Quest’anno voglio una torta enorme. E la mangio tutta.',
-  mia: 'Mi sono regalata un pennello nuovo. Costava troppo. Non me ne pento.',
-  luca: 'Mia madre mi ha chiamato alle sette e mi ha cantato gli auguri. Stonata. Bellissimo.',
-  giada: 'Ho studiato fino a mezzanotte e poi mi sono accorta che era il mio compleanno.',
-  tommy: 'Ho preparato una battuta sui compleanni. Non fa ridere. La dico lo stesso?',
-  marta: 'Gio mi ha lasciato un biglietto sul cuscino. C’era scritto solo «ancora».',
-  sara: 'Ho preso un giorno di ferie. Il primo dell’anno. Per me.',
-  gio: 'Marta dice che non dimostro la mia età. Io dico che mi sento il doppio, ma felice.',
-  kenji: 'A Tokyo si mangia una torta con le fragole. Qui proverò il vostro modo.',
-  yusuf: 'Mia sorella mi ha mandato una foto da casa. Tutta la famiglia con un cartello.',
-  bruni: 'Ho compiuto gli anni. Li ho anche corretti, ma non sono migliorati.',
-  irene: 'Mi sono regalata un libro che avevo già. Così so che mi piace.',
-  dario: 'Alla mia età i compleanni si contano con calma. Uno alla volta.',
-  davide: 'L’anno scorso non avevo voglia di festeggiare. Quest’anno sì. È già tanto.',
-  pietro: 'Sono uscito presto dal turno. Per una volta, il locale lo bevo seduto.',
-  aldo: 'Lei mi faceva sempre la torta di mele. Quest’anno l’ho fatta io. È venuta così così.',
-  elio: 'I miei nipoti mi hanno fatto un disegno. Sono io, con un cappello enorme.',
-  nora: 'Di solito il compleanno lo passo da sola, al lavoro. Quest’anno sono venuta qui.',
-  ugo: 'Mi hanno scritto in tanti. Anche persone che non sentivo da anni.',
-  rosa: 'Ciuffo mi ha portato una lucertola. Il suo regalo. Gliel’ho rimessa in giardino.',
-  vittoria: 'Oggi ho spento il telefono. Il regalo più bello che potessi farmi.'
+  rosa: 'Fra’, oggi compio gli anni! Ciuffo mi ha regalato una lucertola. Gliel’ho rimessa in giardino, ma il pensiero conta.',
+  pippo: 'Domanda impossibile di compleanno: se compio gli anni sotto la pioggia, invecchio più piano?',
+  dado: 'Pippo mi ha regalato un disegno del gatto. Disegnato malissimo. È il regalo più bello che ho.',
+  marta: 'Sami mi ha registrato un pezzo: la pioggia, e sotto, piano piano, il mio nome.',
+  sami: 'C-compio gli anni. Non ditelo forte. Va bene, ditelo piano.',
+  ottavio: 'Settantatré! Al circolo mi hanno fatto la torta. Io ho portato la tisana alla canapa. Scandalo e applausi.',
+  lucia: 'Oggi mi sono regalata un pomeriggio libero. Senza fascicoli. È stranissimo. Mi piace.',
+  tonio: 'Mia madre mi ha chiamato alle sette e mi ha cantato «Sotto i palazzi». Stonata. Bellissimo.',
+  gaia: 'Mi sono presa il giorno libero. Il mio compleanno è sacro, come il martedì.',
+  kofi: 'Ama mi ha mandato un video: tutta la famiglia, a Kumasi, che balla per me. Ballo anch’io, guardate!',
+  ruggero: 'Per sei anni il compleanno era un giorno come gli altri. Quest’anno no.',
+  vale: 'Bea mi ha fatto le lasagne a forma di cuore. Mio padre ne ha chiesto la ricetta.'
 };
 
 const COMPL_A = [

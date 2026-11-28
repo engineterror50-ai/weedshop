@@ -181,7 +181,7 @@ function drawTarga(sl) {
   g.fillStyle = '#ffd166';
   g.fillRect(sl.x - 2, sl.y - 9, 4, 1);
 }
-// il giornale di Corrado appeso al fronte del bancone, come nella sua storia
+// il giornale di Pippo e Dado appeso al fronte del bancone, come nella loro storia
 function drawGiornaleBancone() {
   if (!st.gz || !st.gz.n) return;
   const x = counterX + 6,

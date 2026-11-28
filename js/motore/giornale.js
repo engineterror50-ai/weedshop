@@ -1,10 +1,10 @@
-// Il giornale del caffè: finita la storia di Corrado, ogni tre giorni esce un numero, scritto guardando il mondo
+// Il giornale del locale: finita la storia «Il giornale del divanetto» (Pippo e Dado), ogni tre giorni esce un numero, scritto guardando il mondo
 // (notizie, storie nate da sole, sogni, quartiere, dicerie vere e false, curiosità, annunci, meteo). Le frasi sono in
 // js/dati/giornale.js. I clienti lo leggono all'arrivo: imparano le notizie (e le fanno girare), reagiscono se ci sono
 // dentro, smentiscono le dicerie false, e chi risponde a un annuncio conosce qualcuno di nuovo.
 
-const gzNome = () => GZ_NOMI[st.flags.corrado4] || 'Il giornale del locale';
-const gzAttivo = () => !mondoOff && typeof arcDone === 'function' && arcDone('corrado');
+const gzNome = () => GZ_NOMI[st.flags.fanzine4] || 'Il giornale del locale';
+const gzAttivo = () => !mondoOff && typeof arcDone === 'function' && arcDone('fanzine');
 const gzF = (t, o) =>
   gX(t, o.X || '')
     .replace(/\{X\}/g, o.X || '')
@@ -157,7 +157,7 @@ function gzEsci() {
   }
   const foto = typeof soFotoSettimana === 'function' ? soFotoSettimana() : null;
   if (foto) pezzi.push({ s: 'La foto della settimana', t: foto, x: '' });
-  pezzi.push({ s: 'Il meteo di Corrado', t: GZ_METEO[st.nwx] || GZ_METEO.pioggia, x: '' });
+  pezzi.push({ s: 'Il meteo di Dado', t: GZ_METEO[st.nwx] || GZ_METEO.pioggia, x: '' });
   pezzi.push({ s: 'Il corsivo', t: scegli(GZ_CORSIVO, 'gzcors'), x: '' });
   G.n++;
   const ed = { n: G.n, d: st.day, nome: gzNome(), pezzi, ids, cit: [...cit], dic, ann };
@@ -174,7 +174,7 @@ function gzEsci() {
 function gzLegge(c, r) {
   const G = st.gz,
     ed = G && G.ed[0];
-  if (!ed || c.pq || !gzAttivo() || (r.gzL || 0) >= ed.n || r.key === 'corrado' || Math.random() > 0.6) return;
+  if (!ed || c.pq || !gzAttivo() || (r.gzL || 0) >= ed.n || (r.key === 'pippo' || r.key === 'dado') || Math.random() > 0.6) return;
   r.gzL = ed.n;
   ed.ids.forEach(id => impara(r, id));
   c.act = 'news';
@@ -184,7 +184,7 @@ function gzLegge(c, r) {
   let t;
   if (falsa) {
     t = gzF(scegli(GZ_LETTORI.smentisce, 'gzl:sm', r), { Y: altro(falsa) });
-    const K = typeof keyReg === 'function' && keyReg('corrado');
+    const K = typeof keyReg === 'function' && keyReg('pippo');
     if (K) {
       const RK = rv(st.rel[relKey(r, K)] || relCresce(r, K));
       RK.te = clamp(RK.te + 6, 0, 100);
@@ -215,7 +215,7 @@ function giornaleHTML() {
   return (
     `<div class="card2 giornale"><h2 style="text-align:center;margin:0">${esc(ed.nome)}</h2><p class="note" style="text-align:center">Numero ${ed.n} · ${esc(
       typeof dataN === 'function' ? dataN(ed.d) : 'giorno ' + ed.d
-    )} · di Corrado</p>${corpo}</div>` +
+    )} · di Pippo e Dado</p>${corpo}</div>` +
     (G.ed.length > 1
       ? `<div class="card2"><h3>Numeri precedenti<small>${G.ed.length}</small></h3>${G.ed
           .map(
