@@ -372,3 +372,49 @@ function manoStop() {
   const cv = $('#mdraw');
   if (cv) cv.hidden = true;
 }
+
+/* ----- mentre giochi: un disegno dal vivo sopra la lancetta ----- */
+// La canna che si allunga a ogni giro di cartina, il pallone del vaporizzatore che si gonfia,
+// la cima che passa da verde a dorata (e poi troppo secca) mentre si essicca.
+function miniLive(m) {
+  if (!['latte', 'monta', 'padella'].includes(m.k) || m.done) return;
+  const cv = $('#mcan');
+  if (cv.width !== RES_N) cv.width = cv.height = RES_N;
+  cv.hidden = false;
+  const x = cv.getContext('2d'),
+    t = performance.now() / 1000,
+    R = (px, py, w, h, c) => {
+      x.fillStyle = c;
+      x.fillRect(Math.round(px), Math.round(py), w, h);
+    };
+  x.clearRect(0, 0, RES_N, RES_N);
+  if (m.k === 'latte') {
+    // la cartina sul vassoio: a ogni giro riuscito la canna è più lunga e più chiusa
+    R(4, 24, 24, 2, '#5a5a6a');
+    const L = 6 + m.round * 6 + Math.round(m.pos * 2);
+    R(5, 19, L, 3, '#f4f1de');
+    R(5, 19, 2, 3, '#e0b070');
+    if (m.round < 3) for (let i = 0; i < 4; i++) R(8 + ((i * 5 + Math.floor(t * 4)) % Math.max(4, L - 4)), 18 - (i % 2), 1, 1, '#5cc07a');
+    R(5 + L + 1 + Math.round(Math.sin(t * 8)), 15, 2, 2, '#eab88f'); // il dito che gira
+  } else if (m.k === 'monta') {
+    // il vaporizzatore: il pallone si gonfia finché tieni premuto
+    R(9, 22, 14, 6, '#8a8fa8');
+    R(12, 24, 8, 2, '#1b2a22');
+    const [a, b] = m.zone,
+      troppo = m.pos > b,
+      h = Math.round(2 + m.pos * 12);
+    R(13, 24, 2, 1, troppo ? '#e63946' : m.pos >= a ? '#7bd389' : '#ffd166');
+    const col = troppo ? 'rgba(120,100,110,.8)' : 'rgba(235,242,238,.7)';
+    for (let j = 0; j < h; j++) {
+      const w = Math.round(Math.sin(((j + 1) / (h + 1)) * Math.PI) * (2 + m.pos * 5)) + 1;
+      R(16 - w, 21 - j, w * 2, 1, col);
+    }
+  } else {
+    // la cima: verde, poi dorata al punto giusto, poi secca e bruna
+    const p = m.pos,
+      col = p < 0.5 ? mixc('#5cc07a', '#a8c870', p * 2) : mixc('#a8c870', '#6a5a2a', Math.min(1, (p - 0.5) * 2));
+    const B = ['....##....', '...####...', '..######..', '.########.', '.########.', '..######..', '...####...', '....##....'];
+    B.forEach((row, j) => [...row].forEach((ch, i) => ch === '#' && R(11 + i, 12 + j, 1, 1, (i + j) % 3 ? col : shade(col, 0.7))));
+    R(4, 24, 24, 1, '#7a7a8a');
+  }
+}

@@ -1174,7 +1174,22 @@ function drawTable(sl) {
         g.globalAlpha = 0.6 + 0.3 * nightF();
         g.fillRect(s.side < 0 ? cx + 1 : cx - 3, y - 15, 1, 2);
         g.globalAlpha = 1;
-      } else if (c.order) drawItem(c.order.id, cx, y - 12);
+      } else if (c.order) {
+        // chi fuma tiene in mano la canna (o il bong, o la penna): sul tavolo resta il posacenere
+        const k = fumoKind(c);
+        if (k === 'canna' || ((k === 'bong' || k === 'vapo') && c.sip > 0)) {
+          g.fillStyle = '#5a5a6a';
+          g.fillRect(cx - 3, y - 12, 7, 1);
+          g.fillRect(cx - 2, y - 11, 5, 1);
+          if (k === 'canna' && c.smk && c.smk.ph === 'rolla') {
+            // il grinder aperto e le cartine
+            g.fillStyle = '#cfd3e6';
+            g.fillRect(cx - 1, y - 14, 3, 2);
+            g.fillStyle = '#e63946';
+            g.fillRect(cx + 3, y - 13, 2, 1);
+          }
+        } else drawItem(c.order.id, cx, y - 12);
+      }
     } else if (s.dirty) {
       dirty = true;
       g.fillStyle = '#9a8a9a';
@@ -1653,6 +1668,17 @@ function drawParts() {
     if (p.k === 'steam') {
       g.fillStyle = `rgba(230,230,245,${a * 0.45})`;
       g.fillRect(x, y, 1, 1);
+    } else if (p.k === 'erba') {
+      g.fillStyle = `rgba(92,192,122,${a})`;
+      g.fillRect(x, y, 1, 1);
+    } else if (p.k === 'anello') {
+      // un anello di fumo che si allarga
+      const r = Math.round(1 + (1 - a) * 4);
+      g.fillStyle = `rgba(225,232,225,${a * 0.55})`;
+      g.fillRect(x - r, y - r, r * 2 + 1, 1);
+      g.fillRect(x - r, y + r, r * 2 + 1, 1);
+      g.fillRect(x - r, y - r, 1, r * 2 + 1);
+      g.fillRect(x + r, y - r, 1, r * 2 + 1);
     } else if (p.k === 'smoke') {
       // fumo: si allarga e sbiadisce salendo
       const r = Math.round(1 + (1 - a) * 3.5);

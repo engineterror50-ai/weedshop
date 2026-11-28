@@ -202,11 +202,11 @@ function wish(x, y) {
 }
 function machineTap() {
   const mx = W - 27;
-  for (let i = 0; i < 5; i++) parts.push({ x: mx + 7 + rnd(-2, 2), y: 88, vx: rnd(-4, 4), vy: rnd(-12, -6), t: 1, max: 1, k: 'steam' });
+  for (let i = 0; i < 5; i++) parts.push({ x: mx + 7 + rnd(-2, 2), y: 82, vx: rnd(-4, 4), vy: rnd(-10, -5), t: 1.6, max: 1.6, k: 'smoke' });
   sfx('hiss');
   if (burst(machTaps, 4) >= 12) {
     machTaps.length = 0;
-    for (let i = 0; i < 34; i++) parts.push({ x: mx + 7, y: 86, vx: rnd(-26, 26), vy: rnd(-30, -4), t: 1.6, max: 1.6, k: 'steam' });
+    for (let i = 0; i < 34; i++) parts.push({ x: mx + 7, y: 82, vx: rnd(-26, 26), vy: rnd(-30, -4), t: 2, max: 2, k: 'smoke' });
     toast("Il vaporizzatore sbuffa offeso: «Un po' di rispetto!»");
     egg('sbuffo');
     return;
@@ -236,7 +236,7 @@ function waterPlant() {
   sfx('water');
   if (plantW === 3 && !st.flower) {
     st.flower = 1;
-    toast('La pianta ti ringrazia: è sbocciato un fiore!');
+    toast('La pianta ti ringrazia: è spuntata una cima!');
     egg('fiore');
   } else if (plantW > 7) {
     plantW = 4;

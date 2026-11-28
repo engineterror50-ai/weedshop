@@ -203,6 +203,11 @@ function sfx(k) {
     // il campanello sopra la porta: tre colpetti metallici che si spengono, e la porta di legno che si chiude
     [0, 0.11, 0.2].forEach((dt, j) => bell(t + dt, 0.034 * (1 - j * 0.3)));
     thud(t + 0.02, 0.07);
+  } else if (k === 'accendino') {
+    // l'accendino: lo scatto della rotella, la scintilla e il fruscio della fiamma
+    noiseHit(t, 'highpass', 3200, 0.05, 0.04);
+    clink(t + 0.03, 1.6, 0.01);
+    noiseHit(t + 0.06, 'bandpass', 900, 0.03, 0.32);
   } else if (k === 'cup') {
     // la tazzina appoggiata sul piattino: ceramica, due tocchi
     clink(t, 1, 0.032);
