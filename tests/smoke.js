@@ -1904,7 +1904,7 @@ async function playMini(page, kind, itemId) {
       if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
       else if (await page.isVisible('#nd')) await page.click('#nd');
       // altre finestre (riepilogo dell'anno, un compleanno...) vanno chiuse, se no la nota aspetta
-      else if ((await page.isVisible('#modal .btns button')) && !/Telefono|Help Line/.test((await page.textContent('#mbox')) || ''))
+      else if ((await page.isVisible('#modal .btns button')) && !/Telefono|Help Line|UICI/.test((await page.textContent('#mbox')) || ''))
         await page.click('#modal .btns button >> nth=-1');
       await sleep(100);
     }
@@ -1925,15 +1925,16 @@ async function playMini(page, kind, itemId) {
       });
     });
   };
-  const fine = (id, chiavi) =>
+  const fine = (id, chiavi, chi) =>
     page.evaluate(
-      ([id, chiavi]) => {
+      ([id, chiavi, chi]) => {
         const C = window.__cafe,
           st = C.st,
-          arc = C.ARCS.find(a => a.id === id);
-        return { flags: chiavi.map(k => st.flags[k]).join(','), perk: !!st.perks[arc.perk], key: !!(C.KEYS[id] && C.KEYS[id].ok()) };
+          arc = C.ARCS.find(a => a.id === id),
+          k = chi || id; /* il personaggio che resta: di solito ha il nome della storia */
+        return { flags: chiavi.map(k => st.flags[k]).join(','), perk: !!st.perks[arc.perk], key: !!(C.KEYS[k] && C.KEYS[k].ok()) };
       },
-      [id, chiavi]
+      [id, chiavi, chi]
     );
 
   console.log('Gaia (il turno di notte)');
@@ -2039,6 +2040,33 @@ async function playMini(page, kind, itemId) {
       mondoOff = true;
       st.regs = st.regs.filter(r => !['gza', 'gzb'].includes(r.id));
     });
+    await finita();
+  }
+
+  console.log('Storie nuove: Bastiano, Viola, Aurelio');
+  {
+    const seen = await playArc('taxi', 3, ['bastiano']);
+    const note = await aspettaNota('UICI');
+    const end = await fine('taxi', ['taxi1', 'taxi2'], 'bastiano');
+    ok(
+      seen === '1,2,3' && end.flags === 'grazie,smetti' && end.perk && end.key && /06 699881/.test(note) && /non si guida/.test(note),
+      `Bastiano: tre capitoli (${seen}), scelte ${end.flags}, resta ${end.key}, nota con «non si guida» e il numero UICI (${/06 699881/.test(note)})`
+    );
+    await finita();
+    const seen2 = await playArc('attrice', 3, ['viola']);
+    const note2 = await aspettaNota('Telefono Amico');
+    const end2 = await fine('attrice', ['viola1', 'viola2'], 'viola');
+    ok(
+      seen2 === '1,2,3' && end2.flags === 'respira,fila' && end2.perk && end2.key && /02 2327 2327/.test(note2) && /non è una cura/.test(note2),
+      `Viola: tre capitoli (${seen2}), scelte ${end2.flags}, resta ${end2.key}, nota con il numero di aiuto (${/02 2327 2327/.test(note2)})`
+    );
+    await finita();
+    const seen3 = await playArc('poliziotto', 4, ['aurelio', 'ruggero'], { ottavio: 4, ruggero: 5 });
+    const end3 = await fine('poliziotto', ['aurelio1', 'aurelio2', 'aurelio3'], 'aurelio');
+    ok(
+      seen3 === '1,2,3,4' && end3.flags === 'licenza,parla,ruggero' && end3.perk && end3.key,
+      `Aurelio (dopo Ruggero): quattro capitoli (${seen3}), scelte ${end3.flags}, premio ${end3.perk}, resta ${end3.key}`
+    );
     await finita();
   }
 
@@ -2329,7 +2357,8 @@ async function playMini(page, kind, itemId) {
     );
   }
   if (cb.rec) {
-    for (let i = 0; i < 3; i++) {
+    const nSt = await page.evaluate(() => STATIONS.length); // si tocca finché non si sono sentite tutte le stazioni
+    for (let i = 0; i < nSt - 1; i++) {
       await tapWorld(page, cb.rec.x + 6, cb.rec.y + 9);
       await sleep(80);
     }
@@ -2422,9 +2451,18 @@ async function playMini(page, kind, itemId) {
     }
   });
   await sleep(200);
-  if (await page.isVisible('#modal')) {
-    const b = page.locator('#modal .btns button').last();
-    if (await b.count()) await b.click();
+  // finestre rimaste aperte dal gioco accelerato (scelte, note di aiuto, riepiloghi): si chiudono tutte
+  await page.evaluate(() => {
+    const C = window.__cafe;
+    C.scenes.length = 0;
+    C.regiaReset();
+  });
+  for (let i = 0; i < 30; i++) {
+    if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
+    else if (await page.isVisible('#modal .btns button')) await page.click('#modal .btns button >> nth=-1');
+    else if (await page.isVisible('#nd')) await page.click('#nd');
+    else break;
+    await sleep(150);
   }
   await page.evaluate(() => (window.__cafe.speed = 1));
 

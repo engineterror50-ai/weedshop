@@ -89,6 +89,18 @@ const NOVITA = [
   {
     id: 'quattroventi',
     t: 'Fra’, notizie grosse! Alle 4:20 del pomeriggio tutto il locale accende insieme. La serra cresce durante il giorno e la sera si raccoglie. Chi ha la fame chimica si compra un dolce. E puoi comprare la cappa aspirafumo e le lampade viola per la serra. Ah, il gatto starnutisce se fumate troppo.'
+  },
+  {
+    id: 'stili',
+    t: 'Fra’, è arrivata roba nuova in negozio! Tre stili per il locale (Reggae, Coffeeshop di Amsterdam, Giungla verde), la vetrina dei bong da collezione, il distributore di cartine, la banca dei semi, e per il vaporizzatore il bong, la lampada lava, la finitura Purple Haze e gli adesivi con la foglia. E tra i clienti vedo un sacco di dreadlocks e berretti rasta.'
+  },
+  {
+    id: 'musica',
+    t: 'Fra’, tocca il giradischi! Adesso ci sono Radio Reggae, il Rap del divanetto e il Dub notturno, ognuna con i suoi pezzi: «Fumo in levare», «Turno di notte», «Eco nella serra»... Li suoniamo noi, qui dentro, nota per nota.'
+  },
+  {
+    id: 'gente',
+    t: 'Fra’, il quartiere si è riempito di storie nuove! Due nonni che coltivano canapa in collina, un olandese che si perde sempre, due che litigano per il divanetto, una maestra in pensione, uno chef stellato col furgoncino, un tassista che riporta a casa chi ha fumato, perfino un commissario in pensione. Ascoltali tutti.'
   }
 ];
 
@@ -132,6 +144,15 @@ const NOTTE = {
     gaia: 'Gaia è passata dopo il turno di notte, ha guardato dentro e ha riso da sola. Forte.',
     kofi: 'Kofi è passato in bici e ha suonato il campanello due volte davanti alla porta. Il suo modo di dire «buonanotte».',
     ruggero: 'Ruggero ha lasciato davanti alla porta una piantina in un vaso, con un biglietto: «Per il bancone».',
-    vale: 'Vale e Bea hanno lasciato una teglia di lasagne avvolta nella stagnola, appesa alla maniglia.'
+    vale: 'Vale e Bea hanno lasciato una teglia di lasagne avvolta nella stagnola, appesa alla maniglia.',
+    iole: 'Iole e Bruno hanno lasciato una cassetta di mele della collina davanti alla porta, con un biglietto: «Per il gatto no».',
+    joost: 'Joost è passato in bici sotto la pioggia, ha suonato il campanello e ha urlato «Tot snel!».',
+    bastiano: 'Bastiano è passato a piedi, piano, e ha toccato la vetrina come si saluta un amico.',
+    salvo: 'Il furgoncino di Salvo si è fermato qui davanti alle tre di notte. Ha lasciato un toast incartato sulla maniglia.',
+    lia: 'Lia ha disegnato col gessetto una foglia sul marciapiede davanti alla porta.',
+    gianni: 'Gianni ha registrato la pioggia sulla tua vetrina. Dice che la piantina gli ha chiesto di farlo.',
+    franco: 'Qualcuno ha suonato «Fumo sulla collina» sotto la tettoia. Stonato. Sembrava Franco.',
+    abdou: 'Abdou ha lasciato un vasetto di basilico dei tetti sul davanzale.',
+    teresa: 'Teresa ha lasciato un biglietto con la calligrafia più bella del mondo: «Bravi tutti, anche il gatto».'
   }
 };

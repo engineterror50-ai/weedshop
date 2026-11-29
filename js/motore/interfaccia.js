@@ -519,7 +519,7 @@ function advice() {
     if (ok(U('space'))) return { u: U('space'), why: 'Il locale è pieno: è ora di espandere la sala.' };
   }
   if (nc && nc.r > a) {
-    const cands = ['decor', 'chairs', 'music', 'stove', 'cappa', 'cat']
+    const cands = ['decor', 'chairs', 'music', 'stove', 'cappa', 'dispenser', 'cat']
       .map(U)
       .filter(ok)
       .sort((x, y) => x.c() - y.c());
@@ -640,6 +640,30 @@ const UP = [
   },
   {
     tab: 'Arredo',
+    id: 'collezione',
+    n: () => 'Vetrina dei bong da collezione',
+    d: () => '+4 Atmosfera. Bong e vaporizzate costano il 15% in più',
+    c: () => 9000,
+    max: () => st.collezione >= 1,
+    b: () => {
+      st.collezione = 1;
+      toast('I bong da collezione brillano sulla mensola: vetro soffiato, bordi d’oro');
+    }
+  },
+  {
+    tab: 'Arredo',
+    id: 'dispenser',
+    n: () => 'Distributore di cartine e accendini',
+    d: () => '+2 Atmosfera. Nessuno resta senza cartine o accendino: mance più alte',
+    c: () => 3200,
+    max: () => st.dispenser >= 1,
+    b: () => {
+      st.dispenser = 1;
+      toast('Il distributore è pieno: cartine, filtri e accendini per tutti');
+    }
+  },
+  {
+    tab: 'Arredo',
     id: 'umbr',
     n: () => 'Portaombrelli e asciugamani',
     d: () => 'Quando piove o nevica i clienti aspettano in fila molto più a lungo',
@@ -754,6 +778,19 @@ const UP = [
     max: () => st.menu >= MENU.length,
     lock: () => (MENU[st.menu] && MENU[st.menu].s === 'k' && !st.cook ? 'Serve un coltivatore' : ''),
     b: () => st.menu++
+  },
+  {
+    tab: 'Menu',
+    id: 'semi',
+    n: () => ['Banca dei semi', 'Semi rari', 'Semi da campionato'][st.semi] || 'Banca dei semi completa',
+    lv: () => st.semi,
+    d: () => 'Varietà più pregiate: tutto quello che si fuma costa il 10% in più',
+    c: () => Math.round(8000 * Math.pow(3, st.semi)),
+    max: () => st.semi >= 3,
+    b: () => {
+      st.semi++;
+      toast('Nuovi semi in serra: le varietà si fanno più pregiate');
+    }
   },
   {
     tab: 'Menu',
@@ -1710,6 +1747,9 @@ function franchise(d) {
             grinder: 0,
             stove: 0,
             cappa: 0,
+            collezione: 0,
+            dispenser: 0,
+            semi: 0,
             lampade: 0,
             umbr: 0,
             vetrina: 0,

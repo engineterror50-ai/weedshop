@@ -1570,6 +1570,1428 @@ const ARCS = [
         [1, 'Ogni volta che piove, Tonio. Cioè sempre.']
       ]
     ]
+  },
+  {
+    id: 'campagna',
+    t: 'La canapa di Iole e Bruno',
+    d: 'Due anziani con gli stivali sporchi di terra entrano con una cassetta. Dentro, avvolte nel giornale, ci sono delle cime.',
+    who: ['iole', 'bruno'],
+    req: ['ottavio'],
+    perk: 'campagna',
+    pt: 'Le cime della campagna di Iole e Bruno (+4 Atmosfera, la serra rende di più)',
+    end: {
+      'campagna3=figlio': { n: 'Il figlio torna', perk: 'campagna', pt: 'Le cime della campagna di Iole e Bruno (+4 Atmosfera, la serra rende di più)' },
+      'campagna3=ragazzi': { n: 'I ragazzi del campo', perk: 'campagna', pt: 'Le cime della campagna di Iole e Bruno (+4 Atmosfera, la serra rende di più)' }
+    },
+    ch: [
+      {
+        t: 'La cassetta',
+        r: 35,
+        l: [
+          [0, '*appoggia sul bancone una cassetta di legno, avvolta in un giornale*'],
+          [1, 'Canapa. Nostra. Coltivata in collina, con tutte le carte in regola. Settant’anni io, sessantotto lei.'],
+          [0, 'Prima facevamo il grano. Il grano non lo paga più nessuno. La canapa la coltivava già mio nonno, per le corde.'],
+          [1, 'Ci hanno detto che i negozi di città ci ridono in faccia. Due vecchi con le cime nel giornale.'],
+          {
+            c: {
+              q: 'Iole apre il giornale: le cime sono bellissime, profumano di montagna.',
+              o: [
+                {
+                  t: '«Le assaggiamo con calma, e parliamo di prezzi seri.»',
+                  f: 'campagna1=seri',
+                  r: [
+                    [1, 'Prezzi seri! Iole, hai sentito? Prezzi seri.'],
+                    [0, '*si toglie il fazzoletto dalla testa, commossa*']
+                  ]
+                },
+                {
+                  t: '«Raccontatemi la vostra collina, prima.»',
+                  f: 'campagna1=collina',
+                  r: [
+                    [0, 'La collina... C’è una quercia in cima. Ci siamo sposati sotto. Nel 1977.'],
+                    [1, 'Pioveva. Come adesso. Lei rideva.']
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il figlio in città',
+        r: 50,
+        l: [
+          [1, 'Nostro figlio lavora in banca, qui in città. Non viene in campagna da due anni.'],
+          [0, 'Dice che la terra è roba da vecchi. Che dovremmo vendere e trasferirci in un appartamento.'],
+          [1, 'Io in un appartamento muoio. Le mani mi servono sporche.'],
+          [0, 'Il campo è troppo grande per noi due. Ma venderlo... è come vendere il nonno.'],
+          {
+            c: {
+              q: 'Bruno si guarda le mani, rovinate dal lavoro.',
+              o: [
+                {
+                  t: '«Invitate vostro figlio qui. Senza parlare di vendere.»',
+                  f: 'campagna2=figlio',
+                  r: [[0, 'Qui? In un posto così? ...Forse è proprio il posto giusto. Non è né campagna né banca.']]
+                },
+                {
+                  t: '«Ci sono ragazzi in città che sognano un campo. Fateglielo lavorare.»',
+                  f: 'campagna2=ragazzi',
+                  r: [[1, 'Ragazzi in campagna? A sporcarsi? ...Se esistono, li voglio conoscere.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'La quercia',
+        r: 64,
+        l: [
+          [0, 'È venuto. Nostro figlio. Si è seduto lì, con la cravatta, e ha preso una tisana.', 'campagna2=figlio'],
+          [1, 'Gli ho fatto annusare le cime. Ha chiuso gli occhi. Ha detto: «Sa di casa».', 'campagna2=figlio'],
+          [1, 'Sono venuti in tre. Studenti di agraria. Uno ha gli orecchini, una ha i capelli blu. Lavorano come muli.', 'campagna2=ragazzi'],
+          [0, 'La sera mangiano da noi. La casa è di nuovo piena di voci.', 'campagna2=ragazzi'],
+          {
+            c: {
+              q: 'Iole ti guarda: «E adesso cosa facciamo del campo?»',
+              o: [
+                {
+                  t: '«Il campo resta in famiglia.»',
+                  f: 'campagna3=figlio',
+                  r: [[1, 'In famiglia. Che poi la famiglia è chi ci viene, no?']]
+                },
+                {
+                  t: '«Il campo diventa dei ragazzi, un pezzo alla volta.»',
+                  f: 'campagna3=ragazzi',
+                  r: [[0, 'Un pezzo alla volta. Come si pianta.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il raccolto',
+        r: 78,
+        l: [
+          [0, '*arriva con tre cassette invece di una*'],
+          [1, 'Il ragazzo... nostro figlio... ha preso le ferie per la raccolta. Ha rovinato due paia di scarpe buone. Ride come quando aveva dieci anni.', 'campagna3=figlio'],
+          [1, 'I ragazzi hanno fatto un’etichetta. «Cime della quercia». C’è disegnata lei, la quercia. E sotto, piccoli, noi due.', 'campagna3=ragazzi'],
+          [0, 'Le prime sono per te. Il resto, se le vuoi, sono del tuo bancone. A prezzi seri.', 'campagna1=seri'],
+          [0, 'Le prime sono per te. Ci hai chiesto della collina. Non ce lo chiedeva più nessuno.', 'campagna1=collina'],
+          [1, 'Settant’anni e ho ancora le mani sporche di terra. Che fortuna.']
+        ]
+      }
+    ],
+    rt: [
+      [
+        [0, 'Bruno, hai chiuso il cancello delle galline?'],
+        [1, 'Iole, siamo in città.'],
+        [0, '...Allora le galline sono al sicuro.']
+      ]
+    ]
+  },
+  {
+    id: 'turista',
+    t: 'Joost si è perso',
+    d: 'Un ragazzo altissimo con lo zaino e una mappa al contrario chiede se questo è «il coffeeshop famoso».',
+    who: ['joost'],
+    perk: 'turisti',
+    pt: 'Joost manda i turisti olandesi: più turisti e mance più ricche',
+    ch: [
+      {
+        t: 'La mappa al contrario',
+        r: 18,
+        l: [
+          [0, '*entra abbassando la testa sotto lo stipite, due metri di ragazzo con uno zaino enorme*'],
+          [0, 'Hallo! Scusa. Io cerco il museo. Poi ho visto la foglia sull’insegna. E ho pensato: questo è più importante del museo.'],
+          [0, 'Mi chiamo Joost. Vengo da Amsterdam. Lì abbiamo i coffeeshop da cinquant’anni. Voglio vedere come lo fate voi italiani.'],
+          {
+            c: {
+              q: 'Joost tiene la mappa della città al contrario, felice.',
+              o: [
+                {
+                  t: '«Qui siamo più lenti. Più pioggia, più chiacchiere.»',
+                  f: 'turista1=lenti',
+                  r: [[0, 'Più chiacchiere! Ad Amsterdam la gente fuma e guarda il canale. Qui la gente fuma e... racconta la vita. Mi piace.']]
+                },
+                {
+                  t: '«Prima di tutto, la mappa va girata.»',
+                  f: 'turista1=mappa',
+                  r: [[0, '*la gira* Oh. Il museo è dall’altra parte della città. Fantastico, allora resto qui.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il confronto',
+        r: 34,
+        l: [
+          [0, 'Ho fatto una lista. Amsterdam contro questo posto.'],
+          [0, 'Amsterdam: biciclette, canali, tulipani. Qui: pioggia, Nico, il gatto spia.'],
+          [0, 'Il punteggio è pari. Ma qui c’è il ramen di mezzanotte. Questo vince tutto.'],
+          [0, 'E i vostri clienti mi offrono le canne e mi chiedono della mia mamma. Ad Amsterdam nessuno mi chiede della mia mamma.'],
+          {
+            c: {
+              q: 'Joost conta i giorni di vacanza rimasti sulle dita: tre.',
+              o: [
+                {
+                  t: '«Tre giorni bastano per diventare di casa.»',
+                  f: 'turista2=casa',
+                  r: [[0, 'Di casa! Allora domani porto le stroopwafel. Sono biscotti. Ci si mette sopra la tazza e si sciolgono.']]
+                },
+                {
+                  t: '«Resta di più. La città ti aspetta.»',
+                  f: 'turista2=resta',
+                  r: [[0, 'Restare... Posso lavorare da remoto. Il mio capo è olandese, non si accorgerà di niente. Forse.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Tot ziens',
+        r: 48,
+        l: [
+          [0, 'Ho portato le stroopwafel. Ottavio ne ha mangiate sei. Dice che si sposano bene con la tisana.', 'turista2=casa'],
+          [0, 'Ho trovato una stanza in affitto qui vicino. Un mese. Il mio capo si è accorto. Ha detto: «Porta le foto della pioggia».', 'turista2=resta'],
+          [0, 'Quando torno ad Amsterdam dico a tutti: andate in quel weed shop sotto la pioggia. Chiedete del gatto.'],
+          [0, 'Tot ziens, vuol dire arrivederci. Ma io dico: tot snel. A presto.'],
+          [0, '*esce, abbassa la testa sotto lo stipite, sbaglia comunque e prende una testata. Ride.*']
+        ]
+      }
+    ],
+    rt: [[[0, 'Hallo! Sono tornato. Ho sbagliato strada apposta.']], [[0, '*gira la mappa al contrario, per tradizione*']]]
+  },
+  {
+    id: 'divanetto',
+    t: 'L’ultimo divanetto',
+    d: 'Due sconosciuti si siedono nello stesso istante sull’ultimo divanetto libero. Nessuno dei due si alza.',
+    who: ['carla', 'mirko'],
+    perk: 'cuscini',
+    pt: 'Il divanetto di Carla e Mirko, con i cuscini nuovi (+3 Atmosfera)',
+    end: {
+      'divanetto3=insieme': { n: 'Un divanetto per due', perk: 'cuscini', pt: 'Il divanetto di Carla e Mirko, con i cuscini nuovi (+3 Atmosfera)' },
+      'divanetto3=turni': { n: 'A giorni alterni', perk: 'cuscini', pt: 'Il divanetto di Carla e Mirko, con i cuscini nuovi (+3 Atmosfera)' }
+    },
+    ch: [
+      {
+        t: 'Nello stesso istante',
+        r: 22,
+        l: [
+          [0, '*si siede sul divanetto. Nello stesso momento, dall’altra parte, si siede lui*'],
+          [1, 'Scusa, ero prima io.'],
+          [0, 'Ero prima io di mezzo secondo. Ho visto il cuscino che si abbassava dalla mia parte.'],
+          [1, 'Il cuscino si è abbassato dalla mia. Ho un testimone. Il gatto.'],
+          [0, 'Il gatto non testimonia. È di parte. È sempre di parte.'],
+          {
+            c: {
+              q: 'Carla e Mirko si girano verso di te: «Decidi tu. Di chi è il divanetto?»',
+              o: [
+                {
+                  t: '«È abbastanza grande per due. Dividetelo.»',
+                  f: 'divanetto1=dividi',
+                  r: [
+                    [1, '...Va bene. Ma il bracciolo è mio.'],
+                    [0, 'Il bracciolo è mio. Io ho le braccia più stanche.']
+                  ]
+                },
+                {
+                  t: '«Testa o croce.»',
+                  f: 'divanetto1=moneta',
+                  r: [
+                    [0, 'Testa!'],
+                    [1, '*lancia la moneta, che rotola sotto il divanetto. Si abbassano tutti e due a cercarla e si danno una testata.*']
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il secondo round',
+        r: 38,
+        l: [
+          [1, 'Sei di nuovo qui.'],
+          [0, 'Sono venuta mezz’ora prima per prendere il divanetto. E tu?'],
+          [1, 'Quaranta minuti prima. Ti ho vista arrivare dal vetro e ho fatto finta di leggere.'],
+          [0, 'Stai leggendo un menù al contrario.'],
+          [1, '*lo gira, rosso*'],
+          [0, 'Comunque mi chiamo Carla. Faccio la fisioterapista. Il tuo modo di stare seduto è un disastro.'],
+          [1, 'Mirko. Faccio il fornaio. Il tuo modo di giudicare la gente è un disastro.'],
+          {
+            c: {
+              q: 'Carla e Mirko ridono nello stesso momento, poi smettono, imbarazzati.',
+              o: [
+                {
+                  t: '«Siete due testoni. Siete perfetti.»',
+                  f: 'divanetto2=testoni',
+                  r: [[0, 'Perfetti? Io e questo? *ride* ...Ripetilo, che non ho capito.']]
+                },
+                {
+                  t: '«Domani vi tengo il divanetto prenotato. A nome di tutti e due.»',
+                  f: 'divanetto2=prenota',
+                  r: [[1, 'A nome di tutti e due... Suona come un appuntamento.'], [0, 'Non è un appuntamento. ...Alle nove?']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'I cuscini',
+        r: 54,
+        l: [
+          [0, 'Mirko mi ha portato il pane. Alle sei di mattina, a casa. Ancora caldo.'],
+          [1, 'Carla mi ha sistemato la schiena. Dice che dormivo storto da dieci anni.'],
+          [0, 'E adesso abbiamo un problema. Ci siamo innamorati. Sul divanetto conteso.'],
+          [1, 'E il divanetto di chi è? Questo non l’abbiamo ancora risolto.'],
+          {
+            c: {
+              q: 'Due teste dure, un divanetto solo.',
+              o: [
+                {
+                  t: '«Il divanetto è vostro. Di tutti e due. Fine della causa.»',
+                  f: 'divanetto3=insieme',
+                  r: [[0, 'Di tutti e due.'], [1, 'Ma il bracciolo resta mio.']]
+                },
+                {
+                  t: '«A giorni alterni. E la domenica si litiga.»',
+                  f: 'divanetto3=turni',
+                  r: [[1, 'La domenica si litiga! Il giorno più bello della settimana.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Un anno dopo, più o meno',
+        r: 70,
+        l: [
+          [0, '*appoggia due cuscini nuovi sul divanetto: su uno c’è ricamato «C», sull’altro «M»*'],
+          [1, 'Li ha ricamati sua nonna. Ci ha messo due mesi. Ha detto: «Così non litigate».'],
+          [0, 'Litighiamo lo stesso. Ma sullo stesso divanetto.', 'divanetto3=insieme'],
+          [1, 'Lunedì mio, martedì suo, mercoledì mio... e la domenica ci sediamo insieme a litigare. Bellissimo.', 'divanetto3=turni'],
+          [0, 'Grazie per averci fatti sedere. Senza di te, uno dei due se ne sarebbe andato offeso.']
+        ]
+      }
+    ],
+    rt: [
+      [
+        [0, 'Il bracciolo è mio.'],
+        [1, 'Il bracciolo è nostro.'],
+        [0, '...Il bracciolo è nostro.']
+      ]
+    ]
+  },
+  {
+    id: 'maestra',
+    t: 'L’ultima campanella',
+    d: 'Una signora con la borsa piena di quaderni da correggere fissa il calendario sul telefono. Mancano venti giorni.',
+    who: ['teresa'],
+    rand: { from: 7, p: 0.4 },
+    gap: 1,
+    perk: 'lavagna',
+    pt: 'La lavagna di Teresa: la varietà del giorno scritta in bella calligrafia (+3 Atmosfera)',
+    ch: [
+      {
+        t: 'Venti giorni',
+        r: 28,
+        l: [
+          [0, '*appoggia sul tavolo una borsa piena di quaderni e una tisana fumante*'],
+          [0, 'Quarant’anni di scuola elementare. Tra venti giorni suona l’ultima campanella. Per me.'],
+          [0, 'Tutti mi dicono: «Che bello, finalmente la pensione!». Io stanotte non ho dormito.'],
+          [0, 'Chi sono, io, senza i bambini che mi chiamano «maestra» quaranta volte al giorno?'],
+          {
+            c: {
+              q: 'Teresa corregge un quaderno per abitudine, anche adesso.',
+              o: [
+                {
+                  t: '«Sei Teresa. E Teresa ha ancora tante cose da imparare.»',
+                  f: 'maestra1=imparare',
+                  r: [[0, 'Imparare io? Dopo quarant’anni a insegnare... *sorride* Sarebbe una bella rivincita.']]
+                },
+                {
+                  t: '«Raccontami di un bambino che non hai mai dimenticato.»',
+                  f: 'maestra1=bambino',
+                  r: [
+                    [0, 'Federico. 1991. Non parlava mai. A fine anno mi ha regalato un disegno: io, gigante, con le ali.'],
+                    [0, 'Ce l’ho ancora. Nel portafoglio.']
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'L’ultima campanella',
+        r: 44,
+        l: [
+          [0, 'È suonata. L’ultima. I bambini mi hanno fatto un cartellone. «Ciao maestra Teresa, sei la più brava dell’universo».'],
+          [0, 'Hanno scritto universo con la v doppia. Non l’ho corretto. È la prima volta in quarant’anni.'],
+          [0, 'Poi sono tornata a casa. E la casa era silenziosa come un’aula ad agosto.'],
+          {
+            c: {
+              q: 'Teresa guarda il vuoto, con il cartellone arrotolato sotto il braccio.',
+              o: [
+                {
+                  t: '«Il silenzio si riempie. Cosa avevi rimandato per quarant’anni?»',
+                  f: 'maestra2=rimandato',
+                  r: [[0, 'Il pianoforte. Volevo impararlo da quando avevo otto anni. Ma c’erano sempre i compiti da correggere.']]
+                },
+                {
+                  t: '«Qui c’è gente che avrebbe bisogno di una maestra. Grande, però.»',
+                  f: 'maestra2=adulti',
+                  r: [[0, 'Grandi... Kofi mi ha chiesto di aiutarlo con l’italiano scritto. E Gianni non sa usare una virgola. Mai.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'La nuova classe',
+        r: 60,
+        l: [
+          [0, 'Prima lezione di pianoforte. Il maestro ha vent’anni e mi dà del lei. Ho sbagliato tutto. Ero felicissima.', 'maestra2=rimandato'],
+          [0, 'Ho una classe nuova: il martedì, qui, tavolo in fondo. Kofi, un pensionato del circolo, un ragazzo che vuole fare il concorso. Studenti adulti, mai visti così attenti.', 'maestra2=adulti'],
+          [0, 'Ho scoperto una cosa: non smetti di essere maestra. Smetti solo di avere la campanella.'],
+          [0, 'Il primo giorno mi hai chiesto chi ero. Adesso lo so: una che impara.', 'maestra1=imparare'],
+          [0, 'Ho scritto a Federico. Quello del disegno con le ali. Fa l’ingegnere. Mi ha risposto in un’ora: «Maestra! Ce l’ho anch’io, il disegno. La fotocopia».', 'maestra1=bambino']
+        ]
+      }
+    ],
+    rt: [[[0, '*corregge il menù del locale con la penna rossa, con affetto*']], [[0, 'Oggi ho imparato una cosa nuova. Si chiama «fattanza». L’ho messa nel quaderno.']]]
+  },
+  {
+    id: 'chef',
+    t: 'Lo chef e la fame chimica',
+    d: 'Un uomo in giacca da cuoco annusa il toast del tavolo accanto come se fosse una prova d’esame.',
+    who: ['salvo'],
+    perk: 'furgone',
+    pt: 'Il furgoncino della fame chimica di Salvo, fuori dalla porta (i dolci della vetrina costano di più)',
+    end: {
+      'chef3=furgone': { n: 'Il furgoncino', perk: 'furgone', pt: 'Il furgoncino della fame chimica di Salvo, fuori dalla porta (i dolci della vetrina costano di più)' },
+      'chef3=stella': { n: 'La stella, a modo suo', perk: 'furgone', pt: 'Il furgoncino della fame chimica di Salvo, fuori dalla porta (i dolci della vetrina costano di più)' }
+    },
+    ch: [
+      {
+        t: 'La stella',
+        r: 40,
+        l: [
+          [0, '*entra con la giacca da cuoco ancora addosso, sudato, e si lascia cadere sul divanetto*'],
+          [0, 'Una stella Michelin. Ce l’ho da sette anni. Sette anni senza un sabato libero, senza una cena con mia sorella.'],
+          [0, 'Stasera un critico ha mandato indietro il piatto. «Manca di anima», ha scritto. Anima! Ci ho messo quattordici ore, in quel piatto.'],
+          [0, '*guarda il cliente accanto che addenta un brownie con gli occhi chiusi*'],
+          [0, 'Lui sì, che ha l’anima. Guarda come mangia.'],
+          {
+            c: {
+              q: 'Salvo fissa il brownie del vicino con invidia professionale.',
+              o: [
+                {
+                  t: '«Assaggia. Senza giudicare. Solo mangiare.»',
+                  f: 'chef1=assaggia',
+                  r: [[0, '*morde, chiude gli occhi* ...Dio. Burro, cioccolato, un pizzico di sale. Nessuna sferificazione. È perfetto.']]
+                },
+                {
+                  t: '«Quand’è l’ultima volta che hai cucinato per divertirti?»',
+                  f: 'chef1=divertirti',
+                  r: [[0, 'Per divertirmi? ...Avevo dodici anni. Le frittelle di mia nonna. Ne ho bruciate venti.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il toast perfetto',
+        r: 56,
+        l: [
+          [0, 'Ho passato la notte a studiare la fame chimica. È la critica più onesta del mondo.'],
+          [0, 'Chi ha fame chimica non vuole la sferificazione. Vuole il formaggio che cola. Vuole il croccante. Vuole il conforto.'],
+          [0, 'Ho fatto un toast. Il toast più serio della mia vita. Quindici minuti, tre formaggi, il pane di Mirko.'],
+          {
+            c: {
+              q: 'Salvo ti porge il toast su un piatto di carta, nervoso come a un esame.',
+              o: [
+                {
+                  t: '«È il toast più buono che abbia mai mangiato.»',
+                  f: 'chef2=buono',
+                  r: [[0, '*si gira e si soffia il naso* È l’allergia. Il polline. A novembre.']]
+                },
+                {
+                  t: '«Buono. Ma fallo per la gente del locale, non per me.»',
+                  f: 'chef2=gente',
+                  r: [[0, 'Per la gente... Il toast per i fattoni delle due di notte. Sarebbe il ristorante più onesto della città.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'La scelta',
+        r: 70,
+        l: [
+          [0, 'Ho deciso. O meglio: devo decidere. E ho bisogno di qualcuno che mi dica una cosa sola.'],
+          [0, 'Il ristorante con la stella. O un furgoncino, qui fuori, che fa toast, ramen e dolci alle due di notte.'],
+          {
+            c: {
+              q: 'Salvo si toglie la giacca da cuoco e la piega sul tavolo.',
+              o: [
+                {
+                  t: '«Il furgoncino. Cucina per chi ha fame davvero.»',
+                  f: 'chef3=furgone',
+                  r: [[0, '*ride, finalmente* Mia madre sverrà. Mia nonna, da lassù, applaude.']]
+                },
+                {
+                  t: '«Tieni la stella. Ma il lunedì, chiuso, vieni a cucinare qui.»',
+                  f: 'chef3=stella',
+                  r: [[0, 'Il lunedì... Il giorno della fame chimica. Ci sto.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Fuori dalla porta',
+        r: 82,
+        l: [
+          [0, '*dalla vetrina si vede un furgoncino giallo con scritto «FAME CHIMICA — dalle 22 alle 4»*', 'chef3=furgone'],
+          [0, 'Ieri sera trecento toast. Un ragazzo mi ha abbracciato. Ha detto: «Mi hai salvato la vita». Era fatto, ma vale lo stesso.', 'chef3=furgone'],
+          [0, 'Lunedì sera, qui. Toast, ramen, brownie. La gente fa la fila sotto la pioggia per il piatto di uno stellato. In un piatto di carta.', 'chef3=stella'],
+          [0, 'Il critico è tornato. Ha mangiato il toast in piedi. Ha scritto: «Ritrovata l’anima». Gli ho detto che era nel formaggio.', 'chef3=stella'],
+          [0, 'Il primo giorno mi hai fatto mangiare senza giudicare. Non lo facevo da sette anni.', 'chef1=assaggia'],
+          [0, 'Il primo giorno mi hai chiesto quando mi divertivo. Adesso mi diverto ogni sera.', 'chef1=divertirti']
+        ]
+      }
+    ],
+    rt: [[[0, 'Il segreto del toast? Il formaggio che cola. Il resto è fuffa.']], [[0, '*assaggia un biscotto del locale con aria professionale, poi ne prende un altro*']]]
+  },
+  {
+    id: 'tatuaggi',
+    t: 'Inchiostro verde',
+    d: 'Una ragazza con le braccia piene di tatuaggi di foglie piange piano sopra un foglio dell’affitto.',
+    who: ['lia'],
+    perk: 'tatuaggi',
+    pt: 'Lo studio di Lia è salvo: i clienti tornano più spesso (+3 Atmosfera)',
+    end: {
+      'tatuaggi3=festa': { n: 'La festa dei tatuaggi', perk: 'tatuaggi', pt: 'Lo studio di Lia è salvo: i clienti tornano più spesso (+3 Atmosfera)' },
+      'tatuaggi3=murale': { n: 'Il murale', perk: 'tatuaggi', pt: 'Lo studio di Lia è salvo: i clienti tornano più spesso (+3 Atmosfera)' }
+    },
+    ch: [
+      {
+        t: 'L’affitto',
+        r: 32,
+        l: [
+          [0, '*stringe un foglio stropicciato, sulle braccia ha foglie di canapa tatuate fino alle spalle*'],
+          [0, 'Sono Lia. Ho uno studio di tatuaggi qui all’angolo. Da dieci anni. Il nuovo proprietario mi raddoppia l’affitto.'],
+          [0, 'Ho tatuato mezzo quartiere. Le foglie, le date dei figli, i nomi dei cani morti. Le storie della gente, sulla pelle.'],
+          [0, 'Tra un mese chiudo. E non so dove andranno tutte quelle storie.'],
+          {
+            c: {
+              q: 'Lia si accarezza un tatuaggio sul polso: una piccola foglia con una data.',
+              o: [
+                {
+                  t: '«Quella foglia sul polso. Di chi è la data?»',
+                  f: 'tatuaggi1=data',
+                  r: [[0, 'Di mia madre. Il giorno che è uscita dall’ospedale. Me la sono fatta da sola, storta. È il mio preferito.']]
+                },
+                {
+                  t: '«Mezzo quartiere ti porta addosso. Chiedi aiuto al quartiere.»',
+                  f: 'tatuaggi1=quartiere',
+                  r: [[0, 'Chiedere aiuto... Io sono quella che aiuta gli altri a ricordare. Non so chiedere.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Le storie sulla pelle',
+        r: 48,
+        l: [
+          [0, 'Ho fatto una cosa. Ho messo un cartello in vetrina: «Raccontami il tuo tatuaggio».'],
+          [0, 'Sono venuti in venti. Ottavio voleva sapere se a settantadue anni si può fare una foglia piccola. Si può.'],
+          [0, 'Una signora ha pianto raccontando il nome del marito sul braccio. Tonio mi ha fatto vedere una rima tatuata sulla caviglia.'],
+          {
+            c: {
+              q: 'Lia ha un quaderno pieno di storie raccontate dai clienti.',
+              o: [
+                {
+                  t: '«Facciamo una festa. Qui. Tutti con i loro tatuaggi, per salvare lo studio.»',
+                  f: 'tatuaggi2=festa',
+                  r: [[0, 'Una festa dei tatuaggi... con la musica di Marta, e le storie lette ad alta voce. Oddio. Sì.']]
+                },
+                {
+                  t: '«Dipingi le loro storie su un muro. Così nessuno le perde.»',
+                  f: 'tatuaggi2=murale',
+                  r: [[0, 'Un muro... Il muro del vicolo dietro lo studio. È grigio da trent’anni.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il quartiere sulla pelle',
+        r: 62,
+        l: [
+          [0, 'La festa è stata una follia. Trecento persone. Ognuno ha messo qualcosa nel barattolo.', 'tatuaggi2=festa'],
+          [0, 'Abbiamo dipinto il muro in quaranta. C’è una foglia per ogni storia. Il giornale di Pippo ci ha fatto la prima pagina.', 'tatuaggi2=murale'],
+          [0, 'E il proprietario? È passato. Ha visto. È entrato nello studio e mi ha chiesto una cosa.'],
+          {
+            c: {
+              q: 'Lia ride: «Indovina cosa mi ha chiesto il proprietario».',
+              o: [
+                {
+                  t: '«Un tatuaggio?»',
+                  f: 'tatuaggi3=festa',
+                  r: [[0, 'Un tatuaggio! Il nome di sua figlia. E l’affitto è tornato come prima. Il quartiere vince.']]
+                },
+                {
+                  t: '«Di dipingere anche il suo muro?»',
+                  f: 'tatuaggi3=murale',
+                  r: [[0, 'Il muro del suo palazzo! E l’affitto è tornato come prima. Adesso il quartiere è tutto colorato.']]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    rt: [[[0, '*disegna una foglia sul tovagliolo e la regala al cliente accanto*']], [[0, 'Ottavio è venuto per la seconda foglia. Dice che la prima era sola.']]]
+  },
+  {
+    id: 'taxi',
+    t: 'L’ultimo giro di Bastiano',
+    d: 'Un tassista col berretto aspetta fuori sotto la pioggia, a motore spento. Chi esce un po’ fatto, lo riporta a casa.',
+    nota: 'Questa storia parla di un uomo che perde la vista e di quanto sia difficile lasciare una cosa che si ama. E ricorda una regola semplice: dopo aver fumato non si guida mai, né auto né moto. Si chiama un taxi, ci si fa accompagnare, si va a piedi. Se tu o una persona vicina affrontate una malattia della vista, l’Unione Italiana Ciechi e Ipovedenti (UICI) offre informazioni e sostegno: il numero è 06 699881.',
+    who: ['bastiano'],
+    rand: { from: 9, p: 0.35 },
+    gap: 1,
+    perk: 'taxi',
+    pt: 'Il taxi della notte: chi ha fumato torna a casa sicuro (+4 Atmosfera)',
+    ch: [
+      {
+        t: 'A motore spento',
+        r: 42,
+        l: [
+          [0, '*entra scrollandosi la pioggia dal berretto da tassista*'],
+          [0, 'Sono Bastiano. Quello del taxi qui fuori. Faccio le notti da trent’anni.'],
+          [0, 'Ho una regola: chi esce da qui un po’ fatto, in macchina non ci sale da solo. Lo porto io. A prezzo di favore.'],
+          [0, 'Ho riportato a casa mezza città. Gente che rideva, gente che piangeva, gente che voleva sposarsi col gatto.'],
+          {
+            c: {
+              q: 'Bastiano strizza gli occhi per leggere il menù sul bancone.',
+              o: [
+                {
+                  t: '«Grazie. Quella regola salva gente, sai?»',
+                  f: 'taxi1=grazie',
+                  r: [[0, 'Lo so. Per questo la faccio. Il mio amico Pino, nel ’95... no, lasciamo stare. Per questo.']]
+                },
+                {
+                  t: '«Stai strizzando gli occhi. Leggi bene il menù?»',
+                  f: 'taxi1=occhi',
+                  r: [[0, '*smette di colpo di strizzarli* ...Benissimo. Leggo benissimo. È la luce. Le vostre luci viola.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'La visita',
+        r: 58,
+        l: [
+          [0, 'Sono stato dall’oculista. Si chiama maculopatia. Peggiora piano. Fra un anno, forse meno, niente più patente.'],
+          [0, 'Trent’anni di notti. La macchina è la mia casa. I clienti sono la mia famiglia.'],
+          [0, 'E adesso? Un tassista che non vede. Cosa sono, un taxi senza ruote?'],
+          {
+            c: {
+              q: 'Bastiano gira le chiavi della macchina tra le dita.',
+              o: [
+                {
+                  t: '«Smetti prima che sia pericoloso. Per te e per chi porti.»',
+                  f: 'taxi2=smetti',
+                  r: [[0, 'Lo so. Lo so che è giusto. Per questo fa così male.']]
+                },
+                {
+                  t: '«Le notti le conosci tu. Insegnale a qualcuno.»',
+                  f: 'taxi2=insegna',
+                  r: [[0, 'Insegnare... C’è un ragazzo, Kofi, che fa le consegne. Conosce le strade, ma non le persone della notte.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'L’ultimo giro',
+        r: 72,
+        l: [
+          [0, 'Stanotte ho fatto l’ultimo giro. Ho portato a casa una ragazza che piangeva per amore e un signore che cantava l’opera.'],
+          [0, 'Poi ho parcheggiato qui davanti, ho spento il motore, e sono rimasto seduto mezz’ora.'],
+          [0, 'Ho venduto la licenza a un giovane serio. Gli ho dato una regola sola: chi esce da qui fatto, lo porti tu.', 'taxi2=smetti'],
+          [0, 'Kofi ha preso la licenza. Gli ho insegnato le notti: chi ha bisogno di parlare, chi di stare zitto. E la regola, la prima.', 'taxi2=insegna'],
+          [0, 'Il primo giorno mi hai detto grazie. In trent’anni me l’hanno detto in tanti. Ma non così.', 'taxi1=grazie'],
+          [0, 'Il primo giorno ti sei accorta degli occhi. Sei stata la prima. Anche prima di me.', 'taxi1=occhi'],
+          [0, 'Adesso vengo qui a piedi. Lento. E la notte la guardo dal vetro, con voi.']
+        ]
+      }
+    ],
+    rt: [[[0, 'Ricordatevi: dopo, non si guida. Chiamate il taxi. Ve lo dice uno che ne sa.']]]
+  },
+  {
+    id: 'skater',
+    t: 'Nina e la tavola',
+    d: 'Una ragazza col tutore alla gamba appoggia uno skateboard al tavolo come si appoggia un amico.',
+    nota: 'Questa storia parla di dolore cronico dopo un incidente. Il dolore che dura nel tempo va seguito da un medico: in Italia esistono i centri di terapia del dolore negli ospedali, dove si può chiedere aiuto anche per la cannabis terapeutica, che si usa solo con prescrizione e con un medico che segue la cura. Se ti senti solo con il dolore, parlane con il tuo medico di base.',
+    who: ['nina'],
+    rand: { from: 10, p: 0.35 },
+    gap: 1,
+    perk: 'rampa',
+    pt: 'La rampa di Nina nel parcheggio: i ragazzi del quartiere vengono a vedere (+3 Atmosfera)',
+    ch: [
+      {
+        t: 'Il tutore',
+        r: 46,
+        l: [
+          [0, '*appoggia lo skateboard al tavolo con cura, e si siede piano, attenta alla gamba col tutore*'],
+          [0, 'Nina. Ventidue anni. Skater. Ex skater. Ancora non so come dirlo.'],
+          [0, 'Sei mesi fa sono caduta da una rampa. Ginocchio rotto in tre punti. Due operazioni.'],
+          [0, 'Il dolore non passa. Il medico del centro del dolore mi ha prescritto la cannabis, quella vera, in farmacia. Mi aiuta a dormire. Ma la tavola mi manca più della gamba.'],
+          {
+            c: {
+              q: 'Nina accarezza lo skateboard, pieno di adesivi.',
+              o: [
+                {
+                  t: '«La tavola aspetta. Il tuo ginocchio decide i tempi, non tu.»',
+                  f: 'nina1=tempi',
+                  r: [[0, 'I tempi del ginocchio... Lo dice anche il fisioterapista. Odio quando hanno ragione tutti.']]
+                },
+                {
+                  t: '«Raccontami del trick più bello che hai fatto.»',
+                  f: 'nina1=trick',
+                  r: [[0, '*le si illuminano gli occhi* Un kickflip sopra un tavolino da picnic. Al primo tentativo. C’era il tramonto. Ho urlato.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'La fisioterapia',
+        r: 60,
+        who: ['nina', 'carla'],
+        l: [
+          [1, 'Tu sei la ragazza della rampa? Io sono la tua nuova fisioterapista. Ti ho vista entrare: sbagli tutto quando ti siedi.'],
+          [0, 'Tutti mi dicono che sbaglio tutto. Ultimamente è vero.'],
+          [1, 'Non tutto. Solo come ti siedi. Il resto lo sistemiamo in tre mesi. Se non salti le sedute.'],
+          [0, 'Tre mesi. E poi?'],
+          {
+            c: {
+              q: 'Nina guarda Carla, poi la tavola.',
+              o: [
+                {
+                  t: '«Poi un passo alla volta. Prima sulla tavola ferma.»',
+                  f: 'nina2=passo',
+                  r: [[1, 'Sulla tavola ferma, sul tappeto della palestra. Ti piacerà. Lo odierai. Poi ti piacerà.']]
+                },
+                {
+                  t: '«Intanto puoi insegnare. I ragazzi del quartiere ti guardano come una leggenda.»',
+                  f: 'nina2=insegna',
+                  r: [[0, 'Insegnare... dalla panchina. Con la voce. Non ci avevo mai pensato.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Di nuovo sulla tavola',
+        r: 76,
+        l: [
+          [0, 'Oggi sono salita sulla tavola. Ferma, sul tappeto. Ho tremato come una foglia. Carla ha pianto. Più di me.', 'nina2=passo'],
+          [0, 'Ho una squadra. Otto ragazze del quartiere, tra i diciotto e i quaranta. Il sabato nel parcheggio, io dalla panchina con la voce.', 'nina2=insegna'],
+          [0, 'Il dolore c’è ancora, certi giorni. Il medico mi segue, la cura la prendo come dice lui. Ma adesso c’è anche altro.'],
+          [0, 'Il primo giorno mi hai detto che i tempi li decide il ginocchio. Ha deciso: piano, ma avanti.', 'nina1=tempi'],
+          [0, 'Il primo giorno mi hai fatto raccontare il kickflip del tramonto. Lo rifarò. Forse a trent’anni. Va bene lo stesso.', 'nina1=trick']
+        ]
+      }
+    ],
+    rt: [[[0, '*fa girare piano la ruota dello skateboard, ascoltandola*']]]
+  },
+  {
+    id: 'piante',
+    t: 'Le piante parlano',
+    d: 'Un uomo con un registratore attaccato a una piantina giura che le piante ci ascoltano. E forse ci giudicano.',
+    who: ['gianni'],
+    perk: 'podcast',
+    pt: 'Il podcast di Gianni registrato al locale: arrivano curiosi da tutta la città',
+    ch: [
+      {
+        t: 'Il registratore',
+        r: 26,
+        l: [
+          [0, '*attacca un microfono a molla alla piantina di canapa del locale, serissimo*'],
+          [0, 'Shhh. Sta parlando.'],
+          [0, 'Le piante comunicano. Con le radici, con l’aria. Gli scienziati lo dicono, ma piano. Io lo dico forte.'],
+          [0, 'Questa qui, la vostra, ha un accento. Leggermente veneto.'],
+          {
+            c: {
+              q: 'Gianni ti passa le cuffie, emozionatissimo: si sente solo la pioggia.',
+              o: [
+                {
+                  t: '«...Ha detto «ciao»?»',
+                  f: 'piante1=ciao',
+                  r: [[0, 'HA DETTO CIAO. Lo sapevo. Sei la prima persona che la sente. Sei speciale. O sei fatto. Comunque vale.']]
+                },
+                {
+                  t: '«Sento la pioggia. Ma è una bella pioggia.»',
+                  f: 'piante1=pioggia',
+                  r: [[0, 'La pioggia! Ma certo. Lei parla attraverso la pioggia. Sei un genio. Prendo appunti.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il podcast',
+        r: 42,
+        l: [
+          [0, 'Ho aperto un podcast. «Le piante parlano». Primo episodio: intervista alla piantina del locale.'],
+          [0, 'Quarantasei ascolti. Quarantacinque sono di mia madre. Uno è di un professore di botanica che mi ha scritto «la prego, smetta».'],
+          [0, 'Però ho registrato anche le chiacchiere del locale, di sottofondo. E la gente mi scrive: «Che posto è quello? Voglio andarci».'],
+          {
+            c: {
+              q: 'Gianni ti mostra i messaggi degli ascoltatori sul telefono.',
+              o: [
+                {
+                  t: '«Il podcast va bene. Ma le persone sono la parte bella.»',
+                  f: 'piante2=persone',
+                  r: [[0, 'Le persone... Allora intervisto anche loro? Ottavio, Pippo, la signora del divanetto...']]
+                },
+                {
+                  t: '«Chiama quel professore. Fatti spiegare davvero le piante.»',
+                  f: 'piante2=professore',
+                  r: [[0, 'Il professore che mi odia? ...Ok. Se lui mi spiega e io gli faccio sentire la piantina, siamo pari.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'In diretta dalla pioggia',
+        r: 58,
+        l: [
+          [0, 'Il podcast adesso si chiama «Voci dal weed shop». Intervisto i clienti. Ottavio ha fatto il record: due ore sul pouf.', 'piante2=persone'],
+          [0, 'Il professore è venuto qui. Abbiamo registrato insieme. Lui spiega le radici, io faccio le domande stupide. Diecimila ascolti.', 'piante2=professore'],
+          [0, 'La piantina ha la sua sigla. L’ha fatta Sami, con il suono delle foglie.'],
+          [0, 'E comunque la piantina dice ancora ciao. Io la sento. Il professore no. Ma lui non ascolta abbastanza.', 'piante1=ciao'],
+          [0, 'E ogni episodio comincia con la pioggia. L’idea è tua. Te la sei mai presa la paternità? Te la do io: grazie.', 'piante1=pioggia']
+        ]
+      }
+    ],
+    rt: [[[0, '*appoggia l’orecchio a una piantina e annuisce come a una confidenza*']], [[0, 'Oggi la piantina è di cattivo umore. Ha visto il gatto.']]]
+  },
+  {
+    id: 'attrice',
+    t: 'Viola dietro il sipario',
+    d: 'Un’attrice ripete sottovoce un monologo, con le mani che tremano. Il debutto è tra una settimana.',
+    nota: 'Questa storia parla di attacchi di panico e di ansia da palcoscenico. Il panico fa molta paura ma si può curare: ne puoi parlare con il tuo medico di base o con uno psicologo. La cannabis non è una cura per l’ansia, e a volte può peggiorarla. Se hai bisogno di parlare con qualcuno subito, Telefono Amico Italia risponde allo 02 2327 2327, anche su WhatsApp.',
+    who: ['viola'],
+    rand: { from: 11, p: 0.35 },
+    gap: 1,
+    perk: 'palco',
+    pt: 'La serata di teatro di Viola al locale (+4 Atmosfera)',
+    ch: [
+      {
+        t: 'Il monologo',
+        r: 50,
+        l: [
+          [0, '*sussurra un monologo a occhi chiusi, poi si ferma di colpo e si stringe il petto*'],
+          [0, 'Scusa. Una tisana. Calda. Non fumo, mi agita.'],
+          [0, 'Sono Viola. Faccio teatro. Tra sette giorni debutto: il ruolo più importante della mia vita.'],
+          [0, 'L’altra sera, alle prove, il cuore ha cominciato a correre. Non respiravo. Pensavo di morire. Sono scappata dietro le quinte.'],
+          {
+            c: {
+              q: 'Viola respira veloce, guardando la porta.',
+              o: [
+                {
+                  t: '«Respira con me. Dentro in quattro, fuori in sei.»',
+                  f: 'viola1=respira',
+                  r: [[0, '...dentro... fuori... Va meglio. Un po’. Nessuno mi aveva detto che si può fare così.']]
+                },
+                {
+                  t: '«Quello che descrivi si chiama attacco di panico. Si cura. Ne hai parlato con un medico?»',
+                  f: 'viola1=medico',
+                  r: [[0, 'Un attacco di panico... Pensavo fosse una cosa mia, che fossi rotta. Domani chiamo il mio medico. Promesso.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'La prova generale',
+        r: 64,
+        l: [
+          [0, 'Sono andata dal medico. Mi ha mandata da una psicologa. Si chiama Anna, ha una pianta enorme nello studio. Mi piace.'],
+          [0, 'Mi ha detto che il panico è come un’onda: sale, arriva in cima, poi scende. Sempre. Non bisogna scappare dall’onda.'],
+          [0, 'Stasera c’è la prova generale. Ho paura dell’onda.'],
+          {
+            c: {
+              q: 'Viola ti guarda: «Ti va di venire a vedermi? In ultima fila. Se ti vedo, forse resto».',
+              o: [
+                {
+                  t: '«Ci sarò. Ultima fila, a sinistra.»',
+                  f: 'viola2=fila',
+                  r: [[0, 'Ultima fila, a sinistra. Se l’onda arriva, guardo lì.']]
+                },
+                {
+                  t: '«Provalo qui, prima. Davanti a noi, sul divanetto.»',
+                  f: 'viola2=qui',
+                  r: [[0, 'Qui? Davanti al gatto e a Pippo? ...È il pubblico più difficile del mondo. Ok.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il debutto',
+        r: 78,
+        l: [
+          [0, 'L’onda è arrivata. A metà del primo atto. Il cuore a mille, le mani gelate.'],
+          [0, 'Ho guardato in ultima fila a sinistra. Eri lì. Ho respirato. L’onda è scesa.', 'viola2=fila'],
+          [0, 'Ho pensato al divanetto, a Pippo che faceva il pubblico e al gatto che se ne andava a metà. Ho riso. L’onda è scesa.', 'viola2=qui'],
+          [0, 'Sono andata avanti. Fino alla fine. Undici minuti di applausi. Li ho contati.'],
+          [0, 'La psicologa dice che l’onda tornerà, a volte. Ma adesso so che scende. Sempre.'],
+          [0, 'Il primo giorno mi hai insegnato a respirare. Lo faccio ogni sera, prima di entrare.', 'viola1=respira'],
+          [0, 'Il primo giorno mi hai detto il nome di quello che avevo. È stato come accendere la luce.', 'viola1=medico']
+        ]
+      }
+    ],
+    rt: [[[0, '*ripete un monologo sottovoce, e alla fine fa un piccolo inchino al gatto*']]]
+  },
+  {
+    id: 'hippie',
+    t: 'I Vecchi Fumi',
+    d: 'Due signori con i capelli bianchi lunghissimi e una chitarra con gli adesivi del 1975 cercano un posto per suonare.',
+    who: ['franco', 'rita'],
+    req: ['dj'],
+    perk: 'band',
+    pt: 'I Vecchi Fumi suonano al locale: serate di musica più spesso (+5 Atmosfera)',
+    ch: [
+      {
+        t: 'Il 1975',
+        r: 52,
+        l: [
+          [0, '*appoggia una chitarra tutta adesivi: «Pace», «Amore», «Vecchi Fumi tour 1975»*'],
+          [1, 'Eravamo una band. «I Vecchi Fumi». Quando eravamo giovani, il nome faceva ridere. Adesso è vero.'],
+          [0, 'Io Franco, chitarra e voce. Lei Rita, basso e cori. E c’era il Biondo, alla batteria. Il Biondo non c’è più.'],
+          [1, 'Sono cinquant’anni che non suoniamo insieme. Abbiamo litigato nel 1979 per una canzone. Non ricordiamo nemmeno quale.'],
+          {
+            c: {
+              q: 'Franco e Rita si guardano, imbarazzati, dopo mezzo secolo.',
+              o: [
+                {
+                  t: '«Suonatela qui. Quella canzone. Qualunque fosse.»',
+                  f: 'hippie1=suonate',
+                  r: [
+                    [0, '*accorda la chitarra con le dita che tremano*'],
+                    [1, '...Era «Fumo sulla collina». Me lo ricordo adesso. Avevi sbagliato il ritornello.'],
+                    [0, 'Non l’avevo sbagliato. L’avevo migliorato.']
+                  ]
+                },
+                {
+                  t: '«Raccontatemi del Biondo.»',
+                  f: 'hippie1=biondo',
+                  r: [
+                    [1, 'Il Biondo suonava con le bacchette di legno di ulivo. Diceva che portavano pace.'],
+                    [0, 'Rompeva una pelle a concerto. Rideva come un bambino.']
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Le prove',
+        r: 66,
+        who: ['franco', 'rita'],
+        l: [
+          [0, 'Proviamo qui, il martedì, se ci lasci. Le dita sono lente. Il cuore no.'],
+          [1, 'Ci manca la batteria. Il Biondo era insostituibile.'],
+          [0, 'Abbiamo chiesto a Sami, quello dei suoni. Ha registrato la pioggia sulla vetrina. Batte a tempo, dice.'],
+          {
+            c: {
+              q: 'Rita ti guarda: «Facciamo un concerto vero? A settant’anni?»',
+              o: [
+                {
+                  t: '«Un concerto vero. Qui, sabato.»',
+                  f: 'hippie2=concerto',
+                  r: [[1, 'Sabato! Franco, ci serve il gilet di frange. Quello del 1975. Ce l’hai ancora?'], [0, 'Me lo metto da cinquant’anni la domenica.']]
+                },
+                {
+                  t: '«Registrate un disco. Per i nipoti del Biondo.»',
+                  f: 'hippie2=disco',
+                  r: [[0, 'Un disco per i nipoti del Biondo... Che conoscano il nonno dalle canzoni.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Fumo sulla collina',
+        r: 80,
+        l: [
+          [0, '*col gilet di frange, sale sulla cassa di legno nell’angolo*'],
+          [1, 'Il locale era pieno. C’erano ragazzi di vent’anni che cantavano «Fumo sulla collina». Una canzone del 1974!', 'hippie2=concerto'],
+          [0, 'Il disco è finito. Dieci canzoni. I nipoti del Biondo l’hanno ascoltato in macchina, piangendo. Poi hanno chiamato: «Lo fate anche dal vivo?»', 'hippie2=disco'],
+          [0, 'Abbiamo finito con la canzone del litigio. Senza litigare. Il ritornello l’abbiamo cantato in tutti e due i modi.', 'hippie1=suonate'],
+          [1, 'Sulla cassa abbiamo messo le bacchette del Biondo. Di ulivo. Portano pace.', 'hippie1=biondo'],
+          [1, 'Cinquant’anni per fare pace. Ne valeva la pena.']
+        ]
+      }
+    ],
+    rt: [
+      [
+        [0, 'Rita, il ritornello era mio.'],
+        [1, 'Il ritornello era nostro, Franco. Da cinquant’anni.']
+      ]
+    ]
+  },
+  {
+    id: 'tetti',
+    t: 'Un orto sui tetti',
+    d: 'Un uomo con le mani sporche di terra e un rotolo di disegni sotto il braccio guarda i tetti dalla vetrina.',
+    who: ['abdou'],
+    req: ['lucia'],
+    perk: 'orto',
+    pt: 'L’orto sui tetti del quartiere: verdure fresche e clienti più contenti (+4 Atmosfera)',
+    ch: [
+      {
+        t: 'I tetti',
+        r: 36,
+        l: [
+          [0, '*srotola sul tavolo un disegno: tetti pieni di piante, vasche, scale*'],
+          [0, 'Mi chiamo Abdou. Vengo dal Senegal, da Saint-Louis. Faccio il giardiniere per il comune. Taglio l’erba dei parchi.'],
+          [0, 'Guardate i tetti del quartiere. Piatti, grigi, vuoti. Io ci vedo pomodori, basilico, peperoncini. Un orto per tutti.'],
+          [0, 'Al comune hanno riso. Dicono che servono diciassette permessi.'],
+          {
+            c: {
+              q: 'Abdou ti mostra il disegno: un tetto verde, con le persone che raccolgono insieme.',
+              o: [
+                {
+                  t: '«Diciassette permessi? Conosco un’avvocata che non ha paura dei permessi.»',
+                  f: 'tetti1=lucia',
+                  r: [[0, 'Un’avvocata? Mi costerà come dieci orti.'], [0, '...Se è quella delle finestre che si aprono, ne ho sentito parlare. Proviamo.']]
+                },
+                {
+                  t: '«Comincia da un tetto solo. Questo.»',
+                  f: 'tetti1=questo',
+                  r: [[0, 'Il tetto del weed shop? Con Nico che ci abita sotto? ...Lui annaffierà di sicuro. Dice sempre che ama le piante.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il primo raccolto',
+        r: 54,
+        l: [
+          [0, 'Lucia ha fatto in tre settimane quello che io non avevo fatto in tre anni. Diciassette permessi, firmati.', 'tetti1=lucia'],
+          [0, 'Il tetto qui sopra è verde. Nico ci sale in pigiama ogni mattina. Parla con i pomodori. I pomodori crescono.', 'tetti1=questo'],
+          [0, 'Il primo raccolto: dodici chili di pomodori, il basilico più profumato della città. E i peperoncini, piccanti come casa mia.'],
+          {
+            c: {
+              q: 'Abdou ha una cassetta di pomodori e non sa cosa farne.',
+              o: [
+                {
+                  t: '«Portali a Salvo, quello del furgoncino. E a chi non può comprarli.»',
+                  f: 'tetti2=dividi',
+                  r: [[0, 'A chi non può comprarli... Sì. L’orto è di tutti, anche il raccolto.']]
+                },
+                {
+                  t: '«Fai una festa sul tetto. Tutto il quartiere a raccogliere.»',
+                  f: 'tetti2=festa',
+                  r: [[0, 'Una festa sul tetto! Ma serve un altro permesso? *ride* Chiedo a Lucia.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il quartiere verde',
+        r: 68,
+        l: [
+          [0, 'Adesso i tetti verdi sono cinque. Il comune ha chiamato: vogliono che lo faccia in tutta la città. Gli stessi che ridevano.'],
+          [0, 'I pomodori li porta Salvo nel furgoncino, e una cassetta va alla mensa di quartiere ogni settimana.', 'tetti2=dividi'],
+          [0, 'Sulla festa del tetto c’erano ottanta persone. Ottavio ha raccolto il basilico. Kofi ha portato la musica. Mia figlia ha visto il padre ridere.', 'tetti2=festa'],
+          [0, 'A Saint-Louis mio padre diceva: chi pianta un albero non lo fa per sé. Io ho piantato pomodori. Ma il senso è quello.']
+        ]
+      }
+    ],
+    rt: [[[0, '*ha la terra sotto le unghie e un rametto di basilico nel taschino*']]]
+  },
+  {
+    id: 'gemelle',
+    t: 'Mara e Mira',
+    d: 'Due gemelle identiche entrano insieme. Una ordina una canna. L’altra, con le chiavi della macchina in mano, una limonata.',
+    who: ['mara', 'mira'],
+    perk: 'gemelle',
+    pt: 'Le gemelle: chi guida non fuma, e il locale lo ricorda a tutti (+3 Atmosfera)',
+    ch: [
+      {
+        t: 'Chi guida non fuma',
+        r: 24,
+        l: [
+          [0, 'Io sono Mara. Una canna, grazie. Bella carica.'],
+          [1, 'Io sono Mira. Una limonata. Guido io. Guido sempre io.'],
+          [0, 'Perché lei è la gemella seria. Nata sette minuti prima. Da allora fa la grande.'],
+          [1, 'Perché lei è la gemella che una volta ha provato a guidare dopo una canna. E io ho preso le chiavi. Per sempre.'],
+          {
+            c: {
+              q: 'Mara sbuffa, Mira fa tintinnare le chiavi.',
+              o: [
+                {
+                  t: '«Mira ha ragione: chi guida non fuma. Mai.»',
+                  f: 'gemelle1=regola',
+                  r: [[1, 'Grazie! Scrivetelo sulla porta.'], [0, '*alza gli occhi al cielo* Lo so. Lo so. Ha ragione. Ma non dirglielo.']]
+                },
+                {
+                  t: '«E Mira, quando si diverte?»',
+                  f: 'gemelle1=mira',
+                  r: [[1, '...Io? Io mi diverto a guardare lei che si diverte.'], [0, 'Bugia. Lei si diverte solo col puzzle da mille pezzi.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Lo scambio',
+        r: 40,
+        l: [
+          [0, 'Abbiamo fatto una scommessa. Stasera ci scambiamo. Io guido, lei fuma.'],
+          [1, 'Non so nemmeno come si tiene. Si tiene come una penna? Come una sigaretta? Come una forchetta?'],
+          [0, 'Fai un tiro piccolo. Piccolo. Mira! Piccolo!'],
+          [1, '*tossisce, ride, tossisce, ride, si piega in due*'],
+          {
+            c: {
+              q: 'Mira ride come una matta, Mara tiene stretta le chiavi della macchina.',
+              o: [
+                {
+                  t: '«Mara, stasera le chiavi sono tue. E tu non tocchi niente.»',
+                  f: 'gemelle2=chiavi',
+                  r: [[0, 'Niente. Neanche un tiro. Promesso sulla nonna.'], [1, '*ride* La nonna... ahahah... la nonna...']]
+                },
+                {
+                  t: '«Mira, una tisana e acqua, e piano. Ci sono io.»',
+                  f: 'gemelle2=piano',
+                  r: [[1, 'Una tisana... sì... dov’è il gatto? Voglio parlare col gatto.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Sette minuti',
+        r: 56,
+        l: [
+          [1, 'Ho capito una cosa, ieri. Perché facevo sempre la grande. Avevo paura che le succedesse qualcosa.'],
+          [0, 'E io ho capito perché facevo sempre la scema. Perché sapevo che c’era lei.'],
+          [0, 'Ieri ho guidato io, tutta la sera. Senza toccare niente. Mi sono sentita... grande. Sette minuti più grande.', 'gemelle2=chiavi'],
+          [1, 'Ieri ho riso per due ore. Non ridevo così dall’asilo. Poi mi ha riaccompagnata a casa lei.', 'gemelle2=piano'],
+          [1, 'Da adesso facciamo a turno. Una sera guida lei, una sera io. Ma la regola resta.'],
+          [0, 'Chi guida non fuma. L’abbiamo fatta scrivere sulla porta. Sotto il bollino del 18+.', 'gemelle1=regola'],
+          [1, 'E io mi diverto anche senza puzzle. Ogni tanto.', 'gemelle1=mira']
+        ]
+      }
+    ],
+    rt: [
+      [
+        [0, 'Stasera guido io.'],
+        [1, 'Stasera guidi tu. E io parlo col gatto.']
+      ]
+    ]
+  },
+  {
+    id: 'papa',
+    t: 'Il sabato di Matteo',
+    d: 'Un uomo guarda una foto sul telefono e la nasconde quando qualcuno passa. Sulla foto c’è una bambina con un aquilone.',
+    who: ['matteo'],
+    rand: { from: 8, p: 0.4 },
+    gap: 1,
+    perk: 'papa',
+    pt: 'Il tavolo di Matteo, quello dei papà del sabato (+3 Atmosfera)',
+    ch: [
+      {
+        t: 'La foto',
+        r: 34,
+        l: [
+          [0, '*mette via il telefono di fretta* Scusa. Una canna. Leggera. Domani mattina ho una cosa importante.'],
+          [0, 'Mi sono separato sei mesi fa. Mia figlia, Emma, ha sette anni. La vedo il sabato e un mercoledì sì e uno no.'],
+          [0, 'Il resto della settimana vivo in un monolocale con un divano letto. Il sabato è l’unico giorno in cui sono un papà.'],
+          [0, 'Il problema è che non so cucinare. L’ultima volta le ho fatto la pasta scotta. Lei ha detto: «Papà, la mamma la fa meglio». Mi è crollato il mondo.'],
+          {
+            c: {
+              q: 'Matteo guarda di nuovo la foto della bambina con l’aquilone.',
+              o: [
+                {
+                  t: '«Impara una ricetta sola. Ma perfetta. La vostra.»',
+                  f: 'papa1=ricetta',
+                  r: [[0, 'Una ricetta nostra... Le frittelle. Lei adora le frittelle. Ci provo.']]
+                },
+                {
+                  t: '«A Emma non serve un cuoco. Serve il suo papà.»',
+                  f: 'papa1=papa',
+                  r: [[0, '*si passa una mano sugli occhi* ...Hai ragione. Mi faccio un sacco di problemi per la pasta. Lei voleva solo stare con me.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Le lezioni di Salvo',
+        r: 50,
+        who: ['matteo', 'salvo'],
+        l: [
+          [1, 'Mi hanno detto che c’è un papà che non sa fare le frittelle. Sono uno chef. È un’emergenza.'],
+          [0, 'Non voglio disturbare...'],
+          [1, 'Disturbare? Le frittelle sono la prima cosa che ho cucinato. Per mia nonna. Ne ho bruciate venti.'],
+          [1, 'Regola uno: la padella deve essere calda. Regola due: si sbaglia. Regola tre: si ride quando si sbaglia.'],
+          {
+            c: {
+              q: 'Matteo prende appunti su un tovagliolo, serissimo.',
+              o: [
+                {
+                  t: '«Sabato le fate insieme, tu ed Emma. Anche se vengono storte.»',
+                  f: 'papa2=insieme',
+                  r: [[0, 'Insieme... Lei con il grembiule. Io con il grembiule. La cucina piena di farina. Sì.']]
+                },
+                {
+                  t: '«Esercitati qui con Salvo, così sabato vengono perfette.»',
+                  f: 'papa2=perfette',
+                  r: [[1, 'Perfette no. Buone sì. La perfezione la lascio ai critici.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il sabato',
+        r: 66,
+        l: [
+          [0, 'Sabato. Frittelle. Abbiamo sporcato tutta la cucina. Lei ha la farina nei capelli, io pure.', 'papa2=insieme'],
+          [0, 'Sabato. Frittelle perfette, grazie a Salvo. Emma ne ha mangiate sette. Poi ha detto: «Papà, le tue sono più buone». Me lo ripeto da tre giorni.', 'papa2=perfette'],
+          [0, 'Poi siamo andati al parco con l’aquilone. Si è impigliato su un albero. Abbiamo riso fino al tramonto.'],
+          [0, 'Le frittelle ormai sono la nostra cosa. Il sabato è nostro.', 'papa1=ricetta'],
+          [0, 'Mi hai detto che le serviva il suo papà. Avevi ragione. Le frittelle erano una scusa.', 'papa1=papa'],
+          [0, 'Il mio monolocale ha ancora il divano letto. Ma sul frigo c’è un disegno: io, lei e l’aquilone.']
+        ]
+      }
+    ],
+    rt: [[[0, '*fa vedere a tutti l’ultimo disegno di Emma: un papà con una padella gigante*']]]
+  },
+  {
+    id: 'influencer',
+    t: 'Kiki senza filtri',
+    d: 'Una ragazza con l’anello luminoso per i video riprende la sua canna da sette angolazioni diverse. Non l’ha ancora accesa.',
+    who: ['kiki'],
+    perk: 'gocce',
+    pt: 'Kiki parla del locale ai suoi follower: più influencer e più clienti curiosi',
+    ch: [
+      {
+        t: 'Sette angolazioni',
+        r: 30,
+        l: [
+          [0, '*riprende la canna con l’anello luminoso, da sopra, da sotto, controluce*'],
+          [0, 'Ciao, ciao! Sono Kiki, «kiki.cannabislight», duecentomila follower. Faccio recensioni di weed shop.'],
+          [0, 'Il vostro è carino. Ma la luce è sbagliata. E il gatto non guarda mai la telecamera.'],
+          [0, '*guarda il telefono* Il video di ieri ha fatto meno like del solito. Sto perdendo follower. Sto perdendo... tutto.'],
+          {
+            c: {
+              q: 'Kiki controlla il telefono per la decima volta in un minuto.',
+              o: [
+                {
+                  t: '«Prova a fumarla, quella canna. Senza riprenderla.»',
+                  f: 'kiki1=fuma',
+                  r: [[0, 'Senza... riprenderla? *la accende, la guarda, fa un tiro* ...Oh. È la prima volta da mesi che fumo senza pensare all’inquadratura.']]
+                },
+                {
+                  t: '«Il gatto non guarda la telecamera perché non è finto. Neanche il locale.»',
+                  f: 'kiki1=vero',
+                  r: [[0, 'Non è finto... *abbassa il telefono* Io sì, invece. Un po’. Tanto.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Un giorno offline',
+        r: 46,
+        l: [
+          [0, 'Ho fatto un esperimento. Un giorno intero senza telefono. Solo qui, sul divanetto.'],
+          [0, 'Ho parlato con Ottavio di quando ha fatto il postino. Ho perso a briscola contro Ruggero. Ho riso con Pippo per una cosa sul gatto che non ricordo.'],
+          [0, 'Non ho fatto nemmeno una foto. E mi ricordo tutto. Di solito mi ricordo solo le foto.'],
+          {
+            c: {
+              q: 'Kiki riaccende il telefono: trecento notifiche.',
+              o: [
+                {
+                  t: '«Racconta ai follower questa giornata. Vera, senza filtri.»',
+                  f: 'kiki2=racconta',
+                  r: [[0, 'Senza filtri... Un video storto, col gatto che non guarda. Mi tremano le mani.']]
+                },
+                {
+                  t: '«Fai un giorno offline a settimana. Per te, non per loro.»',
+                  f: 'kiki2=offline',
+                  r: [[0, 'Per me... Il mercoledì. Il mercoledì offline. Sembra il nome di un film.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Senza filtri',
+        r: 60,
+        l: [
+          [0, 'Il video storto ha fatto un milione di visualizzazioni. Un milione! La gente mi scrive: «Finalmente sei tu».', 'kiki2=racconta'],
+          [0, 'Il mercoledì offline funziona. Ho perso duemila follower. E ho trovato tre amici veri. Il conto torna.', 'kiki2=offline'],
+          [0, 'Adesso faccio meno video, ma veri. E il weed shop sotto la pioggia è il mio posto. Senza inquadratura.'],
+          [0, 'Il primo giorno mi hai fatta fumare senza riprendere. Mi sembrava una follia. Era la cosa più normale del mondo.', 'kiki1=fuma'],
+          [0, 'Il primo giorno mi hai detto che il gatto non è finto. Adesso il gatto è il mio idolo.', 'kiki1=vero']
+        ]
+      }
+    ],
+    rt: [[[0, '*fa una foto al gatto, poi la cancella e lo accarezza*']]]
+  },
+  {
+    id: 'poliziotto',
+    t: 'Il commissario in pensione',
+    d: 'Un signore con i baffi e lo sguardo da sbirro entra, si guarda intorno come per un’ispezione e ordina una tisana.',
+    who: ['aurelio'],
+    req: ['ruggero'],
+    perk: 'commissario',
+    pt: 'Il commissario Aurelio fa da garante: il locale ha la reputazione più pulita della città (+3 Atmosfera, recensioni migliori)',
+    end: {
+      'aurelio3=ruggero': { n: 'Le scuse', perk: 'commissario', pt: 'Il commissario Aurelio fa da garante: il locale ha la reputazione più pulita della città (+3 Atmosfera, recensioni migliori)' },
+      'aurelio3=lezioni': { n: 'Il corso del commissario', perk: 'commissario', pt: 'Il commissario Aurelio fa da garante: il locale ha la reputazione più pulita della città (+3 Atmosfera, recensioni migliori)' }
+    },
+    ch: [
+      {
+        t: 'L’ispezione',
+        r: 56,
+        l: [
+          [0, '*entra, guarda gli angoli, i barattoli, i clienti, come per una perquisizione*'],
+          [0, 'Commissario Aurelio. In pensione. Trentacinque anni di servizio. Ho arrestato più fumatori io di tutta la provincia.'],
+          [0, 'Mia nipote mi ha detto: «Nonno, vai a vedere come sono questi posti adesso. Prima di giudicare».'],
+          [0, 'Una tisana. E la licenza del locale, se non le dispiace. Per abitudine.'],
+          {
+            c: {
+              q: 'Aurelio ti fissa da sotto i baffi.',
+              o: [
+                {
+                  t: '«Ecco la licenza. E la tisana. Si sieda: qui si guarda meglio da seduti.»',
+                  f: 'aurelio1=licenza',
+                  r: [[0, '*legge la licenza da cima a fondo* ...Tutto in regola. Strano. Cioè: bene.']]
+                },
+                {
+                  t: '«Si guardi intorno. Cosa vede, commissario?»',
+                  f: 'aurelio1=guarda',
+                  r: [[0, '*si guarda intorno* ...Un vecchio che ride con un ragazzo. Una coppia che litiga per un cuscino. Un gatto. Nessun criminale. Mi sento disoccupato.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il fascicolo',
+        r: 70,
+        l: [
+          [0, 'C’è un uomo che lavora nella vostra serra. Ruggero. Lo conosco. L’ho arrestato io, otto anni fa.'],
+          [0, 'Era un ragazzo arrabbiato e io ero un poliziotto arrabbiato. Non ci siamo detti una parola gentile in tutto il processo.'],
+          [0, 'L’ho visto ieri, con le mani nella terra, che insegnava a un ragazzo come si annaffia. Non l’ho riconosciuto subito. Era sereno.'],
+          {
+            c: {
+              q: 'Aurelio si gira la tazza tra le mani, a disagio.',
+              o: [
+                {
+                  t: '«Vai a parlarci. Non da commissario. Da uomo.»',
+                  f: 'aurelio2=parla',
+                  r: [[0, 'Da uomo... Non l’ho mai fatto. In trentacinque anni, con nessuno di quelli che ho arrestato.']]
+                },
+                {
+                  t: '«Hai visto tante persone sbagliare. Ne hai viste cambiare?»',
+                  f: 'aurelio2=cambiare',
+                  r: [[0, 'Cambiare... Poche. Perché nessuno le aspettava fuori. *guarda la serra* Qui qualcuno le aspetta.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'La stretta di mano',
+        r: 84,
+        l: [
+          [0, 'Ci ho parlato. Gli ho detto: «Mi ricordi?». Lui ha detto: «Come potrei dimenticare i suoi baffi».', 'aurelio2=parla'],
+          [0, 'Ho chiesto a Ruggero di farmi vedere la serra. Mi ha spiegato le piante per un’ora. Io che le sequestravo.', 'aurelio2=cambiare'],
+          {
+            c: {
+              q: 'Aurelio ti guarda: «E adesso, che faccio con tutto quello che ho capito?»',
+              o: [
+                {
+                  t: '«Le scuse. A Ruggero. Anche se eri nel giusto, allora.»',
+                  f: 'aurelio3=ruggero',
+                  r: [[0, 'Le scuse... Un commissario che chiede scusa. Mia nipote non ci crederà.']]
+                },
+                {
+                  t: '«Racconta ai ragazzi del quartiere quello che hai visto. Le regole, e le seconde possibilità.»',
+                  f: 'aurelio3=lezioni',
+                  r: [[0, 'Un corso. Il martedì. «Le regole del gioco, da uno che le faceva rispettare.» Chi guida non fuma, prima di tutto.']]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        t: 'Il garante',
+        r: 92,
+        l: [
+          [0, 'Gli ho chiesto scusa. Lui mi ha stretto la mano. Poi mi ha battuto a briscola. Tre volte. Me lo meritavo.', 'aurelio3=ruggero'],
+          [0, 'Il corso del martedì è pieno. Ragazzi che mi chiamano «commissà» e mi ascoltano. Trentacinque anni a farmi odiare, e adesso questo.', 'aurelio3=lezioni'],
+          [0, 'Ho scritto una lettera al giornale di Pippo e Dado. Titolo: «Ho ispezionato un weed shop. Era tutto in regola. Anche le persone».'],
+          [0, 'Il primo giorno mi hai mostrato la licenza senza offenderti. Mi hai disarmato.', 'aurelio1=licenza'],
+          [0, 'Il primo giorno mi hai chiesto cosa vedevo. Ho visto persone. Ho dovuto andare in pensione per vederle.', 'aurelio1=guarda']
+        ]
+      }
+    ],
+    rt: [[[0, '*controlla per abitudine che la porta abbia il bollino 18+, poi annuisce soddisfatto*']], [[0, 'Briscola, Ruggero? Stasera mi rifaccio.']]]
   }
 ];
 

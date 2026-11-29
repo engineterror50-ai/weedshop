@@ -388,6 +388,41 @@ function hangPlant(x, y0, sw) {
 function drawRoom() {
   const th = TH();
   g.drawImage(wallTex(th), 0, 0);
+  if (st.theme === 'reggae') {
+    // la fascia rossa, gialla e verde lungo tutto il muro
+    [['#e63946', 68], ['#ffd166', 71], ['#2ec46b', 74]].forEach(([c, y]) => {
+      g.fillStyle = c;
+      g.fillRect(0, y, W, 3);
+    });
+  }
+  if (st.theme === 'amsterdam') {
+    // le case strette dei canali, coi tetti a gradini, dipinte sulla boiserie
+    for (let x = 2, i = 0; x < W; x += 15, i++) {
+      const h = 14 + ((i * 5) % 7),
+        c = ['#8a3a2a', '#3a4a6a', '#6a5a3a', '#2a5a4a'][i % 4];
+      g.fillStyle = c;
+      g.fillRect(x, 102 - h, 12, h);
+      g.fillRect(x + 2, 100 - h, 8, 2);
+      g.fillRect(x + 4, 98 - h, 4, 2);
+      g.fillStyle = '#ffd88a';
+      for (let w = 0; w < 3; w++) g.fillRect(x + 2 + w * 3, 104 - h + 4 + (w % 2) * 4, 2, 2);
+    }
+  }
+  if (st.theme === 'jungla') {
+    // foglie grandi agli angoli e liane dal soffitto
+    for (let x = 6; x < W; x += 23) {
+      const len = 10 + ((x * 7) % 14);
+      for (let j = 0; j < len; j++) {
+        g.fillStyle = j % 3 ? '#2f7a4a' : '#5cc07a';
+        g.fillRect(x + Math.round(Math.sin(j * 0.5 + T * 0.4 + x) * 1.5), j, 1, 1);
+        if (j % 5 === 4) {
+          g.fillStyle = '#3f9a5c';
+          g.fillRect(x - 2, j, 2, 1);
+          g.fillRect(x + 1, j, 2, 1);
+        }
+      }
+    }
+  }
   if (st.theme === 'retro') {
     g.fillStyle = '#ff6fb5';
     g.fillRect(0, 70, W, 2);
@@ -561,8 +596,13 @@ function drawRoom() {
   }
   // vetri colorati: bong e pipe
   const VET = ['rgba(79,240,255,.7)', 'rgba(255,79,163,.6)', 'rgba(123,211,137,.75)', 'rgba(255,209,102,.7)'];
+  const coll = !!st.collezione;
   for (let x = shX + 3, i = 0; x < shX + shW - 4; x += 7, i++) {
-    const h = 8 + ((i * 3) % 6);
+    const h = (coll ? 12 : 8) + ((i * 3) % 6);
+    if (coll) {
+      g.fillStyle = '#d9b441';
+      g.fillRect(x - 1, 59, 4, 1);
+    }
     g.fillStyle = VET[i % 4];
     g.fillRect(x, 60 - h, 2, h);
     g.fillRect(x - 1, 56, 4, 4);
@@ -1410,6 +1450,22 @@ function drawCounter() {
   }
   calDecoBancone(); // qualcosa di stagione sul bancone
   drawLavoroBudtender();
+  if (st.dispenser) {
+    // il distributore di cartine e accendini, gratis per tutti
+    const dx = x - 12;
+    g.fillStyle = '#3d405b';
+    g.fillRect(dx, 84, 8, 13);
+    g.fillStyle = 'rgba(200,230,255,.35)';
+    g.fillRect(dx + 1, 85, 6, 7);
+    ['#e63946', '#ffd166', '#2ec46b'].forEach((c, i) => {
+      g.fillStyle = c;
+      g.fillRect(dx + 1 + i * 2, 88, 1, 3);
+    });
+    g.fillStyle = '#f4f1de';
+    g.fillRect(dx + 1, 86, 6, 1);
+    g.fillStyle = '#7bd389';
+    g.fillRect(dx + 2, 94, 4, 1);
+  }
 }
 // vaporizzatore del bancone personalizzabile: corpo 15x13 con angolo in alto a sinistra in (mx, my)
 function machCfg() {
@@ -1512,6 +1568,39 @@ function drawMachine(mx, my, cfg) {
         [2, 2]
       ]
     ],
+    foglia: [
+      '#5cc07a',
+      [
+        [1, 0],
+        [0, 1],
+        [1, 1],
+        [2, 1],
+        [1, 2]
+      ]
+    ],
+    pace: [
+      '#ffd166',
+      [
+        [0, 0],
+        [1, 0],
+        [2, 0],
+        [0, 1],
+        [1, 1],
+        [2, 1],
+        [1, 2]
+      ]
+    ],
+    alieno: [
+      '#7bd389',
+      [
+        [0, 0],
+        [2, 0],
+        [0, 1],
+        [1, 1],
+        [2, 1],
+        [1, 2]
+      ]
+    ],
     fulmine: [
       '#4ff0ff',
       [
@@ -1530,6 +1619,21 @@ function drawMachine(mx, my, cfg) {
     R(mx - 6, my + 8, 5, 1, '#8a8fa8');
     R(mx - 6, my + 10, 5, 1, '#8a8fa8');
     R(mx - 5, my + 7, 3, 1, '#ffffff');
+  }
+  if (A('bong')) {
+    // un bong di vetro accanto al vaporizzatore, con le bolle
+    R(mx + 21, my + 1, 2, 9, 'rgba(79,240,255,.7)');
+    R(mx + 20, my + 9, 4, 4, 'rgba(79,240,255,.75)');
+    R(mx + 20, my + 10, 4, 3, 'rgba(70,180,140,.8)');
+    if (Math.floor(T * 3) % 2) R(mx + 21, my + 11, 1, 1, '#ffffff');
+    R(mx + 23, my + 6, 2, 1, '#9a9aaa');
+  }
+  if (A('lava')) {
+    const lx = mx - 12;
+    R(lx, my + 3, 4, 8, '#5a1e4a');
+    R(lx, my + 11, 4, 2, '#3a3a4a');
+    R(lx + 1, my + 2, 2, 1, '#3a3a4a');
+    R(lx + 1, my + 4 + Math.round((Math.sin(T * 0.8) + 1) * 2.5), 2, 2, '#ff9f43');
   }
   if (A('piantina')) {
     R(mx + 16, my + 9, 4, 4, '#c0704a');

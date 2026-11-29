@@ -82,6 +82,9 @@ const DEF = {
   grinder: 0,
   stove: 0,
   cappa: 0, // cappa aspirafumo
+  collezione: 0, // vetrina dei bong da collezione
+  dispenser: 0, // distributore di cartine e accendini
+  semi: 0, // banca dei semi
   lampade: 0, // lampade da coltivazione della serra
   umbr: 0,
   vetrina: 0,
@@ -192,6 +195,8 @@ function perkAtm() {
   if (st.perks.leo) a += 3;
   if (st.perks.corrado) a += 3;
   if (st.perks.fanzine) a += 3;
+  ['campagna', 'orto', 'taxi', 'palco'].forEach(k => st.perks[k] && (a += 4));
+  ['cuscini', 'lavagna', 'tatuaggi', 'rampa', 'gemelle', 'papa', 'commissario'].forEach(k => st.perks[k] && (a += 3));
   a += clubAtm(); // la serata di un club
   return a;
 }
@@ -213,6 +218,8 @@ function atm() {
     st.wifi * 2 +
     st.stove * 6 +
     (st.cappa || 0) * 5 +
+    (st.collezione || 0) * 4 +
+    (st.dispenser || 0) * 2 +
     st.umbr * 2 +
     st.lav * 3 +
     st.vetrina * 2 +
@@ -231,7 +238,7 @@ function rating() {
     s += x.s * (x.w || 1);
     w += x.w || 1;
   }
-  return clamp(s / w + (st.perks.giovedi ? 0.15 : 0), 1, 5);
+  return clamp(s / w + (st.perks.giovedi ? 0.15 : 0) + (st.perks.commissario ? 0.1 : 0), 1, 5);
 }
 const mult = () => (1 + 0.04 * st.hearts) * (1 + 0.5 * st.frStars);
 const tapPow = () => (0.34 + 0.12 * st.machine) * (1 + 0.25 * st.grinder) * (boostT > 0 ? 2 : 1);
@@ -240,7 +247,7 @@ const baristaRate = () => {
   const l = baristaLv();
   return l ? 0.3 * l * (1 + 0.06 * st.machine) : 0;
 };
-const cookRate = () => (st.cook ? 0.4 * st.cook * (st.perks.cucina ? 1.3 : 1) * (1 + 0.25 * (st.lampade || 0)) : 0);
+const cookRate = () => (st.cook ? 0.4 * st.cook * (st.perks.cucina ? 1.3 : 1) * (st.perks.campagna ? 1.2 : 1) * (1 + 0.25 * (st.lampade || 0)) : 0);
 function arrival() {
   let m =
     (1 + 0.18 * st.neon + 0.1 * st.music + 0.03 * Math.min(30, st.hearts) + 0.02 * st.decor + 0.25 * st.frStars) * (0.7 + 0.12 * rating());
@@ -251,6 +258,7 @@ function arrival() {
   if (e === 'innamorati') m *= 1.2;
   if (e === 'openmic' && h >= 20.5) m *= 1.4;
   if (hypeT > 0) m *= 1.5;
+  if (st.perks.podcast) m *= 1.08; // gli ascoltatori del podcast di Gianni
   m *= { sereno: 1.05, nuvoloso: 1, pioggia: 1.1, temporale: 0.8, nebbia: 0.9, neve: 0.95 }[curWx()] || 1;
   m *= h < 8.5 ? 0.75 : h > 24.5 ? 0.6 : 1;
   if (st.perks.kenjiShop && h >= 19) m *= 1.25;
@@ -273,7 +281,10 @@ const priceOf = it => {
       mult() *
       (it.id === 'ramen' && st.perks.ramen ? 1.5 : 1) *
       (it.s === 'v' ? 1 + 0.15 * st.vetrina : 1) *
+      (it.s === 'v' && st.perks.furgone ? 1.2 : 1) *
       (it.s === 'k' ? 1 + 0.2 * (st.lampade || 0) : 1) *
+      (st.collezione && (it.i === 'bong' || it.i === 'vape') ? 1.15 : 1) *
+      (FUMABILI.includes(it.i) ? 1 + 0.1 * (st.semi || 0) : 1) *
       (d && d.id === it.id ? 1.6 : 1) *
       (st.perks.alleanza ? 1.1 : 1)
   );

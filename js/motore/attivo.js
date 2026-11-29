@@ -98,12 +98,12 @@ function rushUI() {
 /* ----- piccoli bisogni ai tavoli ----- */
 const NEEDS = {
   zucchero: {
-    ok: c => ['m', 'b'].includes(c.order && c.order.s),
+    ok: c => !st.dispenser && ['m', 'b'].includes(c.order && c.order.s),
     ask: ['Scusi, avrebbe delle cartine?', 'Mi mancano le cartine...'],
     ty: ['Perfetto, grazie!', 'Ora sì che si rolla.']
   },
   accendino: {
-    ok: c => !!fumoKind(c),
+    ok: c => !st.dispenser && !!fumoKind(c),
     ask: ['Fra’, mi presti l’accendino? Il mio è morto.', 'Qualcuno ha da accendere?'],
     ty: ['Grazie! Si riparte.', 'Sei un grande. Te lo ridò, giuro.']
   },

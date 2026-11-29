@@ -54,6 +54,21 @@ const PXU = {
     p: { k: '#5a5f78', v: '#c77dff', V: '#f0dcff', g: '#3f9a5c', G: '#7bd389', t: '#c0704a' },
     r: ['....k.....', '.kkkkkkk..', '.VvVvVvV..', '..v.v.v...', '....G.....', '..g.G.g...', '...gGg....', '...ttt....', '...ttt....']
   },
+  collezione: {
+    // tre bong colorati con la base d'oro
+    p: { c: '#4ff0ff', p: '#ff4fa3', g: '#7bd389', y: '#d9b441' },
+    r: ['.c..p..g..', '.c..p..g..', '.c..p..g..', 'ccc.ppp.gg', 'ccc.ppp.gg', 'ccc.ppp.gg', 'yyyyyyyyyy']
+  },
+  dispenser: {
+    // il distributore con cartine e accendini
+    p: { k: '#3d405b', w: '#f4f1de', r: '#e63946', y: '#ffd166', g: '#2ec46b', v: '#7bd389' },
+    r: ['kkkkkkkk..', 'kwwwwwwk..', 'kr.y.g.k..', 'kr.y.g.k..', 'kr.y.g.k..', 'kkkkkkkk..', 'k.vvvv.k..', 'kkkkkkkk..']
+  },
+  semi: {
+    // la bustina dei semi con la foglia
+    p: { b: '#c9a27a', B: '#8a6a4a', g: '#3f9a5c', s: '#5a3a28' },
+    r: ['bbbbbbbb..', 'bBBBBBBb..', 'bb.g..bb..', 'bbgggbbb..', 'bb.g..bb..', 'bbbbbbbb..', '..s.s.....', '.s...s....']
+  },
   umbr: {
     p: { r: '#e63946', R: '#ff8a8a', k: '#9a9aaa' },
     r: ['....r.....', '..rrrrr...', '.rrRrrRr..', 'rrrrrrrrr.', 'r..r.r..r.', '....k.....', '....k.....', '....k..k..', '.....kk...']

@@ -85,6 +85,57 @@ const THEMES = {
     lamp: '#ff9f43',
     acc: '#ff6fb5'
   },
+  reggae: {
+    n: 'Reggae',
+    c: 15000,
+    wall: '#2a1f14',
+    str: '#33261a',
+    wai: '#1f4a2a',
+    trim: '#e63946',
+    f1: '#3a2a1a',
+    f2: '#2e2014',
+    ft: 'p',
+    wd: '#8a5a32',
+    wt: '#b07a45',
+    cn: '#1f4a2a',
+    ct: '#ffd166',
+    lamp: '#ffd166',
+    acc: '#2ec46b'
+  },
+  amsterdam: {
+    n: 'Coffeeshop di Amsterdam',
+    c: 40000,
+    wall: '#3a2420',
+    str: '#432a24',
+    wai: '#1f3a4a',
+    trim: '#e8833a',
+    f1: '#4a3a2a',
+    f2: '#3a2c20',
+    ft: 'c',
+    wd: '#6a4a32',
+    wt: '#94684a',
+    cn: '#1f3a4a',
+    ct: '#e8833a',
+    lamp: '#ffcf8a',
+    acc: '#e8833a'
+  },
+  jungla: {
+    n: 'Giungla verde',
+    c: 80000,
+    wall: '#163024',
+    str: '#1a382a',
+    wai: '#24402c',
+    trim: '#5cc07a',
+    f1: '#2a3a24',
+    f2: '#22301e',
+    ft: 't',
+    wd: '#6a4a2a',
+    wt: '#8a6a3a',
+    cn: '#24402c',
+    ct: '#a8e08a',
+    lamp: '#d6ffb0',
+    acc: '#a8e08a'
+  },
   natale: {
     n: 'Natale in serra',
     c: 60000,
@@ -224,11 +275,58 @@ const REQS = [
     lines: ['Bello freddo, per favore: ho la bocca impastata.', 'Con tanto ghiaccio, ho la bocca secca.']
   }
 ];
+// Le stazioni del giradischi e del jukebox. I brani sono originali: il gioco li suona da solo, nota per nota.
+// stile: lofi, reggae (one drop e accordi in levare), rap (boom bap), dub (basso e eco), jazz.
+// prog: un accordo per battuta, [nota midi della radice, tipo] (m minore, M maggiore, m7, M7, 7).
 const STATIONS = [
-  { n: 'Lofi sotto la pioggia', B: 2.8, songs: ['Gocce sul vetro', 'Nuvola verde', 'Ore 2:47', 'Ombrelli gialli'] },
-  { n: 'Jazz di mezzanotte', B: 2.4, jazz: 1, songs: ['Blue haze', 'Fumo e velluto', 'Il sassofono del vicino', 'Taxi alle tre'] },
-  { n: 'Reggae sotto la pioggia', B: 2.2, bossa: 1, songs: ['Sole in levare', 'Spiaggia di fumo', 'Kingston, ore sei'] },
-  { n: 'City pop', B: 2, pop: 1, songs: ['Neon love', 'Tokyo drive', 'Luci sulla tangenziale'] }
+  {
+    n: 'Lofi sotto la pioggia',
+    stile: 'lofi',
+    songs: [
+      { t: 'Gocce sul vetro', bpm: 84, prog: [[48, 'M7'], [45, 'm7'], [50, 'm7'], [43, '7']] },
+      { t: 'Nuvola verde', bpm: 80, prog: [[53, 'M7'], [52, 'm7'], [50, 'm7'], [48, 'M7']] },
+      { t: 'Ore 2:47', bpm: 76, prog: [[50, 'm7'], [43, '7'], [48, 'M7'], [45, 'm7']] },
+      { t: 'Ombrelli gialli', bpm: 88, prog: [[45, 'm7'], [50, 'm7'], [43, '7'], [48, 'M7']] }
+    ]
+  },
+  {
+    n: 'Radio Reggae',
+    stile: 'reggae',
+    songs: [
+      { t: 'Fumo in levare', bpm: 76, prog: [[57, 'm'], [57, 'm'], [62, 'M'], [62, 'M']] },
+      { t: 'Kingston sotto la pioggia', bpm: 80, prog: [[48, 'M'], [53, 'M'], [55, 'M'], [53, 'M']] },
+      { t: 'Erba di montagna', bpm: 72, prog: [[55, 'm'], [48, 'm'], [55, 'm'], [50, '7']] },
+      { t: 'Respira piano', bpm: 78, prog: [[52, 'm'], [57, 'm'], [50, 'M'], [55, 'M']] }
+    ]
+  },
+  {
+    n: 'Rap del divanetto',
+    stile: 'rap',
+    songs: [
+      { t: 'Turno di notte', bpm: 88, prog: [[57, 'm7'], [50, 'm7'], [52, 'm7'], [57, 'm7']] },
+      { t: 'Fame chimica', bpm: 92, prog: [[53, 'M7'], [52, 'm7'], [50, 'm7'], [48, 'M7']] },
+      { t: 'Cartine lunghe', bpm: 85, prog: [[48, 'm7'], [53, 'm7'], [55, 'm7'], [53, 'm7']] },
+      { t: 'Occhi rossi', bpm: 90, prog: [[51, 'M7'], [50, 'm7'], [48, 'm7'], [46, '7']] }
+    ]
+  },
+  {
+    n: 'Dub notturno',
+    stile: 'dub',
+    songs: [
+      { t: 'Eco nella serra', bpm: 70, prog: [[57, 'm'], [57, 'm'], [55, 'M'], [55, 'M']] },
+      { t: 'Basso viola', bpm: 68, prog: [[50, 'm'], [50, 'm'], [48, 'M'], [57, 'm']] },
+      { t: 'Nuvola 420', bpm: 72, prog: [[52, 'm'], [48, 'M'], [52, 'm'], [50, 'M']] }
+    ]
+  },
+  {
+    n: 'Jazz di mezzanotte',
+    stile: 'jazz',
+    songs: [
+      { t: 'Blue haze', bpm: 100, prog: [[50, 'm7'], [43, '7'], [48, 'M7'], [48, 'M7']] },
+      { t: 'Fumo e velluto', bpm: 92, prog: [[53, 'M7'], [50, 'm7'], [52, 'm7'], [45, '7']] },
+      { t: 'Il sassofono del vicino', bpm: 104, prog: [[45, 'm7'], [50, '7'], [43, 'M7'], [48, 'M7']] }
+    ]
+  }
 ];
 const MGI = {
   mano: { t: 'Disegna col fumo', x: 'Disegna col dito la forma che vedi con una nuvola di fumo, poi tocca «Fatto!».', b: 'Fatto!' },
@@ -263,13 +361,18 @@ const MACH = {
     { id: 'rosa', n: 'Rosa pastello', c: 2500, b: '#f4a0c0', d: '#c06a8a', t: '#fff0f6' },
     { id: 'menta', n: 'Verde menta', c: 6000, b: '#8ad8c0', d: '#4a9a8a', t: '#e8fff8' },
     { id: 'nera', n: 'Nera opaca', c: 12000, b: '#3a3842', d: '#1e1c24', t: '#8a8fa8' },
+    { id: 'canapa', n: 'Verde canapa', c: 18000, b: '#3f9a5c', d: '#2a6a3a', t: '#a8e08a' },
+    { id: 'haze', n: 'Purple Haze', c: 26000, b: '#8e5ea2', d: '#5a3a6a', t: '#e0c0ff' },
     { id: 'oro', n: 'Oro', c: 40000, b: '#d9b441', d: '#a8822a', t: '#fff3c4' }
   ],
   dec: [
     { id: 'cuore', n: 'Adesivo a cuore', c: 300 },
     { id: 'stella', n: 'Adesivo a stella', c: 600 },
     { id: 'gatto', n: 'Adesivo col gatto', c: 1200 },
-    { id: 'fulmine', n: 'Fulmine al neon', c: 3000 }
+    { id: 'fulmine', n: 'Fulmine al neon', c: 3000 },
+    { id: 'foglia', n: 'Adesivo con la foglia', c: 4000 },
+    { id: 'pace', n: 'Simbolo della pace', c: 5000 },
+    { id: 'alieno', n: 'Alieno sorridente', c: 7000 }
   ],
   acc: [
     { id: 'tazze', n: 'Barattoli delle varietà', d: 'Tre barattoli di vetro con le varietà del giorno sopra il vaporizzatore', c: 400 },
@@ -277,7 +380,9 @@ const MACH = {
     { id: 'piantina', n: 'Piantina', d: "Un vasetto con una piantina di canapa, per un po' di verde", c: 1500 },
     { id: 'manometro', n: 'Termometro', d: 'Il termometro della temperatura, con la lancetta che balla', c: 2500 },
     { id: 'lucine', n: 'Lucine', d: 'Un filo di lucine colorate sopra il vaporizzatore', c: 5000 },
-    { id: 'insegna', n: 'Insegna «Relax»', d: 'Una piccola insegna al neon sopra il vaporizzatore', c: 9000 }
+    { id: 'insegna', n: 'Insegna «Relax»', d: 'Una piccola insegna al neon sopra il vaporizzatore', c: 9000 },
+    { id: 'bong', n: 'Bong di vetro', d: 'Un bong colorato accanto al vaporizzatore, con le bolle', c: 12000 },
+    { id: 'lava', n: 'Mini lampada lava', d: 'Una lampadina lava sul bancone, con le bolle che salgono piano', c: 16000 }
   ]
 };
 
@@ -327,7 +432,25 @@ const NEONS = [
     col: '#ffd166',
     r: ['..###..', '.#.#.#.', '#..#..#', '#.###.#', '##.#.##', '.#.#.#.', '..###..']
   },
+  {
+    id: 'alieno',
+    n: 'Alieno',
+    c: 5500,
+    col: '#7bd389',
+    col2: '#1b1420',
+    r: ['..#####..', '.#######.', '##+###+##', '#++###++#', '.#######.', '..#####..', '...#.#...']
+  },
+  {
+    id: 'bong',
+    n: 'Bong',
+    c: 7000,
+    col: '#4ff0ff',
+    col2: '#ff9f43',
+    r: ['...#...', '...#...', '...#.+.', '...##..', '..###..', '.#####.', '.#####.', '..###..']
+  },
   { id: 'w_caffe', n: 'Scritta «ERBA»', c: 6000, col: '#7bd389', word: 'ERBA' },
+  { id: 'w_fumo', n: 'Scritta «FUMO»', c: 9000, col: '#c77dff', word: 'FUMO' },
+  { id: 'w_high', n: 'Scritta «HIGH»', c: 14000, col: '#ffd166', word: 'HIGH' },
   { id: 'w_amore', n: 'Scritta «CHILL»', c: 8000, col: '#4ff0ff', word: 'CHILL' },
   { id: 'w_notte', n: 'Scritta «420»', c: 10000, col: '#7bd389', word: '420' },
   { id: 'w_piove', n: 'Scritta «PIOVE»', c: 12000, col: '#8ab8ff', word: 'PIOVE' },
@@ -339,6 +462,8 @@ const NEONFONT = {
   C: ['###', '#..', '#..', '#..', '###'],
   E: ['###', '#..', '##.', '#..', '###'],
   H: ['#.#', '#.#', '###', '#.#', '#.#'],
+  G: ['###', '#..', '#.#', '#.#', '###'],
+  U: ['#.#', '#.#', '#.#', '#.#', '###'],
   L: ['#..', '#..', '#..', '#..', '###'],
   X: ['#.#', '#.#', '.#.', '#.#', '#.#'],
   4: ['#.#', '#.#', '###', '..#', '..#'],
