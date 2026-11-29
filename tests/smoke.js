@@ -2329,7 +2329,8 @@ async function playMini(page, kind, itemId) {
     );
   }
   if (cb.rec) {
-    for (let i = 0; i < 3; i++) {
+    const nSt = await page.evaluate(() => STATIONS.length); // si tocca finché non si sono sentite tutte le stazioni
+    for (let i = 0; i < nSt - 1; i++) {
       await tapWorld(page, cb.rec.x + 6, cb.rec.y + 9);
       await sleep(80);
     }
