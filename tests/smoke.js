@@ -2423,9 +2423,18 @@ async function playMini(page, kind, itemId) {
     }
   });
   await sleep(200);
-  if (await page.isVisible('#modal')) {
-    const b = page.locator('#modal .btns button').last();
-    if (await b.count()) await b.click();
+  // finestre rimaste aperte dal gioco accelerato (scelte, note di aiuto, riepiloghi): si chiudono tutte
+  await page.evaluate(() => {
+    const C = window.__cafe;
+    C.scenes.length = 0;
+    C.regiaReset();
+  });
+  for (let i = 0; i < 30; i++) {
+    if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
+    else if (await page.isVisible('#modal .btns button')) await page.click('#modal .btns button >> nth=-1');
+    else if (await page.isVisible('#nd')) await page.click('#nd');
+    else break;
+    await sleep(150);
   }
   await page.evaluate(() => (window.__cafe.speed = 1));
 
