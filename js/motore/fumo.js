@@ -716,3 +716,88 @@ function edibileTick(c, dt) {
   }
   if ((c.tiri || 0) >= 3) fattoTick(c, c.smk || (c.smk = { ph: 'finito', t: 999 }), dt);
 }
+
+/* ---------------- Primi piani ---------------- */
+// Solo a richiesta: tocchi un cliente seduto che sta facendo un gesto bello (macina, rolla, accende, tira dal bong,
+// fa gli anelli, viaggia…) e in un angolo compare il suo primo piano ingrandito, con una didascalia, per qualche secondo.
+// Mai da solo. Si spengono in Impostazioni (st.ppOff).
+const PP = { c: null, t: 0, cd: 6, txt: '', a: 0, last: 0 };
+function ppMomento(c) {
+  const S = c.smk;
+  if (!S) return c.ride > 0 ? 'ha la ridarella' : '';
+  const k = fumoKind(c);
+  if (S.az === 'trip' && S.azT > 1) return 'sta viaggiando…';
+  if (S.az === 'mani' && S.azT > 1) return 'si guarda le mani. Da dieci minuti.';
+  if (S.az === 'para' && S.azT > 1) return 'è un po’ in para';
+  if (S.az === 'lampada' && S.azT > 1) return 'fissa la lampada';
+  if (c.ride > 0.8) return 'ha la ridarella';
+  if (S.ph === 'grinda' && S.t > 1.2) return k === 'bong' ? 'macina per il bong' : 'macina le cime';
+  if (S.ph === 'carica' && S.t > 0.8) return k === 'bong' ? 'carica la ciotola' : 'carica la cartina';
+  if (S.ph === 'rolla' && S.t > 1) return 'rolla';
+  if (S.ph === 'lecca') return 'lecca la cartina';
+  if (S.ph === 'accende' && S.t > 0.8) return 'accende';
+  if (S.ph === 'scalda' && S.t > 0.8) return 'riempie il pallone del vapo';
+  if (k === 'bong' && c.sip > 0.6) return 'tira dal bong';
+  if (S.es > 0.8 && S.et === 'anelli') return 'fa gli anelli';
+  if (c.tosse > 0.8) return 'tossisce. Il bong non perdona.';
+  return '';
+}
+function ppTick(dt) {
+  if (st.ppOff || !started || intro || tut || cine || panel || mini || (typeof regia !== 'undefined' && regia.live)) {
+    PP.t = 0;
+    PP.c = null;
+    return;
+  }
+  if (PP.c && (PP.c.dead || PP.c.state !== 'sit')) PP.t = Math.min(PP.t, 0.3);
+  if (PP.t > 0) {
+    PP.t -= dt;
+    return;
+  }
+  PP.c = null; // nessun primo piano automatico: compare solo se tocchi tu un cliente
+}
+// tocchi un cliente seduto: il primo piano è su di lui (se sta facendo qualcosa)
+function ppTocca(c) {
+  if (st.ppOff || !c || c.state !== 'sit') return;
+  const t = ppMomento(c);
+  if (!t) return;
+  PP.c = c;
+  PP.last = c.id;
+  PP.txt = c.name + ' ' + t;
+  PP.t = 5;
+  PP.cd = 10;
+}
+let ppT0 = 0;
+function drawPrimoPiano() {
+  const now = performance.now() / 1000,
+    dt = Math.min(0.1, now - (ppT0 || now));
+  ppT0 = now;
+  ppTick(dt);
+  PP.a = clamp(PP.a + (PP.c && PP.t > 0.3 ? dt * 5 : -dt * 5), 0, 1);
+  if (PP.a <= 0 || !PP.c) return;
+  const c = PP.c,
+    sw = 44,
+    sh = 38,
+    sx = clamp(Math.round(c.x + (c.face || 1) * 5 - camX - sw / 2), 0, VW - sw), // centrato sulle mani
+    sy = clamp(Math.round(c.y - 33), 0, VH - sh),
+    k = 1.9 * S * (0.85 + 0.15 * PP.a),
+    w = sw * k,
+    h = sh * k,
+    x0 = 10 * S,
+    y0 = 24 * S;
+  ctx.save();
+  ctx.globalAlpha = PP.a;
+  ctx.fillStyle = 'rgba(8,16,12,.85)';
+  ctx.fillRect(x0 - 3 * S * 0.5, y0 - 3 * S * 0.5, w + 3 * S, h + 3 * S + 9 * S);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(lo, sx, sy, sw, sh, x0, y0, w, h);
+  ctx.strokeStyle = '#5ee38a';
+  ctx.lineWidth = Math.max(2, S * 0.6);
+  ctx.strokeRect(x0, y0, w, h);
+  ctx.fillStyle = '#5ee38a';
+  ctx.font = `bold ${Math.round(4.6 * S)}px ${FONT}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  const txt = PP.txt.length > 40 ? PP.txt.slice(0, 39) + '…' : PP.txt;
+  ctx.fillText(txt, x0 + 2 * S, y0 + h + 5 * S, w - 4 * S);
+  ctx.restore();
+}

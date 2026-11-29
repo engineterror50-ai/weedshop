@@ -76,6 +76,7 @@ function tap(e) {
         c.tapped = 1;
         const info = c.reg ? `${TYPES[c.type] ? TYPES[c.type].n : ''} · habitué, affetto ${c.reg.f}/10` : (TYPES[c.type] || {}).n || '';
         say(c, tocco(c), 2.8, `${c.name}${info ? ' · ' + info : ''}`);
+        ppTocca(c); // se sta facendo qualcosa di bello, il primo piano è su di lui
         if (c.sleep) {
           c.sleep = 0;
           say(c, 'Eh?! Non dormivo!', 2, c.name);

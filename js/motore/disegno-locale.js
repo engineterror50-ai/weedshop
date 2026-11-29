@@ -2543,4 +2543,5 @@ function render() {
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(lo, 0, 0, VW, VH, 0, 0, VW * S, VH * S);
   hiRes();
+  drawPrimoPiano(); // il primo piano di chi sta facendo qualcosa di bello
 }
