@@ -85,6 +85,10 @@ const NOVITA = [
   {
     id: 'passala',
     t: 'Fra’, adesso tra amici allo stesso tavolo la canna gira: se la passano! E dietro il bancone il budtender pesa le cime, macina e rolla. Quando fumano in tanti, sotto il soffitto si forma una nuvoletta. E guarda il filmato all’inizio: è tutto nuovo.'
+  },
+  {
+    id: 'quattroventi',
+    t: 'Fra’, notizie grosse! Alle 4:20 del pomeriggio tutto il locale accende insieme. La serra cresce durante il giorno e la sera si raccoglie. Chi ha la fame chimica si compra un dolce. E puoi comprare la cappa aspirafumo e le lampade viola per la serra. Ah, il gatto starnutisce se fumate troppo.'
   }
 ];
 

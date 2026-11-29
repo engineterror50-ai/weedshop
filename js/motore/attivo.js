@@ -102,6 +102,11 @@ const NEEDS = {
     ask: ['Scusi, avrebbe delle cartine?', 'Mi mancano le cartine...'],
     ty: ['Perfetto, grazie!', 'Ora sì che si rolla.']
   },
+  accendino: {
+    ok: c => !!fumoKind(c),
+    ask: ['Fra’, mi presti l’accendino? Il mio è morto.', 'Qualcuno ha da accendere?'],
+    ty: ['Grazie! Si riparte.', 'Sei un grande. Te lo ridò, giuro.']
+  },
   coperta: {
     ok: c => rainy() || curWx() === 'neve' || nightF() > 0.6,
     ask: ['Brr, che freddo stasera...', 'Avete una copertina? Sono fradicio.'],

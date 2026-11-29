@@ -81,6 +81,8 @@ const DEF = {
   perfect: 0,
   grinder: 0,
   stove: 0,
+  cappa: 0, // cappa aspirafumo
+  lampade: 0, // lampade da coltivazione della serra
   umbr: 0,
   vetrina: 0,
   lav: 0,
@@ -210,6 +212,7 @@ function atm() {
     (st.themes.length - 1) * 2 +
     st.wifi * 2 +
     st.stove * 6 +
+    (st.cappa || 0) * 5 +
     st.umbr * 2 +
     st.lav * 3 +
     st.vetrina * 2 +
@@ -237,7 +240,7 @@ const baristaRate = () => {
   const l = baristaLv();
   return l ? 0.3 * l * (1 + 0.06 * st.machine) : 0;
 };
-const cookRate = () => (st.cook ? 0.4 * st.cook * (st.perks.cucina ? 1.3 : 1) : 0);
+const cookRate = () => (st.cook ? 0.4 * st.cook * (st.perks.cucina ? 1.3 : 1) * (1 + 0.25 * (st.lampade || 0)) : 0);
 function arrival() {
   let m =
     (1 + 0.18 * st.neon + 0.1 * st.music + 0.03 * Math.min(30, st.hearts) + 0.02 * st.decor + 0.25 * st.frStars) * (0.7 + 0.12 * rating());
@@ -270,6 +273,7 @@ const priceOf = it => {
       mult() *
       (it.id === 'ramen' && st.perks.ramen ? 1.5 : 1) *
       (it.s === 'v' ? 1 + 0.15 * st.vetrina : 1) *
+      (it.s === 'k' ? 1 + 0.2 * (st.lampade || 0) : 1) *
       (d && d.id === it.id ? 1.6 : 1) *
       (st.perks.alleanza ? 1.1 : 1)
   );

@@ -44,6 +44,16 @@ const PXU = {
     p: { d: '#6a6a7a', k: '#1b1420', o: '#ff7a30', y: '#ffd166' },
     r: ['....dd....', '....dd....', '.dddddddd.', '.dkkkkkkd.', '.dkoyyokd.', '.dkoyyokd.', '.dkkookkd.', '.dddddddd.', '.d......d.']
   },
+  cappa: {
+    // la cappa con la ventola
+    p: { k: '#8a8fa8', K: '#cfd3e6', d: '#3d405b', s: '#d6ded6' },
+    r: ['....kk....', '....kk....', '.kkkkkkkk.', 'kKKKKKKKKk', 'kKdKdKdKKk', 'kKKKKKKKKk', '..........', '.s..s..s..', '..s..s..s.']
+  },
+  lampade: {
+    // la lampada viola da coltivazione sopra una piantina
+    p: { k: '#5a5f78', v: '#c77dff', V: '#f0dcff', g: '#3f9a5c', G: '#7bd389', t: '#c0704a' },
+    r: ['....k.....', '.kkkkkkk..', '.VvVvVvV..', '..v.v.v...', '....G.....', '..g.G.g...', '...gGg....', '...ttt....', '...ttt....']
+  },
   umbr: {
     p: { r: '#e63946', R: '#ff8a8a', k: '#9a9aaa' },
     r: ['....r.....', '..rrrrr...', '.rrRrrRr..', 'rrrrrrrrr.', 'r..r.r..r.', '....k.....', '....k.....', '....k..k..', '.....kk...']

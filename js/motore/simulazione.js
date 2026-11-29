@@ -266,17 +266,58 @@ function fumoTick(c, dt, tbl) {
     if (Math.random() < dt * 8) parts.push({ x: fx, y: c.y - 17, vx: rnd(-6, 6), vy: rnd(-5, -2), t: 1.2, max: 1.2, k: 'smoke' });
   }
   if ((c.tiri || 0) >= 3 && !c.sleep) {
+    if (!c.fatto) c.sitT += rnd(6, 12); // sprofondato nel divanetto: resta un po' di più
     c.fatto = 1;
     if (c.ride > 0) c.ride -= dt;
     else if (!c.emo && Math.random() < dt * 0.05) {
       c.ride = 1.8; // la ridarella
       emo(c, 'ride', 1.8);
-    } else if (!c.emo && Math.random() < dt * 0.025) emo(c, 'fame', 2.4); // la fame chimica
+    } else if (!c.emo && Math.random() < dt * 0.025) {
+      // la fame chimica: si alza la mano e si compra un dolce della vetrina
+      emo(c, 'fame', 2.4);
+      const dolci = availMenu().filter(m => m.s === 'v');
+      if (dolci.length && !c.tut && !c.story) {
+        const d = pick(dolci),
+          p = Math.round(priceOf(d) * 0.8);
+        addCoins(p, c.x, c.y - 26);
+        logSale(p);
+        if (Math.random() < 0.4 && bubCount() < 4)
+          say(c, conItem(pick(['Mi porti un {item}? Ho una fame...', 'Fame chimica. Emergenza. Un {item}, grazie.', '*guarda la vetrina dei dolci con gli occhi a cuore*']), d), 2.4, c.reg ? c.name : '');
+      }
+    }
     if (hour() >= 24 && c.tiri >= 6 && Math.random() < dt * 0.008) c.sleep = 1;
   }
+  // ogni tanto picchietta la canna sul posacenere: cade la cenere
+  if (k === 'canna' && c.sip <= 0 && !(c.senzaT > 0) && Math.random() < dt * 0.12)
+    for (let i = 0; i < 3; i++) parts.push({ x: c.x + c.face * 6 + rnd(-1, 1), y: c.y - 11, vx: rnd(-1, 1), vy: rnd(3, 6), t: 0.6, max: 0.6, k: 'cenere' });
   if (Math.random() < dt * 0.8)
     parts.push({ x: tbl.x + c.seat.side * 6 + rnd(-1, 1), y: c.y - 16, vx: rnd(-1, 1), vy: -4, t: 2, max: 2, k: 'smoke' });
   return true;
+}
+// Le 4:20: alle 16:20 tutto il locale accende insieme. Un tiro collettivo, monete extra e un segreto.
+function quattroventiTick() {
+  if (!st.ds || st.ds.v420 || tut || intro || (typeof regia !== 'undefined' && regia.live)) return;
+  const h = hour();
+  if (h < 16 + 20 / 60 || h > 17) return;
+  st.ds.v420 = 1;
+  const chi = people.filter(p => p.state === 'sit' && !p.dead && !p.story && fumoKind(p));
+  chi.forEach(p => {
+    if (p.smk) p.smk.ph = 'fuma';
+    p.sipT = rnd(0, 0.6);
+  });
+  for (let i = 0; i < 30; i++) parts.push({ x: rnd(colX[st.space - 1] - 20, colX[0] + 20), y: rnd(40, 90), vx: rnd(-4, 4), vy: rnd(-6, -2), t: 3, max: 3, k: 'smoke' });
+  const premio = reward(10 + chi.length * 3);
+  addCoins(premio, colX[0], 70);
+  toast(`Sono le 4:20! Tutto il locale accende insieme (+${fmt(premio)})`);
+  sfx('accendino');
+  egg('quattroventi');
+}
+// a fine giornata il coltivatore raccoglie le cime della serra
+function raccoltoSerra() {
+  if (!st.cook || st.day < 2) return;
+  const premio = reward(12 * st.cook * (1 + 0.5 * (st.lampade || 0)));
+  addCoins(premio);
+  toast(`Raccolto della serra: il coltivatore ha tagliato le cime (+${fmt(premio)})`);
 }
 function walkTo(c, tx, ty, dt) {
   const dx = tx - c.x,
@@ -1017,6 +1058,7 @@ function updCust(c, dt) {
               st.chairs * 0.08 +
               (st.music && st.musicOn ? 0.15 : 0) +
               (st.stove && (rainy() || curWx() === 'neve' || hour() > 21) ? 0.15 : 0) +
+              (st.cappa ? 0.1 : 0) +
               (musicianOn ? 0.2 : 0))
       );
       if (tbl.seats.some(s => s.dirty)) {
@@ -1352,6 +1394,7 @@ function rollEv() {
   return wpick(Object.keys(e), k => e[k]);
 }
 function startDay() {
+  raccoltoSerra();
   st.tod = 0;
   try {
     ensureKeyRegs();
@@ -1582,6 +1625,7 @@ function update(dt) {
   for (const k in groups) if (!people.some(p => p.group === k) && !timers.length) delete groups[k];
   syncStaff();
   baristas.forEach((b, i) => updBarista(b, i, dt));
+  quattroventiTick();
   waiters.forEach(w => updWaiter(w, dt));
   if (managerS) updManager(managerS, dt);
   const h = hour();
