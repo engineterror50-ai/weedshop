@@ -2,7 +2,7 @@
 // Prima prova la rete (così gli aggiornamenti arrivano subito), se non c'è usa la copia salvata.
 // A OGNI AGGIORNAMENTO PUBBLICATO va aumentata VERSIONE: la vecchia copia viene buttata, e chi sta giocando
 // in quel momento riceve la versione nuova da solo (js/motore/aggiorna.js legge questa riga).
-const VERSIONE = 'weed-v8';
+const VERSIONE = 'weed-v9';
 const FILE = [
   './',
   'index.html',
@@ -23,6 +23,7 @@ const FILE = [
   'js/dati/segreti.js',
   'js/dati/voci.js',
   'js/dati/trame.js',
+  'js/dati/semi.js',
   'js/dati/cortesie.js',
   'js/dati/giornale.js',
   'js/dati/grammatica.js',
@@ -39,6 +40,7 @@ const FILE = [
   'js/motore/vita.js',
   'js/motore/mente.js',
   'js/motore/trame.js',
+  'js/motore/semi.js',
   'js/motore/cortesie.js',
   'js/motore/giornale.js',
   'js/motore/social.js',

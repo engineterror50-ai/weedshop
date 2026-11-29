@@ -259,10 +259,17 @@ function trameNuova() {
       C.push({ TR, cast, firma });
     });
   });
+  // le storie a pezzi (js/motore/semi.js): il gioco ne inventa di nuove con chi c'è
+  semiCandidati().forEach(g => C.push({ g, w: g.w, firma: g.x.firma }));
   if (!C.length) return null;
-  const o = wpick(C, x => TRAME_PESO[x.TR.cast] || 1);
+  const o = wpick(C, x => x.w || TRAME_PESO[x.TR.cast] || 1);
   st.trN = (st.trN || 0) + 1;
   st.trFatte[o.firma] = st.day;
+  if (o.g) {
+    o.TR = semiCostruisci(o.g.S, o.g.x);
+    o.cast = {};
+    ['a', 'b', 'c'].forEach(k => o.g.x[k] && (o.cast[k] = o.g.x[k]));
+  }
   const T = { u: st.trN, id: o.TR.id, cast: {}, s: 0, d: st.day, log: [] };
   for (const k in o.cast) T.cast[k] = o.cast[k].id;
   st.tr.push(T);
@@ -362,14 +369,15 @@ function trFill(t, cast, sp) {
 }
 // fa partire un passo con i personaggi già seduti (mem, nell'ordine di who)
 function trAvvia(T, mem) {
-  const TR = TRAME.find(x => x.id === T.id),
+  const TR = trDi(T.id),
     step = TR && TR.passi[T.s];
   if (!step) return false;
   const cast = castDi(T),
     pref = 'tr' + T.u,
     W = mondoW(cast, pref);
   // ogni scelta e ogni esito calcolato ha il suo segnalino: trN_valore=1
-  if (step.calc) st.flags[pref + '_' + step.calc(W).slice(1)] = '1';
+  const calc = typeof step.calc === 'string' ? SEMI_CALC[step.calc] : step.calc;
+  if (calc) st.flags[pref + '_' + calc(W).slice(1)] = '1';
   const cond = c => (c && c[0] === '@' ? pref + '_' + c.slice(1) + '=1' : c);
   const lines = step.l.map(l => {
     if (Array.isArray(l)) return [l[0], trFill(l[1], cast, mem[l[0]]), cond(l[2])];
@@ -384,13 +392,13 @@ function trAvvia(T, mem) {
   T.on = 1;
   startScene(mem, lines, {
     story: 'trama',
-    mood: TR.id === 'rivali' && T.s === 0 ? 'angry' : TR.id === 'cupido' || TR.id === 'gelosia' ? 'love' : 'chat',
+    mood: TR.id === 'rivali' && T.s === 0 ? 'angry' : TR.id === 'cupido' || TR.id === 'gelosia' || TR.seme === 'regalo' ? 'love' : 'chat',
     onEnd: sc => trFinePasso(T, sc, mondoW(castDi(T), pref))
   });
   return true;
 }
 function trFinePasso(T, sc, W) {
-  const TR = TRAME.find(x => x.id === T.id),
+  const TR = trDi(T.id),
     step = TR.passi[T.s];
   T.on = 0;
   T.log.push({
@@ -398,15 +406,17 @@ function trFinePasso(T, sc, W) {
     who: sc.mem.map(m => ({ n: m.name, look: m.look }))
   });
   if (step.fine) step.fine(W);
+  if (step.fx) semiFx(step.fx, W, castDi(T));
   T.s++;
   T.d = st.day;
   if (T.s < TR.passi.length) return save();
   // la storia è finita: entra nel Diario
   const cast = castDi(T);
   st.trF = st.trF || [];
-  st.trF.unshift({ id: T.id, t: TR.t, d: st.day, e: trFill(TR.d, cast, null), log: T.log });
+  st.trF.unshift({ id: T.id, t: TR.t, d: st.day, e: trFill(TR.d, cast, null), log: T.log, ids: Object.values(T.cast), gen: TR.gen });
   if (st.trF.length > 30) st.trF.pop();
   st.tr = st.tr.filter(x => x !== T);
+  semiPulisci();
   Object.keys(st.flags).forEach(k => k.startsWith('tr' + T.u + '_') && delete st.flags[k]);
   st.hearts++;
   const c = sc.mem[0];
@@ -421,7 +431,7 @@ function trFinePasso(T, sc, W) {
 }
 // cerca di mettere insieme i personaggi del prossimo passo: già seduti, o li fa arrivare
 function trConvoca(T) {
-  const TR = TRAME.find(x => x.id === T.id),
+  const TR = trDi(T.id),
     step = TR && TR.passi[T.s];
   if (!step) return false;
   const cast = castDi(T),
@@ -478,7 +488,7 @@ function tramaOnSit(c, mem) {
   if (c) c.trU = 0;
   if (mem) return trAvvia(T, mem);
   // arrivato da solo: se il passo è a due, parte solo se l'altro è già al suo tavolo (se no ci pensa trameTick)
-  const TR = TRAME.find(x => x.id === T.id),
+  const TR = trDi(T.id),
     step = TR && TR.passi[T.s];
   if (!step) return false;
   const cs = step.who.split('').map(k => inLocale(castDi(T)[k]));
@@ -495,10 +505,11 @@ function trameTick(dt) {
   trT = 3;
   st.tr = st.tr || [];
   // un passo per volta, quando la regia è libera; le storie bloccate da troppo tempo si perdono
-  st.tr = st.tr.filter(T => st.day - T.d <= 14);
+  st.tr = st.tr.filter(T => st.day - T.d <= 14 && trDi(T.id));
+  semiPulisci();
   if (!regiaFree() || !momOk('trama') || scenes.some(s => s.story === 'trama')) return;
   for (const T of st.tr) {
-    const TR = TRAME.find(x => x.id === T.id);
+    const TR = trDi(T.id);
     if (!TR) continue;
     if (T.on) {
       // qualcuno sta arrivando: si aspetta che si sieda (se non arriva più, si riprova)

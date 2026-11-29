@@ -733,7 +733,8 @@ const UP = [
   {
     tab: 'Staff',
     id: 'manager',
-    n: () => ['Assumi una responsabile', 'Responsabile: acquisti automatici', 'Responsabile esperta'][st.manager] || 'Responsabile al massimo',
+    n: () =>
+      ['Assumi una responsabile', 'Responsabile: acquisti automatici', 'Responsabile esperta'][st.manager] || 'Responsabile al massimo',
     lv: () => st.manager,
     d: () =>
       [
@@ -748,8 +749,7 @@ const UP = [
   {
     tab: 'Staff',
     id: 'grinder',
-    n: () =>
-      ['Grinder a mano', 'Grinder elettrico', 'Grinder professionale', 'Grinder da campionato'][st.grinder] || 'Grinder perfetto',
+    n: () => ['Grinder a mano', 'Grinder elettrico', 'Grinder professionale', 'Grinder da campionato'][st.grinder] || 'Grinder perfetto',
     lv: () => st.grinder,
     d: () => 'Ogni tuo tocco al bancone vale il 25% in più',
     c: () => Math.round(120 * Math.pow(3, st.grinder)),
@@ -1076,7 +1076,7 @@ function cliHTML() {
           TA = (st.tr || []).filter(T => T.log.length),
           TF = st.trF || [],
           PJ = st.pjLog || [];
-        const tn = T => (TRAME.find(x => x.id === T.id) || {}).t || '';
+        const tn = T => (trDi(T.id) || {}).t || '';
         return (
           (Q ? `<p class="note">Nel quartiere: <b>${esc(Q.t)}</b>. ${esc(Q.n)}</p>` : '') +
           (TA.length || TF.length
@@ -1407,7 +1407,7 @@ $('#pbody').addEventListener('click', e => {
   if (bt.dataset.tra || bt.dataset.trf) {
     const T = bt.dataset.tra ? (st.tr || []).find(x => String(x.u) === bt.dataset.tra) : (st.trF || [])[+bt.dataset.trf];
     if (T) {
-      const t = T.t || (TRAME.find(x => x.id === T.id) || {}).t || '';
+      const t = T.t || (trDi(T.id) || {}).t || '';
       openReader(
         t,
         T.e ? 'storia nata da sola' : 'continua…',

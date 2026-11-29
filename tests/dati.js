@@ -510,6 +510,98 @@ const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   });
 
 const n = (a, b) => `${a} ${b}`;
+// storie a pezzi (js/dati/semi.js): ogni seme deve poter costruire una storia sensata con chiunque
+const SM = vm.runInContext('({ SEMI, ARGO, TEMI })', ctx);
+const SEMI_CASTS = ['sfida', 'lezione', 'presenta', 'regalo', 'tifo', 'ricordo', 'malinteso', 'scommessa', 'talento'],
+  CALC_ESITI = { sfida: ['@a', '@b', '@pari'], pioggia: ['@si', '@no'] },
+  FX_OK = ['rel', 'umore', 'ricordo', 'affetto', 'presenta', 'spinta', 'notizia'],
+  SEG_SE = SEG_TR.concat([
+    '{T}',
+    '{T_cap}',
+    '{T_di}',
+    '{T_di_cap}',
+    '{T_su}',
+    '{T_su_cap}',
+    '{T_a}',
+    '{gara}',
+    '{dono}',
+    '{dono2}',
+    '{impara}',
+    '{impara_cap}',
+    '{cosa}',
+    '{cosa_cap}',
+    '{posto}',
+    '{R}'
+  ]);
+Object.keys(SM.TEMI).forEach(k => {
+  const A = SM.ARGO[k];
+  if (!A) return bad(`semi: manca ARGO.${k} (ogni argomento di TEMI ne vuole uno)`);
+  ['n', 'gara', 'impara', 'cosa', 'posto'].forEach(f => !A[f] && bad(`semi: ARGO.${k}.${f} mancante`));
+  if (!A.dono || A.dono.length < 2) bad(`semi: ARGO.${k}.dono vuole due regali`);
+});
+let combS = 0;
+const semiIds = new Set();
+SM.SEMI.forEach(S => {
+  if (semiIds.has(S.id)) bad(`semi: id ripetuto ${S.id}`);
+  semiIds.add(S.id);
+  if (!SEMI_CASTS.includes(S.cast)) bad(`semi: ${S.id}: cast «${S.cast}» sconosciuto (aggiungerlo anche a SEMI_CAST)`);
+  if (!S.t || !S.t.length || !S.d || !S.d.length || !S.passi.length) bad(`semi: ${S.id} incompleto`);
+  S.t.concat(S.d).forEach(t => segnaM(t, SEG_SE, S.id));
+  const scelte = new Set();
+  let comb =
+    S.t.length * S.d.length * (JSON.stringify(S).includes('{T}') || /{T(_\w+)?}/.test(JSON.stringify(S)) ? Object.keys(SM.ARGO).length : 1);
+  const usati = new Set();
+  S.passi.forEach((P, i) => {
+    const dove = `${S.id}/${i}`;
+    if (!/^[abc]{1,2}$/.test(P.who)) bad(`semi: ${dove}: who «${P.who}»`);
+    if (P.calc && !CALC_ESITI[P.calc]) bad(`semi: ${dove}: calc «${P.calc}» sconosciuto`);
+    const qui = new Set(P.calc ? CALC_ESITI[P.calc] : []),
+      nuove = [];
+    const riga = l => {
+      if (!(l[0] >= 0 && l[0] < P.who.length)) bad(`semi: ${dove}: chi parla (${l[0]}) non c'è`);
+      const M = S.fr[l[1]];
+      if (!M) return bad(`semi: ${dove}: il mucchio di frasi «${l[1]}» non esiste`);
+      usati.add(l[1]);
+      const tot = STILI.map(st => (M[st] || []).length + (M.tutti || []).length);
+      if (Math.min(...tot) === 0) bad(`semi: ${dove}: «${l[1]}» non ha frasi per tutti gli stili (serve almeno «tutti»)`);
+      comb *= tot.reduce((x, y) => x + y, 0) / tot.length;
+      if (l[2] && !scelte.has(l[2]) && !qui.has(l[2])) bad(`semi: ${dove}: la condizione ${l[2]} non viene da una scelta o da calc`);
+    };
+    P.l.forEach(l => {
+      if (Array.isArray(l)) return riga(l);
+      segnaM(l.c.q, SEG_SE, dove);
+      l.c.o.forEach(o => {
+        segnaM(o.t, SEG_SE, dove);
+        if (!/^@\w+$/.test(o.f)) bad(`semi: ${dove}: la scelta «${o.t}» vuole f: '@valore'`);
+        nuove.push(o.f);
+        o.r.forEach(riga);
+      });
+      comb *= l.c.o.length;
+    });
+    const fx = e => {
+      if (!Array.isArray(e)) {
+        if (!e || !e.s || (!scelte.has(e.s) && !nuove.includes(e.s) && !qui.has(e.s)))
+          bad(`semi: ${dove}: effetto condizionato senza una scelta valida`);
+        return (e.fx || []).forEach(fx);
+      }
+      if (!FX_OK.includes(e[0])) bad(`semi: ${dove}: effetto «${e[0]}» sconosciuto`);
+      e.slice(1).forEach(
+        v => typeof v === 'string' && v.length === 1 && !P.who.includes(v) && !'abc'.includes(v) && bad(`semi: ${dove}: ruolo ${v}`)
+      );
+    };
+    (P.fx || []).forEach(fx);
+    nuove.forEach(f => scelte.add(f));
+  });
+  Object.entries(S.fr).forEach(([k, M]) => {
+    if (!usati.has(k)) bad(`semi: ${S.id}: il mucchio «${k}» non è mai usato`);
+    Object.entries(M).forEach(([st, l]) => {
+      if (st !== 'tutti' && !STILI.includes(st)) bad(`semi: ${S.id}.${k}: stile «${st}» sconosciuto`);
+      l.forEach(t => segnaM(t, SEG_SE, `${S.id}.${k}`));
+    });
+  });
+  combS += comb;
+});
+
 console.log(
   [
     n(Object.keys(D.CH).length, 'personaggi'),
@@ -527,6 +619,8 @@ console.log(
     n(M.PROGETTI.length, 'progetti'),
     n(M.QUARTIERE.length, 'eventi di quartiere'),
     n(M.TRAME.length, 'storie che nascono da sole'),
+    n(SM.SEMI.length, 'semi di storie a pezzi'),
+    n(Math.round(combS).toLocaleString('it-IT'), 'storie a pezzi possibili'),
     n(combG.toLocaleString('it-IT'), 'frasi possibili costruite a pezzi')
   ].join(' · ')
 );

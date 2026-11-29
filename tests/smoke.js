@@ -1252,6 +1252,71 @@ async function playMini(page, kind, itemId) {
     await page.keyboard.press('Escape');
     await sleep(100);
     if (await page.isVisible('#panel')) await page.evaluate(() => closePanel());
+    // storie a pezzi: il gioco ne costruisce di nuove con chi c'è (js/motore/semi.js)
+    const sm = await page.evaluate(() => {
+      const C = window.__cafe,
+        st = C.st,
+        A = st.regs.find(r => r.id === 'wa'),
+        B = st.regs.find(r => r.id === 'wb');
+      st.regs.push({ id: 'wc', n: 'Pietro', look: C.CH.kofi.l, type: 'musicista', fav: 'caffe', v: 9, f: 5, tr: ['artista'] });
+      const W = st.regs.find(r => r.id === 'wc');
+      A.tr = ['artista'];
+      B.tr = ['artista'];
+      st.rel['wa|wb'] = Object.assign(st.rel['wa|wb'] || {}, { k: 'amici', lv: 1, d: 1, a: 50, fi: 30 });
+      st.rel['wa|wc'] = { k: 'amici', lv: 1, d: 1, a: 50, fi: 30 };
+      const out = { trovati: Object.keys(SEMI_CAST).filter(k => SEMI_CAST[k]().some(x => x.a && x.b)), vuoti: [], testi: 0 };
+      // ogni seme costruisce una storia senza segnaposto rimasti a metà
+      SEMI.forEach(S => {
+        const TR = semiCostruisci(S, { a: A, b: B, c: W, T: 'musica', R: 'Un amico in pensiero' });
+        const tutto = JSON.stringify(TR);
+        if (/\{(T|T_di|T_su|T_a|gara|dono2?|impara|cosa|posto|R|P)(_cap)?\}/.test(tutto)) out.vuoti.push(S.id);
+        out.testi += TR.passi.reduce((n, P) => n + P.l.length, 0);
+      });
+      st.trGen = {};
+      // una storia costruita da giocare tutta: Nadia presenta Giulia a Pietro
+      const TR = semiCostruisci(
+        SEMI.find(S => S.id === 'presenta'),
+        { a: A, b: B, c: W, T: 'arte' }
+      );
+      delete st.rel['wb|wc'];
+      st.tr = [{ u: 98, id: TR.id, cast: { a: 'wa', b: 'wb', c: 'wc' }, s: 0, d: st.day, log: [] }];
+      window.__trg = TR.id;
+      return out;
+    });
+    ok(
+      !sm.vuoti.length && sm.trovati.length >= 3 && sm.testi > 40,
+      `storie a pezzi: tutti i ${await page.evaluate(() => SEMI.length)} semi costruiscono una storia (trovano chi viverla: ${sm.trovati.join(', ')})`
+    );
+    for (const gg of [0, 1]) {
+      await page.evaluate(
+        `(() => { const C = window.__cafe, st = C.st, T = st.tr.find(x => x.u === 98), TR = trDi(T.id), P = TR.passi[T.s]; st.day += ${gg};
+        const R = { a: 'wa', b: 'wb', c: 'wc' }, who = P.who.split('').map(k => st.regs.find(r => r.id === R[k]));
+        (${seatPair})(C, who[0], who[1] || who[0], 2); if (who.length === 1) C.slots[2].seats[1].occ && (C.slots[2].seats[1].occ.dead = true, C.slots[2].seats[1].occ = null);
+        C.scenes.length = 0; T.on = 0; trConvoca(T); })()`
+      );
+      for (let i = 0; i < 400; i++) {
+        if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
+        if (!(await page.evaluate(() => window.__cafe.scenes.length))) break;
+        await sleep(80);
+      }
+      await clear();
+    }
+    const sm2 = await page.evaluate(() => {
+      const st = window.__cafe.st,
+        F = (st.trF || [])[0],
+        R = st.rel['wb|wc'];
+      return { gen: F && F.gen, ids: F && F.ids.length, e: F && F.e, rel: R && R.a, pulito: !st.trGen[window.__trg], aperte: st.tr.length };
+    });
+    ok(
+      sm2.gen && sm2.ids === 3 && sm2.rel > 0 && sm2.pulito && !sm2.aperte,
+      `una storia inventata dal gioco, giocata fino in fondo: «${sm2.e}»`
+    );
+    await page.evaluate(() => {
+      const st = window.__cafe.st;
+      st.regs = st.regs.filter(r => r.id !== 'wc');
+      Object.keys(st.rel).forEach(k => k.split('|').includes('wc') && delete st.rel[k]);
+      st.trF = [];
+    });
     // gentilezze: il caffè offerto (e ricambiato), il posto ceduto, l'ombrello prestato e restituito
     const gz = await page.evaluate(`(() => {
       const C = window.__cafe, st = C.st, out = {};
@@ -1418,8 +1483,7 @@ async function playMini(page, kind, itemId) {
       gino.reg && gino.fd && gino.fd.log.length === 1 && gino.barista === 1,
       `il primo racconto: Gino diventa habitué e la sua storia è nel Diario («${gino.fd && gino.fd.e}»)`
     );
-    for (let i = 0; i < 60 && (await gp.evaluate(() => people.some(p => p.name === 'Nico' && !p.dead))); i++)
-      await gp.waitForTimeout(200);
+    for (let i = 0; i < 60 && (await gp.evaluate(() => people.some(p => p.name === 'Nico' && !p.dead))); i++) await gp.waitForTimeout(200);
     let back = false;
     for (let i = 0; i < 60 && !back; i++) {
       back = await gp.evaluate(() => people.some(p => !p.dead && !p.tut));
@@ -1899,7 +1963,12 @@ async function playMini(page, kind, itemId) {
   // la nota di aiuto arriva qualche secondo dopo, quando non ci sono altre finestre aperte
   const aspettaNota = async re => {
     for (let i = 0; i < 150; i++) {
-      if (await page.evaluate(re => new RegExp(re).test((document.querySelector('#mbox') || {}).textContent || '') && !document.querySelector('#modal').hidden, re))
+      if (
+        await page.evaluate(
+          re => new RegExp(re).test((document.querySelector('#mbox') || {}).textContent || '') && !document.querySelector('#modal').hidden,
+          re
+        )
+      )
         break;
       if (await page.isVisible('.choice button')) await page.click('.choice button >> nth=0');
       else if (await page.isVisible('#nd')) await page.click('#nd');
@@ -1943,7 +2012,12 @@ async function playMini(page, kind, itemId) {
     const note = await aspettaNota('Telefono Amico');
     const end = await fine('gaia', ['gaia1', 'gaia2', 'gaia3', 'gaia4']);
     ok(
-      seen === '1,2,3,4,5' && end.flags === 'resta,nome,chiama,proteggi' && end.perk && end.key && /02 2327 2327/.test(note) && /112/.test(note),
+      seen === '1,2,3,4,5' &&
+        end.flags === 'resta,nome,chiama,proteggi' &&
+        end.perk &&
+        end.key &&
+        /02 2327 2327/.test(note) &&
+        /112/.test(note),
       `Gaia: cinque capitoli (${seen}), scelte ${end.flags}, premio ${end.perk}, resta ${end.key}, nota con i numeri di aiuto (${/02 2327 2327/.test(note)})`
     );
     await finita();
@@ -2027,7 +2101,10 @@ async function playMini(page, kind, itemId) {
       seen === '1,2,3,4,5' && gz.flags === 'gentili,perfetta,rosa,fattone' && gz.perk && gz.key,
       `Il giornale del divanetto: cinque capitoli (${seen}), scelte ${gz.flags}, premio ${gz.perk}, Pippo e Dado restano ${gz.key}`
     );
-    ok(gz.nome === 'Il Fattone Quotidiano' && gz.n === 1 && gz.ines, `esce il giornale «${gz.nome}» (in prima pagina: «${gz.prima}»): ${gz.sezioni}`);
+    ok(
+      gz.nome === 'Il Fattone Quotidiano' && gz.n === 1 && gz.ines,
+      `esce il giornale «${gz.nome}» (in prima pagina: «${gz.prima}»): ${gz.sezioni}`
+    );
     ok(!!gz.letto, `chi finisce sul giornale lo legge e reagisce: «${gz.letto}»`);
     await page.click('#hud button[data-p="cli"]');
     await sleep(150);
@@ -2057,7 +2134,12 @@ async function playMini(page, kind, itemId) {
     const note2 = await aspettaNota('Telefono Amico');
     const end2 = await fine('attrice', ['viola1', 'viola2'], 'viola');
     ok(
-      seen2 === '1,2,3' && end2.flags === 'respira,fila' && end2.perk && end2.key && /02 2327 2327/.test(note2) && /non è una cura/.test(note2),
+      seen2 === '1,2,3' &&
+        end2.flags === 'respira,fila' &&
+        end2.perk &&
+        end2.key &&
+        /02 2327 2327/.test(note2) &&
+        /non è una cura/.test(note2),
       `Viola: tre capitoli (${seen2}), scelte ${end2.flags}, resta ${end2.key}, nota con il numero di aiuto (${/02 2327 2327/.test(note2)})`
     );
     await finita();
