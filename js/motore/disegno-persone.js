@@ -508,6 +508,12 @@ function drawEmote(x, y, k) {
       [2, 0],
       [2, 1]
     ]);
+  } else if (k === 'n_accendino') {
+    // un accendino rosso con la fiamma
+    P('#e63946', [[1, 2], [2, 2], [1, 3], [2, 3], [1, 4], [2, 4]]);
+    P('#cfd3e6', [[1, 1], [2, 1]]);
+    P('#ffd166', [[2, 0]]);
+    P('#ff9f43', [[3, 0]]);
   } else if (k === 'n_tovagliolo') {
     P('#ffffff', [
       [0, 0],

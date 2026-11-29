@@ -33,6 +33,21 @@ const FESTE = [
     ]
   },
   {
+    id: 'quattroventi',
+    s: 0,
+    g: 5,
+    n: 'Il giorno del 420',
+    d: 'La festa di chi fuma: alle 16:20 si accende tutti insieme (+6 Atmosfera)',
+    atm: 6,
+    ev: 'festival',
+    l: [
+      'Oggi è il giorno del 420! Stasera si festeggia come si deve.',
+      'Ho portato le cartine lunghe. Le tengo da parte per le 4:20.',
+      'Auguri a tutti i fattoni del quartiere!',
+      'Oggi un {item} vale doppio. Lo dice la tradizione. Me la sono inventata adesso.'
+    ]
+  },
+  {
     id: 'innamorati',
     s: 0,
     g: 4,

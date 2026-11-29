@@ -519,7 +519,7 @@ function advice() {
     if (ok(U('space'))) return { u: U('space'), why: 'Il locale è pieno: è ora di espandere la sala.' };
   }
   if (nc && nc.r > a) {
-    const cands = ['decor', 'chairs', 'music', 'stove', 'cat']
+    const cands = ['decor', 'chairs', 'music', 'stove', 'cappa', 'cat']
       .map(U)
       .filter(ok)
       .sort((x, y) => x.c() - y.c());
@@ -628,6 +628,18 @@ const UP = [
   },
   {
     tab: 'Arredo',
+    id: 'cappa',
+    n: () => 'Cappa aspirafumo',
+    d: () => '+5 Atmosfera. La foschia si dirada e i clienti restano più contenti',
+    c: () => 2200,
+    max: () => st.cappa >= 1,
+    b: () => {
+      st.cappa = 1;
+      toast('La cappa gira: l’aria si fa leggera, il profumo resta');
+    }
+  },
+  {
+    tab: 'Arredo',
     id: 'umbr',
     n: () => 'Portaombrelli e asciugamani',
     d: () => 'Quando piove o nevica i clienti aspettano in fila molto più a lungo',
@@ -678,6 +690,20 @@ const UP = [
     b: () => {
       st.cook++;
       if (st.cook === 1) toast('La serra è aperta! Il coltivatore ha già le prime cime.');
+    }
+  },
+  {
+    tab: 'Staff',
+    id: 'lampade',
+    n: () => (st.lampade ? 'Lampade da coltivazione più forti' : 'Lampade da coltivazione'),
+    lv: () => st.lampade,
+    d: () => 'Nella serra le cime crescono più in fretta: i prodotti della serra costano il 20% in più',
+    c: () => Math.round(5000 * Math.pow(3, st.lampade)),
+    max: () => st.lampade >= 3,
+    lock: () => (!st.cook ? 'Serve un coltivatore' : ''),
+    b: () => {
+      st.lampade++;
+      toast('Le lampade viola si accendono: la serra brilla');
     }
   },
   {
@@ -1683,6 +1709,8 @@ function franchise(d) {
             menu: 1,
             grinder: 0,
             stove: 0,
+            cappa: 0,
+            lampade: 0,
             umbr: 0,
             vetrina: 0,
             lav: 0,

@@ -470,7 +470,7 @@ function drawRoom() {
     const hx = counterX + 6;
     g.fillStyle = '#120a1c';
     g.fillRect(hx, 28, 30, 26);
-    g.fillStyle = `rgba(199,125,255,${0.26 + 0.05 * Math.sin(T * 1.3)})`;
+    g.fillStyle = `rgba(199,125,255,${0.26 + 0.08 * (st.lampade || 0) + 0.05 * Math.sin(T * 1.3)})`;
     g.fillRect(hx, 28, 30, 26);
     g.fillStyle = '#f0dcff';
     g.fillRect(hx + 2, 29, 26, 1);
@@ -490,10 +490,27 @@ function drawRoom() {
         [-2, 38, 2],
         [1, 38, 2]
       ].forEach(([dx, yy, ww]) => g.fillRect(px + dx + sw, yy, ww, 1));
-      g.fillStyle = '#a8e08a';
-      g.fillRect(px - 1 + sw, 35, 3, 2);
-      g.fillStyle = '#ff9f43';
-      g.fillRect(px + sw, 35, 1, 1);
+      // le cime crescono durante la giornata: piccole al mattino, gonfie e arancioni la sera
+      const fase = Math.min(3, Math.floor((st.tod || 0) * 4));
+      if (fase >= 1) {
+        g.fillStyle = '#a8e08a';
+        g.fillRect(px - 1 + sw, 35 - (fase >= 3 ? 1 : 0), 3, 2 + (fase >= 3 ? 1 : 0));
+      }
+      if (fase >= 2) {
+        g.fillStyle = '#a8e08a';
+        g.fillRect(px - 3 + sw, 41, 2, 2);
+        g.fillRect(px + 2 + sw, 41, 2, 2);
+        g.fillStyle = '#ff9f43';
+        g.fillRect(px + sw, 35, 1, 1);
+      }
+      if (fase >= 3) {
+        g.fillStyle = st.lampade ? '#c77dff' : '#7bd389';
+        g.fillRect(px - 2 + sw, 45, 2, 2);
+        g.fillRect(px + 2 + sw, 45, 2, 2);
+        g.fillStyle = '#ff9f43';
+        g.fillRect(px - 2 + sw, 41, 1, 1);
+        g.fillRect(px + 3 + sw, 41, 1, 1);
+      }
     }
     // il coltivatore passa tra le piante
     const cx = hx + 6 + Math.round((Math.sin(T * 0.5) + 1) * 8);
@@ -1353,6 +1370,15 @@ function drawCounter() {
     const cx = x + 33,
       cy = 96,
       tw = Math.round(Math.sin(T * 2));
+    // troppo fumo: il gatto starnutisce
+    const fumatori = people.filter(p => p.state === 'sit' && !p.dead && fumoKind(p)).length;
+    if (fumatori >= (st.cappa ? 8 : 4) && T % 9 < 0.5) {
+      g.fillStyle = '#d6ded6';
+      [[10, -6], [11, -5], [12, -7], [10, -8]].forEach(([a, b]) => g.fillRect(cx + a, cy + b, 1, 1));
+      g.fillStyle = '#ffd166';
+      g.fillRect(cx + 9, cy - 9, 1, 2);
+      g.fillRect(cx + 9, cy - 6, 1, 1);
+    }
     g.fillStyle = '#2a2238';
     g.fillRect(cx, cy - 3, 8, 3);
     g.fillRect(cx + 6, cy - 5, 3, 3);
@@ -1704,10 +1730,26 @@ function drawLavoroBudtender() {
   }
 }
 // la foschia di fumo che si raccoglie sotto il soffitto, più fitta quando fumano in tanti
+// la cappa aspirafumo sul soffitto, con la ventola che gira e il fumo che ci entra dentro
+function drawCappa() {
+  if (!st.cappa) return;
+  const x = Math.round((colX[0] + colX[st.space - 1]) / 2),
+    R = (a, b, w, h, c) => {
+      g.fillStyle = c;
+      g.fillRect(a, b, w, h);
+    };
+  R(x - 2, 0, 5, 4, '#5a5f78');
+  R(x - 12, 4, 25, 5, '#8a8fa8');
+  R(x - 12, 4, 25, 1, '#cfd3e6');
+  R(x - 10, 9, 21, 2, '#3d405b');
+  const fz = Math.floor(T * 12) % 3;
+  for (let i = 0; i < 5; i++) R(x - 9 + i * 4 + fz, 9, 2, 1, '#cfd3e6');
+  if (Math.random() < 0.3) parts.push({ x: x + rnd(-20, 20), y: rnd(22, 34), vx: 0, vy: -10, t: 1.2, max: 1.2, k: 'smoke' });
+}
 function drawFoschia() {
   const n = people.filter(p => p.state === 'sit' && !p.dead && fumoKind(p)).length;
   if (!n) return;
-  const a = Math.min(0.22, 0.03 + n * 0.02);
+  const a = Math.min(0.22, 0.03 + n * 0.02) * (st.cappa ? 0.35 : 1); // la cappa aspira quasi tutto
   for (let y = 0; y < 64; y += 2) {
     const k = 1 - y / 64;
     g.fillStyle = `rgba(205,215,205,${a * k})`;
@@ -1736,6 +1778,9 @@ function drawParts() {
       g.fillRect(x - 1, y, 3, 1);
       g.fillStyle = Math.floor(T * 10) % 2 ? '#ffb040' : '#ff7a30';
       g.fillRect(x + (p.vx > 0 ? 2 : -2), y, 1, 1);
+    } else if (p.k === 'cenere') {
+      g.fillStyle = `rgba(150,150,160,${a})`;
+      g.fillRect(x, y, 1, 1);
     } else if (p.k === 'erba') {
       g.fillStyle = `rgba(92,192,122,${a})`;
       g.fillRect(x, y, 1, 1);
@@ -2207,6 +2252,7 @@ function render() {
   items.sort((a, b) => a.y - b.y).forEach(o => o.f());
   drawParts();
   drawFoschia();
+  drawCappa();
   lighting();
   drawNeons(); // dopo le luci: di notte le insegne brillano davvero
   calDecoLuci(); // d'inverno le lucine brillano

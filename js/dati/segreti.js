@@ -29,6 +29,7 @@ const EGGS = [
   { id: 'pesci', n: 'Bolle impazzite', h: 'La lampada lava si annoia. Dalle una scossa.' },
   { id: 'nome', n: 'Nome speciale', h: "Certi nomi sull'insegna fanno succedere cose." },
   { id: 'mezzanotte', n: 'Mezzanotte', h: 'Resta aperto fino a mezzanotte.' },
+  { id: 'quattroventi', n: 'Le 4:20', h: 'C’è un’ora del pomeriggio in cui tutto il locale accende insieme. Fatti trovare aperto.' },
   { id: 'v_detective', n: 'Il detective', h: 'Una visita rara, nelle notti di pioggia.' },
   { id: 'v_viaggiatore', n: 'Il viaggiatore', h: 'Una visita rara. Da dove arriva? Anzi: da quando?' },
   { id: 'v_astronauta', n: "L'astronauta", h: 'Una visita rara, nelle notti serene.' },
