@@ -104,6 +104,8 @@ function pickType() {
     w *= calTipo(k); // nei giorni di festa, più clienti di un certo tipo
     if (k === 'studente') w *= 1 + st.wifi * 0.5;
     if (k === 'influencer' && rating() < 3.5) w *= 0.3;
+    if (k === 'turista' && st.perks.turisti) w *= 3; // Joost manda gli olandesi
+    if (k === 'influencer' && st.perks.gocce) w *= 2.5; // Kiki parla del locale
     return w;
   });
 }

@@ -2042,6 +2042,33 @@ async function playMini(page, kind, itemId) {
     await finita();
   }
 
+  console.log('Storie nuove: Bastiano, Viola, Aurelio');
+  {
+    const seen = await playArc('taxi', 3, ['bastiano']);
+    const note = await aspettaNota('UICI');
+    const end = await fine('taxi', ['taxi1', 'taxi2']);
+    ok(
+      seen === '1,2,3' && end.flags === 'grazie,smetti' && end.perk && end.key && /06 699881/.test(note) && /non si guida/.test(note),
+      `Bastiano: tre capitoli (${seen}), scelte ${end.flags}, resta ${end.key}, nota con «non si guida» e il numero UICI (${/06 699881/.test(note)})`
+    );
+    await finita();
+    const seen2 = await playArc('attrice', 3, ['viola']);
+    const note2 = await aspettaNota('Telefono Amico');
+    const end2 = await fine('attrice', ['viola1', 'viola2']);
+    ok(
+      seen2 === '1,2,3' && end2.flags === 'respira,fila' && end2.perk && end2.key && /02 2327 2327/.test(note2) && /non è una cura/.test(note2),
+      `Viola: tre capitoli (${seen2}), scelte ${end2.flags}, resta ${end2.key}, nota con il numero di aiuto (${/02 2327 2327/.test(note2)})`
+    );
+    await finita();
+    const seen3 = await playArc('poliziotto', 4, ['aurelio', 'ruggero'], { ottavio: 4, ruggero: 5 });
+    const end3 = await fine('poliziotto', ['aurelio1', 'aurelio2', 'aurelio3']);
+    ok(
+      seen3 === '1,2,3,4' && end3.flags === 'licenza,parla,ruggero' && end3.perk && end3.key,
+      `Aurelio (dopo Ruggero): quattro capitoli (${seen3}), scelte ${end3.flags}, premio ${end3.perk}, resta ${end3.key}`
+    );
+    await finita();
+  }
+
   console.log('Gocce, il social del quartiere');
   {
     const so = await page.evaluate(() => {

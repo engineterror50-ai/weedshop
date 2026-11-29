@@ -87,7 +87,27 @@ const MENTI_K = {
   gaia: { int: ['lavoro', 'film', 'animali'], p: { soc: 0.8, ene: 0.8, cal: 0.8 } },
   kofi: { int: ['viaggi', 'sport', 'cibo'], p: { ene: 0.95, soc: 0.9 } },
   ruggero: { int: ['lavoro', 'animali', 'ricordi'], p: { soc: 0.3, cal: 0.7 } },
-  vale: { int: ['amore', 'cibo', 'arte'], p: { rom: 0.9 } }
+  vale: { int: ['amore', 'cibo', 'arte'], p: { rom: 0.9 } },
+  iole: { int: ['ricordi', 'cibo', 'amore'], p: { soc: 0.8, cal: 0.8 } },
+  bruno: { int: ['ricordi', 'animali', 'calcio'], p: { bro: 0.7 } },
+  joost: { int: ['viaggi', 'cibo', 'sport'], p: { ene: 0.9, soc: 0.9 } },
+  carla: { int: ['sport', 'amore', 'film'], p: { bro: 0.6, iro: 0.7 } },
+  mirko: { int: ['cibo', 'amore', 'ricordi'], p: { soc: 0.4, cal: 0.8 } },
+  teresa: { int: ['libri', 'studio', 'musica'], p: { cal: 0.85 } },
+  salvo: { int: ['cibo', 'lavoro', 'viaggi'], p: { bro: 0.6, ene: 0.8 } },
+  lia: { int: ['arte', 'animali', 'musica'], p: { sens: 0.8 } },
+  bastiano: { int: ['ricordi', 'pettegolezzi', 'calcio'], p: { soc: 0.85, cal: 0.8 } },
+  nina: { int: ['sport', 'musica', 'giochi'], p: { ene: 0.9 } },
+  gianni: { int: ['stelle', 'animali', 'studio'], p: { ape: 0.95, iro: 0.4 } },
+  viola: { int: ['film', 'libri', 'amore'], p: { sens: 0.9, cal: 0.5 } },
+  franco: { int: ['musica', 'ricordi', 'viaggi'], p: { soc: 0.9 } },
+  rita: { int: ['musica', 'amore', 'ricordi'], p: { iro: 0.7 } },
+  abdou: { int: ['animali', 'lavoro', 'viaggi'], p: { cal: 0.85, ene: 0.8 } },
+  mara: { int: ['film', 'pettegolezzi', 'giochi'], p: { soc: 0.95, iro: 0.8 } },
+  mira: { int: ['giochi', 'studio', 'libri'], p: { soc: 0.35, cal: 0.7 } },
+  matteo: { int: ['cibo', 'calcio', 'ricordi'], p: { sens: 0.8 } },
+  kiki: { int: ['arte', 'viaggi', 'pettegolezzi'], p: { soc: 0.9, ene: 0.8 } },
+  aurelio: { int: ['calcio', 'pettegolezzi', 'ricordi'], p: { bro: 0.65, iro: 0.6 } }
 };
 // come descrivere il carattere nel Diario (la manopola più alta di ognuna)
 const CAR_N = {

@@ -177,7 +177,27 @@ const COMPLEANNI = {
   lucia: [2, 2],
   ruggero: [2, 7],
   ottavio: [3, 2],
-  rosa: [3, 7]
+  rosa: [3, 7],
+  iole: [0, 7],
+  bruno: [0, 9],
+  joost: [0, 10],
+  abdou: [0, 2],
+  mara: [1, 1],
+  mira: [1, 1],
+  matteo: [1, 2],
+  carla: [1, 4],
+  mirko: [1, 6],
+  teresa: [2, 1],
+  kiki: [2, 2],
+  salvo: [2, 4],
+  lia: [2, 5],
+  bastiano: [2, 8],
+  nina: [2, 9],
+  aurelio: [3, 2],
+  gianni: [3, 3],
+  viola: [3, 4],
+  franco: [3, 6],
+  rita: [3, 8]
 };
 
 // una frase tutta loro, il giorno del compleanno
@@ -193,7 +213,27 @@ const COMPL_L = {
   gaia: 'Mi sono presa il giorno libero. Il mio compleanno è sacro, come il martedì.',
   kofi: 'Ama mi ha mandato un video: tutta la famiglia, a Kumasi, che balla per me. Ballo anch’io, guardate!',
   ruggero: 'Per sei anni il compleanno era un giorno come gli altri. Quest’anno no.',
-  vale: 'Bea mi ha fatto le lasagne a forma di cuore. Mio padre ne ha chiesto la ricetta.'
+  vale: 'Bea mi ha fatto le lasagne a forma di cuore. Mio padre ne ha chiesto la ricetta.',
+  iole: 'Sessantanove anni. Bruno mi ha portato un mazzo di fiori di canapa. Il più romantico della collina.',
+  bruno: 'Settantuno! Iole mi ha regalato un paio di stivali nuovi. Li sporco domani.',
+  joost: 'Gefeliciteerd! Vuol dire auguri. Me li faccio da solo, ma qui con voi.',
+  abdou: 'Mia madre mi ha chiamato da Saint-Louis. Ha detto: «Hai le mani verdi come tuo padre». Il regalo più bello.',
+  mara: 'Compio gli anni! Anche lei. Sette minuti dopo. Cioè prima. Insomma, insieme.',
+  mira: 'Compiamo gli anni. Stasera guida Mara: è il suo regalo.',
+  matteo: 'Emma mi ha fatto un biglietto: «Al papà delle frittelle». L’ho appeso al frigo.',
+  carla: 'Mirko mi ha fatto una torta a forma di divanetto. Il bracciolo era il pezzo più buono.',
+  mirko: 'Ho sfornato da solo la mia torta alle quattro di mattina. Carla ha detto che è storta. Era perfetta.',
+  teresa: 'I bambini della mia vecchia scuola mi hanno mandato un cartellone. «Universo» stavolta l’hanno scritto giusto.',
+  kiki: 'Oggi niente telefono. Gli auguri li voglio di persona.',
+  salvo: 'Mi sono fatto un toast. Il migliore della mia vita. Me lo merito.',
+  lia: 'Mi sono tatuata una foglia nuova. Con la data di oggi.',
+  bastiano: 'Sono venuto a piedi. Il compleanno si festeggia con calma.',
+  nina: 'Il ginocchio mi ha fatto il regalo: oggi non fa male.',
+  aurelio: 'Mia nipote mi ha regalato una maglietta con la foglia. Me la metto. Che vergogna. Che bello.',
+  gianni: 'La piantina mi ha fatto gli auguri. L’ho registrato. Ascoltate, si sente benissimo.',
+  viola: 'Il mio regalo: un teatro pieno, stasera. E l’onda che sale e scende.',
+  franco: 'Settantatré anni e tre accordi. Sempre gli stessi. Funzionano ancora.',
+  rita: 'Franco mi ha dedicato il ritornello. Quello giusto.'
 };
 
 const COMPL_A = [
