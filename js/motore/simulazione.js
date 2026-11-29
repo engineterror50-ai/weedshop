@@ -181,7 +181,7 @@ function makeReq(c) {
 }
 function pickOrder(c) {
   if (c.rare === 'babbo') {
-    const ch = availMenu().find(i => i.id === 'choc');
+    const ch = availMenu().find(i => i.id === 'cake');
     if (ch) return ch;
   }
   const av = availMenu();

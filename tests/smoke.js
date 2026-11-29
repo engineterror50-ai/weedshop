@@ -1750,10 +1750,10 @@ async function playMini(page, kind, itemId) {
       return t;
     };
     const t1 = await lab(['cioccolato', 'menta']);
-    const t2 = await lab(['cioccolato', 'menta', 'latte']);
+    const t2 = await lab(['cioccolato', 'menta', 'caffe']);
     const inMenu = await page.evaluate(() => availMenu().some(i => i.id === 'r_mentacioc'));
     ok(
-      /Manca qualcosa di morbido/.test(t1) && /Nuova ricetta/.test(t2) && inMenu,
+      /Manca qualcosa di burroso/.test(t1) && /Nuova ricetta/.test(t2) && inMenu,
       'laboratorio: indizio per la combinazione sbagliata, la ricetta giusta entra nel menu'
     );
     await page.click('#pclose');

@@ -186,7 +186,7 @@ function drawResult(x, kind, item, q, t, seq, seed, drawPx) {
       }
     }
     if (item.id === 'bubble') for (let i = 0; i < 5; i++) R(12 + i * 2, 24 - (i % 2), 1, 1, '#3a2020');
-    if (item.id === 'iced' || item.id === 'smooth')
+    if (item.id === 'iced')
       for (let i = 0; i < 3; i++) R(12 + i * 3, 14 + (i % 2) * 3, 2, 2, 'rgba(255,255,255,.7)');
     R(18, 2, 1, 10, '#ff4fa3');
     R(18, 2, 3, 1, '#ff4fa3');
