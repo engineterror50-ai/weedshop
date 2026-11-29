@@ -9,7 +9,8 @@ let AC = null,
   chatG = null,
   noiseBuf,
   nextBar = 0,
-  barI = 0;
+  barI = 0,
+  musE = null;
 function initAudio() {
   if (AC) {
     if (AC.state === 'suspended') AC.resume().catch(() => {});
@@ -65,6 +66,21 @@ function initAudio() {
   mf.type = 'lowpass';
   mf.frequency.value = 2300;
   musG.connect(mf).connect(master);
+  // l'eco del dub: quello che entra in musE rimbalza e si spegne piano
+  const eIn = AC.createGain(),
+    dt = AC.createDelay(2),
+    fb = AC.createGain(),
+    ef = AC.createBiquadFilter();
+  dt.delayTime.value = 0.6;
+  fb.gain.value = 0.5;
+  ef.type = 'lowpass';
+  ef.frequency.value = 1800;
+  eIn.connect(musG);
+  eIn.connect(dt);
+  dt.connect(ef).connect(fb).connect(dt);
+  ef.connect(musG);
+  eIn.dt = dt;
+  musE = eIn;
   nextBar = AC.currentTime + 0.5;
 }
 // volumi da 0 a 100, scelti nelle Impostazioni (musica, effetti, ambiente)
@@ -120,26 +136,87 @@ function hat(t, v) {
   s.start(t, rnd(0, 2));
   s.stop(t + 0.07);
 }
-const PROG = {
-  m: [
-    [48, 52, 55, 59],
-    [45, 48, 52, 55],
-    [50, 53, 57, 60],
-    [43, 47, 50, 53]
-  ],
-  d: [
-    [53, 57, 60, 64],
-    [52, 55, 59, 62],
-    [50, 53, 57, 60],
-    [48, 52, 55, 59]
-  ],
-  n: [
-    [50, 53, 57, 60, 64],
-    [43, 47, 53, 57],
-    [48, 52, 55, 59, 62],
-    [45, 49, 52, 55, 58]
-  ]
+// strumenti della musica: rullante, colpo sul bordo, fruscio del vinile (tutti sul canale musica)
+function mNoise(t, type, freq, v, dur, q) {
+  const src = AC.createBufferSource();
+  src.buffer = noiseBuf;
+  const f = AC.createBiquadFilter();
+  f.type = type;
+  f.frequency.value = freq;
+  if (q) f.Q.value = q;
+  const gg = AC.createGain();
+  gg.gain.setValueAtTime(v, t);
+  gg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  src.connect(f).connect(gg).connect(musG);
+  src.start(t, rnd(0, 2));
+  src.stop(t + dur + 0.02);
+}
+const snare = (t, v) => (mNoise(t, 'bandpass', 1900, v, 0.18, 0.8), tone(musG, 190, t, 0.08, v * 0.6, 'triangle'));
+const rim = (t, v) => mNoise(t, 'highpass', 3200, v, 0.04);
+const ACC = { m: [0, 3, 7], M: [0, 4, 7], m7: [0, 3, 7, 10], M7: [0, 4, 7, 11], 7: [0, 4, 7, 10] };
+const accordo = ([r, k]) => ACC[k].map(x => r + x);
+// la scaletta: ogni brano dura un tot di battute, poi tocca al successivo della stessa stazione
+let mSong = 0,
+  mBar = 0,
+  mSt = -1;
+const branoOra = () => {
+  const S0 = STATIONS[st.station || 0];
+  return S0.songs[mSong % S0.songs.length];
 };
+function battuta(t, S0, so, bar) {
+  const B = 240 / so.bpm,
+    bt = B / 4,
+    ch = so.prog[bar % so.prog.length],
+    nn = accordo(ch),
+    r = ch[0],
+    sw = bt * 0.08; // un filo di swing
+  if (S0.stile === 'reggae') {
+    // one drop: cassa e rullante insieme sul terzo tempo; accordi corti in levare; basso che cammina
+    kick(t + 2 * bt);
+    rim(t + 2 * bt, 0.08);
+    for (let k = 0; k < 8; k++) hat(t + (k * bt) / 2, k % 2 ? 0.02 : 0.012);
+    for (let k = 0; k < 4; k++) nn.forEach(m => tone(musG, mtof(m + 12), t + k * bt + bt / 2, 0.11, 0.022, 'square'));
+    [[0, 0, 0.9], [1.5, 7, 0.4], [2, 12, 0.4], [3, 10, 0.5]].forEach(([b, x, d]) => tone(musG, mtof(r - 24 + x), t + b * bt, bt * d * 2, 0.13, 'sine'));
+    if (Math.random() < 0.5) tone(musG, mtof(r + 12 + pick([0, 3, 5, 7, 10])), t + bt * pick([0, 1, 2, 3]), bt * 1.6, 0.025, 'triangle');
+  } else if (S0.stile === 'rap') {
+    // boom bap: cassa e rullante pesanti, charleston con swing, accordi da piano elettrico, fruscio del vinile
+    const s16 = bt / 4;
+    [0, 7, 10].forEach(p => kick(t + p * s16));
+    [4, 12].forEach(p => snare(t + p * s16, 0.16));
+    for (let k = 0; k < 8; k++) hat(t + (k * bt) / 2 + (k % 2 ? sw * 2 : 0), k % 2 ? 0.018 : 0.03);
+    [0, 2.5].forEach(b => nn.forEach(m => (tone(musG, mtof(m), t + b * bt, bt * 1.6, 0.03, 'sine'), tone(musG, mtof(m + 12), t + b * bt, bt * 0.8, 0.008, 'triangle'))));
+    [[0, 0], [1.75, 0], [2.5, 7]].forEach(([b, x]) => tone(musG, mtof(r - 24 + x), t + b * bt, bt * 0.9, 0.16, 'sine'));
+    for (let k = 0; k < 6; k++) if (Math.random() < 0.5) mNoise(t + rnd(0, B), 'highpass', 5000, 0.012, 0.01);
+  } else if (S0.stile === 'dub') {
+    // dub: tanto basso, poco tutto il resto, e gli accordi che rimbalzano nell'eco
+    kick(t + 2 * bt);
+    rim(t + 2 * bt, 0.06);
+    for (let k = 1; k < 4; k += 2) nn.forEach(m => tone(musE, mtof(m + 12), t + k * bt, 0.1, 0.03, 'square'));
+    [[0, 0, 1.4], [1.5, 0, 0.5], [2, 7, 0.9], [3.5, 5, 0.4]].forEach(([b, x, d]) => tone(musG, mtof(r - 24 + x), t + b * bt, bt * d, 0.2, 'sine'));
+    if (Math.random() < 0.3) rim(t + 3.75 * bt, 0.05);
+  } else if (S0.stile === 'jazz') {
+    // jazz: contrabbasso che cammina, piatto, accordi accennati
+    for (let k = 0; k < 4; k++) {
+      tone(musG, mtof(r - 24 + [0, 4, 7, 9][k]), t + k * bt, bt * 0.9, 0.12, 'sine');
+      hat(t + k * bt, 0.03);
+      if (k % 2) hat(t + k * bt + bt * 0.66, 0.02);
+    }
+    [0.5, 2.66].forEach(b => nn.forEach(m => tone(musG, mtof(m), t + b * bt, bt * 0.6, 0.03, 'triangle')));
+    for (let k = 0; k < 4; k++) if (Math.random() < 0.45) tone(musG, mtof(r + 12 + pick([0, 3, 5, 7, 10, 12])), t + k * bt + rnd(0, 0.1), 0.6, 0.03, 'sine');
+  } else {
+    // lofi: accordi lunghi, cassa morbida, charleston sporco, qualche nota che cade come una goccia
+    nn.forEach((m, i) => tone(musG, mtof(m), t + i * 0.03, B * 0.95, 0.05));
+    tone(musG, mtof(r - 12), t, B * 0.9, 0.1, 'sine');
+    for (let k = 0; k < 4; k++) {
+      if (k % 2 === 0) kick(t + k * bt + (k ? 0.03 : 0));
+      else snare(t + k * bt + 0.02, 0.05);
+      hat(t + k * bt + bt / 2 + 0.04, 0.04);
+    }
+    for (let k = 0; k < 3; k++) if (Math.random() < 0.6) hat(t + rnd(0, B), 0.008);
+    if (st.music >= 2) for (let k = 0; k < 4; k++) if (Math.random() < 0.5) tone(musG, mtof(pick([72, 74, 76, 79, 81, 84])), t + k * bt + rnd(0, 0.1), 0.9, 0.028, 'sine');
+  }
+  return B;
+}
 function audioTick() {
   if (!AC) return;
   const w = curWx(),
@@ -168,29 +245,21 @@ function audioTick() {
     return;
   }
   while (nextBar < t0 + 0.7) {
-    const t = nextBar,
-      S0 = STATIONS[st.station || 0],
-      B = S0.B,
-      h = hour(),
-      pr = h < 11 ? PROG.m : h < 20 ? PROG.d : PROG.n,
-      ch = pr[barI % 4],
-      bt = B / 4;
-    ch.forEach((m, i) => tone(musG, mtof(m), t + i * 0.03, B * 0.95, 0.05));
-    tone(musG, mtof(ch[0] - 12), t, B * 0.9, 0.1, 'sine');
-    for (let k = 0; k < 4; k++) {
-      if (k % 2 === 0) kick(t + k * bt + (k ? 0.03 : 0));
-      hat(t + k * bt + bt / 2 + 0.04, 0.04);
+    const S0 = STATIONS[st.station || 0];
+    if (mSt !== (st.station || 0)) {
+      mSt = st.station || 0;
+      mSong = 0;
+      mBar = 0;
     }
-    if (S0.pop) for (let k = 0; k < 8; k++) hat(t + (k * bt) / 2, 0.022);
-    if (S0.bossa) {
-      kick(t + bt * 1.5);
-      kick(t + bt * 3.5);
+    if (mBar >= 24) {
+      // fine del brano: tocca al prossimo
+      mBar = 0;
+      mSong++;
     }
-    for (let k = 0; k < 3; k++) if (Math.random() < 0.6) hat(t + rnd(0, B), 0.008);
-    if (st.music >= 2 || S0.jazz)
-      for (let k = 0; k < 4; k++)
-        if (Math.random() < 0.5) tone(musG, mtof(pick([72, 74, 76, 79, 81, 84])), t + k * bt + rnd(0, 0.1), 0.9, 0.028, 'sine');
-    nextBar += B;
+    const so = branoOra();
+    if (musE) musE.dt.delayTime.setTargetAtTime((60 / so.bpm) * 0.75, nextBar, 0.1);
+    nextBar += battuta(nextBar, S0, so, mBar);
+    mBar++;
     barI++;
   }
 }

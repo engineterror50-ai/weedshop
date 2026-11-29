@@ -93,6 +93,10 @@ const NOVITA = [
   {
     id: 'stili',
     t: 'Fra’, è arrivata roba nuova in negozio! Tre stili per il locale (Reggae, Coffeeshop di Amsterdam, Giungla verde), la vetrina dei bong da collezione, il distributore di cartine, la banca dei semi, e per il vaporizzatore il bong, la lampada lava, la finitura Purple Haze e gli adesivi con la foglia. E tra i clienti vedo un sacco di dreadlocks e berretti rasta.'
+  },
+  {
+    id: 'musica',
+    t: 'Fra’, tocca il giradischi! Adesso ci sono Radio Reggae, il Rap del divanetto e il Dub notturno, ognuna con i suoi pezzi: «Fumo in levare», «Turno di notte», «Eco nella serra»... Li suoniamo noi, qui dentro, nota per nota.'
   }
 ];
 

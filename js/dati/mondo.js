@@ -275,11 +275,58 @@ const REQS = [
     lines: ['Bello freddo, per favore: ho la bocca impastata.', 'Con tanto ghiaccio, ho la bocca secca.']
   }
 ];
+// Le stazioni del giradischi e del jukebox. I brani sono originali: il gioco li suona da solo, nota per nota.
+// stile: lofi, reggae (one drop e accordi in levare), rap (boom bap), dub (basso e eco), jazz.
+// prog: un accordo per battuta, [nota midi della radice, tipo] (m minore, M maggiore, m7, M7, 7).
 const STATIONS = [
-  { n: 'Lofi sotto la pioggia', B: 2.8, songs: ['Gocce sul vetro', 'Nuvola verde', 'Ore 2:47', 'Ombrelli gialli'] },
-  { n: 'Jazz di mezzanotte', B: 2.4, jazz: 1, songs: ['Blue haze', 'Fumo e velluto', 'Il sassofono del vicino', 'Taxi alle tre'] },
-  { n: 'Reggae sotto la pioggia', B: 2.2, bossa: 1, songs: ['Sole in levare', 'Spiaggia di fumo', 'Kingston, ore sei'] },
-  { n: 'City pop', B: 2, pop: 1, songs: ['Neon love', 'Tokyo drive', 'Luci sulla tangenziale'] }
+  {
+    n: 'Lofi sotto la pioggia',
+    stile: 'lofi',
+    songs: [
+      { t: 'Gocce sul vetro', bpm: 84, prog: [[48, 'M7'], [45, 'm7'], [50, 'm7'], [43, '7']] },
+      { t: 'Nuvola verde', bpm: 80, prog: [[53, 'M7'], [52, 'm7'], [50, 'm7'], [48, 'M7']] },
+      { t: 'Ore 2:47', bpm: 76, prog: [[50, 'm7'], [43, '7'], [48, 'M7'], [45, 'm7']] },
+      { t: 'Ombrelli gialli', bpm: 88, prog: [[45, 'm7'], [50, 'm7'], [43, '7'], [48, 'M7']] }
+    ]
+  },
+  {
+    n: 'Radio Reggae',
+    stile: 'reggae',
+    songs: [
+      { t: 'Fumo in levare', bpm: 76, prog: [[57, 'm'], [57, 'm'], [62, 'M'], [62, 'M']] },
+      { t: 'Kingston sotto la pioggia', bpm: 80, prog: [[48, 'M'], [53, 'M'], [55, 'M'], [53, 'M']] },
+      { t: 'Erba di montagna', bpm: 72, prog: [[55, 'm'], [48, 'm'], [55, 'm'], [50, '7']] },
+      { t: 'Respira piano', bpm: 78, prog: [[52, 'm'], [57, 'm'], [50, 'M'], [55, 'M']] }
+    ]
+  },
+  {
+    n: 'Rap del divanetto',
+    stile: 'rap',
+    songs: [
+      { t: 'Turno di notte', bpm: 88, prog: [[57, 'm7'], [50, 'm7'], [52, 'm7'], [57, 'm7']] },
+      { t: 'Fame chimica', bpm: 92, prog: [[53, 'M7'], [52, 'm7'], [50, 'm7'], [48, 'M7']] },
+      { t: 'Cartine lunghe', bpm: 85, prog: [[48, 'm7'], [53, 'm7'], [55, 'm7'], [53, 'm7']] },
+      { t: 'Occhi rossi', bpm: 90, prog: [[51, 'M7'], [50, 'm7'], [48, 'm7'], [46, '7']] }
+    ]
+  },
+  {
+    n: 'Dub notturno',
+    stile: 'dub',
+    songs: [
+      { t: 'Eco nella serra', bpm: 70, prog: [[57, 'm'], [57, 'm'], [55, 'M'], [55, 'M']] },
+      { t: 'Basso viola', bpm: 68, prog: [[50, 'm'], [50, 'm'], [48, 'M'], [57, 'm']] },
+      { t: 'Nuvola 420', bpm: 72, prog: [[52, 'm'], [48, 'M'], [52, 'm'], [50, 'M']] }
+    ]
+  },
+  {
+    n: 'Jazz di mezzanotte',
+    stile: 'jazz',
+    songs: [
+      { t: 'Blue haze', bpm: 100, prog: [[50, 'm7'], [43, '7'], [48, 'M7'], [48, 'M7']] },
+      { t: 'Fumo e velluto', bpm: 92, prog: [[53, 'M7'], [50, 'm7'], [52, 'm7'], [45, '7']] },
+      { t: 'Il sassofono del vicino', bpm: 104, prog: [[45, 'm7'], [50, '7'], [43, 'M7'], [48, 'M7']] }
+    ]
+  }
 ];
 const MGI = {
   mano: { t: 'Disegna col fumo', x: 'Disegna col dito la forma che vedi con una nuvola di fumo, poi tocca «Fatto!».', b: 'Fatto!' },

@@ -223,7 +223,10 @@ function changeStation() {
   const S0 = STATIONS[st.station];
   st.heard = (st.heard || 1) | (1 << st.station);
   if (!st.musicOn) st.musicOn = 1;
-  toast(`♪ ${S0.n} · «${pick(S0.songs)}»`);
+  mSong = Math.floor(Math.random() * S0.songs.length); // si parte da un brano a caso della stazione
+  mBar = 0;
+  mSt = st.station;
+  toast(`♪ ${S0.n} · «${S0.songs[mSong].t}»`);
   sfx('tap');
   for (let i = 0; i < 3; i++) parts.push({ x: angX + 8, y: 110, vx: rnd(-3, 3), vy: -8, t: 1.5, max: 1.5, k: 'note' });
   if (st.heard === (1 << STATIONS.length) - 1) egg('radio');
