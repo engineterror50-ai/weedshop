@@ -81,6 +81,10 @@ const NOVITA = [
   {
     id: 'animazioni',
     t: 'Fra’, guarda i tavoli: c’è chi si rolla la canna col grinder, chi lecca la cartina, chi accende e tira, chi fa le bolle col bong e poi tossisce. E dopo un po’... occhi a fessura, ridarella e fame chimica. Che spettacolo.'
+  },
+  {
+    id: 'passala',
+    t: 'Fra’, adesso tra amici allo stesso tavolo la canna gira: se la passano! E dietro il bancone il budtender pesa le cime, macina e rolla. Quando fumano in tanti, sotto il soffitto si forma una nuvoletta. E guarda il filmato all’inizio: è tutto nuovo.'
   }
 ];
 

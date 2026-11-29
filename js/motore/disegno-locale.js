@@ -506,6 +506,15 @@ function drawRoom() {
     g.fillRect(cx - 3, 36, 7, 1);
     g.fillStyle = DK;
     g.fillRect(cx + 1, 38, 1, 1);
+    // l'annaffiatoio, e ogni tanto l'acqua sulle piante
+    g.fillStyle = '#4a86c8';
+    g.fillRect(cx + 3, 43, 3, 3);
+    g.fillRect(cx + 6, 42, 2, 1);
+    if (Math.sin(T * 1.7) > 0.3) {
+      g.fillStyle = 'rgba(140,200,255,.8)';
+      g.fillRect(cx + 8, 44 + (Math.floor(T * 8) % 3), 1, 1);
+      g.fillRect(cx + 9, 46 - (Math.floor(T * 8) % 2), 1, 1);
+    }
     g.fillStyle = th.trim;
     g.fillRect(hx - 1, 27, 32, 1);
     g.fillRect(hx - 1, 27, 1, 28);
@@ -1374,6 +1383,7 @@ function drawCounter() {
     if (Math.random() < 0.3) parts.push({ x: mx + 7, y: 80 - h, vx: rnd(-2, 2), vy: -6, t: 1.6, max: 1.6, k: 'smoke' });
   }
   calDecoBancone(); // qualcosa di stagione sul bancone
+  drawLavoroBudtender();
 }
 // vaporizzatore del bancone personalizzabile: corpo 15x13 con angolo in alto a sinistra in (mx, my)
 function machCfg() {
@@ -1660,6 +1670,58 @@ function machPreview(cfg) {
   g = old;
   return c.toDataURL();
 }
+// i budtender fermi al bancone lavorano: la bilancina con le cime, il grinder che gira, la cartina da rollare
+function drawLavoroBudtender() {
+  const R = (x, y, w, h, c) => {
+    g.fillStyle = c;
+    g.fillRect(Math.round(x), Math.round(y), w, h);
+  };
+  for (const b of baristas) {
+    if (!b.job || b.moving) continue;
+    // accanto al vaporizzatore le mani lavorano a sinistra, per non coprirlo
+    const hx = Math.round(b.x + b.face * 5),
+      y = 96;
+    if (b.job === 'pesa') {
+      R(hx - 3, y, 7, 1, '#3d405b');
+      R(hx - 2, y - 1, 5, 1, '#cfd3e6');
+      R(hx - 3, y + 1, 3, 1, Math.floor(T * 3) % 2 ? '#7bd389' : '#2a6a3a');
+      R(hx - 1, y - 2 - (Math.floor(T * 1.5) % 2), 2, 1, '#5cc07a');
+      R(hx + 2, y - 3, 1, 2, b.look.s);
+    } else if (b.job === 'macina') {
+      R(hx - 2, y - 3, 4, 4, '#cfd3e6');
+      R(hx - 2, y - 3, 4, 1, '#8a8fa8');
+      R(hx - 2 + (Math.floor(T * 8) % 4), y - 2, 1, 1, '#5a5f78');
+      R(hx + 2, y - 3 + (Math.floor(T * 8) % 2), 1, 2, b.look.s);
+      if (Math.random() < 0.05) parts.push({ x: hx, y: y + 1, vx: rnd(-2, 2), vy: 5, t: 0.5, max: 0.5, k: 'erba' });
+    } else if (b.job === 'rolla') {
+      const L = 2 + (Math.floor(T * 1.2) % 4);
+      R(hx - 3, y - 1, 6, 1, '#f4f1de');
+      R(hx - 3, y - 2, L, 1, '#f4f1de');
+      R(hx - 1, y - 2, 1, 1, '#5cc07a');
+      R(hx - 4 + Math.round(Math.sin(T * 8)), y - 2, 1, 1, b.look.s);
+      R(hx + 3 - Math.round(Math.sin(T * 8)), y - 2, 1, 1, b.look.s);
+    }
+  }
+}
+// la foschia di fumo che si raccoglie sotto il soffitto, più fitta quando fumano in tanti
+function drawFoschia() {
+  const n = people.filter(p => p.state === 'sit' && !p.dead && fumoKind(p)).length;
+  if (!n) return;
+  const a = Math.min(0.22, 0.03 + n * 0.02);
+  for (let y = 0; y < 64; y += 2) {
+    const k = 1 - y / 64;
+    g.fillStyle = `rgba(205,215,205,${a * k})`;
+    const sh = Math.round(Math.sin(T * 0.3 + y * 0.2) * 6);
+    g.fillRect(sh - 6, y, W + 12, 2);
+  }
+  for (let i = 0; i < 6; i++) {
+    const x = ((T * (3 + i)) * 4 + i * 97) % (W + 60) - 30,
+      y = 14 + ((i * 13) % 34);
+    g.fillStyle = `rgba(215,222,215,${a * 0.9})`;
+    g.fillRect(Math.round(x), y, 26, 3);
+    g.fillRect(Math.round(x) + 4, y - 2, 16, 2);
+  }
+}
 function drawParts() {
   for (const p of parts) {
     const a = p.t / p.max,
@@ -1668,6 +1730,12 @@ function drawParts() {
     if (p.k === 'steam') {
       g.fillStyle = `rgba(230,230,245,${a * 0.45})`;
       g.fillRect(x, y, 1, 1);
+    } else if (p.k === 'canna') {
+      // la canna che passa di mano
+      g.fillStyle = '#f4f1de';
+      g.fillRect(x - 1, y, 3, 1);
+      g.fillStyle = Math.floor(T * 10) % 2 ? '#ffb040' : '#ff7a30';
+      g.fillRect(x + (p.vx > 0 ? 2 : -2), y, 1, 1);
     } else if (p.k === 'erba') {
       g.fillStyle = `rgba(92,192,122,${a})`;
       g.fillRect(x, y, 1, 1);
@@ -2138,6 +2206,7 @@ function render() {
   items.push({ y: 141, f: () => (drawCounter(), drawGiornaleBancone()) });
   items.sort((a, b) => a.y - b.y).forEach(o => o.f());
   drawParts();
+  drawFoschia();
   lighting();
   drawNeons(); // dopo le luci: di notte le insegne brillano davvero
   calDecoLuci(); // d'inverno le lucine brillano

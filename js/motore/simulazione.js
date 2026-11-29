@@ -247,6 +247,20 @@ function fumoTick(c, dt, tbl) {
     // il bong a volte fa tossire
     if (k === 'bong' && Math.random() < 0.35) c.tosse = 1.3;
   }
+  // tra amici allo stesso tavolo la canna gira: la passi, l'altro fa il tiro
+  if (c.senzaT > 0) c.senzaT -= dt;
+  else if (k === 'canna' && c.sip <= 0 && Math.random() < dt * 0.05) {
+    const o = tbl.seats.map(q => q.occ).find(o => o && o !== c && o.state === 'sit' && fumoKind(o) === 'canna' && o.smk && o.smk.ph === 'fuma' && !(o.senzaT > 0));
+    if (o) {
+      const ax = c.x + c.face * 4,
+        bx = o.x + o.face * 4;
+      parts.push({ x: ax, y: c.y - 11, vx: (bx - ax) / 0.9, vy: -10, ay: 22, t: 0.9, max: 0.9, k: 'canna' });
+      c.senzaT = 6;
+      c.sipT = Math.max(c.sipT, 6);
+      o.sipT = 1;
+      if (Math.random() < 0.3 && bubCount() < 4) say(c, pick(['Tieni, passa.', 'Gira, gira.', 'Vai tu, fra’.', '*gliela passa*']), 2, c.reg ? c.name : '');
+    }
+  }
   if (c.tosse > 0) {
     c.tosse -= dt;
     if (Math.random() < dt * 8) parts.push({ x: fx, y: c.y - 17, vx: rnd(-6, 6), vy: rnd(-5, -2), t: 1.2, max: 1.2, k: 'smoke' });
@@ -386,7 +400,7 @@ function serve(c, quality) {
       { x: seat.x, y: seat.y }
     ];
   } else {
-    if (Math.random() < 0.3) say(c, pick(['Da portare via, grazie!', 'Lo bevo per strada.', 'Corro, ciao!']), 2);
+    if (Math.random() < 0.3) say(c, pick(['Da portare via, grazie!', 'Me la fumo a casa.', 'Corro, ciao!']), 2);
     c.takeaway = true;
     finishVisit(c);
     exitC(c);
@@ -1174,12 +1188,33 @@ function updBarista(b, i, dt) {
   b.moving = false;
   b.tt -= dt;
   const busy = queue[0] && queue[0].state === 'order';
-  if (i === 0 && busy) b.tx = queue[0].order.s === 'v' ? counterX + 22 : W - 20;
+  if (i === 0 && busy) {
+    // le canne si rollano a sinistra del vaporizzatore, così si vede il budtender al lavoro
+    const it = itemOf(queue[0].order.id);
+    b.tx = queue[0].order.s === 'v' ? counterX + 22 : it && FUMABILI.includes(it.i) && it.i !== 'vape' ? W - 40 : W - 20;
+  }
   else if (b.tt <= 0) {
     b.tt = rnd(1.5, 4);
     b.tx = pick([counterX + 10, counterX + 30, W - 20, W - 34]);
   }
-  if (walkTo(b, b.tx, 105, dt)) b.face = b.tx > W - 26 ? 1 : -1;
+  if (walkTo(b, b.tx, 105, dt)) {
+    b.face = b.tx > W - 26 || b.tx === W - 40 ? 1 : -1;
+    // fermo al bancone: pesa le cime, macina, rolla
+    // mentre serve una canna la rolla lì, accanto al vaporizzatore
+    const it = busy && itemOf(queue[0].order.id);
+    b.job =
+      i === 0 && busy
+        ? it && FUMABILI.includes(it.i) && it.i !== 'vape'
+          ? 'rolla'
+          : ''
+        : b.tx === counterX + 10
+          ? 'pesa'
+          : b.tx === counterX + 30
+            ? 'rolla'
+            : b.tx === W - 34
+              ? 'macina'
+              : '';
+  } else b.job = '';
 }
 function updWaiter(w, dt) {
   w.moving = false;
@@ -1451,6 +1486,7 @@ function ambient(dt) {
   doorOpen = Math.max(0, doorOpen - dt * 1.4);
   for (const p of parts) {
     p.t -= dt;
+    if (p.ay) p.vy += p.ay * dt;
     p.x += p.vx * dt;
     p.y += p.vy * dt;
   }

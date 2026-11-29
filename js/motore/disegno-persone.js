@@ -252,7 +252,7 @@ function drawFumo(c, L, x, f, ty, ey, ax) {
   R(ax, ty + 1, 2, 3, braccio);
   R(ax + (f > 0 ? 1 : 0), ty + 4, 1, 1, L.s);
   const jx = ax + (f > 0 ? 2 : -3);
-  if (k === 'canna') {
+  if (k === 'canna' && !(c.senzaT > 0)) {
     R(jx, ty + 4, 3, 1, '#f4f1de');
     brace(f > 0 ? jx + 3 : jx - 1, ty + 4);
     if (Math.random() < 0.04) parts.push({ x: f > 0 ? jx + 3 : jx - 1, y: ty + 3, vx: rnd(-1, 1), vy: -5, t: 1.6, max: 1.6, k: 'smoke' });

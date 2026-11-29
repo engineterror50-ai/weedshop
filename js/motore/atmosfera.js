@@ -736,7 +736,7 @@ function cS3(lt) {
   cRain(0.4, Math.round(VW * 0.6), 4);
 }
 function cS4(lt) {
-  cGrad('#2a1a3c', '#1a1028');
+  cGrad('#1c2a26', '#0f1a16');
   const wx = Math.round(VW / 2) - 70,
     wy = 22,
     ww = 140,
@@ -767,47 +767,95 @@ function cS4(lt) {
   g.fillStyle = '#3d2760';
   g.fillRect(wx + ww / 2 - 1, wy, 2, wh);
   g.fillRect(wx, wy + wh / 2 - 1, ww, 2);
-  glowAt(VW / 2, 40, 90, '255,180,110', 0.22);
-  g.fillStyle = '#a8714a';
+  glowAt(VW / 2, 40, 90, '190,120,255', 0.2);
+  g.fillStyle = '#6a4a32';
   g.fillRect(0, 128, VW, 40);
   g.fillStyle = '#c98f5e';
   g.fillRect(0, 128, VW, 2);
   g.fillStyle = '#8a5a38';
   for (let x = 0; x < VW; x += 40) g.fillRect(x, 134, 30, 1);
-  const CUP = [
-      '.wwwwwwwwwwwwww...',
-      'wccccchhchhccccw..',
-      'wcccccchhhcccccw..',
-      'wwccccccchccccww..',
-      'swwwwwwwwwwwwwwwww',
-      'swwwwwwwwwwwwwww.w',
-      '.swwwwwwwwwwwwwwww',
-      '..swwwwwwwwwwwws..',
-      '...sswwwwwwwwss...',
-      'pppppppppppppppppp',
-      '.pppppppppppppppp.'
-    ],
-    CP = { w: '#f4f1de', c: '#6a3a22', h: '#f6e0c4', s: '#cfc6b6', p: '#b9a3cf' };
-  const sc = 5,
-    cw = 18 * sc,
-    cx = Math.round(VW / 2 - cw / 2),
-    cy = 128 - 11 * sc + 6;
-  CUP.forEach((row, j) => {
-    for (let i = 0; i < row.length; i++) {
-      const ch = row[i];
-      if (ch === '.') continue;
-      g.fillStyle = CP[ch];
-      g.fillRect(cx + i * sc, cy + j * sc, sc, sc);
+  // sul tavolo: la piantina di canapa, il barattolo delle cime e il posacenere con la canna.
+  // Arriva l'accendino, la brace si accende, e il fumo sale fino a disegnare una foglia.
+  const cx = Math.round(VW / 2),
+    R = (x, y, w, h, c) => {
+      g.fillStyle = c;
+      g.fillRect(Math.round(x), Math.round(y), w, h);
+    };
+  // piantina in vaso, a sinistra
+  const px = cx - 105;
+  R(px - 10, 110, 20, 18, '#b8603a');
+  R(px - 10, 110, 20, 3, '#d8804a');
+  R(px - 1, 72, 3, 38, '#2f7a4a');
+  const fan = (fx, fy, s, sw) => {
+    const L = [[0, -1], [0, -2], [0, -3], [0, -4], [-1, -1], [-2, -2], [-3, -3], [1, -1], [2, -2], [3, -3], [-2, 0], [-3, 0], [2, 0], [3, 0]];
+    L.forEach(([a, b]) => R(fx + a * s + sw, fy + b * s, s, s, '#3f9a5c'));
+    R(fx + sw, fy, s, s, '#5cc07a');
+  };
+  const sw = Math.round(Math.sin(T * 0.8) * 1.5);
+  fan(px - 9, 102, 3, sw);
+  fan(px + 10, 96, 3, -sw);
+  fan(px, 84, 3, sw);
+  R(px - 2 + sw, 66, 6, 6, '#a8e08a');
+  R(px + sw, 65, 2, 2, '#ff9f43');
+  // barattolo di vetro con le cime, a destra
+  const jx = cx + 80;
+  R(jx, 96, 26, 32, 'rgba(200,230,255,.35)');
+  R(jx, 92, 26, 5, '#c9a27a');
+  for (let i = 0; i < 5; i++) R(jx + 3 + (i % 3) * 7, 108 + Math.floor(i / 3) * 8, 7, 7, ['#5cc07a', '#c77dff', '#a8e08a', '#7bd389', '#ffd166'][i]);
+  R(jx + 3, 98, 3, 24, 'rgba(255,255,255,.35)');
+  // posacenere
+  R(cx - 46, 118, 92, 10, '#5a5a6a');
+  R(cx - 46, 118, 92, 3, '#8a8a9a');
+  R(cx - 40, 121, 80, 3, '#3a3a4a');
+  // la canna appoggiata, un po' inclinata, con il filtro
+  const tipX = cx + 30,
+    tipY = 103;
+  for (let i = 0; i <= 70; i++) {
+    const x = cx - 40 + i,
+      y = 118 - i * 0.2,
+      th = Math.round(4 + i * 0.05);
+    R(x, y - th, 1, th, i < 12 ? '#e0b070' : i > 66 ? '#9a9aa8' : '#f4f1de');
+  }
+  const acceso = lt > 2.1;
+  if (lt > 0.8 && lt < 2.4) {
+    // l'accendino che arriva dal basso, con la fiamma che trema
+    const ly = lt < 1.2 ? lerp(160, 112, (lt - 0.8) / 0.4) : 112;
+    R(tipX - 1, ly, 10, 22, '#e63946');
+    R(tipX - 1, ly, 10, 3, '#cfd3e6');
+    if (lt > 1.2) {
+      const f = Math.floor(T * 14) % 2;
+      R(tipX + 2, ly - 7 - f, 4, 7 + f, '#ff9f43');
+      R(tipX + 3, ly - 5 - f, 2, 4, '#ffd166');
+      glowAt(tipX + 4, ly - 4, 22, '255,170,80', 0.25);
     }
-  });
-  for (let k = 0; k < 3; k++)
-    for (let j = 0; j < 14; j++) {
-      const yy = cy - 6 - j * 4 - ((T * 10) % 4),
-        xx = cx + cw * 0.25 + k * 13 + Math.sin(T * 1.5 + j * 0.5 + k * 2) * 4;
-      g.fillStyle = `rgba(240,240,255,${0.3 * (1 - j / 14)})`;
-      g.fillRect(Math.round(xx), Math.round(yy), 2, 2);
+  }
+  if (acceso) {
+    const p = 0.6 + 0.4 * Math.sin(T * 3);
+    R(tipX + 1, tipY - 5, 3, 5, p > 0.7 ? '#ffd166' : '#ff7a30');
+    glowAt(tipX + 2, tipY - 3, 14, '255,140,60', 0.2 * p);
+    // il fumo che sale e ondeggia
+    for (let k = 0; k < 2; k++)
+      for (let j = 0; j < 18; j++) {
+        const yy = tipY - 8 - j * 4 - ((T * 9) % 4),
+          xx = tipX + 2 + Math.sin(T * 1.3 + j * 0.45 + k * 2.4) * (2 + j * 0.4);
+        g.fillStyle = `rgba(225,232,225,${0.32 * (1 - j / 18) * clamp(lt - 2.1, 0, 1)})`;
+        g.fillRect(Math.round(xx), Math.round(yy), 2 + (j >> 3), 2 + (j >> 3));
+      }
+    // in alto il fumo disegna una foglia
+    const fa = clamp((lt - 3) / 1.6, 0, 1) * 0.4;
+    if (fa > 0) {
+      const LEAF = ['.....#.....', '....###....', '#...###...#', '##..###..##', '.##.###.##.', '..#######..', '##.#####.##', '.#########.', '....###....', '.....#.....'];
+      LEAF.forEach((row, j) =>
+        [...row].forEach((ch, i) => {
+          if (ch !== '#') return;
+          const wob = Math.sin(T * 1.6 + j * 0.6) * 1.2;
+          g.fillStyle = `rgba(230,238,230,${fa * (0.6 + 0.4 * Math.sin(T * 2 + i))})`;
+          g.fillRect(Math.round(tipX - 20 + i * 4 + wob), Math.round(18 + j * 4), 4, 4);
+        })
+      );
     }
-  g.fillStyle = 'rgba(255,200,130,.08)';
+  }
+  g.fillStyle = 'rgba(180,255,200,.05)';
   g.fillRect(0, 0, VW, VH);
 }
 function drawCine() {
@@ -849,12 +897,12 @@ function drawCine() {
       ctx.fillText('AFFITTASI', x, y);
     } else if (lt > 4.1 || Math.random() < 0.5) {
       ctx.font = `700 ${Math.round(8 * S)}px ${FONT}`;
-      ctx.shadowColor = '#ff4fa3';
+      ctx.shadowColor = '#5ee38a';
       ctx.shadowBlur = 16 * DPR;
-      ctx.fillStyle = '#ff4fa3';
+      ctx.fillStyle = '#5ee38a';
       ctx.fillText('RELAX', x, y);
       ctx.shadowBlur = 4 * DPR;
-      ctx.fillStyle = '#fff3f9';
+      ctx.fillStyle = '#eafff0';
       ctx.fillText('RELAX', x, y);
       ctx.shadowBlur = 0;
     }
