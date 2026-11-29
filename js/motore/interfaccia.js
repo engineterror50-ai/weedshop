@@ -1293,7 +1293,7 @@ document.addEventListener('change', e => {
 });
 function setHTML() {
   return `<div class="set"><label class="note" for="rn">Nome del weed shop</label><div class="line"><input id="rn" maxlength="22"><button id="rnb">Salva</button></div>
- <div class="card2"><h3>Suoni</h3><div class="line"><button id="snd" style="flex:1">Suoni: ${st.sound ? 'sì' : 'no'}</button><button id="mus" style="flex:1">Musica: ${st.musicOn ? 'sì' : 'no'}${st.music ? '' : ' (serve il giradischi)'}</button></div>
+ <div class="card2"><h3>Suoni</h3><div class="line"><button id="snd" style="flex:1">Suoni: ${st.sound ? 'sì' : 'no'}</button><button id="mus" style="flex:1">Musica: ${st.musicOn ? 'sì' : 'no'}</button></div>
  ${[
    ['m', 'Musica'],
    ['s', 'Effetti'],
@@ -1307,7 +1307,7 @@ function setHTML() {
  <div class="card2"><h3>Lettura</h3><div class="seg"><span>Velocità del testo</span>${['lenta', 'normale', 'veloce']
    .map(v => `<button data-tv="${v}" class="${(st.txtV || 'normale') === v ? 'on' : ''}">${v[0].toUpperCase() + v.slice(1)}</button>`)
    .join('')}</div>
- <button id="ttap">I racconti vanno avanti: ${st.txtTap ? 'quando tocco io' : 'da soli'}</button><button id="bigt">Testo grande: ${st.bigTxt ? 'sì' : 'no'}</button></div>
+ <button id="ttap">I racconti vanno avanti: ${st.txtTap ? 'quando tocco io' : 'da soli'}</button><button id="bigt">Testo grande: ${st.bigTxt ? 'sì' : 'no'}</button><button id="ppb">Primi piani di chi fuma: ${st.ppOff ? 'no' : 'sì'}</button></div>
  ${isApp() ? '' : `<button id="inst" class="big">Installa il gioco sul telefono</button>`}
  <div class="line"><button id="gtog" style="flex:1">Consigli di Nico: ${st.tutOff ? 'no' : 'sì'}</button><button id="grst" style="flex:1">Rivedi i consigli</button></div>
  <button id="fsb">Schermo intero</button><div class="line"><button id="pho" style="flex:1">Scatta una foto</button><button id="cin" style="flex:1">Rivedi l'introduzione</button></div><div class="line"><button id="exp" style="flex:1">Esporta salvataggio</button><button id="imp" style="flex:1">Importa salvataggio</button></div><button id="rst">Ricomincia da capo</button>
@@ -1602,6 +1602,11 @@ $('#pbody').addEventListener('click', e => {
   if (bt.id === 'ttap') {
     st.txtTap = st.txtTap ? 0 : 1;
     toast(st.txtTap ? 'I racconti aspettano il tuo tocco per andare avanti' : 'I racconti vanno avanti da soli (un tocco li accelera)');
+    renderPanel();
+    save();
+  }
+  if (bt.id === 'ppb') {
+    st.ppOff = st.ppOff ? 0 : 1;
     renderPanel();
     save();
   }

@@ -117,6 +117,10 @@ const NOVITA = [
   {
     id: 'gesti',
     t: 'Fra’, guardali bene adesso: aprono la bustina, macinano col grinder, stendono la cartina, caricano, rollano, leccano, chiudono e accendono. La canna si accorcia a ogni tiro, la cenere finisce nel posacenere, il fumo esce dal naso o ad anelli. Col bong l’acqua gorgoglia e la camera si riempie, e qualcuno tossisce. Il vapo ha il pallone che si sgonfia. E chi è fatto… ride da solo, si guarda le mani, viaggia nello spazio, va in para, sprofonda nel divanetto. Gli edibili? Salgono piano.'
+  },
+  {
+    id: 'primipiani',
+    t: 'Fra’, trucchetto: se tocchi uno che sta rollando, accendendo, tirando dal bong o che è partito per lo spazio, in alto a sinistra ti compare il suo primo piano, tutto ingrandito. Solo se lo tocchi tu, eh: poi sparisce da solo.'
   }
 ];
 
