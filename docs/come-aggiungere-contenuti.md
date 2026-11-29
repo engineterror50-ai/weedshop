@@ -63,7 +63,7 @@ Le battute con condizione funzionano dai **capitoli successivi** a quello della 
 lina: { n: 'Lina', l: {
   s: '#f6d2b0',   // pelle
   h: '#3b2418',   // capelli
-  hs: 11,         // pettinatura: 0 corti, 1 lunghi, 2 coda, 3 chignon, 4 ricci, 5 pochi capelli, 6 caschetto,
+  hs: 11,         // pettinatura: 0 corti, 1 lunghi, 2 coda, 3 chignon, 4 ricci, 5 pochi capelli, 6 caschetto, 15 dreadlocks, 16 berretto rasta,
                   // 7 a punte, 8 cappellino, 9 berretto col pon pon, 10 due chignon, 11 codini, 12 basco, 13 lunghi col fiore, 14 fiocco
   o: 1,           // vestito: 0 maglietta, 1 felpa, 2 cappotto, 3 vestito, 4 camicia e cravatta
   c1: '#90be6d',  // colore sopra
@@ -72,7 +72,7 @@ lina: { n: 'Lina', l: {
   ac: '#ffd166',  // colore di sciarpa, cuffie, fiocco, libro... (facoltativo)
   sh: '#f4f1de',  // scarpe (facoltativo)
   a: 'occhiali lentiggini',  // accessori: occhiali barba cuffie orecchino sciarpa lentiggini fiore rossetto
-                             //            farfallino cappello infermiera cuoco grembiule gilet
+                             //            farfallino cappello infermiera cuoco grembiule gilet occhialisole foglia
   act: 'book',    // cosa fa seduta: book phone news sketch guitar knit camera (facoltativo)
   pet: { k: 'gatto', n: 'Miso', c: '#e8a060', c2: '#b8703a' }  // animale: cane gatto coniglio uccellino (facoltativo)
 } }

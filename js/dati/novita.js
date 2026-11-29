@@ -89,6 +89,10 @@ const NOVITA = [
   {
     id: 'quattroventi',
     t: 'Fra’, notizie grosse! Alle 4:20 del pomeriggio tutto il locale accende insieme. La serra cresce durante il giorno e la sera si raccoglie. Chi ha la fame chimica si compra un dolce. E puoi comprare la cappa aspirafumo e le lampade viola per la serra. Ah, il gatto starnutisce se fumate troppo.'
+  },
+  {
+    id: 'stili',
+    t: 'Fra’, è arrivata roba nuova in negozio! Tre stili per il locale (Reggae, Coffeeshop di Amsterdam, Giungla verde), la vetrina dei bong da collezione, il distributore di cartine, la banca dei semi, e per il vaporizzatore il bong, la lampada lava, la finitura Purple Haze e gli adesivi con la foglia. E tra i clienti vedo un sacco di dreadlocks e berretti rasta.'
   }
 ];
 

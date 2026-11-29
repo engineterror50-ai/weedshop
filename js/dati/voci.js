@@ -34,7 +34,8 @@ const TIPO_P = {
   artista: { ape: 0.8 },
   musicista: { ape: 0.7, soc: 0.6 },
   influencer: { soc: 0.85, ene: 0.75 },
-  critico: { bro: 0.5, iro: 0.6 }
+  critico: { bro: 0.5, iro: 0.6 },
+  fattone: { cal: 0.85, ene: 0.2, iro: 0.6, soc: 0.6 }
 };
 // di cosa ama parlare: dai tratti e dal tipo
 const TRATTI_INT = {

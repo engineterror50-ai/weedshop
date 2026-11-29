@@ -42,7 +42,7 @@ const arcIds = new Set(D.ARCS.map(a => a.id));
 for (const [k, c] of Object.entries(D.CH)) {
   if (!c.n || !c.l) bad(`personaggio ${k}: servono n (nome) e l (aspetto)`);
   else {
-    if (!(c.l.hs >= 0 && c.l.hs <= 14)) bad(`personaggio ${k}: pettinatura hs ${c.l.hs} fuori da 0-14`);
+    if (!(c.l.hs >= 0 && c.l.hs <= 16)) bad(`personaggio ${k}: pettinatura hs ${c.l.hs} fuori da 0-16`);
     if (!(c.l.o >= 0 && c.l.o <= 4)) bad(`personaggio ${k}: vestito o ${c.l.o} fuori da 0-4`);
     for (const col of ['s', 'h', 'c1', 'c2'])
       if (!/^#[0-9a-f]{6}$/i.test(c.l[col] || '')) bad(`personaggio ${k}: colore ${col} mancante o non valido`);

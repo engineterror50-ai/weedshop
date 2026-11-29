@@ -118,6 +118,37 @@ function drawHair(L) {
       g.fillStyle = shade(hc, 0.7);
       hp(0, 0, 7, 1);
       break; // cappellino
+    case 15:
+      // dreadlocks: ciocche lunghe che scendono sulle spalle
+      cap();
+      g.fillStyle = H;
+      hp(-1, 0, 1, 7);
+      hp(8, 0, 1, 7);
+      hp(0, 3, 1, 6);
+      hp(7, 3, 1, 5);
+      g.fillStyle = lo;
+      hp(-1, 2, 1, 1);
+      hp(-1, 5, 1, 1);
+      hp(8, 3, 1, 1);
+      hp(8, 6, 1, 1);
+      g.fillStyle = hi;
+      hp(1, -1, 1, 1);
+      hp(5, -1, 1, 1);
+      break;
+    case 16:
+      // il berretto rasta, gonfio, a righe rosse gialle e verdi, con i dread sotto
+      g.fillStyle = H;
+      hp(-1, 1, 1, 6);
+      hp(8, 1, 1, 6);
+      g.fillStyle = '#2ec46b';
+      hp(-1, -1, 10, 2);
+      g.fillStyle = '#ffd166';
+      hp(0, -3, 9, 2);
+      g.fillStyle = '#e63946';
+      hp(1, -5, 7, 2);
+      g.fillStyle = '#1b1420';
+      hp(2, -6, 5, 1);
+      break;
     case 9:
       g.fillStyle = H;
       hp(0, 1, 2, 2);
@@ -638,6 +669,15 @@ function drawPerson(c) {
       g.fillStyle = shade(L.c1, 1.25);
       g.fillRect(x - 1, ty + 2, 3, 1); // maglietta con righina
   }
+  if (A.includes('foglia')) {
+    // la maglietta con la foglia stampata
+    g.fillStyle = '#7bd389';
+    g.fillRect(x, ty + 2, 1, 3);
+    g.fillRect(x - 1, ty + 2, 1, 1);
+    g.fillRect(x + 1, ty + 2, 1, 1);
+    g.fillRect(x - 2, ty + 3, 1, 1);
+    g.fillRect(x + 2, ty + 3, 1, 1);
+  }
   if (A.includes('grembiule')) {
     g.fillStyle = '#3a2b55';
     g.fillRect(x - 2, ty + 2, 5, 4);
@@ -743,6 +783,16 @@ function drawPerson(c) {
     hp(4, 3, 2, 1);
     hp(7, 3, 1, 1);
     hp(0, 3, 2, 1);
+  }
+  if (A.includes('occhialisole')) {
+    // occhiali da sole, anche al chiuso
+    g.fillStyle = '#1b1420';
+    hp(2, 3, 3, 2);
+    hp(5, 3, 3, 2);
+    hp(0, 3, 2, 1);
+    g.fillStyle = '#5a4a7a';
+    hp(3, 3, 1, 1);
+    hp(6, 3, 1, 1);
   }
   if (A.includes('barba')) {
     g.fillStyle = L.h;

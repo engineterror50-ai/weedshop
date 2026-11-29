@@ -82,6 +82,9 @@ const DEF = {
   grinder: 0,
   stove: 0,
   cappa: 0, // cappa aspirafumo
+  collezione: 0, // vetrina dei bong da collezione
+  dispenser: 0, // distributore di cartine e accendini
+  semi: 0, // banca dei semi
   lampade: 0, // lampade da coltivazione della serra
   umbr: 0,
   vetrina: 0,
@@ -213,6 +216,8 @@ function atm() {
     st.wifi * 2 +
     st.stove * 6 +
     (st.cappa || 0) * 5 +
+    (st.collezione || 0) * 4 +
+    (st.dispenser || 0) * 2 +
     st.umbr * 2 +
     st.lav * 3 +
     st.vetrina * 2 +
@@ -274,6 +279,8 @@ const priceOf = it => {
       (it.id === 'ramen' && st.perks.ramen ? 1.5 : 1) *
       (it.s === 'v' ? 1 + 0.15 * st.vetrina : 1) *
       (it.s === 'k' ? 1 + 0.2 * (st.lampade || 0) : 1) *
+      (st.collezione && (it.i === 'bong' || it.i === 'vape') ? 1.15 : 1) *
+      (FUMABILI.includes(it.i) ? 1 + 0.1 * (st.semi || 0) : 1) *
       (d && d.id === it.id ? 1.6 : 1) *
       (st.perks.alleanza ? 1.1 : 1)
   );

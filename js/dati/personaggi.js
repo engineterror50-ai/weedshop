@@ -114,8 +114,8 @@ const CH = {
       pet: { k: 'gatto', n: 'Ciuffo', c: '#e8a060', c2: '#b8703a' }
     }
   },
-  pippo: { n: 'Pippo', l: { s: '#eab88f', h: '#3b2418', hs: 4, o: 1, c1: '#ff9f43', c2: '#2b2d42', sh: '#7bd389', a: '' } },
-  dado: { n: 'Dado', l: { s: '#c98d63', h: '#1b1420', hs: 9, o: 1, c1: '#7bd389', c2: '#3d3a50', hc: '#ffd166', a: 'occhiali', act: 'sketch' } },
+  pippo: { n: 'Pippo', l: { s: '#eab88f', h: '#3b2418', hs: 4, o: 0, c1: '#ff9f43', c2: '#2b2d42', sh: '#7bd389', a: 'foglia' } },
+  dado: { n: 'Dado', l: { s: '#c98d63', h: '#1b1420', hs: 16, o: 1, c1: '#7bd389', c2: '#3d3a50', a: 'occhiali', act: 'sketch' } },
   marta: {
     n: 'Marta',
     l: { s: '#f6d2b0', h: '#c77dff', hs: 6, o: 1, c1: '#1b1420', c2: '#3d405b', a: 'cuffie orecchino', ac: '#4ff0ff', sh: '#ff4fa3' }
@@ -131,12 +131,12 @@ const CH = {
   },
   tonio: {
     n: 'Tonio',
-    l: { s: '#9a633f', h: '#1b1420', hs: 8, o: 1, c1: '#2b2d42', c2: '#3d405b', hc: '#e63946', a: 'barba orecchino', ac: '#ffd166', sh: '#f4f1de' }
+    l: { s: '#9a633f', h: '#1b1420', hs: 8, o: 1, c1: '#2b2d42', c2: '#3d405b', hc: '#e63946', a: 'barba orecchino occhialisole', ac: '#ffd166', sh: '#f4f1de' }
   },
   gaia: { n: 'Gaia', l: { s: '#f6d2b0', h: '#8a4a22', hs: 2, o: 0, c1: '#9ad7e8', c2: '#5b6190', a: 'infermiera', sh: '#f4f1de', act: 'phone' } },
   kofi: {
     n: 'Kofi',
-    l: { s: '#6b4129', h: '#1b1420', hs: 0, o: 1, c1: '#06d6a0', c2: '#2b2d42', a: 'cuffie', ac: '#ffd166', sh: '#e63946', act: 'phone' }
+    l: { s: '#6b4129', h: '#1b1420', hs: 15, o: 1, c1: '#06d6a0', c2: '#2b2d42', a: 'cuffie', ac: '#ffd166', sh: '#e63946', act: 'phone' }
   },
   ruggero: { n: 'Ruggero', l: { s: '#d9a07a', h: '#6a6a6a', hs: 0, o: 0, c1: '#5a6a4a', c2: '#2b2d42', a: 'barba', sh: '#5a3a28' } },
   vale: {
@@ -156,5 +156,6 @@ const TYPES = {
   artista: { n: 'Artista', w: 1, stay: 1.5, act: 'sketch' },
   musicista: { n: 'Musicista', w: 0.5, stay: 1.4, act: 'guitar' },
   influencer: { n: 'Influencer', w: 0.5, act: 'camera', tip: 1.5 },
-  critico: { n: 'Critico', w: 0, act: 'news' }
+  critico: { n: 'Critico', w: 0, act: 'news' },
+  fattone: { n: 'Fattone', w: 2.5, stay: 1.8, pat: 1.6, h: [16, 26] }
 };

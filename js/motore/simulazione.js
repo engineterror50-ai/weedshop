@@ -65,7 +65,7 @@ function randLook(type) {
   return {
     s: pick(SKIN),
     h: old ? pick(['#e8e4dc', '#b8b8c8', '#d0ccc4']) : pick(HAIR),
-    hs: old ? pick([0, 3, 5, 6, 12]) : Math.random() < 0.3 ? pick([8, 9, 9, 12]) : ri(0, 14), // tanti berretti e cappellini
+    hs: old ? pick([0, 3, 5, 6, 12]) : Math.random() < 0.4 ? pick([8, 9, 9, 12, 15, 15, 16]) : ri(0, 14), // tanti berretti, dreadlocks e berretti rasta
     o: type === 'critico' ? 4 : type === 'fretta' && Math.random() < 0.5 ? 4 : Math.random() < 0.35 ? 1 : ri(0, 3), // e tante felpe
     c1: type === 'critico' ? '#2b2d42' : pick(TOPS),
     c2: type === 'critico' ? '#9a1b2a' : pick(BOTS),
@@ -81,7 +81,9 @@ function randLook(type) {
       Math.random() < 0.14 ? 'lentiggini' : '',
       Math.random() < 0.08 ? 'fiore' : '',
       type === 'nonno' && Math.random() < 0.3 ? 'cappello' : '',
-      Math.random() < 0.06 ? 'farfallino' : ''
+      Math.random() < 0.06 ? 'farfallino' : '',
+      Math.random() < 0.1 ? 'occhialisole' : '',
+      Math.random() < 0.14 ? 'foglia' : ''
     ]
       .filter(Boolean)
       .join(' '),
