@@ -84,14 +84,14 @@ function tap(e) {
       }
     }
   }
-  if (x > counterX - 50) tapCounter();
+  if (x > counterX - 50 && x < CEND + 6) tapCounter();
 }
 function inCounter(e) {
   const r = cv.getBoundingClientRect();
   const x = ((e.clientX - r.left) * DPR) / S + camX,
     y = ((e.clientY - r.top) * DPR) / S;
   if (slots.some((sl, i) => sl.k < cols && Math.abs(x - sl.x) < 18 && y > sl.y - 26 && y < sl.y + 5)) return false;
-  return x > counterX - 8 && !(st.cat && Math.abs(x - (counterX + 37)) < 7 && y > 86 && y < 99);
+  return x > counterX - 8 && x < CEND + 4 && !(st.cat && Math.abs(x - (counterX + 37)) < 7 && y > 86 && y < 99);
 }
 function tapCounter() {
   initAudio();
@@ -106,7 +106,7 @@ function tapCounter() {
   st.tapServe++;
   sfx('tap');
   for (let i = 0; i < 3; i++)
-    parts.push({ x: W - 20 + rnd(-3, 3), y: 86, vx: rnd(-10, 10), vy: rnd(-16, -6), t: 0.6, max: 0.6, k: 'spark' });
+    parts.push({ x: CEND - 20 + rnd(-3, 3), y: 86, vx: rnd(-10, 10), vy: rnd(-16, -6), t: 0.6, max: 0.6, k: 'spark' });
   if (q.prog >= q.order.t) serve(q, 0);
   return true;
 }

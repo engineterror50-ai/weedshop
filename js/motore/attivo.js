@@ -236,7 +236,7 @@ function incidentTick(dt) {
   }
   incid = incid.filter(I => I.t > 0);
   if (machTilt) {
-    if (Math.random() < dt * 2) parts.push({ x: W - 20 + rnd(-6, 6), y: 80, vx: rnd(-8, 8), vy: rnd(-14, -6), t: 1.6, max: 1.6, k: 'smoke' });
+    if (Math.random() < dt * 2) parts.push({ x: CEND - 20 + rnd(-6, 6), y: 80, vx: rnd(-8, 8), vy: rnd(-14, -6), t: 1.6, max: 1.6, k: 'smoke' });
   }
   if (!regia.live) incT -= dt;
   if (incT > 0 || incid.length >= 2 || rush || st.served < 40) return;
@@ -303,16 +303,16 @@ function drawIncidents() {
     }
     drawEmote(x - 2, y - (I.k === 'ombrello' ? 22 : 14) - Math.round(Math.abs(Math.sin(T * 5)) * 2), 'excl');
   }
-  if (machTilt) drawEmote(W - 22, 66 - Math.round(Math.abs(Math.sin(T * 6)) * 2), 'excl');
+  if (machTilt) drawEmote(CEND - 22, 66 - Math.round(Math.abs(Math.sin(T * 6)) * 2), 'excl');
 }
 function tapIncident(x, y) {
-  if (machTilt && x > W - 30 && x < W - 8 && y > 70 && y < 100) {
+  if (machTilt && x > CEND - 30 && x < CEND - 8 && y > 70 && y < 100) {
     machTilt--;
     sfx('knock');
     for (let i = 0; i < 3; i++)
-      parts.push({ x: W - 20 + rnd(-4, 4), y: 88, vx: rnd(-6, 6), vy: rnd(-10, -4), t: 0.6, max: 0.6, k: 'spark' });
+      parts.push({ x: CEND - 20 + rnd(-4, 4), y: 88, vx: rnd(-6, 6), vy: rnd(-10, -4), t: 0.6, max: 0.6, k: 'spark' });
     if (!machTilt)
-      incidentDone(W - 20, 84, pick(['Riparata! Si riparte.', 'Un colpetto al punto giusto. Come faceva il vecchio budtender.']));
+      incidentDone(CEND - 20, 84, pick(['Riparata! Si riparte.', 'Un colpetto al punto giusto. Come faceva il vecchio budtender.']));
     return true;
   }
   const I = incid.find(I => Math.abs(x - I.x) < 9 && y > I.y - 18 && y < I.y + 5);

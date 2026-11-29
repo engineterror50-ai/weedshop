@@ -161,8 +161,16 @@ const ARCS = [
     perk: 'band',
     pt: 'La consolle di Marta nell’angolo: serate di musica più spesso (+5 Atmosfera)',
     end: {
-      'dj4=insieme': { n: 'A quattro mani', perk: 'band', pt: 'La consolle di Marta nell’angolo: serate di musica più spesso (+5 Atmosfera)' },
-      'dj4=tempo': { n: 'Piano, come la pioggia', perk: 'band', pt: 'La consolle di Marta nell’angolo: serate di musica più spesso (+5 Atmosfera)' }
+      'dj4=insieme': {
+        n: 'A quattro mani',
+        perk: 'band',
+        pt: 'La consolle di Marta nell’angolo: serate di musica più spesso (+5 Atmosfera)'
+      },
+      'dj4=tempo': {
+        n: 'Piano, come la pioggia',
+        perk: 'band',
+        pt: 'La consolle di Marta nell’angolo: serate di musica più spesso (+5 Atmosfera)'
+      }
     },
     ch: [
       {
@@ -171,7 +179,7 @@ const ARCS = [
         who: ['marta'],
         l: [
           [0, '*entra con le cuffie al collo e gli occhi di chi non dorme da due giorni*'],
-          [0, 'Una canna leggera. Stanotte suono alle due e ho la testa piena di rumore.'],
+          [0, 'Un grammo di qualcosa di leggero. Stanotte suono alle due e ho la testa piena di rumore.'],
           [0, 'Faccio la DJ. Lofi, elettronica, roba così. Ma c’è un suono che cerco da anni e non trovo.'],
           [0, 'La pioggia. Non quella registrata. Quella vera, che batte su una vetrina come questa.'],
           [0, '*chiude gli occhi e ascolta*'],
@@ -275,7 +283,11 @@ const ARCS = [
         r: 56,
         l: [
           [0, 'Abbiamo finito il pezzo. Si chiama come il tuo locale.', 'dj3=pezzo'],
-          [0, 'Siamo usciti senza consolle. Abbiamo camminato sotto la pioggia per tre ore e non abbiamo mai parlato di musica.', 'dj3=serata'],
+          [
+            0,
+            'Siamo usciti senza consolle. Abbiamo camminato sotto la pioggia per tre ore e non abbiamo mai parlato di musica.',
+            'dj3=serata'
+          ],
           [1, 'Ho detto... la frase. Quella vera.'],
           [0, 'L’ha detta tutta d’un fiato, sotto una tettoia, mentre passava un camion. Non ho capito niente.'],
           [1, '*panico*'],
@@ -313,7 +325,11 @@ const ARCS = [
           [0, '*sistema la consolle nell’angolo, accanto al giradischi*'],
           [1, 'Ho attaccato un microfono alla vetrina. Stasera suona anche lei.'],
           [0, 'Prima di cominciare: grazie. Senza questo posto avrei ancora la testa piena di rumore.'],
-          [0, 'Stasera suoniamo insieme. A quattro mani, come ci hai detto tu. O come ci siamo detti noi, non mi ricordo più.', 'dj4=insieme'],
+          [
+            0,
+            'Stasera suoniamo insieme. A quattro mani, come ci hai detto tu. O come ci siamo detti noi, non mi ricordo più.',
+            'dj4=insieme'
+          ],
           [0, 'Stasera suono io, e Sami sta in prima fila. Andiamo piano anche in questo. E va benissimo così.', 'dj4=tempo'],
           [1, '*alza il volume della pioggia*']
         ]
@@ -408,7 +424,10 @@ const ARCS = [
           [0, 'Ho una notizia. Al circolo hanno saputo che vengo qui.'],
           [0, 'Metà mi hanno tolto il saluto. L’altra metà mi ha chiesto l’indirizzo.'],
           [0, 'Sabato arrivano in sei. Tutti col bastone e la curiosità.'],
-          [0, 'Mia figlia ha detto che a settantadue anni non ci si rende ridicoli. Io le ho detto che a settantadue anni si fa quello che non si è fatto a venti.'],
+          [
+            0,
+            'Mia figlia ha detto che a settantadue anni non ci si rende ridicoli. Io le ho detto che a settantadue anni si fa quello che non si è fatto a venti.'
+          ],
           {
             c: {
               q: 'Ottavio si fa serio: «Ho esagerato, con mia figlia?»',
@@ -461,7 +480,11 @@ const ARCS = [
     perk: 'alleanza',
     pt: 'Lucia ti ha rinegoziato l’affitto e i fornitori (+10% sui guadagni)',
     end: {
-      'lucia3=studio': { n: 'Le finestre che si aprono', perk: 'alleanza', pt: 'Lucia ti ha rinegoziato l’affitto e i fornitori (+10% sui guadagni)' },
+      'lucia3=studio': {
+        n: 'Le finestre che si aprono',
+        perk: 'alleanza',
+        pt: 'Lucia ti ha rinegoziato l’affitto e i fornitori (+10% sui guadagni)'
+      },
       'lucia3=ricorso': { n: 'L’appello', perk: 'alleanza', pt: 'Lucia ti ha rinegoziato l’affitto e i fornitori (+10% sui guadagni)' }
     },
     ch: [
@@ -573,7 +596,11 @@ const ARCS = [
         l: [
           [0, '*entra senza sacco della biancheria, senza telefono e con un sorriso strano*'],
           [0, 'Mi sono licenziata. Ho aperto uno studio in due stanze, qui all’angolo. Le finestre si aprono.', 'lucia3=studio'],
-          [0, 'Abbiamo vinto l’appello. La signora resta nella sua casa. Mi ha fatto una crostata. L’ho mangiata in macchina, piangendo.', 'lucia3=ricorso'],
+          [
+            0,
+            'Abbiamo vinto l’appello. La signora resta nella sua casa. Mi ha fatto una crostata. L’ho mangiata in macchina, piangendo.',
+            'lucia3=ricorso'
+          ],
           [0, 'E oggi ho riso tre volte. Le ho contate. Pippo dice che è il record del quartiere.'],
           [0, 'Già che c’ero, ho rinegoziato l’affitto del locale per te. E i fornitori. Ti fanno uno sconto. Non chiedere come.']
         ]
@@ -600,7 +627,7 @@ const ARCS = [
         r: 12,
         l: [
           [0, '*entra con la felpa del magazzino, si siede, si tira su il cappuccio*'],
-          [0, 'Una canna, grazie. ...Non mi riconosci, vero? Meglio così.'],
+          [0, 'Un grammo di Critical, grazie. ...Non mi riconosci, vero? Meglio così.'],
           [0, 'Quindici anni fa avevo una canzone alla radio. «Sotto i palazzi». La cantavano tutti.'],
           [0, 'Adesso carico scatoloni dalle sei alle due. Turno di notte. E al magazzino mi chiamano «quello che faceva il rapper».'],
           {
@@ -653,7 +680,10 @@ const ARCS = [
                   t: '«Leggimene una. Di quelle vecchie.»',
                   f: 'tonio2=leggi',
                   r: [
-                    [0, '*legge a bassa voce, quasi cantando* «Sotto i palazzi la luna non c’è, ma c’è mia madre che aspetta il tram con me»...'],
+                    [
+                      0,
+                      '*legge a bassa voce, quasi cantando* «Sotto i palazzi la luna non c’è, ma c’è mia madre che aspetta il tram con me»...'
+                    ],
                     [0, 'Era bella, eh? Ero bravo. Ero proprio bravo.']
                   ]
                 }
@@ -734,7 +764,11 @@ const ARCS = [
         l: [
           [0, '*sale sulla cassa di legno nell’angolo, con il microfono tra le mani che tremano*'],
           [0, 'Ieri ho cantato al club. Settanta persone. La strofa lenta l’hanno cantata con me. Tutti.', 'tonio4=palco'],
-          [0, 'Stasera qui è venuto un ragazzo del magazzino. Ha un quaderno anche lui. Gli ho lasciato il microfono per primo.', 'tonio4=ragazzi'],
+          [
+            0,
+            'Stasera qui è venuto un ragazzo del magazzino. Ha un quaderno anche lui. Gli ho lasciato il microfono per primo.',
+            'tonio4=ragazzi'
+          ],
           [0, 'Al magazzino ci vado ancora, eh. Ma adesso quando mi chiamano «rapper» rispondo «presente».'],
           [0, 'Il primo giorno ti ricordavi la strofa lenta. Mi hai salvato con una strofa.', 'tonio1=fan'],
           [0, 'Il primo giorno mi hai lasciato essere solo Tonio. È da lì che ho ricominciato.', 'tonio1=solo'],
@@ -742,7 +776,10 @@ const ARCS = [
         ]
       }
     ],
-    rt: [[[0, '*muove le labbra su una rima nuova, battendo il tempo sul tavolo*']], [[0, 'Stanotte al magazzino ho trovato la rima con «scatolone». Non te la dico.']]]
+    rt: [
+      [[0, '*muove le labbra su una rima nuova, battendo il tempo sul tavolo*']],
+      [[0, 'Stanotte al magazzino ho trovato la rima con «scatolone». Non te la dico.']]
+    ]
   },
   {
     id: 'gaia',
@@ -755,8 +792,16 @@ const ARCS = [
     perk: 'notturni',
     pt: 'Gaia porta i colleghi dopo il turno: dopo mezzanotte arrivano il doppio dei clienti',
     end: {
-      'gaia4=proteggi': { n: 'Il giorno libero', perk: 'notturni', pt: 'Gaia porta i colleghi dopo il turno: dopo mezzanotte arrivano il doppio dei clienti' },
-      'gaia4=risata': { n: 'La risata più forte', perk: 'notturni', pt: 'Gaia porta i colleghi dopo il turno: dopo mezzanotte arrivano il doppio dei clienti' }
+      'gaia4=proteggi': {
+        n: 'Il giorno libero',
+        perk: 'notturni',
+        pt: 'Gaia porta i colleghi dopo il turno: dopo mezzanotte arrivano il doppio dei clienti'
+      },
+      'gaia4=risata': {
+        n: 'La risata più forte',
+        perk: 'notturni',
+        pt: 'Gaia porta i colleghi dopo il turno: dopo mezzanotte arrivano il doppio dei clienti'
+      }
     },
     ch: [
       {
@@ -783,7 +828,10 @@ const ARCS = [
                   t: '«A cosa pensi, quando non dormi?»',
                   f: 'gaia1=pensa',
                   r: [
-                    [0, 'Ai pazienti. A quelli che non ce l’hanno fatta. A quelli che ho dovuto lasciare in corridoio perché non c’erano letti.'],
+                    [
+                      0,
+                      'Ai pazienti. A quelli che non ce l’hanno fatta. A quelli che ho dovuto lasciare in corridoio perché non c’erano letti.'
+                    ],
                     [0, 'Scusa. Non dovrei dirlo a uno sconosciuto.']
                   ]
                 }
@@ -797,7 +845,10 @@ const ARCS = [
         r: 30,
         l: [
           [0, 'Sono tre mesi che non ho un giorno libero vero. Siamo in pochi. Se manco io, manca qualcuno al letto di qualcuno.'],
-          [0, 'Ieri una collega mi ha detto: «Gaia, sorridi sempre». Lo so. È il sorriso di plastica. Lo metto alle sei e lo tolgo alle diciotto.'],
+          [
+            0,
+            'Ieri una collega mi ha detto: «Gaia, sorridi sempre». Lo so. È il sorriso di plastica. Lo metto alle sei e lo tolgo alle diciotto.'
+          ],
           [0, 'A casa non sento più niente. Né triste né felice. Niente. Come se fossi spenta.'],
           [0, '*guarda i clienti che ridono al tavolo vicino* Una volta ero quella che rideva più forte.'],
           {
@@ -868,7 +919,11 @@ const ARCS = [
         r: 55,
         l: [
           [0, 'Sono andata allo sportello. C’era una psicologa gentilissima, con le scarpe da ginnastica.', 'gaia3=chiama'],
-          [0, 'Ho preso due settimane, e il medico mi ha detto di andare anche da una psicologa. La caposala mi ha abbracciata: aspettava che lo chiedessi da mesi.', 'gaia3=giorni'],
+          [
+            0,
+            'Ho preso due settimane, e il medico mi ha detto di andare anche da una psicologa. La caposala mi ha abbracciata: aspettava che lo chiedessi da mesi.',
+            'gaia3=giorni'
+          ],
           [0, 'Mi ha detto che non sono rotta. Sono stanca da troppo tempo, e dalla stanchezza si torna. Piano.'],
           [0, 'Ieri ho dormito nove ore. Nove! Mi sono svegliata e non sapevo che giorno fosse. Bellissimo.'],
           [0, 'Ho anche pianto per un film brutto. Alla fine moriva il cane. Ho pianto come una fontana.'],
@@ -1026,7 +1081,11 @@ const ARCS = [
         who: ['kofi', 'rosa'],
         l: [
           [0, '*entra in bici, suonando il campanello dentro il locale*'],
-          [0, 'Guardate! Il barattolo si è riempito in tre giorni. Hanno messo soldi anche i clienti che non conosco. Anche il gatto, credo.', 'kofi3=colletta'],
+          [
+            0,
+            'Guardate! Il barattolo si è riempito in tre giorni. Hanno messo soldi anche i clienti che non conosco. Anche il gatto, credo.',
+            'kofi3=colletta'
+          ],
           [0, 'La bici del nonno di Nico! L’abbiamo sistemata insieme. Adesso ho le gambe di un ciclista olimpico.', 'kofi3=cantina'],
           [1, 'E i rider si sono organizzati: la notte tornano a casa in gruppo, così nessuno resta da solo.'],
           [0, 'Ama mi ha mandato un vocale. Ha passato l’esame di anatomia. Trenta.'],
@@ -1062,7 +1121,7 @@ const ARCS = [
         r: 25,
         l: [
           [0, '*entra, guarda la porta due volte prima di sedersi, con la schiena al muro*'],
-          [0, 'Una canna. ...Si paga prima? Scusi. Sono fuori allenamento.'],
+          [0, 'Un grammo. Di... quella lì, la più semplice. ...Si paga prima? Scusi. Sono fuori allenamento.'],
           [0, 'Sono uscito martedì. Sei anni. Non le dico per cosa: non serve, e non sono più quello.'],
           [0, 'Il mondo è andato avanti. I telefoni sono diversi, i prezzi sono diversi. Mia figlia è cresciuta e non mi risponde.'],
           {
@@ -1189,14 +1248,21 @@ const ARCS = [
         l: [
           [0, 'Il coltivatore mi ha preso. Prima in prova, adesso fisso. Le cime di questa settimana le ho curate io.', 'ruggero2=serra'],
           [0, 'Lucia mi ha sistemato le carte. Ho un contratto vero. E da domani do una mano al bancone, se mi vuoi.', 'ruggero2=lucia'],
-          [0, 'Le ho risposto. Una lettera ogni domenica. Lei non risponde sempre. Ma le legge: me l’ha detto mio fratello.', 'ruggero4=rispondi'],
+          [
+            0,
+            'Le ho risposto. Una lettera ogni domenica. Lei non risponde sempre. Ma le legge: me l’ha detto mio fratello.',
+            'ruggero4=rispondi'
+          ],
           [0, 'Ho aspettato. Ieri mi ha mandato una foto. Lei, al mare. Niente scritto. Solo la foto. Basta e avanza.', 'ruggero4=aspetta'],
           [0, 'Sei anni fa ho fatto una cosa sbagliata. Ho pagato. Adesso faccio una cosa giusta al giorno. Le conto.'],
           [0, '*si guarda le mani, sporche di terra* Adesso queste mani fanno crescere le cose.']
         ]
       }
     ],
-    rt: [[[0, '*ha le unghie piene di terra e non le nasconde più*']], [[0, 'Oggi la cosa giusta è stata riparare la sedia del circolo. Domani vediamo.']]]
+    rt: [
+      [[0, '*ha le unghie piene di terra e non le nasconde più*']],
+      [[0, 'Oggi la cosa giusta è stata riparare la sedia del circolo. Domani vediamo.']]
+    ]
   },
   {
     id: 'vale',
@@ -1214,9 +1280,12 @@ const ARCS = [
         r: 30,
         l: [
           [0, '*entra tenendo il telefono a faccia in giù sul palmo, come una cosa che scotta*'],
-          [0, 'Una canna leggera, per favore. Aspetto una telefonata di mia madre e ho il cuore in gola.'],
+          [0, 'Mezzo grammo di qualcosa di leggero, per favore. Aspetto una telefonata di mia madre e ho il cuore in gola.'],
           [0, 'Mi chiamo Valentina. Vale. Ho ventiquattro anni e da tre sto con Bea.'],
-          [0, 'I miei genitori pensano che Bea sia «la mia coinquilina». Domenica vengono a pranzo. A casa nostra. Dove c’è un letto solo.'],
+          [
+            0,
+            'I miei genitori pensano che Bea sia «la mia coinquilina». Domenica vengono a pranzo. A casa nostra. Dove c’è un letto solo.'
+          ],
           {
             c: {
               q: 'Il telefono vibra. Vale lo guarda e non risponde.',
@@ -1244,8 +1313,14 @@ const ARCS = [
         r: 45,
         l: [
           [0, 'Bea dice che è pronta a tutto. Anche a fare la coinquilina per altri dieci anni. Ma io non voglio che lo faccia.'],
-          [0, 'Ho comprato un altro letto. Pieghevole. Per domenica. L’ho montato, e poi mi sono seduta per terra e mi sono messa a piangere.'],
-          [0, 'Non per il letto. Perché nascondere l’amore della mia vita dentro un letto pieghevole mi è sembrata la cosa più triste del mondo.'],
+          [
+            0,
+            'Ho comprato un altro letto. Pieghevole. Per domenica. L’ho montato, e poi mi sono seduta per terra e mi sono messa a piangere.'
+          ],
+          [
+            0,
+            'Non per il letto. Perché nascondere l’amore della mia vita dentro un letto pieghevole mi è sembrata la cosa più triste del mondo.'
+          ],
           {
             c: {
               q: 'Vale guarda il fumo che sale verso la lampada.',
@@ -1319,7 +1394,10 @@ const ARCS = [
         ]
       }
     ],
-    rt: [[[0, '*fa vedere a tutti una foto di Bea con una teglia gigante*']], [[0, 'Mio padre adesso chiama Bea per le ricette. Mi ha sostituita.']]]
+    rt: [
+      [[0, '*fa vedere a tutti una foto di Bea con una teglia gigante*']],
+      [[0, 'Mio padre adesso chiama Bea per le ricette. Mi ha sostituita.']]
+    ]
   },
   {
     id: 'fanzine',
@@ -1332,8 +1410,16 @@ const ARCS = [
     perk: 'fanzine',
     pt: 'Il giornale del locale (+3 Atmosfera)',
     end: {
-      'fanzine4=fattone': { n: 'Il Fattone Quotidiano', perk: 'fanzine', pt: 'Il giornale del locale: «Il Fattone Quotidiano» (+3 Atmosfera)' },
-      'fanzine4=nuvola': { n: 'La Gazzetta della Nuvola', perk: 'fanzine', pt: 'Il giornale del locale: «La Gazzetta della Nuvola» (+3 Atmosfera)' },
+      'fanzine4=fattone': {
+        n: 'Il Fattone Quotidiano',
+        perk: 'fanzine',
+        pt: 'Il giornale del locale: «Il Fattone Quotidiano» (+3 Atmosfera)'
+      },
+      'fanzine4=nuvola': {
+        n: 'La Gazzetta della Nuvola',
+        perk: 'fanzine',
+        pt: 'Il giornale del locale: «La Gazzetta della Nuvola» (+3 Atmosfera)'
+      },
       'fanzine4=cartina': { n: 'La Cartina', perk: 'fanzine', pt: 'Il giornale del locale: «La Cartina» (+3 Atmosfera)' }
     },
     ch: [
@@ -1555,7 +1641,11 @@ const ARCS = [
         r: 88,
         l: [
           [0, '*sale sulla cassa di legno, con il locale pieno fino alla porta*'],
-          [0, 'Pippo e Dado hanno parlato del gatto per dieci minuti. La gente piangeva dal ridere. Il gatto se n’è andato offeso.', 'serata2=filosofi'],
+          [
+            0,
+            'Pippo e Dado hanno parlato del gatto per dieci minuti. La gente piangeva dal ridere. Il gatto se n’è andato offeso.',
+            'serata2=filosofi'
+          ],
           [0, 'Nico ha presentato con la camicia nuova. Ha detto «fra’» quaranta volte. Un applauso a ogni «fra’».', 'serata2=nico'],
           [1, 'Alle undici e mezza ho abbassato il volume per i vicini. E i vicini sono scesi a ballare.', 'serata1=vicini'],
           [1, 'C’era tutto il quartiere. Ottavio ha ballato con Gaia. Kofi ha fatto il trenino con i rider.', 'serata1=tutti'],
@@ -1580,8 +1670,16 @@ const ARCS = [
     perk: 'campagna',
     pt: 'Le cime della campagna di Iole e Bruno (+4 Atmosfera, la serra rende di più)',
     end: {
-      'campagna3=figlio': { n: 'Il figlio torna', perk: 'campagna', pt: 'Le cime della campagna di Iole e Bruno (+4 Atmosfera, la serra rende di più)' },
-      'campagna3=ragazzi': { n: 'I ragazzi del campo', perk: 'campagna', pt: 'Le cime della campagna di Iole e Bruno (+4 Atmosfera, la serra rende di più)' }
+      'campagna3=figlio': {
+        n: 'Il figlio torna',
+        perk: 'campagna',
+        pt: 'Le cime della campagna di Iole e Bruno (+4 Atmosfera, la serra rende di più)'
+      },
+      'campagna3=ragazzi': {
+        n: 'I ragazzi del campo',
+        perk: 'campagna',
+        pt: 'Le cime della campagna di Iole e Bruno (+4 Atmosfera, la serra rende di più)'
+      }
     },
     ch: [
       {
@@ -1650,7 +1748,11 @@ const ARCS = [
         l: [
           [0, 'È venuto. Nostro figlio. Si è seduto lì, con la cravatta, e ha preso una tisana.', 'campagna2=figlio'],
           [1, 'Gli ho fatto annusare le cime. Ha chiuso gli occhi. Ha detto: «Sa di casa».', 'campagna2=figlio'],
-          [1, 'Sono venuti in tre. Studenti di agraria. Uno ha gli orecchini, una ha i capelli blu. Lavorano come muli.', 'campagna2=ragazzi'],
+          [
+            1,
+            'Sono venuti in tre. Studenti di agraria. Uno ha gli orecchini, una ha i capelli blu. Lavorano come muli.',
+            'campagna2=ragazzi'
+          ],
           [0, 'La sera mangiano da noi. La casa è di nuovo piena di voci.', 'campagna2=ragazzi'],
           {
             c: {
@@ -1676,8 +1778,16 @@ const ARCS = [
         r: 78,
         l: [
           [0, '*arriva con tre cassette invece di una*'],
-          [1, 'Il ragazzo... nostro figlio... ha preso le ferie per la raccolta. Ha rovinato due paia di scarpe buone. Ride come quando aveva dieci anni.', 'campagna3=figlio'],
-          [1, 'I ragazzi hanno fatto un’etichetta. «Cime della quercia». C’è disegnata lei, la quercia. E sotto, piccoli, noi due.', 'campagna3=ragazzi'],
+          [
+            1,
+            'Il ragazzo... nostro figlio... ha preso le ferie per la raccolta. Ha rovinato due paia di scarpe buone. Ride come quando aveva dieci anni.',
+            'campagna3=figlio'
+          ],
+          [
+            1,
+            'I ragazzi hanno fatto un’etichetta. «Cime della quercia». C’è disegnata lei, la quercia. E sotto, piccoli, noi due.',
+            'campagna3=ragazzi'
+          ],
           [0, 'Le prime sono per te. Il resto, se le vuoi, sono del tuo bancone. A prezzi seri.', 'campagna1=seri'],
           [0, 'Le prime sono per te. Ci hai chiesto della collina. Non ce lo chiedeva più nessuno.', 'campagna1=collina'],
           [1, 'Settant’anni e ho ancora le mani sporche di terra. Che fortuna.']
@@ -1714,7 +1824,12 @@ const ARCS = [
                 {
                   t: '«Qui siamo più lenti. Più pioggia, più chiacchiere.»',
                   f: 'turista1=lenti',
-                  r: [[0, 'Più chiacchiere! Ad Amsterdam la gente fuma e guarda il canale. Qui la gente fuma e... racconta la vita. Mi piace.']]
+                  r: [
+                    [
+                      0,
+                      'Più chiacchiere! Ad Amsterdam la gente fuma e guarda il canale. Qui la gente fuma e... racconta la vita. Mi piace.'
+                    ]
+                  ]
                 },
                 {
                   t: '«Prima di tutto, la mappa va girata.»',
@@ -1758,7 +1873,11 @@ const ARCS = [
         r: 48,
         l: [
           [0, 'Ho portato le stroopwafel. Ottavio ne ha mangiate sei. Dice che si sposano bene con la tisana.', 'turista2=casa'],
-          [0, 'Ho trovato una stanza in affitto qui vicino. Un mese. Il mio capo si è accorto. Ha detto: «Porta le foto della pioggia».', 'turista2=resta'],
+          [
+            0,
+            'Ho trovato una stanza in affitto qui vicino. Un mese. Il mio capo si è accorto. Ha detto: «Porta le foto della pioggia».',
+            'turista2=resta'
+          ],
           [0, 'Quando torno ad Amsterdam dico a tutti: andate in quel weed shop sotto la pioggia. Chiedete del gatto.'],
           [0, 'Tot ziens, vuol dire arrivederci. Ma io dico: tot snel. A presto.'],
           [0, '*esce, abbassa la testa sotto lo stipite, sbaglia comunque e prende una testata. Ride.*']
@@ -1775,8 +1894,16 @@ const ARCS = [
     perk: 'cuscini',
     pt: 'Il divanetto di Carla e Mirko, con i cuscini nuovi (+3 Atmosfera)',
     end: {
-      'divanetto3=insieme': { n: 'Un divanetto per due', perk: 'cuscini', pt: 'Il divanetto di Carla e Mirko, con i cuscini nuovi (+3 Atmosfera)' },
-      'divanetto3=turni': { n: 'A giorni alterni', perk: 'cuscini', pt: 'Il divanetto di Carla e Mirko, con i cuscini nuovi (+3 Atmosfera)' }
+      'divanetto3=insieme': {
+        n: 'Un divanetto per due',
+        perk: 'cuscini',
+        pt: 'Il divanetto di Carla e Mirko, con i cuscini nuovi (+3 Atmosfera)'
+      },
+      'divanetto3=turni': {
+        n: 'A giorni alterni',
+        perk: 'cuscini',
+        pt: 'Il divanetto di Carla e Mirko, con i cuscini nuovi (+3 Atmosfera)'
+      }
     },
     ch: [
       {
@@ -1836,7 +1963,10 @@ const ARCS = [
                 {
                   t: '«Domani vi tengo il divanetto prenotato. A nome di tutti e due.»',
                   f: 'divanetto2=prenota',
-                  r: [[1, 'A nome di tutti e due... Suona come un appuntamento.'], [0, 'Non è un appuntamento. ...Alle nove?']]
+                  r: [
+                    [1, 'A nome di tutti e due... Suona come un appuntamento.'],
+                    [0, 'Non è un appuntamento. ...Alle nove?']
+                  ]
                 }
               ]
             }
@@ -1858,7 +1988,10 @@ const ARCS = [
                 {
                   t: '«Il divanetto è vostro. Di tutti e due. Fine della causa.»',
                   f: 'divanetto3=insieme',
-                  r: [[0, 'Di tutti e due.'], [1, 'Ma il bracciolo resta mio.']]
+                  r: [
+                    [0, 'Di tutti e due.'],
+                    [1, 'Ma il bracciolo resta mio.']
+                  ]
                 },
                 {
                   t: '«A giorni alterni. E la domenica si litiga.»',
@@ -1960,15 +2093,30 @@ const ARCS = [
         t: 'La nuova classe',
         r: 60,
         l: [
-          [0, 'Prima lezione di pianoforte. Il maestro ha vent’anni e mi dà del lei. Ho sbagliato tutto. Ero felicissima.', 'maestra2=rimandato'],
-          [0, 'Ho una classe nuova: il martedì, qui, tavolo in fondo. Kofi, un pensionato del circolo, un ragazzo che vuole fare il concorso. Studenti adulti, mai visti così attenti.', 'maestra2=adulti'],
+          [
+            0,
+            'Prima lezione di pianoforte. Il maestro ha vent’anni e mi dà del lei. Ho sbagliato tutto. Ero felicissima.',
+            'maestra2=rimandato'
+          ],
+          [
+            0,
+            'Ho una classe nuova: il martedì, qui, tavolo in fondo. Kofi, un pensionato del circolo, un ragazzo che vuole fare il concorso. Studenti adulti, mai visti così attenti.',
+            'maestra2=adulti'
+          ],
           [0, 'Ho scoperto una cosa: non smetti di essere maestra. Smetti solo di avere la campanella.'],
           [0, 'Il primo giorno mi hai chiesto chi ero. Adesso lo so: una che impara.', 'maestra1=imparare'],
-          [0, 'Ho scritto a Federico. Quello del disegno con le ali. Fa l’ingegnere. Mi ha risposto in un’ora: «Maestra! Ce l’ho anch’io, il disegno. La fotocopia».', 'maestra1=bambino']
+          [
+            0,
+            'Ho scritto a Federico. Quello del disegno con le ali. Fa l’ingegnere. Mi ha risposto in un’ora: «Maestra! Ce l’ho anch’io, il disegno. La fotocopia».',
+            'maestra1=bambino'
+          ]
         ]
       }
     ],
-    rt: [[[0, '*corregge il menù del locale con la penna rossa, con affetto*']], [[0, 'Oggi ho imparato una cosa nuova. Si chiama «fattanza». L’ho messa nel quaderno.']]]
+    rt: [
+      [[0, '*corregge il menù del locale con la penna rossa, con affetto*']],
+      [[0, 'Oggi ho imparato una cosa nuova. Si chiama «fattanza». L’ho messa nel quaderno.']]
+    ]
   },
   {
     id: 'chef',
@@ -1978,8 +2126,16 @@ const ARCS = [
     perk: 'furgone',
     pt: 'Il furgoncino della fame chimica di Salvo, fuori dalla porta (i dolci della vetrina costano di più)',
     end: {
-      'chef3=furgone': { n: 'Il furgoncino', perk: 'furgone', pt: 'Il furgoncino della fame chimica di Salvo, fuori dalla porta (i dolci della vetrina costano di più)' },
-      'chef3=stella': { n: 'La stella, a modo suo', perk: 'furgone', pt: 'Il furgoncino della fame chimica di Salvo, fuori dalla porta (i dolci della vetrina costano di più)' }
+      'chef3=furgone': {
+        n: 'Il furgoncino',
+        perk: 'furgone',
+        pt: 'Il furgoncino della fame chimica di Salvo, fuori dalla porta (i dolci della vetrina costano di più)'
+      },
+      'chef3=stella': {
+        n: 'La stella, a modo suo',
+        perk: 'furgone',
+        pt: 'Il furgoncino della fame chimica di Salvo, fuori dalla porta (i dolci della vetrina costano di più)'
+      }
     },
     ch: [
       {
@@ -1988,7 +2144,10 @@ const ARCS = [
         l: [
           [0, '*entra con la giacca da cuoco ancora addosso, sudato, e si lascia cadere sul divanetto*'],
           [0, 'Una stella Michelin. Ce l’ho da sette anni. Sette anni senza un sabato libero, senza una cena con mia sorella.'],
-          [0, 'Stasera un critico ha mandato indietro il piatto. «Manca di anima», ha scritto. Anima! Ci ho messo quattordici ore, in quel piatto.'],
+          [
+            0,
+            'Stasera un critico ha mandato indietro il piatto. «Manca di anima», ha scritto. Anima! Ci ho messo quattordici ore, in quel piatto.'
+          ],
           [0, '*guarda il cliente accanto che addenta un brownie con gli occhi chiusi*'],
           [0, 'Lui sì, che ha l’anima. Guarda come mangia.'],
           {
@@ -2066,15 +2225,30 @@ const ARCS = [
         r: 82,
         l: [
           [0, '*dalla vetrina si vede un furgoncino giallo con scritto «FAME CHIMICA — dalle 22 alle 4»*', 'chef3=furgone'],
-          [0, 'Ieri sera trecento toast. Un ragazzo mi ha abbracciato. Ha detto: «Mi hai salvato la vita». Era fatto, ma vale lo stesso.', 'chef3=furgone'],
-          [0, 'Lunedì sera, qui. Toast, ramen, brownie. La gente fa la fila sotto la pioggia per il piatto di uno stellato. In un piatto di carta.', 'chef3=stella'],
-          [0, 'Il critico è tornato. Ha mangiato il toast in piedi. Ha scritto: «Ritrovata l’anima». Gli ho detto che era nel formaggio.', 'chef3=stella'],
+          [
+            0,
+            'Ieri sera trecento toast. Un ragazzo mi ha abbracciato. Ha detto: «Mi hai salvato la vita». Era fatto, ma vale lo stesso.',
+            'chef3=furgone'
+          ],
+          [
+            0,
+            'Lunedì sera, qui. Toast, ramen, brownie. La gente fa la fila sotto la pioggia per il piatto di uno stellato. In un piatto di carta.',
+            'chef3=stella'
+          ],
+          [
+            0,
+            'Il critico è tornato. Ha mangiato il toast in piedi. Ha scritto: «Ritrovata l’anima». Gli ho detto che era nel formaggio.',
+            'chef3=stella'
+          ],
           [0, 'Il primo giorno mi hai fatto mangiare senza giudicare. Non lo facevo da sette anni.', 'chef1=assaggia'],
           [0, 'Il primo giorno mi hai chiesto quando mi divertivo. Adesso mi diverto ogni sera.', 'chef1=divertirti']
         ]
       }
     ],
-    rt: [[[0, 'Il segreto del toast? Il formaggio che cola. Il resto è fuffa.']], [[0, '*assaggia un biscotto del locale con aria professionale, poi ne prende un altro*']]]
+    rt: [
+      [[0, 'Il segreto del toast? Il formaggio che cola. Il resto è fuffa.']],
+      [[0, '*assaggia un biscotto del locale con aria professionale, poi ne prende un altro*']]
+    ]
   },
   {
     id: 'tatuaggi',
@@ -2084,7 +2258,11 @@ const ARCS = [
     perk: 'tatuaggi',
     pt: 'Lo studio di Lia è salvo: i clienti tornano più spesso (+3 Atmosfera)',
     end: {
-      'tatuaggi3=festa': { n: 'La festa dei tatuaggi', perk: 'tatuaggi', pt: 'Lo studio di Lia è salvo: i clienti tornano più spesso (+3 Atmosfera)' },
+      'tatuaggi3=festa': {
+        n: 'La festa dei tatuaggi',
+        perk: 'tatuaggi',
+        pt: 'Lo studio di Lia è salvo: i clienti tornano più spesso (+3 Atmosfera)'
+      },
       'tatuaggi3=murale': { n: 'Il murale', perk: 'tatuaggi', pt: 'Lo studio di Lia è salvo: i clienti tornano più spesso (+3 Atmosfera)' }
     },
     ch: [
@@ -2121,7 +2299,10 @@ const ARCS = [
         l: [
           [0, 'Ho fatto una cosa. Ho messo un cartello in vetrina: «Raccontami il tuo tatuaggio».'],
           [0, 'Sono venuti in venti. Ottavio voleva sapere se a settantadue anni si può fare una foglia piccola. Si può.'],
-          [0, 'Una signora ha pianto raccontando il nome del marito sul braccio. Tonio mi ha fatto vedere una rima tatuata sulla caviglia.'],
+          [
+            0,
+            'Una signora ha pianto raccontando il nome del marito sul braccio. Tonio mi ha fatto vedere una rima tatuata sulla caviglia.'
+          ],
           {
             c: {
               q: 'Lia ha un quaderno pieno di storie raccontate dai clienti.',
@@ -2146,7 +2327,11 @@ const ARCS = [
         r: 62,
         l: [
           [0, 'La festa è stata una follia. Trecento persone. Ognuno ha messo qualcosa nel barattolo.', 'tatuaggi2=festa'],
-          [0, 'Abbiamo dipinto il muro in quaranta. C’è una foglia per ogni storia. Il giornale di Pippo ci ha fatto la prima pagina.', 'tatuaggi2=murale'],
+          [
+            0,
+            'Abbiamo dipinto il muro in quaranta. C’è una foglia per ogni storia. Il giornale di Pippo ci ha fatto la prima pagina.',
+            'tatuaggi2=murale'
+          ],
           [0, 'E il proprietario? È passato. Ha visto. È entrato nello studio e mi ha chiesto una cosa.'],
           {
             c: {
@@ -2168,7 +2353,10 @@ const ARCS = [
         ]
       }
     ],
-    rt: [[[0, '*disegna una foglia sul tovagliolo e la regala al cliente accanto*']], [[0, 'Ottavio è venuto per la seconda foglia. Dice che la prima era sola.']]]
+    rt: [
+      [[0, '*disegna una foglia sul tovagliolo e la regala al cliente accanto*']],
+      [[0, 'Ottavio è venuto per la seconda foglia. Dice che la prima era sola.']]
+    ]
   },
   {
     id: 'taxi',
@@ -2241,7 +2429,11 @@ const ARCS = [
           [0, 'Stanotte ho fatto l’ultimo giro. Ho portato a casa una ragazza che piangeva per amore e un signore che cantava l’opera.'],
           [0, 'Poi ho parcheggiato qui davanti, ho spento il motore, e sono rimasto seduto mezz’ora.'],
           [0, 'Ho venduto la licenza a un giovane serio. Gli ho dato una regola sola: chi esce da qui fatto, lo porti tu.', 'taxi2=smetti'],
-          [0, 'Kofi ha preso la licenza. Gli ho insegnato le notti: chi ha bisogno di parlare, chi di stare zitto. E la regola, la prima.', 'taxi2=insegna'],
+          [
+            0,
+            'Kofi ha preso la licenza. Gli ho insegnato le notti: chi ha bisogno di parlare, chi di stare zitto. E la regola, la prima.',
+            'taxi2=insegna'
+          ],
           [0, 'Il primo giorno mi hai detto grazie. In trent’anni me l’hanno detto in tanti. Ma non così.', 'taxi1=grazie'],
           [0, 'Il primo giorno ti sei accorta degli occhi. Sei stata la prima. Anche prima di me.', 'taxi1=occhi'],
           [0, 'Adesso vengo qui a piedi. Lento. E la notte la guardo dal vetro, con voi.']
@@ -2268,7 +2460,10 @@ const ARCS = [
           [0, '*appoggia lo skateboard al tavolo con cura, e si siede piano, attenta alla gamba col tutore*'],
           [0, 'Nina. Ventidue anni. Skater. Ex skater. Ancora non so come dirlo.'],
           [0, 'Sei mesi fa sono caduta da una rampa. Ginocchio rotto in tre punti. Due operazioni.'],
-          [0, 'Il dolore non passa. Il medico del centro del dolore mi ha prescritto la cannabis, quella vera, in farmacia. Mi aiuta a dormire. Ma la tavola mi manca più della gamba.'],
+          [
+            0,
+            'Il dolore non passa. Il medico del centro del dolore mi ha prescritto la cannabis, quella vera, in farmacia. Mi aiuta a dormire. Ma la tavola mi manca più della gamba.'
+          ],
           {
             c: {
               q: 'Nina accarezza lo skateboard, pieno di adesivi.',
@@ -2281,7 +2476,12 @@ const ARCS = [
                 {
                   t: '«Raccontami del trick più bello che hai fatto.»',
                   f: 'nina1=trick',
-                  r: [[0, '*le si illuminano gli occhi* Un kickflip sopra un tavolino da picnic. Al primo tentativo. C’era il tramonto. Ho urlato.']]
+                  r: [
+                    [
+                      0,
+                      '*le si illuminano gli occhi* Un kickflip sopra un tavolino da picnic. Al primo tentativo. C’era il tramonto. Ho urlato.'
+                    ]
+                  ]
                 }
               ]
             }
@@ -2321,10 +2521,18 @@ const ARCS = [
         r: 76,
         l: [
           [0, 'Oggi sono salita sulla tavola. Ferma, sul tappeto. Ho tremato come una foglia. Carla ha pianto. Più di me.', 'nina2=passo'],
-          [0, 'Ho una squadra. Otto ragazze del quartiere, tra i diciotto e i quaranta. Il sabato nel parcheggio, io dalla panchina con la voce.', 'nina2=insegna'],
+          [
+            0,
+            'Ho una squadra. Otto ragazze del quartiere, tra i diciotto e i quaranta. Il sabato nel parcheggio, io dalla panchina con la voce.',
+            'nina2=insegna'
+          ],
           [0, 'Il dolore c’è ancora, certi giorni. Il medico mi segue, la cura la prendo come dice lui. Ma adesso c’è anche altro.'],
           [0, 'Il primo giorno mi hai detto che i tempi li decide il ginocchio. Ha deciso: piano, ma avanti.', 'nina1=tempi'],
-          [0, 'Il primo giorno mi hai fatto raccontare il kickflip del tramonto. Lo rifarò. Forse a trent’anni. Va bene lo stesso.', 'nina1=trick']
+          [
+            0,
+            'Il primo giorno mi hai fatto raccontare il kickflip del tramonto. Lo rifarò. Forse a trent’anni. Va bene lo stesso.',
+            'nina1=trick'
+          ]
         ]
       }
     ],
@@ -2370,8 +2578,14 @@ const ARCS = [
         r: 42,
         l: [
           [0, 'Ho aperto un podcast. «Le piante parlano». Primo episodio: intervista alla piantina del locale.'],
-          [0, 'Quarantasei ascolti. Quarantacinque sono di mia madre. Uno è di un professore di botanica che mi ha scritto «la prego, smetta».'],
-          [0, 'Però ho registrato anche le chiacchiere del locale, di sottofondo. E la gente mi scrive: «Che posto è quello? Voglio andarci».'],
+          [
+            0,
+            'Quarantasei ascolti. Quarantacinque sono di mia madre. Uno è di un professore di botanica che mi ha scritto «la prego, smetta».'
+          ],
+          [
+            0,
+            'Però ho registrato anche le chiacchiere del locale, di sottofondo. E la gente mi scrive: «Che posto è quello? Voglio andarci».'
+          ],
           {
             c: {
               q: 'Gianni ti mostra i messaggi degli ascoltatori sul telefono.',
@@ -2395,15 +2609,30 @@ const ARCS = [
         t: 'In diretta dalla pioggia',
         r: 58,
         l: [
-          [0, 'Il podcast adesso si chiama «Voci dal weed shop». Intervisto i clienti. Ottavio ha fatto il record: due ore sul pouf.', 'piante2=persone'],
-          [0, 'Il professore è venuto qui. Abbiamo registrato insieme. Lui spiega le radici, io faccio le domande stupide. Diecimila ascolti.', 'piante2=professore'],
+          [
+            0,
+            'Il podcast adesso si chiama «Voci dal weed shop». Intervisto i clienti. Ottavio ha fatto il record: due ore sul pouf.',
+            'piante2=persone'
+          ],
+          [
+            0,
+            'Il professore è venuto qui. Abbiamo registrato insieme. Lui spiega le radici, io faccio le domande stupide. Diecimila ascolti.',
+            'piante2=professore'
+          ],
           [0, 'La piantina ha la sua sigla. L’ha fatta Sami, con il suono delle foglie.'],
           [0, 'E comunque la piantina dice ancora ciao. Io la sento. Il professore no. Ma lui non ascolta abbastanza.', 'piante1=ciao'],
-          [0, 'E ogni episodio comincia con la pioggia. L’idea è tua. Te la sei mai presa la paternità? Te la do io: grazie.', 'piante1=pioggia']
+          [
+            0,
+            'E ogni episodio comincia con la pioggia. L’idea è tua. Te la sei mai presa la paternità? Te la do io: grazie.',
+            'piante1=pioggia'
+          ]
         ]
       }
     ],
-    rt: [[[0, '*appoggia l’orecchio a una piantina e annuisce come a una confidenza*']], [[0, 'Oggi la piantina è di cattivo umore. Ha visto il gatto.']]]
+    rt: [
+      [[0, '*appoggia l’orecchio a una piantina e annuisce come a una confidenza*']],
+      [[0, 'Oggi la piantina è di cattivo umore. Ha visto il gatto.']]
+    ]
   },
   {
     id: 'attrice',
@@ -2423,7 +2652,10 @@ const ARCS = [
           [0, '*sussurra un monologo a occhi chiusi, poi si ferma di colpo e si stringe il petto*'],
           [0, 'Scusa. Una tisana. Calda. Non fumo, mi agita.'],
           [0, 'Sono Viola. Faccio teatro. Tra sette giorni debutto: il ruolo più importante della mia vita.'],
-          [0, 'L’altra sera, alle prove, il cuore ha cominciato a correre. Non respiravo. Pensavo di morire. Sono scappata dietro le quinte.'],
+          [
+            0,
+            'L’altra sera, alle prove, il cuore ha cominciato a correre. Non respiravo. Pensavo di morire. Sono scappata dietro le quinte.'
+          ],
           {
             c: {
               q: 'Viola respira veloce, guardando la porta.',
@@ -2475,7 +2707,11 @@ const ARCS = [
         l: [
           [0, 'L’onda è arrivata. A metà del primo atto. Il cuore a mille, le mani gelate.'],
           [0, 'Ho guardato in ultima fila a sinistra. Eri lì. Ho respirato. L’onda è scesa.', 'viola2=fila'],
-          [0, 'Ho pensato al divanetto, a Pippo che faceva il pubblico e al gatto che se ne andava a metà. Ho riso. L’onda è scesa.', 'viola2=qui'],
+          [
+            0,
+            'Ho pensato al divanetto, a Pippo che faceva il pubblico e al gatto che se ne andava a metà. Ho riso. L’onda è scesa.',
+            'viola2=qui'
+          ],
           [0, 'Sono andata avanti. Fino alla fine. Undici minuti di applausi. Li ho contati.'],
           [0, 'La psicologa dice che l’onda tornerà, a volte. Ma adesso so che scende. Sempre.'],
           [0, 'Il primo giorno mi hai insegnato a respirare. Lo faccio ogni sera, prima di entrare.', 'viola1=respira'],
@@ -2543,7 +2779,10 @@ const ARCS = [
                 {
                   t: '«Un concerto vero. Qui, sabato.»',
                   f: 'hippie2=concerto',
-                  r: [[1, 'Sabato! Franco, ci serve il gilet di frange. Quello del 1975. Ce l’hai ancora?'], [0, 'Me lo metto da cinquant’anni la domenica.']]
+                  r: [
+                    [1, 'Sabato! Franco, ci serve il gilet di frange. Quello del 1975. Ce l’hai ancora?'],
+                    [0, 'Me lo metto da cinquant’anni la domenica.']
+                  ]
                 },
                 {
                   t: '«Registrate un disco. Per i nipoti del Biondo.»',
@@ -2560,9 +2799,21 @@ const ARCS = [
         r: 80,
         l: [
           [0, '*col gilet di frange, sale sulla cassa di legno nell’angolo*'],
-          [1, 'Il locale era pieno. C’erano ragazzi di vent’anni che cantavano «Fumo sulla collina». Una canzone del 1974!', 'hippie2=concerto'],
-          [0, 'Il disco è finito. Dieci canzoni. I nipoti del Biondo l’hanno ascoltato in macchina, piangendo. Poi hanno chiamato: «Lo fate anche dal vivo?»', 'hippie2=disco'],
-          [0, 'Abbiamo finito con la canzone del litigio. Senza litigare. Il ritornello l’abbiamo cantato in tutti e due i modi.', 'hippie1=suonate'],
+          [
+            1,
+            'Il locale era pieno. C’erano ragazzi di vent’anni che cantavano «Fumo sulla collina». Una canzone del 1974!',
+            'hippie2=concerto'
+          ],
+          [
+            0,
+            'Il disco è finito. Dieci canzoni. I nipoti del Biondo l’hanno ascoltato in macchina, piangendo. Poi hanno chiamato: «Lo fate anche dal vivo?»',
+            'hippie2=disco'
+          ],
+          [
+            0,
+            'Abbiamo finito con la canzone del litigio. Senza litigare. Il ritornello l’abbiamo cantato in tutti e due i modi.',
+            'hippie1=suonate'
+          ],
           [1, 'Sulla cassa abbiamo messo le bacchette del Biondo. Di ulivo. Portano pace.', 'hippie1=biondo'],
           [1, 'Cinquant’anni per fare pace. Ne valeva la pena.']
         ]
@@ -2599,12 +2850,17 @@ const ARCS = [
                 {
                   t: '«Diciassette permessi? Conosco un’avvocata che non ha paura dei permessi.»',
                   f: 'tetti1=lucia',
-                  r: [[0, 'Un’avvocata? Mi costerà come dieci orti.'], [0, '...Se è quella delle finestre che si aprono, ne ho sentito parlare. Proviamo.']]
+                  r: [
+                    [0, 'Un’avvocata? Mi costerà come dieci orti.'],
+                    [0, '...Se è quella delle finestre che si aprono, ne ho sentito parlare. Proviamo.']
+                  ]
                 },
                 {
                   t: '«Comincia da un tetto solo. Questo.»',
                   f: 'tetti1=questo',
-                  r: [[0, 'Il tetto del weed shop? Con Nico che ci abita sotto? ...Lui annaffierà di sicuro. Dice sempre che ama le piante.']]
+                  r: [
+                    [0, 'Il tetto del weed shop? Con Nico che ci abita sotto? ...Lui annaffierà di sicuro. Dice sempre che ama le piante.']
+                  ]
                 }
               ]
             }
@@ -2616,8 +2872,15 @@ const ARCS = [
         r: 54,
         l: [
           [0, 'Lucia ha fatto in tre settimane quello che io non avevo fatto in tre anni. Diciassette permessi, firmati.', 'tetti1=lucia'],
-          [0, 'Il tetto qui sopra è verde. Nico ci sale in pigiama ogni mattina. Parla con i pomodori. I pomodori crescono.', 'tetti1=questo'],
-          [0, 'Il primo raccolto: dodici chili di pomodori, il basilico più profumato della città. E i peperoncini, piccanti come casa mia.'],
+          [
+            0,
+            'Il tetto qui sopra è verde. Nico ci sale in pigiama ogni mattina. Parla con i pomodori. I pomodori crescono.',
+            'tetti1=questo'
+          ],
+          [
+            0,
+            'Il primo raccolto: dodici chili di pomodori, il basilico più profumato della città. E i peperoncini, piccanti come casa mia.'
+          ],
           {
             c: {
               q: 'Abdou ha una cassetta di pomodori e non sa cosa farne.',
@@ -2641,9 +2904,16 @@ const ARCS = [
         t: 'Il quartiere verde',
         r: 68,
         l: [
-          [0, 'Adesso i tetti verdi sono cinque. Il comune ha chiamato: vogliono che lo faccia in tutta la città. Gli stessi che ridevano.'],
+          [
+            0,
+            'Adesso i tetti verdi sono cinque. Il comune ha chiamato: vogliono che lo faccia in tutta la città. Gli stessi che ridevano.'
+          ],
           [0, 'I pomodori li porta Salvo nel furgoncino, e una cassetta va alla mensa di quartiere ogni settimana.', 'tetti2=dividi'],
-          [0, 'Sulla festa del tetto c’erano ottanta persone. Ottavio ha raccolto il basilico. Kofi ha portato la musica. Mia figlia ha visto il padre ridere.', 'tetti2=festa'],
+          [
+            0,
+            'Sulla festa del tetto c’erano ottanta persone. Ottavio ha raccolto il basilico. Kofi ha portato la musica. Mia figlia ha visto il padre ridere.',
+            'tetti2=festa'
+          ],
           [0, 'A Saint-Louis mio padre diceva: chi pianta un albero non lo fa per sé. Io ho piantato pomodori. Ma il senso è quello.']
         ]
       }
@@ -2653,7 +2923,7 @@ const ARCS = [
   {
     id: 'gemelle',
     t: 'Mara e Mira',
-    d: 'Due gemelle identiche entrano insieme. Una ordina una canna. L’altra, con le chiavi della macchina in mano, una limonata.',
+    d: 'Due gemelle identiche entrano insieme. Una chiede due grammi di Lemon Haze. L’altra, con le chiavi della macchina in mano, una limonata.',
     who: ['mara', 'mira'],
     perk: 'gemelle',
     pt: 'Le gemelle: chi guida non fuma, e il locale lo ricorda a tutti (+3 Atmosfera)',
@@ -2662,7 +2932,7 @@ const ARCS = [
         t: 'Chi guida non fuma',
         r: 24,
         l: [
-          [0, 'Io sono Mara. Una canna, grazie. Bella carica.'],
+          [0, 'Io sono Mara. Due grammi di Lemon Haze, grazie. E le cartine lunghe.'],
           [1, 'Io sono Mira. Una limonata. Guido io. Guido sempre io.'],
           [0, 'Perché lei è la gemella seria. Nata sette minuti prima. Da allora fa la grande.'],
           [1, 'Perché lei è la gemella che una volta ha provato a guidare dopo una canna. E io ho preso le chiavi. Per sempre.'],
@@ -2673,12 +2943,18 @@ const ARCS = [
                 {
                   t: '«Mira ha ragione: chi guida non fuma. Mai.»',
                   f: 'gemelle1=regola',
-                  r: [[1, 'Grazie! Scrivetelo sulla porta.'], [0, '*alza gli occhi al cielo* Lo so. Lo so. Ha ragione. Ma non dirglielo.']]
+                  r: [
+                    [1, 'Grazie! Scrivetelo sulla porta.'],
+                    [0, '*alza gli occhi al cielo* Lo so. Lo so. Ha ragione. Ma non dirglielo.']
+                  ]
                 },
                 {
                   t: '«E Mira, quando si diverte?»',
                   f: 'gemelle1=mira',
-                  r: [[1, '...Io? Io mi diverto a guardare lei che si diverte.'], [0, 'Bugia. Lei si diverte solo col puzzle da mille pezzi.']]
+                  r: [
+                    [1, '...Io? Io mi diverto a guardare lei che si diverte.'],
+                    [0, 'Bugia. Lei si diverte solo col puzzle da mille pezzi.']
+                  ]
                 }
               ]
             }
@@ -2700,7 +2976,10 @@ const ARCS = [
                 {
                   t: '«Mara, stasera le chiavi sono tue. E tu non tocchi niente.»',
                   f: 'gemelle2=chiavi',
-                  r: [[0, 'Niente. Neanche un tiro. Promesso sulla nonna.'], [1, '*ride* La nonna... ahahah... la nonna...']]
+                  r: [
+                    [0, 'Niente. Neanche un tiro. Promesso sulla nonna.'],
+                    [1, '*ride* La nonna... ahahah... la nonna...']
+                  ]
                 },
                 {
                   t: '«Mira, una tisana e acqua, e piano. Ci sono io.»',
@@ -2718,7 +2997,11 @@ const ARCS = [
         l: [
           [1, 'Ho capito una cosa, ieri. Perché facevo sempre la grande. Avevo paura che le succedesse qualcosa.'],
           [0, 'E io ho capito perché facevo sempre la scema. Perché sapevo che c’era lei.'],
-          [0, 'Ieri ho guidato io, tutta la sera. Senza toccare niente. Mi sono sentita... grande. Sette minuti più grande.', 'gemelle2=chiavi'],
+          [
+            0,
+            'Ieri ho guidato io, tutta la sera. Senza toccare niente. Mi sono sentita... grande. Sette minuti più grande.',
+            'gemelle2=chiavi'
+          ],
           [1, 'Ieri ho riso per due ore. Non ridevo così dall’asilo. Poi mi ha riaccompagnata a casa lei.', 'gemelle2=piano'],
           [1, 'Da adesso facciamo a turno. Una sera guida lei, una sera io. Ma la regola resta.'],
           [0, 'Chi guida non fuma. L’abbiamo fatta scrivere sulla porta. Sotto il bollino del 18+.', 'gemelle1=regola'],
@@ -2747,10 +3030,13 @@ const ARCS = [
         t: 'La foto',
         r: 34,
         l: [
-          [0, '*mette via il telefono di fretta* Scusa. Una canna. Leggera. Domani mattina ho una cosa importante.'],
+          [0, '*mette via il telefono di fretta* Scusa. Mezzo grammo. Di quella leggera. Domani mattina ho una cosa importante.'],
           [0, 'Mi sono separato sei mesi fa. Mia figlia, Emma, ha sette anni. La vedo il sabato e un mercoledì sì e uno no.'],
           [0, 'Il resto della settimana vivo in un monolocale con un divano letto. Il sabato è l’unico giorno in cui sono un papà.'],
-          [0, 'Il problema è che non so cucinare. L’ultima volta le ho fatto la pasta scotta. Lei ha detto: «Papà, la mamma la fa meglio». Mi è crollato il mondo.'],
+          [
+            0,
+            'Il problema è che non so cucinare. L’ultima volta le ho fatto la pasta scotta. Lei ha detto: «Papà, la mamma la fa meglio». Mi è crollato il mondo.'
+          ],
           {
             c: {
               q: 'Matteo guarda di nuovo la foto della bambina con l’aquilone.',
@@ -2763,7 +3049,12 @@ const ARCS = [
                 {
                   t: '«A Emma non serve un cuoco. Serve il suo papà.»',
                   f: 'papa1=papa',
-                  r: [[0, '*si passa una mano sugli occhi* ...Hai ragione. Mi faccio un sacco di problemi per la pasta. Lei voleva solo stare con me.']]
+                  r: [
+                    [
+                      0,
+                      '*si passa una mano sugli occhi* ...Hai ragione. Mi faccio un sacco di problemi per la pasta. Lei voleva solo stare con me.'
+                    ]
+                  ]
                 }
               ]
             }
@@ -2803,7 +3094,11 @@ const ARCS = [
         r: 66,
         l: [
           [0, 'Sabato. Frittelle. Abbiamo sporcato tutta la cucina. Lei ha la farina nei capelli, io pure.', 'papa2=insieme'],
-          [0, 'Sabato. Frittelle perfette, grazie a Salvo. Emma ne ha mangiate sette. Poi ha detto: «Papà, le tue sono più buone». Me lo ripeto da tre giorni.', 'papa2=perfette'],
+          [
+            0,
+            'Sabato. Frittelle perfette, grazie a Salvo. Emma ne ha mangiate sette. Poi ha detto: «Papà, le tue sono più buone». Me lo ripeto da tre giorni.',
+            'papa2=perfette'
+          ],
           [0, 'Poi siamo andati al parco con l’aquilone. Si è impigliato su un albero. Abbiamo riso fino al tramonto.'],
           [0, 'Le frittelle ormai sono la nostra cosa. Il sabato è nostro.', 'papa1=ricetta'],
           [0, 'Mi hai detto che le serviva il suo papà. Avevi ragione. Le frittelle erano una scusa.', 'papa1=papa'],
@@ -2836,7 +3131,12 @@ const ARCS = [
                 {
                   t: '«Prova a fumarla, quella canna. Senza riprenderla.»',
                   f: 'kiki1=fuma',
-                  r: [[0, 'Senza... riprenderla? *la accende, la guarda, fa un tiro* ...Oh. È la prima volta da mesi che fumo senza pensare all’inquadratura.']]
+                  r: [
+                    [
+                      0,
+                      'Senza... riprenderla? *la accende, la guarda, fa un tiro* ...Oh. È la prima volta da mesi che fumo senza pensare all’inquadratura.'
+                    ]
+                  ]
                 },
                 {
                   t: '«Il gatto non guarda la telecamera perché non è finto. Neanche il locale.»',
@@ -2853,7 +3153,10 @@ const ARCS = [
         r: 46,
         l: [
           [0, 'Ho fatto un esperimento. Un giorno intero senza telefono. Solo qui, sul divanetto.'],
-          [0, 'Ho parlato con Ottavio di quando ha fatto il postino. Ho perso a briscola contro Ruggero. Ho riso con Pippo per una cosa sul gatto che non ricordo.'],
+          [
+            0,
+            'Ho parlato con Ottavio di quando ha fatto il postino. Ho perso a briscola contro Ruggero. Ho riso con Pippo per una cosa sul gatto che non ricordo.'
+          ],
           [0, 'Non ho fatto nemmeno una foto. E mi ricordo tutto. Di solito mi ricordo solo le foto.'],
           {
             c: {
@@ -2878,10 +3181,18 @@ const ARCS = [
         t: 'Senza filtri',
         r: 60,
         l: [
-          [0, 'Il video storto ha fatto un milione di visualizzazioni. Un milione! La gente mi scrive: «Finalmente sei tu».', 'kiki2=racconta'],
+          [
+            0,
+            'Il video storto ha fatto un milione di visualizzazioni. Un milione! La gente mi scrive: «Finalmente sei tu».',
+            'kiki2=racconta'
+          ],
           [0, 'Il mercoledì offline funziona. Ho perso duemila follower. E ho trovato tre amici veri. Il conto torna.', 'kiki2=offline'],
           [0, 'Adesso faccio meno video, ma veri. E il weed shop sotto la pioggia è il mio posto. Senza inquadratura.'],
-          [0, 'Il primo giorno mi hai fatta fumare senza riprendere. Mi sembrava una follia. Era la cosa più normale del mondo.', 'kiki1=fuma'],
+          [
+            0,
+            'Il primo giorno mi hai fatta fumare senza riprendere. Mi sembrava una follia. Era la cosa più normale del mondo.',
+            'kiki1=fuma'
+          ],
           [0, 'Il primo giorno mi hai detto che il gatto non è finto. Adesso il gatto è il mio idolo.', 'kiki1=vero']
         ]
       }
@@ -2897,8 +3208,16 @@ const ARCS = [
     perk: 'commissario',
     pt: 'Il commissario Aurelio fa da garante: il locale ha la reputazione più pulita della città (+3 Atmosfera, recensioni migliori)',
     end: {
-      'aurelio3=ruggero': { n: 'Le scuse', perk: 'commissario', pt: 'Il commissario Aurelio fa da garante: il locale ha la reputazione più pulita della città (+3 Atmosfera, recensioni migliori)' },
-      'aurelio3=lezioni': { n: 'Il corso del commissario', perk: 'commissario', pt: 'Il commissario Aurelio fa da garante: il locale ha la reputazione più pulita della città (+3 Atmosfera, recensioni migliori)' }
+      'aurelio3=ruggero': {
+        n: 'Le scuse',
+        perk: 'commissario',
+        pt: 'Il commissario Aurelio fa da garante: il locale ha la reputazione più pulita della città (+3 Atmosfera, recensioni migliori)'
+      },
+      'aurelio3=lezioni': {
+        n: 'Il corso del commissario',
+        perk: 'commissario',
+        pt: 'Il commissario Aurelio fa da garante: il locale ha la reputazione più pulita della città (+3 Atmosfera, recensioni migliori)'
+      }
     },
     ch: [
       {
@@ -2921,7 +3240,12 @@ const ARCS = [
                 {
                   t: '«Si guardi intorno. Cosa vede, commissario?»',
                   f: 'aurelio1=guarda',
-                  r: [[0, '*si guarda intorno* ...Un vecchio che ride con un ragazzo. Una coppia che litiga per un cuscino. Un gatto. Nessun criminale. Mi sento disoccupato.']]
+                  r: [
+                    [
+                      0,
+                      '*si guarda intorno* ...Un vecchio che ride con un ragazzo. Una coppia che litiga per un cuscino. Un gatto. Nessun criminale. Mi sento disoccupato.'
+                    ]
+                  ]
                 }
               ]
             }
@@ -2934,7 +3258,10 @@ const ARCS = [
         l: [
           [0, 'C’è un uomo che lavora nella vostra serra. Ruggero. Lo conosco. L’ho arrestato io, otto anni fa.'],
           [0, 'Era un ragazzo arrabbiato e io ero un poliziotto arrabbiato. Non ci siamo detti una parola gentile in tutto il processo.'],
-          [0, 'L’ho visto ieri, con le mani nella terra, che insegnava a un ragazzo come si annaffia. Non l’ho riconosciuto subito. Era sereno.'],
+          [
+            0,
+            'L’ho visto ieri, con le mani nella terra, che insegnava a un ragazzo come si annaffia. Non l’ho riconosciuto subito. Era sereno.'
+          ],
           {
             c: {
               q: 'Aurelio si gira la tazza tra le mani, a disagio.',
@@ -2959,7 +3286,11 @@ const ARCS = [
         r: 84,
         l: [
           [0, 'Ci ho parlato. Gli ho detto: «Mi ricordi?». Lui ha detto: «Come potrei dimenticare i suoi baffi».', 'aurelio2=parla'],
-          [0, 'Ho chiesto a Ruggero di farmi vedere la serra. Mi ha spiegato le piante per un’ora. Io che le sequestravo.', 'aurelio2=cambiare'],
+          [
+            0,
+            'Ho chiesto a Ruggero di farmi vedere la serra. Mi ha spiegato le piante per un’ora. Io che le sequestravo.',
+            'aurelio2=cambiare'
+          ],
           {
             c: {
               q: 'Aurelio ti guarda: «E adesso, che faccio con tutto quello che ho capito?»',
@@ -2972,7 +3303,9 @@ const ARCS = [
                 {
                   t: '«Racconta ai ragazzi del quartiere quello che hai visto. Le regole, e le seconde possibilità.»',
                   f: 'aurelio3=lezioni',
-                  r: [[0, 'Un corso. Il martedì. «Le regole del gioco, da uno che le faceva rispettare.» Chi guida non fuma, prima di tutto.']]
+                  r: [
+                    [0, 'Un corso. Il martedì. «Le regole del gioco, da uno che le faceva rispettare.» Chi guida non fuma, prima di tutto.']
+                  ]
                 }
               ]
             }
@@ -2983,15 +3316,29 @@ const ARCS = [
         t: 'Il garante',
         r: 92,
         l: [
-          [0, 'Gli ho chiesto scusa. Lui mi ha stretto la mano. Poi mi ha battuto a briscola. Tre volte. Me lo meritavo.', 'aurelio3=ruggero'],
-          [0, 'Il corso del martedì è pieno. Ragazzi che mi chiamano «commissà» e mi ascoltano. Trentacinque anni a farmi odiare, e adesso questo.', 'aurelio3=lezioni'],
-          [0, 'Ho scritto una lettera al giornale di Pippo e Dado. Titolo: «Ho ispezionato un weed shop. Era tutto in regola. Anche le persone».'],
+          [
+            0,
+            'Gli ho chiesto scusa. Lui mi ha stretto la mano. Poi mi ha battuto a briscola. Tre volte. Me lo meritavo.',
+            'aurelio3=ruggero'
+          ],
+          [
+            0,
+            'Il corso del martedì è pieno. Ragazzi che mi chiamano «commissà» e mi ascoltano. Trentacinque anni a farmi odiare, e adesso questo.',
+            'aurelio3=lezioni'
+          ],
+          [
+            0,
+            'Ho scritto una lettera al giornale di Pippo e Dado. Titolo: «Ho ispezionato un weed shop. Era tutto in regola. Anche le persone».'
+          ],
           [0, 'Il primo giorno mi hai mostrato la licenza senza offenderti. Mi hai disarmato.', 'aurelio1=licenza'],
           [0, 'Il primo giorno mi hai chiesto cosa vedevo. Ho visto persone. Ho dovuto andare in pensione per vederle.', 'aurelio1=guarda']
         ]
       }
     ],
-    rt: [[[0, '*controlla per abitudine che la porta abbia il bollino 18+, poi annuisce soddisfatto*']], [[0, 'Briscola, Ruggero? Stasera mi rifaccio.']]]
+    rt: [
+      [[0, '*controlla per abitudine che la porta abbia il bollino 18+, poi annuisce soddisfatto*']],
+      [[0, 'Briscola, Ruggero? Stasera mi rifaccio.']]
+    ]
   }
 ];
 

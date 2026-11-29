@@ -64,8 +64,16 @@ function initAudio() {
   musG.gain.value = 0;
   const mf = AC.createBiquadFilter();
   mf.type = 'lowpass';
-  mf.frequency.value = 2300;
-  musG.connect(mf).connect(master);
+  mf.frequency.value = 6500;
+  // un compressore: la musica si sente bene anche dagli altoparlanti del telefono, senza gracchiare
+  const mc = AC.createDynamicsCompressor();
+  mc.threshold.value = -20;
+  mc.ratio.value = 4;
+  mc.attack.value = 0.01;
+  mc.release.value = 0.2;
+  const mo = AC.createGain();
+  mo.gain.value = 1.6;
+  musG.connect(mf).connect(mc).connect(mo).connect(master);
   // l'eco del dub: quello che entra in musE rimbalza e si spegne piano
   const eIn = AC.createGain(),
     dt = AC.createDelay(2),
@@ -163,6 +171,23 @@ const branoOra = () => {
   const S0 = STATIONS[st.station || 0];
   return S0.songs[mSong % S0.songs.length];
 };
+// il basso si sente anche dal telefono: la nota sotto e la sua ottava sopra, morbida
+function basso(t, m, dur, v) {
+  tone(musG, mtof(m), t, dur, v, 'sine');
+  tone(musG, mtof(m + 12), t, dur * 0.9, v * 0.45, 'triangle');
+}
+// la melodia del brano: sempre la stessa per lo stesso brano (nasce dal titolo), così si riconosce
+const SCALA = [0, 3, 5, 7, 10, 12, 15];
+function melodia(t, so, bar, bt, voce, tipo, v, dest) {
+  const seme = parseInt(hT(so.t + (bar % 4)), 36),
+    r = so.prog[bar % so.prog.length][0];
+  for (let k = 0; k < 8; k++) {
+    const x = (seme >> (k * 3)) & 7;
+    if (x > 5 || (bar % 8 >= 6 && k > 3)) continue; // pause: la melodia respira
+    const dur = bt * (x % 2 ? 0.45 : 0.9);
+    tone(dest || musG, mtof(r + voce + SCALA[x % SCALA.length]), t + (k * bt) / 2, dur, v, tipo);
+  }
+}
 function battuta(t, S0, so, bar) {
   const B = 240 / so.bpm,
     bt = B / 4,
@@ -175,45 +200,73 @@ function battuta(t, S0, so, bar) {
     kick(t + 2 * bt);
     rim(t + 2 * bt, 0.08);
     for (let k = 0; k < 8; k++) hat(t + (k * bt) / 2, k % 2 ? 0.02 : 0.012);
-    for (let k = 0; k < 4; k++) nn.forEach(m => tone(musG, mtof(m + 12), t + k * bt + bt / 2, 0.11, 0.022, 'square'));
-    [[0, 0, 0.9], [1.5, 7, 0.4], [2, 12, 0.4], [3, 10, 0.5]].forEach(([b, x, d]) => tone(musG, mtof(r - 24 + x), t + b * bt, bt * d * 2, 0.13, 'sine'));
-    if (Math.random() < 0.5) tone(musG, mtof(r + 12 + pick([0, 3, 5, 7, 10])), t + bt * pick([0, 1, 2, 3]), bt * 1.6, 0.025, 'triangle');
+    // lo «skank» della chitarra in levare, ben presente, e l'organo che fa il bubble
+    for (let k = 0; k < 4; k++) nn.forEach(m => tone(musG, mtof(m + 12), t + k * bt + bt / 2, 0.09, 0.05, 'square'));
+    for (let k = 0; k < 8; k++) if (k % 2) nn.slice(0, 2).forEach(m => tone(musG, mtof(m), t + (k * bt) / 2, 0.08, 0.025, 'triangle'));
+    [
+      [0, 0, 0.9],
+      [1.5, 7, 0.4],
+      [2, 12, 0.4],
+      [3, 10, 0.5]
+    ].forEach(([b, x, d]) => basso(t + b * bt, r - 24 + x, bt * d * 2, 0.2));
+    if (bar % 24 >= 4) melodia(t, so, bar, bt, 12, 'triangle', 0.06);
   } else if (S0.stile === 'rap') {
     // boom bap: cassa e rullante pesanti, charleston con swing, accordi da piano elettrico, fruscio del vinile
     const s16 = bt / 4;
     [0, 7, 10].forEach(p => kick(t + p * s16));
     [4, 12].forEach(p => snare(t + p * s16, 0.16));
     for (let k = 0; k < 8; k++) hat(t + (k * bt) / 2 + (k % 2 ? sw * 2 : 0), k % 2 ? 0.018 : 0.03);
-    [0, 2.5].forEach(b => nn.forEach(m => (tone(musG, mtof(m), t + b * bt, bt * 1.6, 0.03, 'sine'), tone(musG, mtof(m + 12), t + b * bt, bt * 0.8, 0.008, 'triangle'))));
-    [[0, 0], [1.75, 0], [2.5, 7]].forEach(([b, x]) => tone(musG, mtof(r - 24 + x), t + b * bt, bt * 0.9, 0.16, 'sine'));
+    [0, 2.5].forEach(b =>
+      nn.forEach(
+        m => (tone(musG, mtof(m), t + b * bt, bt * 1.6, 0.045, 'sine'), tone(musG, mtof(m + 12), t + b * bt, bt * 0.8, 0.015, 'triangle'))
+      )
+    );
+    [
+      [0, 0],
+      [1.75, 0],
+      [2.5, 7]
+    ].forEach(([b, x]) => basso(t + b * bt, r - 24 + x, bt * 0.9, 0.24));
+    // il campione di piano che gira in loop
+    if (bar % 24 >= 2) melodia(t, so, bar, bt, 12, 'sine', 0.07);
     for (let k = 0; k < 6; k++) if (Math.random() < 0.5) mNoise(t + rnd(0, B), 'highpass', 5000, 0.012, 0.01);
   } else if (S0.stile === 'dub') {
     // dub: tanto basso, poco tutto il resto, e gli accordi che rimbalzano nell'eco
     kick(t + 2 * bt);
     rim(t + 2 * bt, 0.06);
-    for (let k = 1; k < 4; k += 2) nn.forEach(m => tone(musE, mtof(m + 12), t + k * bt, 0.1, 0.03, 'square'));
-    [[0, 0, 1.4], [1.5, 0, 0.5], [2, 7, 0.9], [3.5, 5, 0.4]].forEach(([b, x, d]) => tone(musG, mtof(r - 24 + x), t + b * bt, bt * d, 0.2, 'sine'));
+    for (let k = 1; k < 4; k += 2) nn.forEach(m => tone(musE, mtof(m + 12), t + k * bt, 0.1, 0.05, 'square'));
+    [
+      [0, 0, 1.4],
+      [1.5, 0, 0.5],
+      [2, 7, 0.9],
+      [3.5, 5, 0.4]
+    ].forEach(([b, x, d]) => basso(t + b * bt, r - 24 + x, bt * d, 0.28));
+    // la melodica che entra e sparisce nell'eco
+    if (bar % 8 < 4) melodia(t, so, bar, bt, 12, 'square', 0.03, musE);
     if (Math.random() < 0.3) rim(t + 3.75 * bt, 0.05);
   } else if (S0.stile === 'jazz') {
     // jazz: contrabbasso che cammina, piatto, accordi accennati
     for (let k = 0; k < 4; k++) {
-      tone(musG, mtof(r - 24 + [0, 4, 7, 9][k]), t + k * bt, bt * 0.9, 0.12, 'sine');
+      basso(t + k * bt, r - 24 + [0, 4, 7, 9][k], bt * 0.9, 0.18);
       hat(t + k * bt, 0.03);
       if (k % 2) hat(t + k * bt + bt * 0.66, 0.02);
     }
-    [0.5, 2.66].forEach(b => nn.forEach(m => tone(musG, mtof(m), t + b * bt, bt * 0.6, 0.03, 'triangle')));
-    for (let k = 0; k < 4; k++) if (Math.random() < 0.45) tone(musG, mtof(r + 12 + pick([0, 3, 5, 7, 10, 12])), t + k * bt + rnd(0, 0.1), 0.6, 0.03, 'sine');
+    [0.5, 2.66].forEach(b => nn.forEach(m => tone(musG, mtof(m), t + b * bt, bt * 0.6, 0.045, 'triangle')));
+    // il sassofono (un dente di sega addolcito dal filtro)
+    melodia(t + sw, so, bar, bt, 12, 'sawtooth', 0.035);
   } else {
     // lofi: accordi lunghi, cassa morbida, charleston sporco, qualche nota che cade come una goccia
-    nn.forEach((m, i) => tone(musG, mtof(m), t + i * 0.03, B * 0.95, 0.05));
-    tone(musG, mtof(r - 12), t, B * 0.9, 0.1, 'sine');
+    nn.forEach((m, i) => tone(musG, mtof(m), t + i * 0.03, B * 0.95, 0.06));
+    basso(t, r - 12, B * 0.9, 0.16);
+    if (bar % 24 >= 4) melodia(t, so, bar, bt * 1.5, 12, 'sine', 0.05);
     for (let k = 0; k < 4; k++) {
       if (k % 2 === 0) kick(t + k * bt + (k ? 0.03 : 0));
       else snare(t + k * bt + 0.02, 0.05);
       hat(t + k * bt + bt / 2 + 0.04, 0.04);
     }
     for (let k = 0; k < 3; k++) if (Math.random() < 0.6) hat(t + rnd(0, B), 0.008);
-    if (st.music >= 2) for (let k = 0; k < 4; k++) if (Math.random() < 0.5) tone(musG, mtof(pick([72, 74, 76, 79, 81, 84])), t + k * bt + rnd(0, 0.1), 0.9, 0.028, 'sine');
+    if (st.music >= 1)
+      for (let k = 0; k < 4; k++)
+        if (Math.random() < 0.5) tone(musG, mtof(pick([72, 74, 76, 79, 81, 84])), t + k * bt + rnd(0, 0.1), 0.9, 0.028, 'sine');
   }
   return B;
 }
@@ -233,8 +286,9 @@ function audioTick() {
     const seated = people.filter(p => p.state === 'sit').length;
     chatG.gain.setTargetAtTime(st.sound && started && !cine && !blackout() ? Math.min(0.07, seated * 0.007) : 0, t0, 1.5);
   }
-  const on = st.music > 0 && st.musicOn && st.sound && !blackout() && !cine;
-  musG.gain.setTargetAtTime(on ? 0.3 * vol('m') * 1.25 : 0, t0, 0.6);
+  // la radio del locale suona da subito; il giradischi (miglioramento Musica) la rende più ricca
+  const on = st.musicOn && st.sound && !blackout() && !cine;
+  musG.gain.setTargetAtTime(on ? 0.75 * vol('m') : 0, t0, 0.6);
   if (st.sound && w === 'sereno' && hour() < 11 && Math.random() < 0.12) {
     const f = rnd(2600, 3600);
     tone(ambG, f, t0, 0.12, 0.012, 'sine');

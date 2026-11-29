@@ -184,7 +184,7 @@ function tapExtra(x, y) {
     egg('pesci');
     return true;
   }
-  const mx = W - 27;
+  const mx = CEND - 27;
   if (x >= mx - 2 && x <= mx + 16 && y >= 82 && y <= 98) {
     machineTap();
     return true;
@@ -201,7 +201,7 @@ function wish(x, y) {
   toast('Hai espresso un desiderio. Non dirlo a nessuno.');
 }
 function machineTap() {
-  const mx = W - 27;
+  const mx = CEND - 27;
   for (let i = 0; i < 5; i++) parts.push({ x: mx + 7 + rnd(-2, 2), y: 82, vx: rnd(-4, 4), vy: rnd(-10, -5), t: 1.6, max: 1.6, k: 'smoke' });
   sfx('hiss');
   if (burst(machTaps, 4) >= 12) {

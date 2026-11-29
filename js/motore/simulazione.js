@@ -179,6 +179,29 @@ function makeReq(c) {
   }
   if (r.mg) c.special = true;
 }
+// come si chiede al bancone: le cime si comprano a grammi, il bong si carica, il vapo si scalda
+function ordineFrase(o, solito) {
+  const gr = pick(['Un grammo', 'Due grammi', 'Tre grammi', 'Mezzo grammo']);
+  if (o.i === 'vape') {
+    const v = o.n.replace(/ al vapo$/, '');
+    return solito ? `Il solito: ${v} nel vapo!` : pick([`Mi scaldi il vapo con la ${v}?`, `Un giro al vapo con la ${v}, grazie.`]);
+  }
+  if (o.i === 'bong') {
+    const v = o.n.replace(/^bong di /, '');
+    return solito ? `Il solito bong di ${v}!` : pick([`Mi carichi un bong di ${v}?`, `Un bong di ${v}, bello pieno.`]);
+  }
+  if (FUMABILI.includes(o.i)) {
+    if (solito) return pick([`Il solito: ${gr.toLowerCase()} di ${o.n}!`, `Ciao! ${gr} della mia ${o.n}, grazie.`]);
+    return pick([
+      `${gr} di ${o.n}, per favore.`,
+      `Com’è oggi la ${o.n}? Ne prendo ${gr.toLowerCase()}.`,
+      `Mi fai sentire la ${o.n}? ...Sì, ${gr.toLowerCase()}.`,
+      `Per me ${gr.toLowerCase()} di ${o.n}. Le cartine le ho.`
+    ]);
+  }
+  if (solito) return pick([`Il solito: ${o.n}!`, `Ciao! ${o.a === 'Una' ? 'La mia' : 'Il mio'} ${o.n}, grazie.`]);
+  return pick([`${o.a} ${o.n}, per favore.`, `Per me ${o.a.toLowerCase()} ${o.n}.`, `${o.a} ${o.n}, grazie!`]);
+}
 function pickOrder(c) {
   if (c.rare === 'babbo') {
     const ch = availMenu().find(i => i.id === 'cake');
@@ -206,98 +229,6 @@ function pickOrder(c) {
     return x;
   });
 }
-// Chi fuma, seduto: la canna prima si rolla (cartina, erba sbriciolata, si lecca, si accende), poi si fuma a tiri.
-// Il bong fa le bolle e a volte fa tossire; il vaporizzatore fa nuvoloni. Dopo tre tiri si è fatti:
-// occhi socchiusi, testa che ciondola, ridarella, fame chimica, e a notte fonda un pisolino.
-function fumoTick(c, dt, tbl) {
-  const k = fumoKind(c);
-  if (!k) return false;
-  if (!c.smk) c.smk = k === 'canna' ? (Math.random() < 0.7 ? { ph: 'rolla', t: rnd(4, 6) } : { ph: 'accende', t: 1 }) : { ph: 'fuma', t: 0 };
-  const S = c.smk,
-    fx = c.x - c.seat.side * 2;
-  if (S.ph !== 'fuma') {
-    S.t -= dt;
-    c.sip = 0;
-    if (S.ph === 'rolla' && Math.random() < dt * 4)
-      parts.push({ x: c.x + c.face * 4 + rnd(-1, 1), y: c.y - 9, vx: rnd(-2, 2), vy: 4, t: 0.6, max: 0.6, k: 'erba' });
-    if (S.ph === 'accende' && Math.random() < dt * 6)
-      parts.push({ x: c.x + c.face * 6, y: c.y - 15, vx: rnd(-1, 1), vy: -4, t: 1.2, max: 1.2, k: 'smoke' });
-    if (S.t <= 0) {
-      if (S.ph === 'rolla') Object.assign(S, { ph: 'lecca', t: 0.8 });
-      else if (S.ph === 'lecca') Object.assign(S, { ph: 'accende', t: 1.1 });
-      else {
-        S.ph = 'fuma';
-        c.sipT = rnd(0.4, 1.2);
-      }
-    }
-    return true;
-  }
-  if (c.puffNow && !c.sleep) {
-    c.puffNow = 0;
-    const big = k !== 'canna',
-      n = big ? 14 : 6;
-    for (let i = 0; i < n; i++)
-      parts.push({
-        x: fx + rnd(-1, 1),
-        y: c.y - 17,
-        vx: rnd(-3, 3) - c.seat.side * (big ? 5 : 2),
-        vy: rnd(-7, -3),
-        t: big ? 3.4 : 2.6,
-        max: big ? 3.4 : 2.6,
-        k: 'smoke'
-      });
-    // ogni tanto un anello di fumo
-    if (k === 'canna' && Math.random() < 0.25) parts.push({ x: fx, y: c.y - 18, vx: -c.seat.side * 4, vy: -3, t: 2.4, max: 2.4, k: 'anello' });
-    // il bong a volte fa tossire
-    if (k === 'bong' && Math.random() < 0.35) c.tosse = 1.3;
-  }
-  // tra amici allo stesso tavolo la canna gira: la passi, l'altro fa il tiro
-  if (c.senzaT > 0) c.senzaT -= dt;
-  else if (k === 'canna' && c.sip <= 0 && Math.random() < dt * 0.05) {
-    const o = tbl.seats.map(q => q.occ).find(o => o && o !== c && o.state === 'sit' && fumoKind(o) === 'canna' && o.smk && o.smk.ph === 'fuma' && !(o.senzaT > 0));
-    if (o) {
-      const ax = c.x + c.face * 4,
-        bx = o.x + o.face * 4;
-      parts.push({ x: ax, y: c.y - 11, vx: (bx - ax) / 0.9, vy: -10, ay: 22, t: 0.9, max: 0.9, k: 'canna' });
-      c.senzaT = 6;
-      c.sipT = Math.max(c.sipT, 6);
-      o.sipT = 1;
-      if (Math.random() < 0.3 && bubCount() < 4) say(c, pick(['Tieni, passa.', 'Gira, gira.', 'Vai tu, fra’.', '*gliela passa*']), 2, c.reg ? c.name : '');
-    }
-  }
-  if (c.tosse > 0) {
-    c.tosse -= dt;
-    if (Math.random() < dt * 8) parts.push({ x: fx, y: c.y - 17, vx: rnd(-6, 6), vy: rnd(-5, -2), t: 1.2, max: 1.2, k: 'smoke' });
-  }
-  if ((c.tiri || 0) >= 3 && !c.sleep) {
-    if (!c.fatto) c.sitT += rnd(6, 12); // sprofondato nel divanetto: resta un po' di più
-    c.fatto = 1;
-    if (c.ride > 0) c.ride -= dt;
-    else if (!c.emo && Math.random() < dt * 0.05) {
-      c.ride = 1.8; // la ridarella
-      emo(c, 'ride', 1.8);
-    } else if (!c.emo && Math.random() < dt * 0.025) {
-      // la fame chimica: si alza la mano e si compra un dolce della vetrina
-      emo(c, 'fame', 2.4);
-      const dolci = availMenu().filter(m => m.s === 'v');
-      if (dolci.length && !c.tut && !c.story) {
-        const d = pick(dolci),
-          p = Math.round(priceOf(d) * 0.8);
-        addCoins(p, c.x, c.y - 26);
-        logSale(p);
-        if (Math.random() < 0.4 && bubCount() < 4)
-          say(c, conItem(pick(['Mi porti un {item}? Ho una fame...', 'Fame chimica. Emergenza. Un {item}, grazie.', '*guarda la vetrina dei dolci con gli occhi a cuore*']), d), 2.4, c.reg ? c.name : '');
-      }
-    }
-    if (hour() >= 24 && c.tiri >= 6 && Math.random() < dt * 0.008) c.sleep = 1;
-  }
-  // ogni tanto picchietta la canna sul posacenere: cade la cenere
-  if (k === 'canna' && c.sip <= 0 && !(c.senzaT > 0) && Math.random() < dt * 0.12)
-    for (let i = 0; i < 3; i++) parts.push({ x: c.x + c.face * 6 + rnd(-1, 1), y: c.y - 11, vx: rnd(-1, 1), vy: rnd(3, 6), t: 0.6, max: 0.6, k: 'cenere' });
-  if (Math.random() < dt * 0.8)
-    parts.push({ x: tbl.x + c.seat.side * 6 + rnd(-1, 1), y: c.y - 16, vx: rnd(-1, 1), vy: -4, t: 2, max: 2, k: 'smoke' });
-  return true;
-}
 // Le 4:20: alle 16:20 tutto il locale accende insieme. Un tiro collettivo, monete extra e un segreto.
 function quattroventiTick() {
   if (!st.ds || st.ds.v420 || tut || intro || (typeof regia !== 'undefined' && regia.live)) return;
@@ -306,10 +237,19 @@ function quattroventiTick() {
   st.ds.v420 = 1;
   const chi = people.filter(p => p.state === 'sit' && !p.dead && !p.story && fumoKind(p));
   chi.forEach(p => {
-    if (p.smk) p.smk.ph = 'fuma';
+    if (p.smk) Object.assign(p.smk, { ph: 'fuma', len: 1, cen: 0 });
     p.sipT = rnd(0, 0.6);
   });
-  for (let i = 0; i < 30; i++) parts.push({ x: rnd(colX[st.space - 1] - 20, colX[0] + 20), y: rnd(40, 90), vx: rnd(-4, 4), vy: rnd(-6, -2), t: 3, max: 3, k: 'smoke' });
+  for (let i = 0; i < 30; i++)
+    parts.push({
+      x: rnd(colX[st.space - 1] - 20, colX[0] + 20),
+      y: rnd(40, 90),
+      vx: rnd(-4, 4),
+      vy: rnd(-6, -2),
+      t: 3,
+      max: 3,
+      k: 'smoke'
+    });
   const premio = reward(10 + chi.length * 3);
   addCoins(premio, colX[0], 70);
   toast(`Sono le 4:20! Tutto il locale accende insieme (+${fmt(premio)})`);
@@ -332,7 +272,7 @@ function walkTo(c, tx, ty, dt) {
     c.y = ty;
     return true;
   }
-  const s = Math.min(d, c.spd * dt);
+  const s = Math.min(d, c.spd * (c.fatto && c.state === 'leave' ? 0.7 : 1) * dt); // chi è fatto se la prende comoda
   c.x += (dx / d) * s;
   c.y += (dy / d) * s;
   if (Math.abs(dx) > 0.3) c.face = dx > 0 ? 1 : -1;
@@ -426,7 +366,8 @@ function serve(c, quality) {
     if (st.ds) st.ds.specials++;
     qProgress('special');
   }
-  for (let i = 0; i < 4; i++) parts.push({ x: W - 19 + rnd(-1, 1), y: 80, vx: rnd(-3, 3), vy: rnd(-10, -6), t: 1.8, max: 1.8, k: 'smoke' });
+  for (let i = 0; i < 4; i++)
+    parts.push({ x: CEND - 19 + rnd(-1, 1), y: 80, vx: rnd(-3, 3), vy: rnd(-10, -6), t: 1.8, max: 1.8, k: 'smoke' });
   let seat = null;
   const tp = TYPES[c.type] || {};
   if (c.res) seat = allSeats().find(s => s.res === c.res) || null;
@@ -1017,7 +958,7 @@ function updCust(c, dt) {
       break;
     case 'queue': {
       const i = queue.indexOf(c),
-        tx = counterX - 8 - i * 12;
+        tx = counterX + 18 - i * 12; // il primo ordina davanti al bancone, gli altri in fila verso la porta
       if (walkTo(c, tx, LANE, dt)) {
         c.face = 1;
         if (i === 0) {
@@ -1027,10 +968,7 @@ function updCust(c, dt) {
           c.req = null;
           if (!c.special && !c.story && !c.tut && !rush && Math.random() < 0.17) makeReq(c);
           const o = c.order;
-          const line =
-            c.reg && c.order.id === c.reg.fav && Math.random() < 0.6
-              ? pick([`Il solito: ${o.n}!`, `Ciao! Il mio ${o.n}, grazie.`])
-              : pick([`${o.a} ${o.n}, per favore.`, `Per me ${o.a.toLowerCase()} ${o.n}.`, `${o.a} ${o.n}, grazie!`]);
+          const line = ordineFrase(o, c.reg && c.order.id === c.reg.fav && Math.random() < 0.6);
           say(c, c.req ? line + ' ' + c.reqLine : line, c.req ? 3.6 : 2.4, c.story || c.reg ? c.name : '');
           cortesiaOrdine(c); // un conoscente seduto magari offre lui
         }
@@ -1113,8 +1051,11 @@ function updCust(c, dt) {
         }
         if (fumoTick(c, dt, tbl)) {
           // fuma: rolla, accende, tira, soffia; e dopo qualche tiro è fatto
-        } else if (Math.random() < dt * 0.4)
-          parts.push({ x: tbl.x + c.seat.side * 6, y: c.y - 15, vx: rnd(-1, 1), vy: -5, t: 1.4, max: 1.4, k: 'steam' });
+        } else {
+          edibileTick(c, dt); // chi mangia un edibile: morsi, e poi l'effetto che sale
+          if (c.order && c.order.i === 'teacup' && Math.random() < dt * 0.4)
+            parts.push({ x: tbl.x + c.seat.side * 6, y: c.y - 12, vx: rnd(-1, 1), vy: -5, t: 1.4, max: 1.4, k: 'steam' });
+        }
         if (c.sitT <= 0) {
           c.sleep = 0;
           leaveSeat(c);
@@ -1189,7 +1130,7 @@ function syncStaff() {
         ? Object.assign({}, CH.ruggero.l, { a: 'grembiule barba' }) // Ruggero, finita la sua storia, dà una mano al bancone
         : { s: pick(SKIN), h: pick(HAIR), hs: 9, hc: '#2f7a4a', o: 1, c1: '#3f9a5c', c2: '#2b2d42', a: 'grembiule' },
       x: counterX + 20 + baristas.length * 12,
-      y: 105,
+      y: 101,
       face: -1,
       wt: 0,
       moving: false,
@@ -1237,27 +1178,31 @@ function updBarista(b, i, dt) {
   if (i === 0 && busy) {
     // le canne si rollano a sinistra del vaporizzatore, così si vede il budtender al lavoro
     const it = itemOf(queue[0].order.id);
-    b.tx = queue[0].order.s === 'v' ? counterX + 22 : it && FUMABILI.includes(it.i) && it.i !== 'vape' ? W - 40 : W - 20;
-  }
-  else if (b.tt <= 0) {
+    b.tx = queue[0].order.s === 'v' ? counterX + 22 : it && FUMABILI.includes(it.i) && it.i !== 'vape' ? CEND - 40 : CEND - 20;
+  } else if (b.tt <= 0) {
     b.tt = rnd(1.5, 4);
-    b.tx = pick([counterX + 10, counterX + 30, W - 20, W - 34]);
+    b.tx = pick([counterX + 10, counterX + 30, CEND - 20, CEND - 34]);
   }
-  if (walkTo(b, b.tx, 105, dt)) {
-    b.face = b.tx > W - 26 || b.tx === W - 40 ? 1 : -1;
+  if (walkTo(b, b.tx, 101, dt)) {
+    b.face = b.tx > CEND - 26 || b.tx === CEND - 40 ? 1 : -1;
     // fermo al bancone: pesa le cime, macina, rolla
     // mentre serve una canna la rolla lì, accanto al vaporizzatore
     const it = busy && itemOf(queue[0].order.id);
+    // chi compra cime: le pesa e le insacchetta; il bong lo prepara; la canna già girata la rolla lui
     b.job =
       i === 0 && busy
-        ? it && FUMABILI.includes(it.i) && it.i !== 'vape'
-          ? 'rolla'
-          : ''
+        ? it && it.i === 'bong'
+          ? 'bong'
+          : queue[0].req && queue[0].req.mg === 'latte'
+            ? 'rolla'
+            : it && FUMABILI.includes(it.i) && it.i !== 'vape'
+              ? 'pesa'
+              : ''
         : b.tx === counterX + 10
           ? 'pesa'
           : b.tx === counterX + 30
             ? 'rolla'
-            : b.tx === W - 34
+            : b.tx === CEND - 34
               ? 'macina'
               : '';
   } else b.job = '';
