@@ -12,6 +12,7 @@ let VW = 320,
   DPR = 1,
   camX = 0,
   counterX = 0,
+  CEND = 0, // dove finisce il bancone (a destra)
   colX = [],
   cols = 1,
   WY0 = 22,
@@ -21,6 +22,19 @@ let VW = 320,
   angW = 30,
   cityKey = '',
   city = null;
+const CW = 112; // larghezza del bancone a isola
+// le colonne dei divanetti: a sinistra (pari) e a destra (dispari) del bancone
+const colsLato = (lato, n) => colX.filter((x, k) => k < (n == null ? cols : n) && k % 2 === (lato === 'dx' ? 1 : 0));
+const colL = () => Math.min(...colsLato('sx')); // la colonna più a sinistra
+// i tratti di muro con le finestre: uno a sinistra e (se ci sono colonne) uno a destra del bancone
+function zone(n) {
+  const out = [];
+  for (const lato of ['sx', 'dx']) {
+    const xs = colsLato(lato, n);
+    if (xs.length) out.push({ lato, a: Math.min(...xs) - 22, b: Math.max(...xs) + 22 });
+  }
+  return out;
+}
 const slots = [];
 for (let i = 0; i < 14; i++)
   slots.push({
@@ -42,12 +56,17 @@ function layout() {
   const oldW = W,
     oldOff = W - VW - camX;
   cols = Math.min(st.space + 1, 7);
-  W = Math.max(VW, 36 + 34 + cols * 52 + 4 + 86);
-  counterX = W - 86;
+  // il bancone è un'isola al centro: i divanetti stanno ai due lati, alternati
+  // (colonne pari a sinistra, dispari a destra, partendo da quelle vicine al bancone)
+  const nL = Math.ceil(cols / 2),
+    nR = cols - nL;
+  counterX = 36 + 34 + nL * 52 + 4;
+  CEND = counterX + CW;
+  W = Math.max(VW, CEND + 8 + nR * 52 + 10);
   colX = [];
-  for (let k = 0; k < cols; k++) colX.push(counterX - 30 - k * 52);
+  for (let k = 0; k < cols; k++) colX.push(k % 2 ? CEND + 34 + ((k - 1) / 2) * 52 : counterX - 30 - (k / 2) * 52);
   angX = 36;
-  angW = colX[cols - 1] - 26 - angX;
+  angW = colL() - 26 - angX;
   slots.forEach(sl => {
     if (sl.k < cols) {
       sl.x = colX[sl.k];

@@ -235,7 +235,7 @@ const GRAM = {
     'due sconosciuti hanno scoperto di avere lo stesso ombrello',
     'il gatto ha rubato un tovagliolo e l’ha portato in trionfo',
     'qualcuno ha cantato a bassa voce tutto un album',
-    'un signore ha chiesto una canna «senza erba»',
+    'un signore ha chiesto un grammo di cime «di quelle che non fanno niente»',
     'una bambina ha battezzato la vaporizzatore «Gigi»',
     'qualcuno ha lasciato una poesia sotto il posacenere',
     'due amici hanno giocato a tris sul tovagliolo per un’ora'

@@ -1,7 +1,7 @@
 // Menu, stili del locale, quartieri, meteo, eventi, arredi, richieste speciali, radio e minigiochi.
 
 const MENU = [
-  { id: 'caffe', n: 'canna', a: 'Una', p: 3, c: 0, s: 'm', t: 1, i: 'joint' },
+  { id: 'caffe', n: 'Critical della casa', a: 'Una', p: 3, c: 0, s: 'm', t: 1, i: 'joint' },
   { id: 'capp', n: 'Lemon Haze', a: 'Una', p: 5, c: 50, s: 'm', t: 1.1, i: 'jlemon', pr: { m: 2.2 } },
   { id: 'corn', n: 'brownie alla cannabis', a: 'Un', p: 6, c: 150, s: 'v', t: 0.6, i: 'brownie', pr: { m: 2.5 } },
   // per chi guida o non fuma: in ogni coffeeshop c'è qualcosa senza THC (la ordinano Gaia, Bastiano, Aurelio, Mira…)

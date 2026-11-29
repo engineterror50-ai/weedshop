@@ -1444,7 +1444,7 @@ async function playMini(page, kind, itemId) {
           const d = dirtySeat();
           if (d) cleanSeat(d, 1);
         }
-        if (s === 'macchina' && machTilt) tapIncident(W - 20, 84);
+        if (s === 'macchina' && machTilt) tapIncident(CEND - 20, 84);
         if (s === 'stella' && tut.ospite.invite) regiaTap(tut.ospite.x, tut.ospite.y - 10);
         if (regia.live) regiaNext();
         // durante il tutorial entrano solo i clienti mandati da Nico
@@ -1863,7 +1863,7 @@ async function playMini(page, kind, itemId) {
       // macchina in tilt: lo staff si ferma finché non le dai cinque colpetti
       machTilt = 5;
       out.ferma = rushStaff(1) === 0;
-      for (let i = 0; i < 5; i++) tapIncident(W - 20, 88);
+      for (let i = 0; i < 5; i++) tapIncident(CEND - 20, 88);
       out.riparte = machTilt === 0 && rushStaff(1) > 0;
       // cocci: chi ci passa sopra ci resta male, toccandoli si raccolgono
       incid = incid.filter(i => i.k !== 'cocci'); // si parte da un pavimento pulito
@@ -1884,6 +1884,78 @@ async function playMini(page, kind, itemId) {
       return out;
     });
     ok(r.ferma && r.riparte, 'macchina in tilt: i baristi si fermano e ripartono dopo i colpetti');
+    // il fumo: chi compra le cime se le lavora (bustina, grinder, cartina, carica, rolla, lecca, chiude, accende),
+    // poi fuma a tiri e la canna si accorcia; il bong si carica; il pallone del vapo si sgonfia
+    const fm = await page.evaluate(() => {
+      const C = window.__cafe,
+        tbl = C.slots[0],
+        mk = (id, side) => {
+          const seat = tbl.seats[side];
+          seat.occ = null;
+          const c = C.newCust({ look: C.CH.marta.l, name: 'F' + id });
+          C.queue.splice(C.queue.indexOf(c), 1);
+          Object.assign(c, {
+            state: 'sit',
+            seat,
+            x: seat.x,
+            y: seat.y,
+            sitT: 999,
+            thinkT: 999,
+            order: C.MENU.find(m => m.id === id),
+            mood: 80,
+            face: -seat.side,
+            sipT: 0
+          });
+          seat.occ = c;
+          return c;
+        },
+        a = mk('capp', 0),
+        b = mk('bubble', 1),
+        fasi = new Set();
+      let lenMin = 1;
+      for (let i = 0; i < 1400; i++) {
+        for (const c of [a, b]) {
+          c.sipT -= 0.05;
+          if (c.sipT < 0 && c.smk && c.smk.ph === 'fuma') ((c.sipT = 2), (c.sip = 0.9));
+          if (c.sip > 0) {
+            c.sip -= 0.05;
+            if (c.sip <= 0) ((c.puffNow = 1), (c.tiri = (c.tiri || 0) + 1));
+          }
+          fumoTick(c, 0.05, tbl);
+        }
+        fasi.add(a.smk.ph);
+        fasi.add('b:' + b.smk.ph);
+        if (a.smk.len != null) lenMin = Math.min(lenMin, a.smk.len);
+      }
+      const v = mk('affo', 0);
+      for (let i = 0; i < 60; i++) fumoTick(v, 0.05, tbl);
+      v.puffNow = 1;
+      fumoTick(v, 0.05, tbl);
+      tbl.seats.forEach(q => q.occ && ((q.occ.dead = true), (q.occ = null)));
+      return { fasi: [...fasi], lenMin, tiri: a.tiri, fatto: !!a.fatto, cicche: tbl.cicche || 0, pal: v.smk.pal, bong: b.smk.n };
+    });
+    ok(
+      [
+        'apre',
+        'grinda',
+        'cartina',
+        'carica',
+        'rolla',
+        'lecca',
+        'chiude',
+        'accende',
+        'fuma',
+        'finito',
+        'b:grinda',
+        'b:carica',
+        'b:fuma'
+      ].every(f => fm.fasi.includes(f)) &&
+        fm.lenMin < 0.2 &&
+        fm.fatto &&
+        fm.cicche > 0 &&
+        fm.pal < 1,
+      `il fumo: ${fm.fasi.filter(f => !f.startsWith('b:')).join(' › ')}; la canna si consuma e finisce nel posacenere (${fm.cicche}), chi ha fatto ${fm.tiri} tiri è fatto; bong carico e tirato; il pallone del vapo si sgonfia`
+    );
     ok(r.lamenta && r.raccolti, 'cocci per terra: chi passa si lamenta, toccandoli si raccolgono');
     ok(r.messo && r.ridato, "ombrello dimenticato: lo metti da parte e l'habitué lo ritrova (affetto +1)");
   }
@@ -2413,8 +2485,8 @@ async function playMini(page, kind, itemId) {
   await page.evaluate(() => {
     window.__cafe.queue.length = 0;
   });
-  const W = await page.evaluate(() => window.__cafe.W);
-  await tapWorld(page, W - 20, 90);
+  const CE = await page.evaluate(() => CEND); // la macchina sta in fondo al bancone a isola
+  await tapWorld(page, CE - 20, 90);
   await sleep(80);
   ok(
     await page.evaluate(() => !!window.__cafe.st.found.pausa && window.__cafe.boostT > 0),

@@ -96,7 +96,7 @@ const GUIDA = [
       machTilt
         ? 'Il vaporizzatore fa i capricci e i budtender sono fermi! Dagli qualche colpetto: toccalo finché riparte.'
         : 'Vedi il punto esclamativo? Qualcosa non va: un ombrello dimenticato, dei cocci, una pozzanghera. Toccalo e sistemi.',
-    world: () => (machTilt ? { x: W - 20, y: 96 } : incid[0]),
+    world: () => (machTilt ? { x: CEND - 20, y: 96 } : incid[0]),
     done: () => !incid.length && !machTilt
   },
   {
@@ -431,7 +431,7 @@ const TUT = [
       sfx('hiss');
     },
     text: 'Ahi, il vaporizzatore fa i capricci e il budtender è fermo! Dagli qualche colpetto: toccalo finché riparte.',
-    world: () => (machTilt ? { x: W - 20, y: 96 } : null),
+    world: () => (machTilt ? { x: CEND - 20, y: 96 } : null),
     done: () => !machTilt
   },
   {

@@ -606,7 +606,7 @@ const UP = [
     id: 'music',
     n: () => ['Giradischi lofi', 'Vinili reggae', 'Vinili dub', 'Sound system'][st.music] || 'Musica completa',
     lv: () => st.music,
-    d: () => (st.music ? 'Più melodia, clienti più felici' : 'Accende la musica lofi'),
+    d: () => (st.music ? 'Più melodia, clienti più felici' : 'Un giradischi vero: si cambia stazione e i clienti sono più felici'),
     c: () => Math.round(180 * Math.pow(3.2, st.music)),
     max: () => st.music >= 4,
     b: () => {

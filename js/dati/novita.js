@@ -109,6 +109,14 @@ const NOVITA = [
   {
     id: 'banco',
     t: 'Fra’, ho rifatto il banco da capo! Varietà vere: Lemon Haze, White Widow, Wedding Cake, Tangie, Blueberry nel bong, Skunk di mezzanotte, Orange Bud al vapo. In vetrina brownie, space cake, Donut Hash, Lemon Pie e il Milkshake Herbs. E per i palati fini le riserve premium delle farm artigianali, col sigillo dorato. La tisana resta, per chi guida. In cucina adesso si fanno gli edibili: burro di canapa, hash, farina… sperimenta!'
+  },
+  {
+    id: 'isola',
+    t: 'Fra’, abbiamo rivoltato il locale! Il bancone adesso è un’isola in mezzo alla sala: sopra i barattoli di vetro con le cime, davanti la vetrina coi bong, le pipe, l’hash e il rosin. Ai lati divanetti e tavolini bassi, roba da stravaccarsi. E la gente finalmente chiede le cime come si deve: «due grammi di Lemon Haze». La radio poi si sente da subito: tocca il giradischi e cambia stazione, ogni pezzo ha la sua melodia.'
+  },
+  {
+    id: 'gesti',
+    t: 'Fra’, guardali bene adesso: aprono la bustina, macinano col grinder, stendono la cartina, caricano, rollano, leccano, chiudono e accendono. La canna si accorcia a ogni tiro, la cenere finisce nel posacenere, il fumo esce dal naso o ad anelli. Col bong l’acqua gorgoglia e la camera si riempie, e qualcuno tossisce. Il vapo ha il pallone che si sgonfia. E chi è fatto… ride da solo, si guarda le mani, viaggia nello spazio, va in para, sprofonda nel divanetto. Gli edibili? Salgono piano.'
   }
 ];
 

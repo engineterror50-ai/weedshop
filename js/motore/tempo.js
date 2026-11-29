@@ -177,15 +177,15 @@ function drawTarga(sl) {
   const i = slots.indexOf(sl);
   if (!st.targhe || !st.targhe[i]) return;
   g.fillStyle = '#c9922a';
-  g.fillRect(sl.x - 3, sl.y - 9, 6, 2);
+  g.fillRect(sl.x - 3, sl.y - 6, 6, 2);
   g.fillStyle = '#ffd166';
-  g.fillRect(sl.x - 2, sl.y - 9, 4, 1);
+  g.fillRect(sl.x - 2, sl.y - 6, 4, 1);
 }
 // il giornale di Pippo e Dado appeso al fronte del bancone, come nella loro storia
 function drawGiornaleBancone() {
   if (!st.gz || !st.gz.n) return;
-  const x = counterX + 6,
-    y = 104;
+  const x = CEND + 1,
+    y = 104; // appeso al fianco destro del bancone
   g.fillStyle = 'rgba(0,0,0,.3)';
   g.fillRect(x + 1, y + 1, 8, 10);
   g.fillStyle = '#f4f1de';
