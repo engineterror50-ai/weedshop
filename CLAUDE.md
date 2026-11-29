@@ -97,7 +97,8 @@ Altri file: `css/stile.css`, `sw.js` (service worker), `manifest.webmanifest`, `
   - possono partire solo dal pulsante;
   - risultato animato;
   - latte art a mano libera (`manoScore`: F1 su griglia 48, soglie .72/.45).
-- **Laboratorio ricette** (`INGR`, `RICETTE`, `labTry`): le ricette scoperte entrano nel menu (`availMenu`, `itemOf`).
+- **Menu del weed shop** (`MENU` in `mondo.js`, gli id restano quelli del caffè per i salvataggi): varietà vere (Lemon Haze, White Widow, Wedding Cake, Tangie, Skunk, Orange Bud al vapo, Blueberry nel bong), edibili (brownie, space cake, Donut Hash, Lemon Pie, Milkshake Herbs), tisana della casa senza THC (per chi guida o non fuma: la ordinano Gaia, Bastiano, Aurelio, Mira…), riserve premium `prem1-3` di farm inventate (Nebbia Farms, Lupo Selvatico, Tetti Verdi Co.: **mai nomi di marchi veri**). Colore delle varietà in `STRAIN_COL` (`stato.js`), da cui viene `FUMABILI`; icone sul tavolo in `drawItem`.
+- **Cucina degli edibili** (`INGR`, `RICETTE`, `labTry`): ingredienti burro di canapa, hash, farina, limone, fragola… (gli id sono quelli vecchi: caffe = burro di canapa, cannella = hash, ghiaccio = farina, arancia = limone, matcha = fragola). Le ricette scoperte entrano nel menu (`availMenu`, `itemOf`).
 - **Personalizzazioni**:
   - macchina del caffè (`MACH`, `drawMachine`);
   - insegne al neon sui muri (`NEONS`, `wallSlots`, `drawNeons` dopo `lighting()`).
@@ -162,6 +163,7 @@ Nel caffè di partenza (PR #6 → #41), da cui il codice deriva:
 - Gocce, il social del quartiere: foto vere scattate dai clienti quando vogliono, cuori, commenti, condivisioni, foto rifatte, i tuoi cuori e commenti, foto della settimana sul giornale.
 - Il tempo che lascia tracce: matrimoni, bambini, traslochi, viaggi, pensioni; foto al muro, targhette sui tavoli, giornale sul bancone, «Il locale ricorda».
 - Club e compagnie che nascono da soli (16 tipi): giorno fisso, membri che cambiano, serate al caffè.
+- Menu rifatto con varietà vere, edibili, riserve premium e cucina degli edibili (weed shop, `weed-v10`).
 - Storie a pezzi (weed shop, `weed-v9`): 9 semi di situazioni che il gioco costruisce da solo con passioni, carattere, legami e storie vissute.
 - 25 vite nuove e 10 vite a due nuove (anche temi forti: un genitore che dimentica, solitudine, bullismo, mamma sola, separazione, coming out, lutto per un animale, panico, esaurimento).
 

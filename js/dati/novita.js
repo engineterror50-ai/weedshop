@@ -105,6 +105,10 @@ const NOVITA = [
   {
     id: 'semi',
     t: 'Fra’, roba da matti: adesso la gente qui si inventa le storie da sola! Sfide su chi ne sa di più, regali a sorpresa, lezioni al tavolo, amici che si presentano altri amici, malintesi, scommesse sulla pioggia, talenti nascosti. Dipende da chi sono, da cosa amano e da cosa hanno vissuto insieme. Nessuna è uguale a un’altra: le trovi nel Diario, sotto Vite.'
+  },
+  {
+    id: 'banco',
+    t: 'Fra’, ho rifatto il banco da capo! Varietà vere: Lemon Haze, White Widow, Wedding Cake, Tangie, Blueberry nel bong, Skunk di mezzanotte, Orange Bud al vapo. In vetrina brownie, space cake, Donut Hash, Lemon Pie e il Milkshake Herbs. E per i palati fini le riserve premium delle farm artigianali, col sigillo dorato. La tisana resta, per chi guida. In cucina adesso si fanno gli edibili: burro di canapa, hash, farina… sperimenta!'
   }
 ];
 

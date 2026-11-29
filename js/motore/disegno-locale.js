@@ -390,7 +390,11 @@ function drawRoom() {
   g.drawImage(wallTex(th), 0, 0);
   if (st.theme === 'reggae') {
     // la fascia rossa, gialla e verde lungo tutto il muro
-    [['#e63946', 68], ['#ffd166', 71], ['#2ec46b', 74]].forEach(([c, y]) => {
+    [
+      ['#e63946', 68],
+      ['#ffd166', 71],
+      ['#2ec46b', 74]
+    ].forEach(([c, y]) => {
       g.fillStyle = c;
       g.fillRect(0, y, W, 3);
     });
@@ -629,9 +633,18 @@ function drawRoom() {
     g.fillStyle = blackout() ? '#553040' : th.acc;
     // insegna al neon a forma di foglia
     const cx = W - 30;
-    ['.....#.....', '....#.#....', '#...#.#...#', '.#..#.#..#.', '..#.#.#.#..', '...#...#...', '.##.....##.', '...##.##...', '.....#.....', '.....#.....'].forEach(
-      (row, j) => [...row].forEach((ch, i) => ch === '#' && g.fillRect(cx + i, 8 + j, 1, 1))
-    );
+    [
+      '.....#.....',
+      '....#.#....',
+      '#...#.#...#',
+      '.#..#.#..#.',
+      '..#.#.#.#..',
+      '...#...#...',
+      '.##.....##.',
+      '...##.##...',
+      '.....#.....',
+      '.....#.....'
+    ].forEach((row, j) => [...row].forEach((ch, i) => ch === '#' && g.fillRect(cx + i, 8 + j, 1, 1)));
   }
   // pavimento
   const f1 = th.f1,
@@ -917,7 +930,17 @@ function drawCorner() {
     g.fillRect(px + 1, y - 17, 1, 12);
     const fan = (fx, fy) => {
       g.fillStyle = '#3f9a5c';
-      [[0, -1], [0, -2], [0, -3], [-1, -1], [-2, -2], [1, -1], [2, -2], [-2, 0], [2, 0]].forEach(([a, b]) => g.fillRect(fx + a, fy + b, 1, 1));
+      [
+        [0, -1],
+        [0, -2],
+        [0, -3],
+        [-1, -1],
+        [-2, -2],
+        [1, -1],
+        [2, -2],
+        [-2, 0],
+        [2, 0]
+      ].forEach(([a, b]) => g.fillRect(fx + a, fy + b, 1, 1));
       g.fillStyle = '#5cc07a';
       g.fillRect(fx, fy, 1, 1);
     };
@@ -1010,15 +1033,93 @@ function drawItem(id, x, y) {
   switch (i) {
     case 'joint':
     case 'jlemon':
-    case 'jkush':
-    case 'jnorth':
-    case 'jamn':
+    case 'jwhite':
+    case 'jwed':
+    case 'jtang':
+    case 'jskunk':
       ash();
       R('#8a8a9a', [[-2, -1, 5]]);
       R('#f4f1de', [[-2, -2, 5]]);
       R('#e0b070', [[-2, -2, 1]]);
-      if (i !== 'joint') R({ jlemon: '#ffd166', jkush: '#c77dff', jnorth: '#4ff0ff', jamn: '#ff4fa3' }[i], [[0, -2]]);
+      // il colore della varietà, una cimetta sulla cartina
+      if (i !== 'joint') R(STRAIN_COL[i], [[0, -2]]);
       R(brace, [[3, -2]]);
+      break;
+    case 'jp1':
+    case 'jp2':
+    case 'jp3':
+      // riserva premium: barattolino di vetro col sigillo dorato e la canna già girata accanto
+      R('rgba(210,235,255,.55)', [[-4, -5, 4, 5]]);
+      R(STRAIN_COL[i], [[-3, -3, 2, 2]]);
+      R('#ffd166', [
+        [-4, -6, 4, 1],
+        [-3, -1, 2, 1]
+      ]);
+      R('#8a8a9a', [[0, 0, 5]]);
+      R('#f4f1de', [[0, -1, 5]]);
+      R('#ffd166', [[0, -1, 1]]);
+      R(brace, [[5, -1]]);
+      break;
+    case 'milkshake':
+      R('rgba(220,230,255,.85)', [[-1, -6, 4, 7]]);
+      R('#9ad08a', [[-1, -4, 4, 5]]);
+      R('#fffaf2', [[-2, -7, 6, 2]]);
+      R('#3f9a5c', [[0, -8, 1, 1]]);
+      R('#ff4fa3', [[2, -10, 1, 4]]);
+      break;
+    case 'donut':
+      plate();
+      R('#d9a060', [[-2, -3, 5, 3]]);
+      R('#6a4a28', [[-2, -3, 5, 1]]);
+      R('#3a2818', [[0, -2]]);
+      R('#7bd389', [
+        [-1, -3],
+        [2, -3]
+      ]);
+      break;
+    case 'pie':
+      plate();
+      R('#d9a441', [[-3, -2, 7, 2]]);
+      R('#ffe14d', [[-2, -3, 5, 1]]);
+      R('#fffaf2', [
+        [-2, -4, 1],
+        [0, -4, 1],
+        [2, -4, 1]
+      ]);
+      break;
+    case 'truffle':
+      plate();
+      R('#4a2a18', [
+        [-2, -2, 2, 2],
+        [1, -2, 2, 2]
+      ]);
+      R('#7bd389', [
+        [-1, -2],
+        [2, -2]
+      ]);
+      break;
+    case 'candy':
+      plate();
+      R('#e0a040', [[-1, -2, 3, 2]]);
+      R('#ffd166', [
+        [-3, -2, 2, 1],
+        [2, -1, 2, 1]
+      ]);
+      R('#6a4a28', [[0, -2]]);
+      break;
+    case 'muffin':
+      plate();
+      R('#c77dff', [[-2, -2, 4, 2]]);
+      R('#ffe14d', [[-2, -4, 4, 2]]);
+      R('#7bd389', [[0, -5]]);
+      break;
+    case 'gelato':
+      R('#d9a060', [
+        [0, -2, 1, 3],
+        [-1, -3, 3, 1]
+      ]);
+      R('#f4e8b0', [[-2, -6, 4, 3]]);
+      R('#7bd389', [[0, -7]]);
       break;
     case 'cookie':
       plate();
@@ -1414,7 +1515,12 @@ function drawCounter() {
     const fumatori = people.filter(p => p.state === 'sit' && !p.dead && fumoKind(p)).length;
     if (fumatori >= (st.cappa ? 8 : 4) && T % 9 < 0.5) {
       g.fillStyle = '#d6ded6';
-      [[10, -6], [11, -5], [12, -7], [10, -8]].forEach(([a, b]) => g.fillRect(cx + a, cy + b, 1, 1));
+      [
+        [10, -6],
+        [11, -5],
+        [12, -7],
+        [10, -8]
+      ].forEach(([a, b]) => g.fillRect(cx + a, cy + b, 1, 1));
       g.fillStyle = '#ffd166';
       g.fillRect(cx + 9, cy - 9, 1, 2);
       g.fillRect(cx + 9, cy - 6, 1, 1);
@@ -1861,7 +1967,7 @@ function drawFoschia() {
     g.fillRect(sh - 6, y, W + 12, 2);
   }
   for (let i = 0; i < 6; i++) {
-    const x = ((T * (3 + i)) * 4 + i * 97) % (W + 60) - 30,
+    const x = ((T * (3 + i) * 4 + i * 97) % (W + 60)) - 30,
       y = 14 + ((i * 13) % 34);
     g.fillStyle = `rgba(215,222,215,${a * 0.9})`;
     g.fillRect(Math.round(x), y, 26, 3);

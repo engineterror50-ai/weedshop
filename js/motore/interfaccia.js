@@ -71,21 +71,21 @@ function mgKind(c) {
   if (c.type === 'critico') return 'latte';
   const it = c.order,
     s = it.s;
-  if (s === 'm') return it.id === 'capp' ? (Math.random() < 0.5 ? 'latte' : 'monta') : it.id === 'iced' ? 'shaker' : 'monta';
+  if (s === 'm') return it.i === 'vape' ? 'monta' : Math.random() < 0.5 ? 'latte' : 'monta'; // la canna: girarla o accenderla
   if (s === 'v') return 'vetrina';
   if (s === 'k') return 'padella';
   return 'shaker';
 }
 function mgInfo(k, c) {
   const id = c.order.id;
-  if (k === 'monta' && (id === 'caffe' || id === 'affo'))
+  if (k === 'monta' && FUMABILI.includes(c.order.i) && c.order.i !== 'vape')
     return {
       t: 'Scalda la cartina',
       x: 'Tieni premuto per accendere, lascia quando la brace è nel verde. Tre tirate.',
       b: 'Tieni premuto'
     };
   if (k === 'shaker') {
-    const t = { matcha: 'Lascia in infusione', choc: 'Mescola la cioccolata', smooth: 'Frulla!', iced: 'Shakera la limonata' }[id];
+    const t = { matcha: 'Lascia in infusione', iced: 'Shakera il milkshake', bubble: 'Carica il bong' }[id];
     if (t) return Object.assign({}, MGI.shaker, { t });
   }
   return MGI[k];
@@ -708,7 +708,7 @@ const UP = [
     id: 'cook',
     n: () => (st.cook ? 'Coltivatore più esperto' : 'Assumi un coltivatore'),
     lv: () => st.cook,
-    d: () => (st.cook ? 'Le cime della serra sono pronte prima' : 'Apre la serra: OG Kush, Northern Lights, Amnesia'),
+    d: () => (st.cook ? 'Le cime della serra sono pronte prima' : 'Apre la serra: Wedding Cake, Tangie, Skunk'),
     c: () => Math.round(1500 * Math.pow(2.3, st.cook)),
     max: () => st.cook >= 8,
     b: () => {
@@ -773,7 +773,7 @@ const UP = [
     d: () =>
       MENU[st.menu]
         ? `Si vende a ${fmt(priceOf(MENU[st.menu]))} monete${MENU[st.menu].s === 'k' ? ' · dalla serra' : ''}`
-        : 'Hai tutto, dalla canna al ramen',
+        : 'Hai tutto, dalla canna alle riserve premium',
     c: () => (MENU[st.menu] ? MENU[st.menu].c : 0),
     max: () => st.menu >= MENU.length,
     lock: () => (MENU[st.menu] && MENU[st.menu].s === 'k' && !st.cook ? 'Serve un coltivatore' : ''),
@@ -797,10 +797,10 @@ const UP = [
     id: 'vetrina',
     n: () => ['Vetrina dei dolci', 'Vetrina refrigerata', 'Vetrina dei dolci speciali'][st.vetrina] || 'Vetrina al completo',
     lv: () => st.vetrina,
-    d: () => 'Biscotti, space cake e brownie costano il 15% in più',
+    d: () => 'Brownie, space cake, donut e lemon pie costano il 15% in più',
     c: () => Math.round(800 * Math.pow(4, st.vetrina)),
     max: () => st.vetrina >= 3,
-    lock: () => (st.menu < 3 ? 'Serve il biscotto' : ''),
+    lock: () => (st.menu < 3 ? 'Serve il brownie' : ''),
     b: () => st.vetrina++
   },
   {
@@ -950,11 +950,11 @@ const labCost = () => Math.round(Math.max(25, incomeRef() * 25));
 const labOpen = () => st.menu >= 3;
 function labHTML() {
   if (!labOpen())
-    return `<div class="card2"><h3>Laboratorio<small>chiuso</small></h3><p class="ad">Si apre quando nel menu c'è la tisana.</p></div>`;
+    return `<div class="card2"><h3>Cucina degli edibili<small>chiusa</small></h3><p class="ad">Si apre quando nel menu c'è il brownie.</p></div>`;
   const got = st.recipes || [],
     c = labCost();
   return (
-    `<div class="card2 lab"><h3>Laboratorio<small>${got.length}/${RICETTE.length} ricette</small></h3><p class="ad">Scegli fino a tre ingredienti e prova. Se la combinazione è giusta, la bevanda entra nel menu e i clienti la ordinano. Se sbagli, ti do un indizio.</p><div class="ingr">` +
+    `<div class="card2 lab"><h3>Cucina degli edibili<small>${got.length}/${RICETTE.length} ricette</small></h3><p class="ad">Scegli fino a tre ingredienti e inforna. Se la ricetta è giusta, entra nel menu e i clienti la ordinano. Se sbagli, ti do un indizio.</p><div class="ingr">` +
     Object.entries(INGR)
       .map(([k, g]) => `<button data-ing="${k}" class="${labSel.includes(k) ? 'on' : ''}">${pxSvg(g.r, g.p)}<small>${g.n}</small></button>`)
       .join('') +

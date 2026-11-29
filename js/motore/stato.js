@@ -247,7 +247,8 @@ const baristaRate = () => {
   const l = baristaLv();
   return l ? 0.3 * l * (1 + 0.06 * st.machine) : 0;
 };
-const cookRate = () => (st.cook ? 0.4 * st.cook * (st.perks.cucina ? 1.3 : 1) * (st.perks.campagna ? 1.2 : 1) * (1 + 0.25 * (st.lampade || 0)) : 0);
+const cookRate = () =>
+  st.cook ? 0.4 * st.cook * (st.perks.cucina ? 1.3 : 1) * (st.perks.campagna ? 1.2 : 1) * (1 + 0.25 * (st.lampade || 0)) : 0;
 function arrival() {
   let m =
     (1 + 0.18 * st.neon + 0.1 * st.music + 0.03 * Math.min(30, st.hearts) + 0.02 * st.decor + 0.25 * st.frStars) * (0.7 + 0.12 * rating());
@@ -296,7 +297,18 @@ function ips() {
   return started && T > 15 ? s / Math.min(40, T) : st.ips || 0;
 }
 // chi ha in mano qualcosa da fumare (canne, bong, vaporizzate)
-const FUMABILI = ['joint', 'jlemon', 'jkush', 'jnorth', 'jamn', 'bong', 'vape'];
+// le varietà: canne con il filtro del loro colore (jp* = riserve premium, con il sigillo dorato)
+const STRAIN_COL = {
+  jlemon: '#ffd166',
+  jwhite: '#f4f1de',
+  jwed: '#ff9fc8',
+  jtang: '#ff9f43',
+  jskunk: '#9ad08a',
+  jp1: '#c77dff',
+  jp2: '#8e5ea2',
+  jp3: '#ffb347'
+};
+const FUMABILI = ['joint', 'bong', 'vape'].concat(Object.keys(STRAIN_COL));
 // chi ha preso da mangiare o da bere spesso si accende lo stesso una canna (tranne i personaggi delle storie)
 const fuma = c => {
   const it = c && c.order && itemOf(c.order.id);
@@ -336,11 +348,14 @@ function conItem(t, it) {
     g = !it || it.a === 'Una' ? 1 : it.a === 'Dei' ? 2 : 0;
   t = String(t);
   if (!g) return t.replace(/\{item\}/g, n);
-  t = t.replace(/(^|[^\wàèéìòù])(un altro|il|un|del|al|nel|col|sul|dal|mio|tuo|suo|nostro|vostro|altro|primo|solito|questo|quel|buon|nuovo) \{item\}/gi, (m, pre, a) => {
-    let r = ITEM_ART[a.toLowerCase()][g - 1];
-    if (a[0] !== a[0].toLowerCase()) r = r[0].toUpperCase() + r.slice(1);
-    return pre + r + ' {item}';
-  });
+  t = t.replace(
+    /(^|[^\wàèéìòù])(un altro|il|un|del|al|nel|col|sul|dal|mio|tuo|suo|nostro|vostro|altro|primo|solito|questo|quel|buon|nuovo) \{item\}/gi,
+    (m, pre, a) => {
+      let r = ITEM_ART[a.toLowerCase()][g - 1];
+      if (a[0] !== a[0].toLowerCase()) r = r[0].toUpperCase() + r.slice(1);
+      return pre + r + ' {item}';
+    }
+  );
   // gli aggettivi subito dopo (anche con «è», «era», «sembra» in mezzo)
   t = t.replace(/\{item\}((?: (?:è|era|sembra|sono))?(?: più| meno)? )(\w+)/g, (m, mid, w) => {
     if (!ITEM_AGG.includes(w)) return m;

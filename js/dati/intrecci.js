@@ -354,7 +354,7 @@ const KEYS = {
   },
   mira: {
     type: 'normale',
-    fav: 'iced',
+    fav: 'matcha',
     tr: ['brontolone', 'timido'],
     ok: () => arcDone('gemelle'),
     l: [
@@ -393,7 +393,10 @@ const KEYS = {
     l: [
       '*controlla per abitudine che la porta abbia il bollino 18+, poi annuisce soddisfatto*',
       'Briscola, Ruggero? Stasera mi rifaccio.',
-      ['Ai ragazzi del martedì ho insegnato la regola d’oro: chi guida non fuma. L’hanno tatuata sul cuore. Lia l’ha tatuata sul braccio a uno.', 'aurelio3=lezioni'],
+      [
+        'Ai ragazzi del martedì ho insegnato la regola d’oro: chi guida non fuma. L’hanno tatuata sul cuore. Lia l’ha tatuata sul braccio a uno.',
+        'aurelio3=lezioni'
+      ],
       ['Ruggero mi ha regalato un pomodoro della serra. Il più buono della mia vita. Non lo dico a mia moglie.', 'aurelio3=ruggero']
     ]
   }
