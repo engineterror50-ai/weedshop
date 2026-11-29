@@ -101,6 +101,10 @@ const NOVITA = [
   {
     id: 'gente',
     t: 'Fra’, il quartiere si è riempito di storie nuove! Due nonni che coltivano canapa in collina, un olandese che si perde sempre, due che litigano per il divanetto, una maestra in pensione, uno chef stellato col furgoncino, un tassista che riporta a casa chi ha fumato, perfino un commissario in pensione. Ascoltali tutti.'
+  },
+  {
+    id: 'semi',
+    t: 'Fra’, roba da matti: adesso la gente qui si inventa le storie da sola! Sfide su chi ne sa di più, regali a sorpresa, lezioni al tavolo, amici che si presentano altri amici, malintesi, scommesse sulla pioggia, talenti nascosti. Dipende da chi sono, da cosa amano e da cosa hanno vissuto insieme. Nessuna è uguale a un’altra: le trovi nel Diario, sotto Vite.'
   }
 ];
 
